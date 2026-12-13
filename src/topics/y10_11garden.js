@@ -1,0 +1,13 @@
+{id:'y10_garden',subj:'y10',name:'Loci: planting a tree',sub:'At least, nearer to, less than: three conditions',gen(){
+  // A top-left, B top-right, C bottom-right, D bottom-left; metres, y downwards
+  let W,H,r,sd,ok;
+  do{W=R(5)+8;H=R(3)+5;r=R(3)+3;sd=R(3)+2;let n=0;
+    for(let i=0;i<60;i++)for(let j=0;j<60;j++){const x=W*i/59,y=H*j/59;if(Math.hypot(x-W,y-H)>=r&&y<x&&y>H-sd)n++}ok=n>30;}while(!ok);
+  const s=30,o=30,id='g'+Math.random().toString(36).slice(2,8),f=v=>(v*s+o).toFixed(1);
+  const vb=[0,0,W*s+2*o,H*s+2*o];
+  const lab=`<g font-size="13" font-weight="600" fill="currentColor"><text x="${o-16}" y="${o-4}">A</text><text x="${f(W)+6}" y="${o-4}">B</text><text x="${f(W)+6}" y="${f(H)+14}">C</text><text x="${o-16}" y="${f(H)+14}">D</text></g>`;
+  const rect=`<rect x="${o}" y="${o}" width="${W*s}" height="${H*s}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+  const ans=svgWrap(vb,`<defs><clipPath id="${id}a"><polygon points="${f(0)},${f(0)} ${f(W)},${f(0)} ${f(W)},${f(H)} ${f(H)},${f(H)}"/></clipPath><clipPath id="${id}c"><rect x="${o/2}" y="${o/2}" width="${W*s+o}" height="${H*s+o}"/></clipPath><clipPath id="${id}b"><rect x="${o}" y="${f(H-sd)}" width="${W*s}" height="${sd*s}"/></clipPath><mask id="${id}m"><rect x="0" y="0" width="${vb[2]}" height="${vb[3]}" fill="#fff"/><circle cx="${f(W)}" cy="${f(H)}" r="${r*s}" fill="#000"/></mask></defs><g clip-path="url(#${id}a)"><g clip-path="url(#${id}b)"><rect x="${o}" y="${o}" width="${W*s}" height="${H*s}" fill="currentColor" opacity=".35" mask="url(#${id}m)"/></g></g>${rect}<line x1="${o}" y1="${o}" x2="${f(H)}" y2="${f(H)}" stroke="currentColor" stroke-dasharray="5 4"/><line x1="${o}" y1="${f(H-sd)}" x2="${f(W)}" y2="${f(H-sd)}" stroke="currentColor" stroke-dasharray="5 4"/><circle clip-path="url(#${id}c)" cx="${f(W)}" cy="${f(H)}" r="${r*s}" fill="none" stroke="currentColor" stroke-dasharray="5 4"/>${lab}`);
+  return{q:[`Here is a scale drawing of a rectangular garden ABCD, ${W} m by ${H} m. Scale: 1 cm represents 1 metre.`,{html:svgWrap(vb,rect+lab)},`Jane wants to plant a tree in the garden at least ${r} m from point C, nearer to AB than to AD, and less than ${sd} m from DC.`,'On the diagram, shade the region where Jane can plant the tree. (4 marks)'],
+  p:[['A','Region',[`At least ${r} m from C: draw an arc of radius ${r} cm centred on C; the tree must be outside it (or on it).`,'Nearer to AB than to AD: draw the bisector of angle DAB (a line at 45° from A); the region is on the AB side of it.',`Less than ${sd} m from DC: draw a line parallel to DC, ${sd} cm from it; the region is between this line and DC.`,'The shaded region satisfies all three conditions:',{html:ans}]]]};
+}}
