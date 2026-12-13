@@ -570,6 +570,38 @@ const T=[
    ['C','Solve',[`$$f(x) = ${a1}x^3 + ${a2}x^2 - ${a3}x + ${b6}$$`,`$$${a1}x^3 + ${a2}x^2 - ${a3}x + ${b6} = ${b6}$$`,`$$${a1}x^3 + ${a2}x^2 - ${a3}x = 0$$`,
     `$$x(${a1}x^2 + ${a2}x - ${a3}) = 0$$`,`$$x = 0 \\text{ or } ${a1}x^2 + ${a2}x - ${a3} = 0$$`,`$$x = \\frac{-${a2} \\pm \\sqrt{${c1}}}{${c2}}$$`,`$$x = 0,\\quad x = ${r1},\\quad x = ${r2}$$`]]]};
 }},
+{id:'indices1',name:'Indices 1',sub:'Hidden quadratic in a power',gen(){
+  let r1=0,r2=0;while(r1===r2){r1=R(4)+1;r2=R(4)+1}
+  const a1=2**(r1+1),a2=2**(r2+1),a3=a1+a2,a4=a1*a2,a5=(R(2)+1)*4,a6=R(5)+1,b1=a5===4?2:3,b2=b1*a6,b3=r1+1+b2,b4=r2+1+b2;
+  const P=`${a5}^{x - ${a6}}`,sol=(e,b)=>[`$$${P} = ${e}$$`,`$$(2^{${b1}})^{x - ${a6}} = 2^{${Math.log2(e)}}$$`,`$$${b1}x - ${b2} = ${Math.log2(e)}$$`,`$$${b1}x = ${b}$$`,`$$x = ${fr(b,b1)}$$`];
+  return{q:['Solve algebraically, showing each step of your working, the equation',`$$\\left(${P}\\right)^2 - ${a3}\\left(${P}\\right) + ${a4} = 0$$`,{t:'',m:5}],
+  p:[['A','Solve',[`Let $u = ${P}$`,`$$u^2 - ${a3}u + ${a4} = 0$$`,`$$(u - ${a1})(u - ${a2}) = 0$$`,`$$u = ${a1},\\quad u = ${a2}$$`,...sol(a1,b3),...sol(a2,b4)]]]};
+}},
+{id:'indices2',name:'Indices 2',sub:'Equal powers of 3: solve a quadratic',gen(){
+  const a1=R(5)+2,a2=R(5)+3,b1=2*a1,b2=3*a2,b4=Math.sqrt(b1*b1+12*b2),b5=rd((b1-b4)/6,2),b6=rd((b1+b4)/6,2);
+  return{q:['Given that',`$$9^{${a1}x} = 27^{x^2 - ${a2}}$$`,{t:'find the possible values of $x$.',m:6}],
+  p:[['A','Solve',[`$$(3^2)^{${a1}x} = (3^3)^{x^2 - ${a2}}$$`,`$$3^{${b1}x} = 3^{3x^2 - ${b2}}$$`,`$$${b1}x = 3x^2 - ${b2}$$`,`$$3x^2 - ${b1}x - ${b2} = 0$$`,
+    `$$x = \\frac{${b1} \\pm \\sqrt{${b1}^2 + 12 \\times ${b2}}}{6}$$`,`$$x = ${b5},\\quad x = ${b6}$$`]]]};
+}},
+{id:'ineq1',name:'Inequalities 1',sub:'Linear and quadratic inequalities, set notation',gen(){
+  const BIG=1e6;let a1,a2,b1,b2,k,dirL,r1,r2,e,f,g,dirQ,iv=[];
+  for(;;){a1=RI(2,6);a2=RI(1,a1-1);k=RI(-6,6);b1=RI(-7,7);b2=b1+(a1-a2)*k;dirL=RI(0,1);r1=RI(-6,6);r2=RI(-6,6);if(r1>r2)[r1,r2]=[r2,r1];
+    e=RI(-5,5);f=e+(r1+r2);g=-r1*r2;dirQ=RI(0,1);
+    const qs=dirQ?[[r1,r2]]:[[-BIG,r1],[r2,BIG]];iv=[];
+    for(const [lo,hi] of qs){let L=lo,H=hi;if(dirL){if(k>L)L=k}else{if(k<H)H=k}if(L<H)iv.push([L,H])}
+    const usedK=iv.some(([L,H])=>L===k||H===k),usedR=iv.some(([L,H])=>[L,H].some(v=>v===r1||v===r2));
+    if(r1!==r2&&k!==r1&&k!==r2&&iv.length&&usedK&&usedR)break}
+  const opL=dirL?'>':'<',opQ=dirQ?'<':'>',lin=`${poly([[a1,'x'],[b1,'']])} ${opL} ${poly([[a2,'x'],[b2,'']])}`,quad=`${poly([[1,'x^2'],[e,'x']])} ${opQ} ${poly([[f,'x'],[g,'']])}`;
+  const fac=r=>r===0?'x':`(${poly([[1,'x'],[-r,'']])})`,lset=`x ${opL} ${k}`,qset=dirQ?`${r1} < x < ${r2}`:`x < ${r1}\\ \\text{or}\\ x > ${r2}`;
+  const aset=iv.map(([L,H])=>L===-BIG?`\\{x : x < ${H}\\}`:H===BIG?`\\{x : x > ${L}\\}`:`\\{x : ${L} < x < ${H}\\}`).join(' \\cup ');
+  return{q:['Find the set of values of $x$ for which:',{t:`a) $${lin}$`,m:2},{t:`b) $${quad}$`,m:4},
+    {t:`c) both $${lin}$ and $${quad}$, giving your answer using set notation.`,m:2}],
+  p:[['A','Linear',['Collect $x$ terms on the left, numbers on the right:',`$$${a1}x - ${a2===1?'':a2}x ${opL} ${b2} ${b1<0?'+':'-'} ${ab(b1)}$$`,
+    `$$${poly([[a1-a2,'x']])} ${opL} ${b2-b1}$$`,...(a1-a2!==1?[`Divide by ${a1-a2} (positive, so the sign stays the same)`]:[]),`$$${lset}$$`,`$$\\{x : ${lset}\\}$$`]],
+   ['B','Quadratic',['Rearrange to get 0 on one side:',`$$${poly([[1,'x^2'],[-(r1+r2),'x'],[r1*r2,'']])} ${opQ} 0$$`,'Factorise:',`$$${fac(r1)}${fac(r2)} ${opQ} 0$$`,
+    `Critical values: $x = ${r1},\\ x = ${r2}$`,`Sketch $y = ${fac(r1)}${fac(r2)}$ (U-shaped)`,`We need the part of the graph that is ${dirQ?'negative, between the roots':'positive, outside the roots'}.`,`$$${qset}$$`]],
+   ['C','Both',['Both inequalities must be true at the same time.','Draw both on a number line and find the overlap.',`Part a): $${lset}$`,`Part b): $${qset}$`,'Overlap:',`$$${aset}$$`]]]};
+}},
 {id:'int1',name:'Integration 1',sub:'Factor theorem and area',gen(){
   const a1=R(5)+2,a3=-(R(3)+1),a2=-(R(4)+3+0.5);
   const b1=-a1,b2=-a2*2,b3=-a3,d1=2,d2=b1*2+b2+b3*2,d3=b1*b2+2*b1*b3+b2*b3,d4=b1*b2*b3;
@@ -870,6 +902,34 @@ const T=[
     `Let $x = ${a2}$`,`$$${d3}C = ${d4}$$`,`$$C = ${a5}$$`,
     'Let $x = 0$',`$$${c3}A - ${a2}B + ${c4}C = ${b3}$$`,`$$${c3}A ${d5<0?'-':'+'} ${ab(d5)} ${d6<0?'-':'+'} ${ab(d6)} = ${b3}$$`,`$$A = ${a3}$$`]]]};
 }},
+{id:'proof1',name:'Proof 1',sub:'Counter-example, deduction and exhaustion',gen(){
+  const p=[3,5,11,17,41][R(5)],n0=p-1,a=RI(2,9),m=4*a,b=RI(1,6),bb=2*b+1,c=2*RI(0,7)+1,kk=(bb+c)/2;
+  const ex=`n^2 + ${bb}n + ${c}`;
+  return{q:['a) Show that the statement',`"$n^2 + n + ${p}$ is prime for all positive integers $n$"`,{t:'is false.',m:2},
+    'b) Prove that, for all integers $n$,',`$$(n + ${a})^2 - (n - ${a})^2$$`,{t:`is a multiple of ${m}.`,m:3},
+    'c) Prove, by considering odd and even values of $n$, that',`$$${ex}$$`,{t:'is odd for all integers $n$.',m:4}],
+  p:[['A','Counter-example',['One counter-example disproves a statement.',`Try $n = ${n0}$:`,`$$${n0}^2 + ${n0} + ${p} = ${n0*n0} + ${n0} + ${p} = ${p*p} = ${p} \\times ${p}$$`,
+    `${p*p} is not prime, so the statement is false.`]],
+   ['B','Deduction',[`$$(n + ${a})^2 = n^2 + ${2*a}n + ${a*a}$$`,`$$(n - ${a})^2 = n^2 - ${2*a}n + ${a*a}$$`,'Subtract:',
+    `$$(n^2 + ${2*a}n + ${a*a}) - (n^2 - ${2*a}n + ${a*a}) = ${m}n = ${m} \\times n$$`,`$n$ is an integer, so $${m}n$ is a multiple of ${m}.`]],
+   ['C','Exhaustion',['Case 1: $n$ is even, so let $n = 2m$',`$$(2m)^2 + ${bb}(2m) + ${c} = 4m^2 + ${2*bb}m + ${c}$$`,`$$= 2(${poly([[2,'m^2'],[bb,'m'],[(c-1)/2,'']])}) + 1$$`,
+    '$= 2 \\times$ integer $+ 1$, which is odd','Case 2: $n$ is odd, so let $n = 2m + 1$',`$$(2m + 1)^2 + ${bb}(2m + 1) + ${c}$$`,
+    `$$= 4m^2 + 4m + 1 + ${2*bb}m + ${bb} + ${c}$$`,`$$= 4m^2 + ${4+2*bb}m + ${1+bb+c}$$`,`$$= 2(2m^2 + ${2+bb}m + ${kk}) + 1$$`,
+    '$= 2 \\times$ integer $+ 1$, which is odd',`Every integer is odd or even, so $${ex}$ is odd for all integers $n$.`]]]};
+}},
+{id:'proof2',name:'Proof 2',sub:'Proof by contradiction',gen(){
+  const nv=4*RI(0,24)+2,a=[2,4,6,8,10,12][R(6)],b=[3,5,7,9,11,13,15][R(7)],d=[2,3,5,7,11,13][R(6)],lg=`\\log_{${a}}${b}`;
+  return{q:[{t:`a) Prove by contradiction that there are no integers $x$ and $y$ such that $x^2 - y^2 = ${nv}$`,m:4},
+    {t:`b) Prove by contradiction that $${lg}$ is irrational.`,m:4},{t:`c) Prove by contradiction that $\\sqrt{${d}}$ is irrational.`,m:5}],
+  p:[['A','No integer solutions',[`Assume there ARE integers $x, y$ with $x^2 - y^2 = ${nv}$`,`$$(x + y)(x - y) = ${nv}$$`,
+    '$(x + y)$ and $(x - y)$ differ by $2y$, so they are both odd or both even.',`Both odd: the product is odd, but ${nv} is even.`,
+    `Both even: the product is a multiple of 4, but $${nv} = 4 \\times ${(nv-2)/4} + 2$ is not.`,'Contradiction, so no such integers exist.']],
+   ['B','Irrational log',[`Assume $${lg}$ is rational:`,`$$${lg} = \\frac{p}{q},\\quad p, q\\text{ positive integers}$$`,`$$${a}^{p/q} = ${b}$$`,`$$${a}^p = ${b}^q$$`,
+    `$${a}^p$ is even (${a} is even)`,`$${b}^q$ is odd (${b} is odd)`,'An even number cannot equal an odd number.',`Contradiction, so $${lg}$ is irrational.`]],
+   ['C','Irrational root',[`Assume $\\sqrt{${d}}$ is rational:`,`$\\sqrt{${d}} = \\dfrac{p}{q}$, where $p$ and $q$ are integers with no common factors`,
+    `$$${d} = \\frac{p^2}{q^2}$$`,`$$p^2 = ${d}q^2$$`,`So $p^2$ is a multiple of ${d}, so $p$ is a multiple of ${d} (${d} is prime).`,`Let $p = ${d}k$:`,
+    `$$${d*d}k^2 = ${d}q^2$$`,`$$q^2 = ${d}k^2$$`,`So $q$ is also a multiple of ${d}.`,`$p$ and $q$ have a common factor of ${d}.`,`Contradiction, so $\\sqrt{${d}}$ is irrational.`]]]};
+}},
 {id:'quad1',name:'Quadratics 1',sub:'Discriminant with an unknown k',gen(){
   let a1,a2,a3;do{a1=R(7)+3;a2=R(7)+2;a3=R(4)+2}while(!(a1!==a2&&a1!==a3&&a2!==a3));
   const b1=a1**2,b2=4*a2,b3=4*a2*a3,c1=b2**2+4*b1*b3,c2=Math.sqrt(c1);
@@ -1020,6 +1080,25 @@ const T=[
     `$$h(x) = -${a2}(x - ${a5})^2 + ${a7} + ${a1}$$`,`$$h(x) = ${a8} - ${a2}(x - ${a5})^2$$`,`Maximum height $= ${a8}$ metres`]],
    ['C','Straight-line distance',['The stone hits the ground when $h(x) = 0$',`$$${a1} + ${a3}x - ${a2}x^2 = 0$$`,`$$x = ${b4},\\quad x \\ne -${b3}$$`,
     'Use Pythagoras to find the distance $d$ between where the stone is thrown and where it lands.',`$$d^2 = ${a1}^2 + ${b4}^2$$`,`$$d^2 = ${c1}$$`,`$$d = ${c2}\\text{ m}$$`]]]};
+}},
+{id:'surds1',name:'Surds 1',sub:'Rationalise the denominator: p√3 + q',gen(){
+  let a1=0,a2=0,a3=0,b1=0,b2,b3,b4=0,c1,c2=0;
+  while(!(a1!==a2&&a1!==a3&&a2!==a3&&b1>b4&&c2!==0)){a1=R(7)+2;a2=R(7)+2;a3=R(7)+2;b1=a1*a3;b2=a1*3;b3=a2*a3;b4=a2;c1=b1-b4;c2=b2-b3}
+  const d1=a3*a3,d2=d1-3,e0=gcd(gcd(c1,c2),d2),e1=c1/e0,e2=c2/e0,e3=d2/e0,num=`${e1===1?'':e1}\\sqrt{3} ${c2<0?'-':'+'} ${ab(e2)}`;
+  return{q:['Simplify',`$$\\frac{${a1}\\sqrt{3} - ${a2}}{${a3} - \\sqrt{3}}$$`,'giving your answer in the form $p\\sqrt{3} + q$, where $p$ and $q$ are rational numbers.',{t:'Show each step of your working.',m:4}],
+  p:[['A','Simplify',[`$$\\frac{${a1}\\sqrt{3} - ${a2}}{${a3} - \\sqrt{3}} \\times \\frac{${a3} + \\sqrt{3}}{${a3} + \\sqrt{3}}$$`,
+    `Numerator: $(${a1}\\sqrt{3} - ${a2})(${a3} + \\sqrt{3}) = ${b1}\\sqrt{3} + ${b2} - ${b3} - ${a2}\\sqrt{3} = ${poly([[c1,'\\sqrt{3}'],[c2,'']])}$`,
+    `Denominator: $(${a3} - \\sqrt{3})(${a3} + \\sqrt{3}) = ${d1} + ${a3}\\sqrt{3} - ${a3}\\sqrt{3} - 3 = ${d2}$`,
+    e3===1?`$$= ${num}$$`:`$$= \\frac{${poly([[c1,'\\sqrt{3}'],[c2,'']])}}{${d2}} = \\frac{${num}}{${e3}}$$`,
+    `$$= ${poly([[[c1,d2],'\\sqrt{3}'],[[c2,d2],'']])}$$`]]]};
+}},
+{id:'suvat1',name:'SUVAT 1',sub:'Ball thrown upwards: time to hit the ground',gen(){
+  const a1=(R(10)+20)/10,a2=R(5)+8,b2=Math.sqrt(a2*a2+20*a1),b3=rd((a2-b2)/10,1),b4=rd((a2+b2)/10,1);
+  return{q:[`A man throws a tennis ball into the air so that, at the instant the ball leaves his hand, the ball is ${a1} m above the ground and is moving vertically upwards with speed ${a2} m s⁻¹.`,
+    'The motion of the ball is modelled as that of a particle moving freely under gravity, and the acceleration due to gravity is modelled as being of constant magnitude 10 m s⁻².',
+    'The ball hits the ground $T$ seconds after leaving the man\'s hand.',{t:'Using the model, find the value of $T$.',m:4}],
+  p:[['A','Value of T',[gridHtml([[`s = -${a1}`],[`u = ${a2}`],['v = \\text{ not needed}'],['a = -10'],['t = T']]),'$$s = ut + \\tfrac{1}{2}at^2$$',
+    `$$-${a1} = ${a2}T - 5T^2$$`,`$$5T^2 - ${a2}T - ${a1} = 0$$`,`$$T \\ne ${b3},\\quad T = ${b4}$$`]]]};
 }},
 {id:'trig1',name:'Trigonometry 1',sub:'Equation via a quadratic in sin',gen(){
   let a1,a2,b1,b2,b3;
