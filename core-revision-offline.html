@@ -1582,6 +1582,184 @@ const T=[
      ['C','Can it land on the green?',['Use SUVAT vertically to find the angle of the initial velocity:',suv(aa3,`${b2}\\sin\\theta`,'\\text{not needed}',-9.8,aa2),'$$s = ut + \\tfrac{1}{2}at^2$$',`$$${aa3} = ${b2}\\sin\\theta \\times ${aa2} - \\tfrac{1}{2} \\times 9.8 \\times ${aa2}^2$$`,`$$${b25}\\sin\\theta = ${b3}$$`,`$$\\sin\\theta = ${b4} \\;\\Rightarrow\\; \\theta = ${b6}^\\circ$$`,
       `$$\\text{Horizontal distance} = ${b2}\\cos ${b6}^\\circ \\times ${aa2} = ${b7}\\text{ m}$$`,b7<aa4?`No: the ball travels only ${b7} m horizontally, less than the ${aa4} m to the green, so it falls short.`:`Yes: the green starts ${aa4} m away and the ball travels ${b7} m horizontally, so it reaches the green and could land on it (assuming the green extends that far).`]]]};
 }},
+{id:'p_moments1',subj:'phys',name:'Moments 1',sub:'Resultant moment of two forces about a point',gen(){
+  let a1,a2;do{a1=R(50)+40;a2=R(30)+20}while(a1===a2);a1/=10;a2/=10;
+  const a3=(R(60)+60)/10,a4=R(10)+20;let a5=R(10)+30;if(a5===a4)a5=45;
+  const s=d=>Math.sin(d*Math.PI/180),b4=rd(a3*s(a4)*a1,2),b8=rd(a3*s(a5)*a2,2),b9=rd(b4-b8,2),w1=b9>0?'clockwise':'anticlockwise';
+  const ox=30,oy=110,L1=150,L2=120,r=d=>d*Math.PI/180;
+  const e1x=ox+L1*Math.cos(r(a4)),e1y=oy-L1*Math.sin(r(a4)),e2x=ox+L2*Math.cos(r(a5)),e2y=oy+L2*Math.sin(r(a5));
+  const head=(x,y,d)=>{const t=r(d),c=Math.cos(t),s2=Math.sin(t);return`<path d="M${x} ${y} L${x-12*c-5*s2} ${y+12*s2-5*c} L${x-12*c+5*s2} ${y+12*s2+5*c} Z"/>`};
+  const pic=svgWrap([0,0,340,200],`<line x1="${ox}" y1="${oy}" x2="300" y2="${oy}" stroke="currentColor" stroke-dasharray="6 5"/><circle cx="300" cy="${oy}" r="4" fill="currentColor"/><text x="300" y="${oy+20}" text-anchor="middle" font-style="italic">P</text><text x="230" y="${oy-8}" text-anchor="middle">${a3} m</text>
+  <g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="${ox}" y1="${oy}" x2="${e1x}" y2="${e1y}"/><line x1="${ox}" y1="${oy}" x2="${e2x}" y2="${e2y}"/>${head(e1x,e1y,a4)}${head(e2x,e2y,-a5)}</g>
+  <text x="${e1x+8}" y="${e1y+4}">${a1} N</text><text x="${e2x+8}" y="${e2y+5}">${a2} N</text>
+  <text x="${ox+70}" y="${oy-10}" fill="#c00">${a4}°</text><text x="${ox+62}" y="${oy+24}" fill="#c00">${a5}°</text>`);
+  return{q:[{html:pic},'The diagram shows two forces acting on a lamina at the same point.',`Calculate the resultant moment about the point P, which is ${a3} m from the point where the forces act.`],
+  p:[['A','Resultant moment',['Moments about P (clockwise positive):',`$$\\text{Clockwise: } ${a3}\\times${a1}\\sin ${a4}^\\circ = ${b4}\\text{ N m}$$`,`$$\\text{Anticlockwise: } ${a3}\\times${a2}\\sin ${a5}^\\circ = ${b8}\\text{ N m}$$`,`$$R = ${b4} - ${b8} = ${b9}\\text{ N m}$$`,`The resultant moment is ${Math.abs(b9)} N m ${w1}.`]]]};
+}},
+{id:'p_moments10',subj:'phys',name:'Moments 10',sub:'Trolley carrying a paving stone',gen(){
+  const aa1=(R(150)+70)/10,aa2=R(15)+83,aa3=(R(3)+4)*10,aa4=(R(3)+4)*5,aa5=(R(3)+2)*5,aa6=(R(10)+36)/10;
+  const b0=rd(aa1*9.81,2),b1=aa2/100,b2=+nf(b1*aa3),b3=rd(b2/b0,2),r=aa4*Math.PI/180,b6=rd(aa3/Math.cos(r),2),b8=rd(b6*Math.sin(r)*aa5,2),b9=rd(b8/aa6,2);
+  const gy=190,wx=50,ang=25*Math.PI/180,L=240,hx=wx+L*Math.cos(ang),hy=gy-12-L*Math.sin(ang);
+  const pic=svgWrap([0,0,320,215],`<line x1="15" y1="${gy}" x2="310" y2="${gy}" stroke="currentColor" stroke-width="1.5"/><circle cx="${wx}" cy="${gy-12}" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="${wx}" cy="${gy-12}" r="3" fill="currentColor"/>
+  <line x1="${wx}" y1="${gy-12}" x2="${hx}" y2="${hy}" stroke="currentColor" stroke-width="5"/><path d="M${wx+12} ${gy-30} L${wx+120} ${gy-80} L${wx+113} ${gy-95} L${wx+5} ${gy-45} Z" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="${wx+75}" y="${gy-90}" font-size="12" text-anchor="end">paving stone</text>
+  <g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="${hx}" y1="${hy}" x2="${hx}" y2="${hy-45}"/><path d="M${hx-5} ${hy-39} L${hx} ${hy-51} L${hx+5} ${hy-39} Z"/></g><text x="${hx-8}" y="${hy-30}" text-anchor="end">${aa3} N</text>
+  <g stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4" fill="none"><line x1="${hx}" y1="${hy}" x2="${hx+45*Math.sin(r)}" y2="${hy-45*Math.cos(r)}"/></g><text x="${hx-30}" y="${hy+22}" font-size="12">part b: ${aa4}° to vertical</text>`);
+  return{q:[{html:pic},'A gardener uses a trolley to move a paving stone. A force meter is attached to the handle of the trolley. The gardener records these measurements when the trolley is at rest in the position shown:',`mass of trolley and paving stone = ${aa1} kg; length of trolley (wheel axle to handle) = ${aa2} cm; vertical force on the handle = ${aa3} N.`,
+    'a) Determine the distance of the centre of gravity of the loaded trolley from the wheels. (3 marks)',`b) The gardener then pulls the trolley along and measures the applied force while it moves. The force is now at ${aa4}° to the vertical. Assuming the vertical component of the force stays at ${aa3} N, calculate the magnitude of the applied force. (2 marks)`,`c) The gardener pulls the trolley a distance of ${aa5} m in ${aa6} s. Calculate the power developed while pulling the trolley. (3 marks)`],
+  p:[['A','Centre of gravity',['Take moments about the wheel axle. The angle of the trolley is unknown, so call it θ:',`$$\\text{Clockwise: } ${aa1}\\times 9.81\\times d\\cos\\theta$$`,`$$\\text{Anticlockwise: } ${aa3}\\times${b1}\\cos\\theta$$`,`$$${aa1}\\times 9.81\\times d\\cos\\theta = ${aa3}\\times${b1}\\cos\\theta$$`,`$$${b0}\\,d = ${b2}$$`,`$$d = ${b3}\\text{ m}$$`]],
+     ['B','Applied force',[`$$\\cos ${aa4}^\\circ = \\frac{${aa3}}{F}$$`,`$$F = \\frac{${aa3}}{\\cos ${aa4}^\\circ} = ${b6}\\text{ N}$$`]],
+     ['C','Power',['Power = work done ÷ time, and work done = force in the direction of motion × distance.',`$$W = ${b6}\\sin ${aa4}^\\circ\\times${aa5} = ${b8}\\text{ J}$$`,`$$P = ${b8}\\div${aa6} = ${b9}\\text{ W}$$`]]]};
+}},
+{id:'p_moments11',subj:'phys',name:'Moments 11',sub:'Will the paving slab step tip?',gen(){
+  const a1=(R(10)+27)*10,a2=R(10)+85,a3=R(10)+70,a4=R(15)+65,a5=a2/100,a6=a3/100,a7=+nf(a5-a6),a8=+nf(a5/2-a7);
+  const b1=rd(a7*a4*9.81,2),b2=rd(a8*a1,2),tip=b1>b2;
+  const S=270/a2,x0=25,y=60,P=x0+(a2-a3)*S,Q=x0+a2*S;
+  const tri=x=>`<path d="M${x} ${y+12} L${x-11} ${y+32} L${x+11} ${y+32} Z" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+  const pic=svgWrap([0,0,320,130],`<rect x="${x0}" y="${y}" width="${a2*S}" height="12" fill="none" stroke="currentColor" stroke-width="2"/>${tri(P)}${tri(Q)}<text x="${P}" y="${y+48}" text-anchor="middle">P</text><text x="${Q}" y="${y+48}" text-anchor="middle">Q</text>
+  <g stroke="currentColor"><line x1="${x0}" y1="${y-16}" x2="${Q}" y2="${y-16}"/><line x1="${P}" y1="${y+56}" x2="${Q}" y2="${y+56}"/><line x1="${x0}" y1="${y-24}" x2="${x0}" y2="${y+12}" stroke-dasharray="3 3"/></g>
+  <text x="${(x0+Q)/2}" y="${y-22}" text-anchor="middle">${a2} cm</text><text x="${(P+Q)/2}" y="${y+70}" text-anchor="middle">${a3} cm</text><text x="${x0}" y="${y-30}" font-size="12">end of slab</text>`);
+  return{q:[{html:pic},'A uniform paving slab is to be used as a garden step.','a) State what is meant by the centre of gravity of an extended body. (1 mark)',`The slab has a weight of ${a1} N and a length of ${a2} cm. It is supported at two points P and Q, as shown. The distance between P and Q is ${a3} cm.`,`This might be unsafe, as a person who puts all their weight on the end of the slab might tip it. A person of mass ${a4} kg stands on the end of the slab.`,'b) Deduce whether the slab will tip. (4 marks)'],
+  p:[['A','Centre of gravity',['The point at which the whole weight of the body can be taken to act.','(Or: the point about which the mass is evenly distributed; if supported at this point, the body would be in equilibrium.)']],
+     ['B','Will it tip?',['Taking moments about P:',`$$\\text{Anticlockwise (person): } ${a7}\\times${a4}g = ${b1}\\text{ N m}$$`,`$$\\text{Clockwise (slab): } ${a8}\\times${a1} = ${b2}\\text{ N m}$$`,`The slab's weight acts at its centre, ${a8} m from P.`,tip?'Yes, the slab will tip, because the anticlockwise moment is greater than the clockwise moment.':'No, the slab will not tip, because the anticlockwise moment is less than the clockwise moment.']]]};
+}},
+{id:'p_moments14',subj:'phys',name:'Moments 14',sub:'Bus balanced on a cliff edge',gen(){
+  const a1=(R(4)+13)/10,a2=(R(4)+8)/10,a3=(R(4)+30)*1000,a4=R(3)+10,a5=(R(4)+26)*1000,a6=(R(8)+82)*100;
+  const a7=+nf(a4/2-a1),a8=+nf(a4/2-a2),b1=+nf(a5*a7),b2=+nf(a6*a8),b3=+nf(b1-b2),b4=a3+a5+a6,b5=rd(b3/b4,2);
+  const S=290/a4,x0=15,X=d=>x0+d*S,cx=X(a4/2),pv=X(a4/2-b5),gx=X(a1),rx=X(a4-a2);
+  const pic=svgWrap([0,0,320,140],`<rect x="${x0}" y="30" width="${a4*S}" height="55" fill="none" stroke="currentColor" stroke-width="2"/><line x1="${x0}" y1="75" x2="${X(a4)}" y2="75" stroke="currentColor"/><circle cx="${x0+35}" cy="86" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="${X(a4)-35}" cy="86" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <g fill="none" stroke="currentColor"><rect x="${gx-14}" y="63" width="28" height="12"/><line x1="${gx-14}" y1="69" x2="${gx+14}" y2="69"/></g><g stroke="currentColor" stroke-width="1.6" fill="none">${[-8,0,8].map(d=>`<circle cx="${rx+d}" cy="52" r="4"/><line x1="${rx+d}" y1="56" x2="${rx+d}" y2="75"/>`).join('')}</g>
+  <path d="M${pv} 76 L${pv-11} 96 L${pv+11} 96 Z" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="${cx}" y1="20" x2="${cx}" y2="110" stroke="currentColor" stroke-dasharray="4 3"/>
+  <text x="${pv-14}" y="112" text-anchor="middle" font-size="12">pivot</text><text x="${cx+4}" y="124" font-size="12">centre of bus</text><text x="${(pv+cx)/2}" y="45" text-anchor="middle" font-style="italic">y</text>
+  <g stroke="currentColor"><line x1="${x0}" y1="18" x2="${gx}" y2="18"/><line x1="${rx}" y1="18" x2="${X(a4)}" y2="18"/><line x1="${pv}" y1="50" x2="${cx}" y2="50"/></g><text x="${(x0+gx)/2}" y="13" text-anchor="middle" font-size="12">${a1} m</text><text x="${(rx+X(a4))/2}" y="13" text-anchor="middle" font-size="12">${a2} m</text>`);
+  return{q:[{html:pic},'A film shows a gang of bank robbers escaping on a bus loaded with gold bars. The bus spins out of control and ends up balanced on the edge of a cliff.','a) State what is meant by the moment of a force. (1 mark)',`b) The bus balances on a pivot a distance y from the centre of the bus. The centre of mass of the gold is ${a1} m from one end of the bus, and the centre of mass of the robbers is ${a2} m from the other end, as shown.`,`The unloaded bus can be treated as a uniform body of weight ${a3} N. The bus is ${a4} m long. The gold bars weigh ${a5} N and the robbers weigh ${a6} N.`,'Calculate the distance y when the bus is balanced. (4 marks)'],
+  p:[['A','Moment of a force',['The moment of a force about a point is the force × the perpendicular distance from the point to the line of action of the force.']],
+     ['B','Find y',['Take moments about the pivot. The bus\'s weight acts at its centre, y from the pivot.',`$$\\text{Gold from pivot} = ${a4}\\div 2 - ${a1} - y = (${a7} - y)\\text{ m}$$`,`$$\\text{Robbers from pivot} = ${a4}\\div 2 - ${a2} + y = (${a8} + y)\\text{ m}$$`,`$$${a5}(${a7} - y) = ${a3}y + ${a6}(${a8} + y)$$`,`$$${b1} - ${a5}y = ${a3}y + ${b2} + ${a6}y$$`,`$$${b3} = ${b4}y$$`,`$$y = ${b5}\\text{ m}$$`]]]};
+}},
+{id:'p_moments15',subj:'phys',name:'Moments 15',sub:'Pole held by a pivot and a rope',gen(){
+  const a1=R(9)+4,a2=(R(16)+15)/10,a3=R(36)+25,t=a3*Math.PI/180,w=a1*9.81,b1=w/(2*Math.sin(t)),hh=b1*Math.cos(t),vv=w-b1*Math.sin(t),rr=Math.hypot(hh,vv),an=Math.atan(vv/hh)*180/Math.PI;
+  const F=(x,d)=>rd(x,d).toFixed(d);
+  const wx=30,py=150,L=250,ex=wx+L,ty=py-L*Math.tan(t)>10?py-L*Math.tan(t):10,rx=py-L*Math.tan(t)>10?wx:ex-(py-10)/Math.tan(t);
+  const pic=svgWrap([0,0,310,190],`<rect x="15" y="5" width="${wx-15}" height="180" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="${wx}" y1="${py}" x2="${ex}" y2="${py}" stroke="currentColor" stroke-width="6"/><circle cx="${wx}" cy="${py}" r="5" fill="var(--bg,#fff)" stroke="currentColor" stroke-width="2"/>
+  <line x1="${ex}" y1="${py}" x2="${rx}" y2="${ty}" stroke="currentColor" stroke-width="1.6"/>${rx>wx?`<line x1="${rx}" y1="${ty}" x2="${wx}" y2="${ty}" stroke="currentColor" stroke-dasharray="4 3"/>`:''}<text x="${ex-48}" y="${py-6}">${a3}°</text><text x="${wx+4}" y="${py+22}" font-size="12">pivot</text><text x="${(wx+ex)/2}" y="${py+22}" font-size="12">${a1} kg, ${a2} m</text><text x="${(rx+ex)/2}" y="${(ty+py)/2-6}" font-size="12">rope</text>`);
+  return{q:[{html:pic},`A uniform pole of mass ${a1} kg and length ${a2} m is attached to a wall by a pivot at one end. The pole is held horizontal by a rope attached to its other end. The rope makes an angle of ${a3}° with the pole, as shown.`,'a) By taking moments about the pivot, show that the tension in the rope is given by $T = \\dfrac{mg}{2\\sin\\theta}$. (3 marks)','b) Calculate the tension in the rope. (2 marks)','c) Calculate the horizontal and vertical components of the force that the pivot exerts on the pole. (3 marks)','d) Calculate the magnitude and direction of the force that the pivot exerts on the pole. (3 marks)'],
+  p:[['A','Show that',['The weight acts at the centre of the uniform pole, L/2 from the pivot.','Only the vertical component of the tension, T sin θ, has a moment about the pivot (the horizontal component passes through the pivot).','$$mg\\times\\frac{L}{2} = T\\sin\\theta\\times L$$','$$T = \\frac{mg}{2\\sin\\theta}$$','L cancels, so the answer does not depend on the length.']],
+     ['B','Tension',[`$$T = \\frac{${a1}\\times 9.81}{2\\sin ${a3}^\\circ} = \\frac{${F(w,2)}}{${F(2*Math.sin(t),3)}} = ${F(b1,1)}\\text{ N}$$`]],
+     ['C','Components at the pivot',[`$$H = T\\cos ${a3}^\\circ = ${F(b1,1)}\\cos ${a3}^\\circ = ${F(hh,1)}\\text{ N (away from the wall)}$$`,'Resolving vertically:',`$$V + T\\sin ${a3}^\\circ = mg$$`,`$$V = ${F(w,2)} - ${F(b1,1)}\\sin ${a3}^\\circ = ${F(vv,1)}\\text{ N (upwards)}$$`,'(V = mg/2: the pivot and the rope share the weight equally.)']],
+     ['D','Resultant at the pivot',[`$$R = \\sqrt{${F(hh,1)}^2 + ${F(vv,1)}^2} = ${F(rr,1)}\\text{ N}$$`,`$$\\tan\\alpha = \\frac{${F(vv,1)}}{${F(hh,1)}} \\Rightarrow \\alpha = ${F(an,1)}^\\circ$$`,`The force is ${F(rr,1)} N at ${F(an,1)}° above the horizontal, pointing away from the wall.`]]]};
+}},
+{id:'p_moments2',subj:'phys',name:'Moments 2',sub:'Trapdoor held open by a perpendicular force',gen(){
+  const aa1=(R(50)+30)/10,aa2=R(20)+50,aa5=rd(aa1/2,1),b4=rd(aa5*9.81*Math.cos(aa2*Math.PI/180),2);
+  const r=aa2*Math.PI/180,L=170,hx=40,hy=190,ex=hx+L*Math.cos(r),ey=hy-L*Math.sin(r),mx=hx+L/2*Math.cos(r),my=hy-L/2*Math.sin(r);
+  const nx=Math.sin(r),ny=Math.cos(r),fx=ex+45*nx,fy=ey+45*ny;
+  const pic=svgWrap([0,0,300,215],`<line x1="10" y1="${hy}" x2="290" y2="${hy}" stroke="currentColor" stroke-width="1.5"/><line x1="${hx}" y1="${hy}" x2="${ex}" y2="${ey}" stroke="currentColor" stroke-width="6"/><circle cx="${hx}" cy="${hy}" r="5" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="${mx}" y1="${my}" x2="${mx}" y2="${my+55}"/><path d="M${mx-5} ${my+49} L${mx} ${my+61} L${mx+5} ${my+49} Z"/><line x1="${ex}" y1="${ey}" x2="${fx}" y2="${fy}"/><circle cx="${fx}" cy="${fy}" r="3"/></g>
+  <text x="${mx+6}" y="${my+64}">${aa1}g</text><text x="${fx+6}" y="${fy+4}">F</text><text x="${hx+40}" y="${hy-8}">${aa2}°</text>`);
+  return{q:[{html:pic},`A uniform rectangular trapdoor of mass ${aa1} kg is hinged at one of its ends.`,`It is held open, making an angle of ${aa2}° to the horizontal, by a force of magnitude F at the open end acting perpendicular to the trapdoor.`,'Find the force F.'],
+  p:[['A','Hint: the weight',[`The weight ${aa1}g does not act perpendicular to the trapdoor. Its component perpendicular to the trapdoor is ${aa1}g cos ${aa2}°.`]],
+     ['B','Hint: the lengths',['No lengths are given. Call the distance from the hinge to the centre of the trapdoor y, so the whole trapdoor is 2y.']],
+     ['C','Find F',['Moments about the hinge:',`$$(${aa1}g\\cos ${aa2}^\\circ)\\,y = 2y\\times F$$`,`$$2F = ${aa1}g\\cos ${aa2}^\\circ$$`,`$$F = ${aa5}g\\cos ${aa2}^\\circ$$`,`$$F = ${b4}\\text{ N}$$`]]]};
+}},
+{id:'p_moments3',subj:'phys',name:'Moments 3',sub:'Motorcycle and rider: reactions at the tyres',gen(){
+  const a1=(R(6)+8)*100,a2=(R(60)+50)*10,a3=(R(20)+120)/100,a4=(R(10)+30)/100,a5=(R(20)+50)/100,a6=a1+a2;
+  const b1=nf(a2*a4),b2=nf(a1*a5),b3=nf(b1*1+b2*1),b5=rd(b3/a3,2),b6=Math.round(b3/a3),b7=a6-b6;
+  const S=200/a3,Ax=55,Bx=55+a3*S,gy=175,rx=Bx-a4*S,mx=Bx-a5*S;
+  const pic=svgWrap([0,0,320,230],`<line x1="15" y1="${gy}" x2="305" y2="${gy}" stroke="currentColor" stroke-width="1.5"/>
+  <g stroke="currentColor" stroke-width="2" fill="none"><circle cx="${Ax}" cy="${gy-28}" r="28"/><circle cx="${Bx}" cy="${gy-28}" r="28"/><path d="M${Ax} ${gy-28} L${Ax+40} ${gy-70} L${Bx-30} ${gy-70} L${Bx} ${gy-28}"/><path d="M${Ax+40} ${gy-70} L${Ax+30} ${gy-95}"/></g>
+  <g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="${rx}" y1="${gy-115}" x2="${rx}" y2="${gy-78}"/><path d="M${rx-5} ${gy-84} L${rx} ${gy-72} L${rx+5} ${gy-84} Z"/><line x1="${mx}" y1="${gy-60}" x2="${mx}" y2="${gy-12}"/><path d="M${mx-5} ${gy-18} L${mx} ${gy-6} L${mx+5} ${gy-18} Z"/></g>
+  <circle cx="${Ax}" cy="${gy}" r="4" fill="currentColor"/><circle cx="${Bx}" cy="${gy}" r="4" fill="currentColor"/><text x="${Ax}" y="${gy+18}" text-anchor="middle">A</text><text x="${Bx+10}" y="${gy+18}">B</text>
+  <text x="${rx-6}" y="${gy-100}" text-anchor="end">${a2} N</text><text x="${mx-6}" y="${gy-40}" text-anchor="end">${a1} N</text>
+  <g stroke="currentColor" stroke-dasharray="4 4"><line x1="${Ax}" y1="20" x2="${Ax}" y2="${gy}"/><line x1="${Bx}" y1="20" x2="${Bx}" y2="${gy}"/><line x1="${rx}" y1="45" x2="${rx}" y2="${gy-115}"/><line x1="${mx}" y1="${gy+5}" x2="${mx}" y2="${gy+30}"/></g>
+  <g stroke="currentColor"><line x1="${Ax}" y1="25" x2="${Bx}" y2="25"/><line x1="${rx}" y1="50" x2="${Bx}" y2="50"/><line x1="${mx}" y1="${gy+26}" x2="${Bx}" y2="${gy+26}"/></g>
+  <text x="${(Ax+Bx)/2}" y="19" text-anchor="middle">${a3} m</text><text x="${(rx+Bx)/2}" y="44" text-anchor="middle">${a4} m</text><text x="${(mx+Bx)/2}" y="${gy+42}" text-anchor="middle">${a5} m</text>`);
+  return{q:[{html:pic},`The figure shows a motorcycle and rider. The motorcycle is in contact with the road at A and B. The motorcycle has a weight of ${a1} N and the rider's weight is ${a2} N.`,
+    "a) Calculate the moment of the rider's weight about B, giving an appropriate unit.",'b) By taking moments about B, calculate the vertical force that the road exerts on the front tyre at A.','c) Calculate the vertical force that the road exerts on the rear tyre at B.'],
+  p:[['A',"Moment of rider's weight",[`$$\\text{Moment} = F\\times d = ${a2}\\times${a4} = ${b1}\\text{ N m}$$`,'The unit is newton metres (N m).']],
+     ['B','Force at A',['Moments about B:',`$$\\text{Anticlockwise: } ${a2}\\times${a4} + ${a1}\\times${a5} = ${b1} + ${b2} = ${b3}$$`,`$$\\text{Clockwise: } ${a3}A$$`,`$$${a3}A = ${b3}$$`,`$$A = ${b5}\\text{ N}$$`,`The reaction at A is about ${b6} N.`]],
+     ['C','Force at B',[`$$\\text{Downward forces} = ${a1} + ${a2} = ${a6}\\text{ N}$$`,`$$\\text{Upward forces} = ${b6} + B$$`,`$$B = ${a6} - ${b6} = ${b7}\\text{ N}$$`]]]};
+}},
+{id:'p_moments4',subj:'phys',name:'Moments 4',sub:'Beam on two supports with a man standing on it',gen(){
+  let aa1,aa2,aa3,aa4,b1,b3,b5,c1,c2,c3,c4,c5,c7,c9;
+  do{aa1=R(20)+30;aa2=(R(20)+40)/10;aa3=(R(40)+80)/100;aa4=R(30)+70;
+    b1=aa1+aa4;b3=rd(b1/3,1);b5=rd(b3*2,1);c1=+nf(aa2/2-aa3);c2=+nf(aa2-aa3*2);c3=rd(c2*b5,2);c4=+nf(c1*aa1);c5=rd(c3-c4,2);c7=rd(c5/aa4,2);c9=rd(c7+aa3,2);
+  }while(c7<=0||c7>=c2); // man stands between the supports
+  const S=260/aa2,x0=30,y=60,X=d=>x0+d*S,C=X(aa3),D=X(aa2-aa3),E=X(c9);
+  const tri=x=>`<path d="M${x} ${y+3} L${x-12} ${y+25} L${x+12} ${y+25} Z" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+  const pic=svgWrap([0,0,320,110],`<line x1="${x0}" y1="${y}" x2="${X(aa2)}" y2="${y}" stroke="currentColor" stroke-width="3"/>${tri(C)}${tri(D)}
+  <circle cx="${E}" cy="${y-40}" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M${E} ${y-34} L${E} ${y-16} M${E-8} ${y-28} L${E+8} ${y-28} M${E} ${y-16} L${E-7} ${y-3} M${E} ${y-16} L${E+7} ${y-3}" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <text x="${x0-6}" y="${y+5}" text-anchor="end" font-style="italic">A</text><text x="${X(aa2)+6}" y="${y+5}" font-style="italic">B</text><text x="${C}" y="${y-8}" text-anchor="middle" font-style="italic">C</text><text x="${D}" y="${y-8}" text-anchor="middle" font-style="italic">D</text><text x="${E}" y="${y+18}" text-anchor="middle" font-style="italic">E</text>
+  <text x="${(x0+C)/2}" y="${y+42}" text-anchor="middle">${aa3} m</text><text x="${(D+X(aa2))/2}" y="${y+42}" text-anchor="middle">${aa3} m</text>`);
+  return{q:[{html:pic},`A uniform beam AB of mass ${aa1} kg and length ${aa2} m rests horizontally on supports C and D, where AC = DB = ${aa3} m.`,`When a man of mass ${aa4} kg stands on the beam at E, the magnitude of the reaction at D is twice the magnitude of the reaction at C.`,'By modelling the beam as a rod and the man as a particle, find the distance AE.'],
+  p:[['A','Find AE',['Resolving vertically:',`$$R + 2R = ${aa1}g + ${aa4}g$$`,`$$3R = ${b1}g \\quad\\Rightarrow\\quad R = ${b3}g,\\; 2R = ${b5}g$$`,'Taking moments about C (the reaction at C has no moment about C):',`$$\\text{Clockwise: } ${c1}\\times${aa1}g + CE\\times${aa4}g$$`,`$$\\text{Anticlockwise: } ${c2}\\times 2R = ${c2}\\times${b5}g$$`,`$$${c1}\\times${aa1} + ${aa4}\\,CE = ${c2}\\times${b5} \\quad(\\div g)$$`,`$$${aa4}\\,CE = ${c3} - ${c4} = ${c5}$$`,`$$CE = ${c5}\\div${aa4} = ${c7}\\text{ m}$$`,`$$AE = CE + ${aa3} = ${c9}\\text{ m}$$`]]]};
+}},
+{id:'p_moments5',subj:'phys',name:'Moments 5',sub:'Lighting bar hanging from two supports',gen(){
+  const a1=R(6)+12,a2=(R(40)+40)/10,a3=(R(10)+12)/10,a4=(R(30)+65)/100,a5=(R(20)+30)/10;
+  const b1=+nf(a1+2*a2),c1=rd(a5/2,2),c2=+nf(a5+a3-a4),d4=rd(c1*a1*9.8+c2*a2*9.8,3),d6=rd(d4/a5,2),d7=Math.floor(d6+0.5),d9=Math.floor(b1*9.8-d7+0.5);
+  const L=a5+2*a3,S=290/L,x0=15,X=d=>x0+d*S,A=X(a3),B=X(a3+a5),P2=X(L-a4),by=60;
+  const hang=(x,m)=>`<line x1="${x}" y1="${by+14}" x2="${x}" y2="${by+40}" stroke="currentColor" stroke-width="1.6"/><rect x="${x-20}" y="${by+40}" width="40" height="22" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="${x}" y="${by+56}" text-anchor="middle" font-size="12">${m} kg</text>`;
+  const pic=svgWrap([0,0,320,150],`<line x1="5" y1="10" x2="315" y2="10" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="1.6"><line x1="${A}" y1="10" x2="${A}" y2="${by}"/><line x1="${B}" y1="10" x2="${B}" y2="${by}"/></g>
+  <rect x="${x0}" y="${by}" width="${L*S}" height="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="${A+5}" y="26">A</text><text x="${B+5}" y="26">B</text>${hang(A,a2)}${hang(P2,a2)}
+  <g stroke="currentColor"><line x1="${x0}" y1="40" x2="${A}" y2="40"/><line x1="${A}" y1="46" x2="${B}" y2="46"/><line x1="${P2}" y1="${by+110-30}" x2="${X(L)}" y2="${by+110-30}"/></g>
+  <text x="${(x0+A)/2}" y="36" text-anchor="middle">${a3} m</text><text x="${(A+B)/2}" y="42" text-anchor="middle">${a5} m</text><text x="${(P2+X(L))/2}" y="${by+96}" text-anchor="middle">${a4} m</text><text x="${(A+B)/2}" y="${by+11}" text-anchor="middle" font-size="12">${a1} kg</text>`);
+  return{q:[{html:pic},`The figure shows a uniform theatre lighting bar of mass ${a1} kg, suspended from the ceiling by two metal supports A and B.`,`Two lamps, each of mass ${a2} kg, hang from the bar: one ${a3} m from one end (directly below A) and the other ${a4} m from the other end.`,`The distance between the supports A and B is ${a5} m. Take g = 9.8 m s⁻².`,'Calculate the tension in each of the supports A and B.'],
+  p:[['A','Resolve vertically',[`$$T_1 + T_2 = ${a1}g + ${a2}g + ${a2}g = ${b1}g$$`]],
+     ['B','Tension at B',['Take moments about A (T₁ and the lamp below A have no moment about A):',`$$\\text{Clockwise: } ${c1}\\times${a1}g + ${c2}\\times${a2}g$$`,`$$\\text{Anticlockwise: } ${a5}\\,T_2$$`,`$$${a5}\\,T_2 = ${d4}$$`,`$$T_2 = ${d6}\\text{ N} \\approx ${d7}\\text{ N}$$`]],
+     ['C','Tension at A',[`$$T_1 = ${b1}g - ${d7} = ${d9}\\text{ N}$$`]]]};
+}},
+{id:'p_moments6',subj:'phys',name:'Moments 6',sub:'Torque on a spanner',gen(){
+  const a1=(R(10)+4)*10,a2=(R(10)+5)*5,b1=a2/100,b3=rd(a1/b1,2);
+  const pic=svgWrap([0,0,320,130],`<path d="M40 60 L280 52 Q300 60 280 70 L40 78 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="42" cy="69" r="26" fill="var(--bg,#fff)" stroke="currentColor" stroke-width="2"/><path d="M30 69 L36 58 L48 58 L54 69 L48 80 L36 80 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="42" cy="69" r="3" fill="currentColor"/><text x="20" y="115">O</text>
+  <g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="280" y1="61" x2="280" y2="12"/><path d="M275 18 L280 6 L285 18 Z"/></g><text x="290" y="20" font-style="italic" font-weight="bold">F</text>
+  <line x1="42" y1="28" x2="280" y2="28" stroke="currentColor"/><text x="160" y="23" text-anchor="middle">${a2} cm</text>`);
+  return{q:[{html:pic},'The figure shows a nut on a vertical bolt being tightened by a spanner.',`The distance between the centre of the nut and the point where the force F is applied to the spanner is ${a2} cm. The torque applied to the spanner is ${a1} N m.`,'Calculate the magnitude of F.'],
+  p:[['A','Find F',['Torque is a measure of the turning effect of a force about an axis.',`$$${a2}\\text{ cm} = ${b1}\\text{ m}$$`,'Taking moments about O:',`$$${b1}\\times F = ${a1}$$`,`$$F = ${a1}\\div${b1} = ${b3}\\text{ N}$$`]]]};
+}},
+{id:'p_moments7',subj:'phys',name:'Moments 7',sub:'Suitcase held at rest by its handle',gen(){
+  const a1=(R(40)+39)/10,a2=R(15)+50,a3=R(5)+8,b1=a2/100,b3=a3/100,b6=rd(b3*a1*9.81/b1,1);
+  const S=3.4,wx=70,gy=200,Gx=wx+a3*S,Fx=wx+a2*S;
+  const pic=svgWrap([0,0,320,240],`<line x1="20" y1="${gy}" x2="300" y2="${gy}" stroke="currentColor" stroke-width="1.5"/><circle cx="${wx}" cy="${gy-10}" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M${wx-12} ${gy-20} L${wx+40} ${gy-150} L${wx+110} ${gy-110} L${wx+40} ${gy-5} Z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="${wx+75}" y1="${gy-130}" x2="${Fx}" y2="${gy-170}" stroke="currentColor" stroke-width="3"/>
+  <circle cx="${Gx}" cy="${gy-80}" r="4" fill="currentColor"/><text x="${Gx+7}" y="${gy-80}">G</text>
+  <g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="${Gx}" y1="${gy-80}" x2="${Gx}" y2="${gy+25}"/><path d="M${Gx-5} ${gy+19} L${Gx} ${gy+31} L${Gx+5} ${gy+19} Z"/><line x1="${Fx}" y1="${gy-170}" x2="${Fx}" y2="${gy-205}"/><path d="M${Fx-5} ${gy-199} L${Fx} ${gy-211} L${Fx+5} ${gy-199} Z"/><line x1="${wx}" y1="${gy}" x2="${wx}" y2="${gy-60}"/><path d="M${wx-5} ${gy-54} L${wx} ${gy-66} L${wx+5} ${gy-54} Z"/></g>
+  <text x="${Gx+6}" y="${gy+30}" font-style="italic">W</text><text x="${Fx+7}" y="${gy-200}" font-style="italic">F</text><text x="${wx-16}" y="${gy-55}" font-style="italic">N</text>
+  <g stroke="currentColor" stroke-dasharray="4 4"><line x1="${wx}" y1="${gy}" x2="${wx}" y2="${gy+30}"/><line x1="${Fx}" y1="${gy-170}" x2="${Fx}" y2="${gy+30}"/></g>
+  <g stroke="currentColor"><line x1="${wx}" y1="${gy+16}" x2="${Gx}" y2="${gy+16}"/><line x1="${wx}" y1="${gy+34}" x2="${Fx}" y2="${gy+34}"/></g><text x="${wx-4}" y="${gy+20}" text-anchor="end">${a3} cm</text><text x="${(wx+Fx)/2+20}" y="${gy+30}">${a2} cm</text>`);
+  return{q:[{html:pic},'The diagram shows the forces acting on a suitcase held at rest by a vertical upward force F at the handle.',`The case and its contents have a total mass of ${a1} kg. The centre of gravity is labelled G.`,"a) Use Newton's first law to write an equation relating the sizes of the forces N, W and F.",'b) Determine the magnitude of the force F.','c) Explain how F would be affected if the centre of gravity was lower down in the case.'],
+  p:[['A',"Newton's first law",["An object stays at rest or moves with constant velocity unless a resultant force acts on it. The case is at rest, so the upward forces balance the downward force:",'$$W = N + F$$']],
+     ['B','Find F',['Taking moments about the wheel (where N acts):',`$$W = ${a1}g$$`,`$$\\text{Anticlockwise: } ${b1}\\times F$$`,`$$\\text{Clockwise: } ${b3}\\times${a1}g$$`,`$$${b1}F = ${b3}\\times${a1}g$$`,`$$F = ${b6}\\text{ N}$$`]],
+     ['C','Lower centre of gravity',['Moving G lower down would reduce the perpendicular distance of the line of action of the weight from the wheel, so the clockwise moment would be smaller. The anticlockwise moment of F must balance it, so F would need to be smaller to keep the case in equilibrium.']]]};
+}},
+{id:'p_moments8',subj:'phys',name:'Moments 8',sub:'Bar held by a hinge and a cable',gen(){
+  const aa1=(R(50)+50)/10,aa2=R(40)+10,aa3=R(30)+15,aa4=(R(25)+15)/10,aa5=R(40)+20;
+  const b1=aa1/2,b2=rd(aa4*aa3*9.81,3),b3=rd(b1*aa2*9.81,3),b4=rd(b2+b3,3),r=aa5*Math.PI/180,b8=rd(b4/(aa1*Math.sin(r)),2),b9=Math.floor(b4/(aa1*Math.sin(r))+0.5),b12=Math.floor(b9*Math.cos(r)+0.5);
+  const fv=Math.round((aa2+aa3)*9.81-b9*Math.sin(r)),fm=Math.round(Math.sqrt(b12*b12+fv*fv));
+  const wx=40,by=200,L=250,ex=wx+L,h=Math.min(180,L*Math.tan(r)),cx=h<L*Math.tan(r)?ex-h/Math.tan(r):wx,bx=wx+aa4/aa1*L;
+  const pic=svgWrap([0,0,320,240],`<rect x="15" y="10" width="${wx-15}" height="215" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="${wx}" y1="${by}" x2="${ex}" y2="${by}" stroke="currentColor" stroke-width="5"/><circle cx="${wx}" cy="${by}" r="4" fill="currentColor"/>
+  <line x1="${ex}" y1="${by}" x2="${cx}" y2="${by-h}" stroke="currentColor" stroke-width="1.6"/>${cx>wx?`<line x1="${cx}" y1="${by-h}" x2="${wx}" y2="${by-h}" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3"/>`:''}
+  <rect x="${bx-10}" y="${by-22}" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="${ex-50}" y="${by-8}">${aa5}°</text>
+  <g stroke="currentColor"><line x1="${wx}" y1="${by-40}" x2="${bx}" y2="${by-40}"/><line x1="${wx}" y1="${by+18}" x2="${ex}" y2="${by+18}"/></g><text x="${(wx+bx)/2}" y="${by-45}" text-anchor="middle">${aa4} m</text><text x="${(wx+ex)/2}" y="${by+34}" text-anchor="middle">${aa1} m</text>`);
+  return{q:[{html:pic},`A uniform bar of length ${aa1} m and mass ${aa2} kg is attached to a wall by a hinge at its left end. A box of mass ${aa3} kg sits on the bar ${aa4} m from the left end.`,`The right end of the bar is held up by a cable that is also attached to the wall. The angle between the cable and the bar is ${aa5}°.`,'a) Determine the tension in the cable.','b) Find the force that the bar exerts on the wall.'],
+  p:[['A','Tension in the cable',['Taking moments about the hinge (the hinge force has no moment):',`$$${aa4}\\times${aa3}g + ${b1}\\times${aa2}g = ${aa1}\\,T\\sin ${aa5}^\\circ$$`,`$$${b2} + ${b3} = ${aa1}\\,T\\sin ${aa5}^\\circ$$`,`$$T = ${b4}\\div(${aa1}\\sin ${aa5}^\\circ) = ${b8}\\text{ N}\\approx ${b9}\\text{ N}$$`]],
+     ['B','Force on the wall',['Resolving horizontally:',`$$F_h = T\\cos ${aa5}^\\circ = ${b9}\\cos ${aa5}^\\circ = ${b12}\\text{ N}$$`,'Resolving vertically:',`$$F_v = ${aa2+aa3}g - ${b9}\\sin ${aa5}^\\circ = ${fv}\\text{ N}$$`,`$$|F| = \\sqrt{${b12}^2 + ${fv<0?`(${fv})`:fv}^2} = ${fm}\\text{ N}$$`,`The bar pushes on the wall with ${b12} N horizontally and ${Math.abs(fv)} N vertically (${fm} N in total). By Newton's third law the wall exerts an equal and opposite force on the bar.`]]]};
+}},
+{id:'p_moments9',subj:'phys',name:'Moments 9',sub:'Basketball set blown over by the wind',gen(){
+  const aa1=R(20)+70,aa2=(R(40)+20)/10,aa3=R(8)+21,aa4=(R(8)+41)/100,aa5=(R(3)+2)*5,aa6=(R(6)+18)/10,aa7=(R(3)+3)/10,aa9=90-aa5,aa11=+nf(aa6+aa7);
+  const c=d=>Math.cos(d*Math.PI/180),b1=+nf(aa1+aa2),b2=rd(b1*9.81,1),b3=rd(b2*aa4*c(aa5),2),b4=rd(aa3*aa6*c(aa9),2),b5=rd(aa11*c(aa5),2),b6=rd(b3-b4,2),b7=rd(b6/b5,2);
+  const t=aa5*Math.PI/180,px=150,py=220,S=80,ux=-Math.sin(t),uy=-Math.cos(t),bx=Math.cos(t),byy=-Math.sin(t);
+  const P=d=>[px+ux*d*S,py+uy*d*S],B=d=>[px+bx*d*S,py+byy*d*S];
+  const [wx,wy]=P(aa6),[fx,fy]=P(aa11),[gx,gy]=B(aa4),[ex,ey]=B(1.0),[tx,ty]=P(aa11+0.25);
+  const pic=svgWrap([0,0,320,260],`<line x1="10" y1="${py}" x2="310" y2="${py}" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M${px} ${py} L${ex} ${ey} L${ex+ux*18} ${ey+uy*18} L${px+ux*18} ${py+uy*18} Z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="${px}" y1="${py}" x2="${tx}" y2="${ty}" stroke="currentColor" stroke-width="3"/>
+  <line x1="${P(aa11-0.45)[0]+7}" y1="${P(aa11-0.45)[1]}" x2="${tx+7}" y2="${ty}" stroke="currentColor" stroke-width="5"/>
+  <g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="${fx}" y1="${fy}" x2="${fx-60}" y2="${fy}"/><path d="M${fx-54} ${fy-5} L${fx-66} ${fy} L${fx-54} ${fy+5} Z"/><line x1="${wx}" y1="${wy}" x2="${wx}" y2="${wy+50}"/><path d="M${wx-5} ${wy+44} L${wx} ${wy+56} L${wx+5} ${wy+44} Z"/><line x1="${gx}" y1="${gy}" x2="${gx}" y2="${gy+40}"/><path d="M${gx-5} ${gy+34} L${gx} ${gy+46} L${gx+5} ${gy+34} Z"/></g>
+  <circle cx="${gx}" cy="${gy}" r="3" fill="currentColor"/><circle cx="${wx}" cy="${wy}" r="3" fill="currentColor"/><text x="${fx-64}" y="${fy-8}">F<tspan font-size="10">w</tspan></text><text x="${wx+6}" y="${wy+50}" font-size="12">post</text><text x="${gx+6}" y="${gy+42}" font-size="12">base</text>
+  <line x1="${px}" y1="${py}" x2="${px}" y2="${py-70}" stroke="currentColor" stroke-dasharray="4 3"/><text x="${px+4}" y="${py-50}" font-size="12">${aa5}°</text>
+  <text x="${(px+wx)/2+8}" y="${(py+wy)/2}" font-size="12">${aa6} m</text><text x="${(wx+fx)/2+8}" y="${(wy+fy)/2+4}" font-size="12">${aa7} m</text><text x="${(px+gx)/2-4}" y="${py+16}" font-size="12">${aa4} m</text>`);
+  return{q:[{html:pic},'A portable basketball set has a base and a post arrangement. The post arrangement is a post, backboard, hoop and net. The base can be filled with water to make it more stable.',`a) The base has a capacity of ${aa1} litres. The mass of 1 litre of water is 1 kg and the mass of the empty base is ${aa2} kg. Work out the maximum weight of the base. (2 marks)`,
+    `b) Because the backboard has a large area, the set may topple over when the wind blows. The weight of the post arrangement is ${aa3} N. Calculate the minimum force of the wind $F_w$ that will blow the set over when it is at the angle shown. Ignore the effect of the wind on the base. (5 marks)`,'c) The base is filled with sand instead of water. Sand is denser than water. State and justify what would happen to the value of $F_w$ found in part b. (3 marks)'],
+  p:[['A','Weight of the base',[`$$\\text{mass of water} = ${aa1}\\times 1 = ${aa1}\\text{ kg}$$`,`$$\\text{mass of base + water} = ${aa1} + ${aa2} = ${b1}\\text{ kg}$$`,`$$\\text{weight} = ${b1}\\times 9.81 = ${b2}\\text{ N}$$`]],
+     ['B','Minimum wind force',['Take moments about the pivot (the corner of the base on the ground):',`$$\\text{Clockwise: } ${b2}\\times${aa4}\\cos ${aa5}^\\circ = ${b3}$$`,`$$\\text{Anticlockwise: } ${aa3}\\times${aa6}\\cos ${aa9}^\\circ + F_w\\times${aa11}\\cos ${aa5}^\\circ = ${b4} + ${b5}F_w$$`,'When it is about to blow over, the moments are equal:',`$$${b4} + ${b5}F_w = ${b3}$$`,`$$${b5}F_w = ${b6}$$`,`$$F_w = ${b7}\\text{ N}$$`]],
+     ['C','Filled with sand',['mass = density × volume, so the same volume of a denser material has a greater mass.','The base would be heavier, so the clockwise moment of its weight about the pivot would increase.','So $F_w$ would need to be larger before the set topples.']]]};
+}},
 {id:'p_momentum1',subj:'phys',name:'Momentum 1',sub:'Two particles collide: coalescing, then bouncing on',gen(){
   let a1,a2,a3,a4,b1,b4=0;
   while(!(b4>=b1)){a1=(R(30)+60)/10;a2=(R(30)+115)/10;a3=(R(20)+80)/10;a4=(R(20)+50)/10;b1=(R(20)+50)/10;b4=(a1*a3+a2*a4-b1*a1)/a2}
@@ -1654,6 +1832,22 @@ const T=[
      ['C','Kinetic energy before',[`$$E_k = \\frac{p^2}{2m} = \\frac{${F(p0,1)}^2}{2 \\times ${a1}} = ${F(k0,1)}\\text{ J}$$`]],
      ['D','Elastic?',[`KE of B after $= \\tfrac{1}{2} \\times ${a1} \\times ${F(a4,2)}^2 = ${F(kb,1)}$ J`,`KE of A after $= \\tfrac{1}{2} \\times ${a1} \\times ${F(va,2)}^2 = ${F(ka,1)}$ J`,`Total KE after = ${F(kt,1)} J; total KE before = ${F(k0,1)} J`,c1,'(Momentum is always conserved: only kinetic energy decides whether a collision is elastic.)']]]};
 }},
+{id:'p_pp12q1moments',subj:'phys',name:'Moments 12',sub:'Past paper: boy standing on a beam on two supports',gen(){
+  let a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11;
+  do{a1=R(10)+15;a2=(R(20)+40)/10;a3=(R(10)+10)/10;a4=(R(5)+2)/10;a5=R(10)+55;a6=(R(10)+25)/10;
+    a7=rd(a2-a4-a3,1);a8=rd(a2-a6-a4,1);a9=rd(a2/2-a4,1);a10=rd(a2/2-a3,1);a11=rd(a6-a3,1);
+  }while(a8<=0); // P must lie between C and D
+  const b1=rd((a8*a5+a9*a1)/a7,1),b2=+nf(a1+a5-b1),b3=+nf(a10*a1),b4=rd(b3/a5,2),b5=rd(a11+b4,2);
+  const S=280/a2,x0=20,y=80,X=d=>x0+d*S,C=X(a3),D=X(a2-a4),P=X(a6);
+  const pic=svgWrap([0,0,320,165],`<line x1="${x0}" y1="${y}" x2="${X(a2)}" y2="${y}" stroke="currentColor" stroke-width="4"/><line x1="${C}" y1="${y}" x2="${C}" y2="${y+40}" stroke="currentColor" stroke-width="2"/><line x1="${D}" y1="${y}" x2="${D}" y2="${y+40}" stroke="currentColor" stroke-width="2"/><line x1="10" y1="${y+40}" x2="310" y2="${y+40}" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="${P}" cy="${y-36}" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M${P} ${y-31} L${P} ${y-15} M${P-7} ${y-25} L${P+7} ${y-25} M${P} ${y-15} L${P-6} ${y-2} M${P} ${y-15} L${P+6} ${y-2}" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  <text x="${x0}" y="${y-8}" font-style="italic">A</text><text x="${X(a2)-10}" y="${y-8}" font-style="italic">B</text><text x="${C-14}" y="${y-8}" font-style="italic">C</text><text x="${D-14}" y="${y-8}" font-style="italic">D</text><text x="${P+8}" y="${y+16}" font-style="italic">P</text>
+  <g stroke="currentColor"><line x1="${x0}" y1="12" x2="${X(a2)}" y2="12"/><line x1="${x0}" y1="${y+58}" x2="${C}" y2="${y+58}"/><line x1="${D}" y1="${y+58}" x2="${X(a2)}" y2="${y+58}"/><line x1="${x0}" y1="${y+76}" x2="${P}" y2="${y+76}" stroke-dasharray="4 3"/></g>
+  <text x="${(x0+X(a2))/2}" y="${26}" text-anchor="middle">${a2} m</text><text x="${(x0+C)/2}" y="${y+54}" text-anchor="middle">${a3} m</text><text x="${(D+X(a2))/2}" y="${y+54}" text-anchor="middle">${a4} m</text><text x="${(x0+P)/2}" y="${y+72}" text-anchor="middle">${a6} m</text>`);
+  return{q:[{html:pic},`A uniform wooden beam AB, of mass ${a1} kg and length ${a2} m, rests in equilibrium on two supports, one at C where AC = ${a3} m and the other at D where DB = ${a4} m.`,`A boy of mass ${a5} kg stands on the beam at the point P, where AP = ${a6} m. The beam stays in equilibrium in a horizontal position. Model the boy as a particle and the beam as a uniform rod.`,'a) Find, in terms of g, the magnitude of the force exerted on the beam by (i) the support at C, (ii) the support at D. (6 marks)','b) The boy walks from P towards A. Find the greatest distance he can walk from P without the beam tilting. (4 marks)'],
+  p:[['A','Forces at C and D',['Taking moments about D (C is the normal reaction at C):',`$$\\text{Clockwise: } ${a7}\\,C$$`,`$$\\text{Anticlockwise: } ${a8}\\times${a5}g + ${a9}\\times${a1}g$$`,`$$${a7}\\,C = ${a8}\\times${a5}g + ${a9}\\times${a1}g$$`,`$$C = ${b1}g\\text{ N}$$`,'Resolving vertically:',`$$${a1}g + ${a5}g = ${b1}g + D$$`,`$$D = ${b2}g\\text{ N}$$`]],
+     ['B','Greatest distance',['When the beam is about to tilt about C, the reaction at D is zero. Let X be the boy\'s position, a distance CX from C towards A.','Taking moments about C:',`$$${a10}\\times${a1}g = ${a5}g\\times CX$$`,`$$CX = \\frac{${b3}}{${a5}} = ${b4}\\text{ m}$$`,`$$\\text{Distance from P} = ${b4} + ${a11} = ${b5}\\text{ m}$$`,`(${a11} m is the distance from P to C.)`]]]};
+}},
 {id:'p_pp12q2suvat',subj:'phys',name:'SUVAT 20',sub:'Past paper 12 Q2: motorcyclist overtakes a cyclist',gen(){
   const a1=(R(10)+15)/10,a2=(R(20)+30)/10,a3=(R(10)+40)/10,a4=nf(a1*a2),a5=rd(0.5*a4*a2,3),a6=rd(a3/2,1);
   const b2=Math.sqrt(a4*a4+4*a6*a5),b3=rd((+a4+b2)/(2*a6),1),b4=rd((+a4-b2)/(2*a6),1);
@@ -1664,6 +1858,21 @@ const T=[
     {t:'a) On the same axes, sketch a speed-time graph for the motion of the cyclist and a speed-time graph for the motion of the motorcyclist, up to the time when the motorcyclist overtakes the cyclist.',m:4},{t:'b) Find, giving your answer to 1 decimal place, the value of $T$.',m:6}],
   p:[['A','Speed-time graphs',[{html:g},`The cyclist's top speed is $${a1} \\times ${a2} = ${a4}$ m s⁻¹.`]],
      ['B','Value of T',[`Speed of the motorcyclist after $T$ s $= ${a3}T$`,'The areas under the graphs (the distances travelled) are equal when she overtakes.',`$$\\text{Motorcyclist: } \\tfrac{1}{2} \\times ${a3}T \\times T = ${a6}T^2$$`,`$$\\text{Cyclist: } \\tfrac{1}{2} \\times ${a2} \\times ${a4} + ${a4}T = ${a5} + ${a4}T$$`,`$$${a6}T^2 = ${a5} + ${a4}T$$`,`$$${a6}T^2 - ${a4}T - ${a5} = 0$$`,`$$T = ${b3},\\quad T \\ne ${b4}$$`,`$$T = ${b3}\\text{ s}$$`]]]};
+}},
+{id:'p_pp14q1moments',subj:'phys',name:'Moments 13',sub:'Past paper: plank over a swimming pool',gen(){
+  let a1,a2,a3,a4,a5,a7,a8,a9,a10,a11,a12,a13,b1;
+  do{a1=R(10)+25;a2=(R(20)+40)/10;a3=(R(10)+25)/10;a4=R(10)+40;a5=(R(10)+20)/10;
+    a7=rd(a2-a3,2);a8=rd(a3-a2/2,2);a9=rd(a7*a5,2);a10=rd(a8*a1,2);a11=rd(a10-a9,2);a12=rd(a7*a4,2);a13=rd(a9+a12-a10,2);b1=rd(a11/a4,2);
+  }while(a8<=0.2||a11<=0||b1>=a7); // the box alone must not tip it, and the boy must not reach Q
+  const b2=rd(b1+a3,2),b3=rd(a13/a3,2);
+  const S=280/a2,x0=20,y=60,X=d=>x0+d*S,Rx=X(a3),Q=X(a2);
+  const pic=svgWrap([0,0,320,150],`<rect x="${x0}" y="${y}" width="${a2*S}" height="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M${x0} ${y+8} L${x0-9} ${y+24} L${x0+9} ${y+24} Z M${Rx} ${y+8} L${Rx-9} ${y+24} L${Rx+9} ${y+24} Z" fill="currentColor"/>
+  <rect x="${Q-14}" y="${y-14}" width="12" height="14" fill="currentColor"/><rect x="${Rx}" y="${y+24}" width="${310-Rx}" height="60" fill="currentColor" opacity="0.15"/><line x1="${Rx}" y1="${y+24}" x2="${Rx}" y2="${y+84}" stroke="currentColor"/><line x1="5" y1="${y+24}" x2="${Rx}" y2="${y+24}" stroke="currentColor"/>
+  <text x="${x0-4}" y="${y-8}" font-style="italic">P</text><text x="${Rx-4}" y="${y-8}" font-style="italic">R</text><text x="${Q}" y="${y-18}" font-style="italic">Q</text><text x="${(Rx+310)/2}" y="${y+60}" text-anchor="middle" font-size="12">pool</text>
+  <g stroke="currentColor"><line x1="${x0}" y1="18" x2="${Q}" y2="18"/><line x1="${x0}" y1="${y+40}" x2="${Rx}" y2="${y+40}"/></g><text x="${(x0+Q)/2}" y="13" text-anchor="middle">${a2} m</text><text x="${(x0+Rx)/2}" y="${y+55}" text-anchor="middle">${a3} m</text>`);
+  return{q:[{html:pic},`A boy sees a box on the end Q of a plank PQ which overhangs a swimming pool. The plank has mass ${a1} kg, is ${a2} m long and rests horizontally on two bricks.`,`The bricks are modelled as smooth supports, one acting on the plank at P and one at R, where PR = ${a3} m. The support at R is on the edge of the pool, as shown.`,`The boy has mass ${a4} kg and the box has mass ${a5} kg. The plank is modelled as a uniform rod, and the boy and the box as particles.`,'The boy steps on to the plank at P and walks slowly along it towards the box.','a) Find the distance he can walk along the plank from P before the plank starts to tilt. (4 marks)','A rock of mass M kg is placed on the plank at P. The boy can now walk slowly along the plank to the box at Q without the plank tilting. The rock is modelled as a particle.','b) Find the smallest possible value of M. (4 marks)'],
+  p:[['A','Distance before tilting',['When the plank is about to tilt about R, the reaction at P is zero. Let x be the distance of the boy beyond R.','Taking moments about R:',`$$${a7}\\times${a5}g + x\\times${a4}g = ${a8}\\times${a1}g$$`,`$$${a9} + ${a4}x = ${a10}$$`,`$$x = ${a11}\\div${a4} = ${b1}\\text{ m}$$`,`$$\\text{Distance from P} = ${b1} + ${a3} = ${b2}\\text{ m}$$`]],
+     ['B','Smallest rock',['With the boy at Q and the plank about to tilt about R, taking moments about R:',`$$${a7}\\times${a5}g + ${a7}\\times${a4}g = ${a8}\\times${a1}g + ${a3}\\times Mg$$`,`$$${a9} + ${a12} = ${a10} + ${a3}M$$`,`$$M = ${a13}\\div${a3} = ${b3}\\text{ kg}$$`]]]};
 }},
 {id:'p_pp14q2forces',subj:'phys',name:'Forces 13',sub:'Past paper 14 Q2: box hanging from two ropes',gen(){
   let a1,a2,a3,a4,a5,b3,b4=0;

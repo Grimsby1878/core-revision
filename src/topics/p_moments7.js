@@ -1,0 +1,15 @@
+{id:'p_moments7',subj:'phys',name:'Moments 7',sub:'Suitcase held at rest by its handle',gen(){
+  const a1=(R(40)+39)/10,a2=R(15)+50,a3=R(5)+8,b1=a2/100,b3=a3/100,b6=rd(b3*a1*9.81/b1,1);
+  const S=3.4,wx=70,gy=200,Gx=wx+a3*S,Fx=wx+a2*S;
+  const pic=svgWrap([0,0,320,240],`<line x1="20" y1="${gy}" x2="300" y2="${gy}" stroke="currentColor" stroke-width="1.5"/><circle cx="${wx}" cy="${gy-10}" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M${wx-12} ${gy-20} L${wx+40} ${gy-150} L${wx+110} ${gy-110} L${wx+40} ${gy-5} Z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="${wx+75}" y1="${gy-130}" x2="${Fx}" y2="${gy-170}" stroke="currentColor" stroke-width="3"/>
+  <circle cx="${Gx}" cy="${gy-80}" r="4" fill="currentColor"/><text x="${Gx+7}" y="${gy-80}">G</text>
+  <g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="${Gx}" y1="${gy-80}" x2="${Gx}" y2="${gy+25}"/><path d="M${Gx-5} ${gy+19} L${Gx} ${gy+31} L${Gx+5} ${gy+19} Z"/><line x1="${Fx}" y1="${gy-170}" x2="${Fx}" y2="${gy-205}"/><path d="M${Fx-5} ${gy-199} L${Fx} ${gy-211} L${Fx+5} ${gy-199} Z"/><line x1="${wx}" y1="${gy}" x2="${wx}" y2="${gy-60}"/><path d="M${wx-5} ${gy-54} L${wx} ${gy-66} L${wx+5} ${gy-54} Z"/></g>
+  <text x="${Gx+6}" y="${gy+30}" font-style="italic">W</text><text x="${Fx+7}" y="${gy-200}" font-style="italic">F</text><text x="${wx-16}" y="${gy-55}" font-style="italic">N</text>
+  <g stroke="currentColor" stroke-dasharray="4 4"><line x1="${wx}" y1="${gy}" x2="${wx}" y2="${gy+30}"/><line x1="${Fx}" y1="${gy-170}" x2="${Fx}" y2="${gy+30}"/></g>
+  <g stroke="currentColor"><line x1="${wx}" y1="${gy+16}" x2="${Gx}" y2="${gy+16}"/><line x1="${wx}" y1="${gy+34}" x2="${Fx}" y2="${gy+34}"/></g><text x="${wx-4}" y="${gy+20}" text-anchor="end">${a3} cm</text><text x="${(wx+Fx)/2+20}" y="${gy+30}">${a2} cm</text>`);
+  return{q:[{html:pic},'The diagram shows the forces acting on a suitcase held at rest by a vertical upward force F at the handle.',`The case and its contents have a total mass of ${a1} kg. The centre of gravity is labelled G.`,"a) Use Newton's first law to write an equation relating the sizes of the forces N, W and F.",'b) Determine the magnitude of the force F.','c) Explain how F would be affected if the centre of gravity was lower down in the case.'],
+  p:[['A',"Newton's first law",["An object stays at rest or moves with constant velocity unless a resultant force acts on it. The case is at rest, so the upward forces balance the downward force:",'$$W = N + F$$']],
+     ['B','Find F',['Taking moments about the wheel (where N acts):',`$$W = ${a1}g$$`,`$$\\text{Anticlockwise: } ${b1}\\times F$$`,`$$\\text{Clockwise: } ${b3}\\times${a1}g$$`,`$$${b1}F = ${b3}\\times${a1}g$$`,`$$F = ${b6}\\text{ N}$$`]],
+     ['C','Lower centre of gravity',['Moving G lower down would reduce the perpendicular distance of the line of action of the weight from the wheel, so the clockwise moment would be smaller. The anticlockwise moment of F must balance it, so F would need to be smaller to keep the case in equilibrium.']]]};
+}}
