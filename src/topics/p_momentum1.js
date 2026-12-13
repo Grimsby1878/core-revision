@@ -1,0 +1,10 @@
+{id:'p_momentum1',subj:'phys',name:'Momentum 1',sub:'Two particles collide: coalescing, then bouncing on',gen(){
+  let a1,a2,a3,a4,b1,b4=0;
+  while(!(b4>=b1)){a1=(R(30)+60)/10;a2=(R(30)+115)/10;a3=(R(20)+80)/10;a4=(R(20)+50)/10;b1=(R(20)+50)/10;b4=(a1*a3+a2*a4-b1*a1)/a2}
+  const a5=nf(a1+a2),a6=nf(a1*a3),a7=nf(a2*a4),a8=nf(+a6+ +a7),a10=rd(a8/a5,2),b2=nf(b1*a1),b3=nf(a8-b2),b5=rd(b4,2);
+  const pic=svgWrap([0,0,320,90],`<line x1="10" y1="70" x2="310" y2="70" stroke="currentColor"/><circle cx="80" cy="50" r="18" fill="currentColor" opacity=".3" stroke="currentColor"/><circle cx="220" cy="46" r="24" fill="currentColor" opacity=".3" stroke="currentColor"/><text x="80" y="55" text-anchor="middle">A</text><text x="220" y="51" text-anchor="middle">B</text>
+    <g stroke="currentColor" stroke-width="2"><line x1="104" y1="30" x2="150" y2="30"/><line x1="248" y1="22" x2="294" y2="22"/></g><path d="M150 24 l10 6 l-10 6 Z M294 16 l10 6 l-10 6 Z" fill="currentColor"/><text x="80" y="88" text-anchor="middle">${a1} kg</text><text x="220" y="88" text-anchor="middle">${a2} kg</text><text x="128" y="20" text-anchor="middle">${a3} m/s</text><text x="272" y="12" text-anchor="middle">${a4} m/s</text>`);
+  return{q:[{html:pic},'Two particles A and B are moving in the same direction along a straight line.',`Particle A has a mass of ${a1} kg and speed ${a3} m s⁻¹.`,`Particle B has a mass of ${a2} kg and speed ${a4} m s⁻¹.`,'The two particles collide.','a) If, during the collision, the two particles coalesce, find the speed of the combined particle.',`b) If, after the collision, particle A moves in the same direction at ${b1} m s⁻¹, find the speed of B after the collision.`],
+  p:[['A','Coalescing',['Total momentum before = total momentum after:',`$$${a1} \\times ${a3} + ${a2} \\times ${a4} = ${a5}v$$`,`$$${a5}v = ${a6} + ${a7} = ${a8}$$`,`$$v = ${a10}\\text{ m s}^{-1}$$`]],
+     ['B','Speed of B',[`$$${a1} \\times ${a3} + ${a2} \\times ${a4} = ${a1} \\times ${b1} + ${a2}v$$`,`$$${a8} = ${b2} + ${a2}v$$`,`$$${a2}v = ${b3}$$`,`$$v = ${b5}\\text{ m s}^{-1}$$`]]]};
+}}

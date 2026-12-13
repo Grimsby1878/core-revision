@@ -269,7 +269,7 @@ const PAREAS=[
  ["Capacitors",[['p_cap1','P']]],
  ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
 const SUBJ={maths:'A level Maths',phys:'A level Physics'};
-const TAGS={M:'Maths only',P:'Physics only','':'Maths or Physics'};
+const TAGS={M:'maths classes only',P:'physics classes only','':'maths or physics classes'};
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));

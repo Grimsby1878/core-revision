@@ -1,0 +1,9 @@
+{id:'p_forces2',subj:'phys',name:'Forces 2',sub:'Rowing across a river: resultant velocity',gen(){
+  const a1=(R(7)+9)/10,a2=(R(5)+4)/10,b1=nf(a1*a1+a2*a2),b2=Math.sqrt(b1),b3=rd(b2,2),b7=rd(Math.asin(a1/b2)*180/Math.PI,1);
+  const pic=svgWrap([0,0,320,150],`<g stroke="currentColor" stroke-width="1.6"><line x1="10" y1="25" x2="310" y2="25"/><line x1="10" y1="125" x2="310" y2="125"/></g><circle cx="120" cy="25" r="4" fill="currentColor"/><text x="120" y="16" text-anchor="middle">A</text><text x="12" y="18">riverbank</text><text x="12" y="141">riverbank</text>
+    <g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="120" y1="32" x2="120" y2="108"/><path d="M114 104 L120 116 L126 104 Z"/><line x1="180" y1="75" x2="250" y2="75"/><path d="M246 69 L258 75 L246 81 Z"/></g><text x="112" y="80" text-anchor="end">${a1} m s⁻¹</text><text x="262" y="80">${a2} m s⁻¹</text><text x="14" y="80">river</text>`);
+  const W=150,H=W*a1/a2>120?120:W*a1/a2,w=H*a2/a1;
+  const tri=svgWrap([0,0,260,170],`<g stroke="currentColor" stroke-width="2" fill="none"><line x1="40" y1="20" x2="${40+w}" y2="20"/><line x1="${40+w}" y1="20" x2="${40+w}" y2="${20+H}"/><line x1="40" y1="20" x2="${40+w}" y2="${20+H}" stroke-width="2.6"/></g><text x="${40+w/2}" y="14" text-anchor="middle">${a2}</text><text x="${46+w}" y="${24+H/2}">${a1}</text><text x="${36+w/2}" y="${30+H/2}" text-anchor="end">R</text><text x="${46}" y="38" font-style="italic">θ</text>`);
+  return{q:[{html:pic},`An oarsman rows a boat across a river with a velocity of ${a1} m s⁻¹ at right angles to the bank. The river flows parallel to the bank at ${a2} m s⁻¹.`,'Determine the velocity of the boat relative to the riverbank.'],
+  p:[['A','Resultant velocity',[{html:tri},`$$R^2 = ${a1}^2 + ${a2}^2 = ${b1}$$`,`$$R = ${b3}\\text{ m s}^{-1}$$`,`$$\\theta = \\tan^{-1}\\left(\\frac{${a1}}{${a2}}\\right) = ${b7}^\\circ$$`,`The boat moves at ${b3} m s⁻¹ at an angle of ${b7}° to the riverbank.`]]]};
+}}
