@@ -1,1 +1,1 @@
-{id:'p_ep20p3_h12',subj:'phys',name:"June 2020 P3: Hinge questions: uncertainty and nodes",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q10 and Q9. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p3']('H12'))}}
+{id:'p_ep20p3_h12',subj:'phys',name:"Year 13 June 2020 P3: Hinge questions: uncertainty and nodes",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q10 and Q9. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p3']('H12'))}}

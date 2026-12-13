@@ -1,4 +1,4 @@
-{id:'p_ep17_hinge',subj:'phys',name:'June 2017 P1: Hinge questions',sub:'Multiple choice on units, work, capacitors, coils, nucleus, particles',gen(){
+{id:'p_ep17_hinge',subj:'phys',name:'Year 13 June 2017 P1: Hinge questions',sub:'Multiple choice on units, work, capacitors, coils, nucleus, particles',gen(){
   const Q=[['A volt can be defined as a',['coulomb per joule','coulomb per second','joule per coulomb','joule per second'],'C','V = W/Q: energy transferred per unit charge.','Q1'],
    ['An object of mass m is moved from the ground onto a bench of height h, along a slope at angle θ. The work done against gravity is',['mgh ÷ sin θ','mgh ÷ cos θ','mgh','mgh sin θ'],'C','Only the vertical height matters (ΔE = mgΔh).','Q4'],
    ['A capacitor charged to p.d. V stores energy W. What is the energy stored if the p.d. is 2V?',['W/4','W/2','2W','4W'],'D','W = ½CV², so doubling V gives 2² = 4 times the energy.','Q5'],

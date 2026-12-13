@@ -1,1 +1,1 @@
-{id:'p_ep19p3_h8',subj:'phys',name:"June 2019 P3: Hinge questions: uncertainty and orbits",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q3(b) and Q6(a). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['19p3']('H8'))}}
+{id:'p_ep19p3_h8',subj:'phys',name:"Year 13 June 2019 P3: Hinge questions: uncertainty and orbits",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q3(b) and Q6(a). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['19p3']('H8'))}}

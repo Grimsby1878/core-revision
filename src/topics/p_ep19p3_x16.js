@@ -1,4 +1,4 @@
-{id:'p_ep19p3_x16',subj:'phys',name:"June 2019 P3: measuring the SHM period (Q7(a)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p3_x16',subj:'phys',name:"Year 13 June 2019 P3: measuring the SHM period (Q7(a)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q7(a)(i) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A trolley is attached between two springs and oscillates with simple harmonic motion.", "A student has a stopwatch and a metre rule.", "Explain the procedure she should follow to make an accurate determination of the time period T.  (6)"],
   p:[['A','Model answer',["Time n oscillations (n ≥ 5) and divide by n.", "Timing a longer interval reduces the % uncertainty in T.", "Repeat and calculate a mean.", "Use a fiducial marker at the reference position.", "Use the equilibrium position as the reference position.", "The trolley moves fastest there, so the timing uncertainty is least."]]]};
 }}

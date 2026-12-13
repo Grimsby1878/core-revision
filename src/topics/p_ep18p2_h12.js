@@ -1,1 +1,1 @@
-{id:'p_ep18p2_h12',subj:'phys',name:"June 2018 P2: Hinge questions: photons and gratings",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q6 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['18p2']('H12'))}}
+{id:'p_ep18p2_h12',subj:'phys',name:"Year 13 June 2018 P2: Hinge questions: photons and gratings",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q6 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['18p2']('H12'))}}

@@ -1,4 +1,4 @@
-{id:'p_ep17p2_x17',subj:'phys',name:"June 2017 P2: the photoelectric effect (*Q17(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep17p2_x17',subj:'phys',name:"Year 13 June 2017 P2: the photoelectric effect (*Q17(a) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2017 · *Q17(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A negatively charged zinc sheet sits on a coulombmeter.", "Under normal lighting the charge stays constant.", "Under ultraviolet light the charge decreases with time.", "With a larger sheet of zinc the charge decreases more rapidly.", "*Explain these observations.  (6)"],
   p:[['A','Model answer',["Photon energy E = hf.", "Photon energy must exceed the work function for an electron to be emitted.", "UV photons have enough energy; lab-light photons do not.", "One photon interacts with one electron.", "A larger sheet absorbs more photons per second.", "So more electrons are emitted per second and the charge falls faster."]]]};
 }}

@@ -1,4 +1,4 @@
-{id:'p_ep18p3_x19',subj:'phys',name:"June 2018 P3: springs versus resistors (Q6 (9 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p3_x19',subj:'phys',name:"Year 13 June 2018 P3: springs versus resistors (Q6 (9 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q6 (9 marks). Write your answer in full sentences, then self-assess against the model answer.", "A student suggests that springs in parallel can be modelled by resistors in parallel.", "(a) Derive an expression for the effective resistance of two resistors R₁ and R₂ in parallel.  (3)", "(b) Assess the student's suggestion by considering the effective stiffness of two identical springs in parallel.  (6)"],
   p:[['A','Model answer',["(a) Currents add: I = I₁ + I₂; same V across each: V/R = V/R₁ + V/R₂, so 1/R = 1/R₁ + 1/R₂.", "(b) Parallel springs share the stretching force.", "So the extension for a given force halves.", "So the stiffness doubles (2k).", "Two identical resistors in parallel give R/2.", "Parallel resistors halve the resistance: the opposite of springs, so the suggestion is invalid."]]]};
 }}

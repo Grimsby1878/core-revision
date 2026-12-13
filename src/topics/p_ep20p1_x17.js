@@ -1,4 +1,4 @@
-{id:'p_ep20p1_x17',subj:'phys',name:"June 2020 P1: spider motion and thread (Q16(a)(i), (b) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p1_x17',subj:'phys',name:"Year 13 June 2020 P1: spider motion and thread (Q16(a)(i), (b) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q16(a)(i), (b) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a)(i) Images of a jumping spider taken every 0.02 s are shown. Deduce whether the horizontal motion is independent of the vertical motion.  (4)", "(b) A student says: \"If the silk thread can withstand a tension equal to the spider's weight, the safety line will work.\" Deduce whether this is correct.  (2)"],
   p:[['A','Model answer',["(a) Measure the distances between at least two pairs of images.", "Horizontal spacings are equal.", "Vertical spacings change, so the vertical velocity changes.", "Constant horizontal velocity: the motions are independent.", "(b) Stopping a fall needs a resultant force: T − mg = ma,", "so T = mg + ma > mg: the statement is incorrect."]]]};
 }}

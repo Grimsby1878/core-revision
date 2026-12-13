@@ -1,4 +1,4 @@
-{id:'p_ep20p2_x18',subj:'phys',name:"June 2020 P2: standing waves on a string (Q15(a), (c)(ii) (5 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p2_x18',subj:'phys',name:"Year 13 June 2020 P2: standing waves on a string (Q15(a), (c)(ii) (5 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q15(a), (c)(ii) (5 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a) Explain how a standing wave is created on a plucked guitar string.  (3)", "(c)(ii) Turning the tuning peg tightens the string; the vibrating length is unchanged. Explain the effect on the frequency.  (2)"],
   p:[['A','Model answer',["(a) Waves reflect at the ends of the string.", "The reflected waves meet and superpose.", "In phase: constructive (antinodes); antiphase: destructive (nodes).", "(c)(ii) More tension increases the wave speed (v = √(T/μ)).", "λ is fixed by the length, so f = v/λ increases."]]]};
 }}

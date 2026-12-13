@@ -1,4 +1,4 @@
-{id:'p_ep19p1_x17',subj:'phys',name:"June 2019 P1: the step-up transformer (Q12(a) (4 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p1_x17',subj:'phys',name:"Year 13 June 2019 P1: the step-up transformer (Q12(a) (4 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q12(a) (4 marks). Write your answer in full sentences, then self-assess against the model answer.", "A step-up transformer has an iron core with a primary and a secondary coil. An alternating p.d. is applied to the primary coil.", "Explain how a higher p.d. is produced across the secondary coil.  (4)"],
   p:[['A','Model answer',["The alternating current in the primary produces a changing (alternating) magnetic flux.", "The iron core links the flux to the secondary coil.", "The changing flux induces an e.m.f. in the secondary (Faraday's law).", "The secondary has more turns, so the rate of change of flux linkage, and the e.m.f., is greater (V₂/V₁ = N₂/N₁)."]]]};
 }}

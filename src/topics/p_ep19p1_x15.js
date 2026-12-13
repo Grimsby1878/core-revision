@@ -1,4 +1,4 @@
-{id:'p_ep19p1_x15',subj:'phys',name:"June 2019 P1: coins and friction (Q14(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p1_x15',subj:'phys',name:"Year 13 June 2019 P1: coins and friction (Q14(a) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q14(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A student taps a coin so that it slides along a horizontal surface with initial speed u and comes to rest after a distance s. She repeats with a coin of a different mass.", "She reads that friction is directly proportional to mass, and suggests that u is directly proportional to √s and independent of the coin's mass.", "Discuss the validity of this suggestion.  (6)"],
   p:[['A','Model answer',["Use v² = u² + 2as.", "v = 0, so u = √(2as).", "The deceleration is caused by friction.", "F = ma, where F is the friction force.", "If F ∝ m (F = km), then a = k is constant.", "So u ∝ √s whatever the mass: the statement is correct."]]]};
 }}

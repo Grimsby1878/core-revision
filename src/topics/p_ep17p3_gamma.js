@@ -1,4 +1,4 @@
-{id:'p_ep17p3_gamma',subj:'phys',name:'June 2017 P3: Gamma inverse square (Q10)',sub:'Corrected count rate and distance',gen(){
+{id:'p_ep17p3_gamma',subj:'phys',name:'Year 13 June 2017 P3: Gamma inverse square (Q10)',sub:'Corrected count rate and distance',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};

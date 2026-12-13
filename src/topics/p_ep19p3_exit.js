@@ -1,1 +1,1 @@
-{id:'p_ep19p3_exit',subj:'phys',name:"June 2019 P3: Exit ticket",sub:"Three quick questions: Q3, Q6, Q7",gen(){return epq(EPV['19p3']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}}
+{id:'p_ep19p3_exit',subj:'phys',name:"Year 13 June 2019 P3: Exit ticket",sub:"Three quick questions: Q3, Q6, Q7",gen(){return epq(EPV['19p3']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}}

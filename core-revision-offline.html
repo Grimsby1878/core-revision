@@ -1685,7 +1685,7 @@ const T=[
      ['D','Change in GPE',['Find the height of B from the rebound speed:',`$$h = \\frac{${a4}^2}{2\\times 9.8} = ${b5}\\text{ m}$$`,`$$\\Delta\\text{GPE} = ${a3}\\times 9.81\\times(${a2} - ${b5}) = ${b6}\\text{ J (decrease)}$$`]],
      ['E','Total change',[`$$\\text{Total energy lost} = ${b4} + ${b6} = ${b7}\\text{ J}$$`,'This energy is lost in the impact with the ground, transferred to sound and thermal energy.']]]};
 }},
-{id:'p_ep17_donow',subj:'phys',name:'June 2017 P1: Do Now',sub:'Five warm-up questions (components, momentum, units, forces, MeV)',gen(){
+{id:'p_ep17_donow',subj:'phys',name:'Year 13 June 2017 P1: Do Now',sub:'Five warm-up questions (components, momentum, units, forces, MeV)',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1703,7 +1703,7 @@ const T=[
      ['D','Forces',['Tension and weight only. The horizontal component of the tension is the centripetal force.']],
      ['E','MeV to J',[`${E} × 10⁶ × 1.60 × 10⁻¹⁹ = ${Sci(E*1.6e-13,3)} J`]]]};
 }},
-{id:'p_ep17_mom',subj:'phys',name:'June 2017 P1: Momentum (Q2)',sub:'Trolleys colliding and sticking together',gen(){
+{id:'p_ep17_mom',subj:'phys',name:'Year 13 June 2017 P1: Momentum (Q2)',sub:'Trolleys colliding and sticking together',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1720,7 +1720,7 @@ const T=[
      ['B','Velocity after',[`v = total momentum ÷ total mass = ${F(tot,2)} ÷ ${F(m,2)} = ${F(Math.abs(V),2)} m s⁻¹ ${d}`]],
      ['C','Kinetic energy lost',[`KE before = ½(${F(m1,2)})(${F(u1,1)})² + ½(${F(m2,2)})(${F(u2,1)})² = ${F(keb,2)} J`,`KE after = ½(${F(m,2)})(${F(Math.abs(V),2)})² = ${F(kea,2)} J`,`KE lost = ${F(keb-kea,2)} J`]]]};
 }},
-{id:'p_ep17_pdiv',subj:'phys',name:'June 2017 P1: Potential dividers (Q6, Q10)',sub:'LDR in series with a fixed resistor, light and dark',gen(){
+{id:'p_ep17_pdiv',subj:'phys',name:'Year 13 June 2017 P1: Potential dividers (Q6, Q10)',sub:'LDR in series with a fixed resistor, light and dark',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1736,7 +1736,7 @@ const T=[
      ['B','Voltmeter in daylight',[`V(LDR) = I × R = ${Sig(i,3)} mA × ${F(RL,1)} kΩ = ${F(VL,2)} V`,`Check: p.d. across the fixed resistor = ${F(E-VL,2)} V, and ${F(VL,2)} + ${F(E-VL,2)} = ${N(E)} V`]],
      ['C','Voltmeter in darkness',[`V(LDR) = ${N(E)} × ${N(RDk)} ÷ (${F(R1,1)} + ${N(RDk)}) = ${F(VD,2)} V`,`Darker → bigger LDR resistance → bigger share of the ${N(E)} V (just below ${N(E)} V)`]]]};
 }},
-{id:'p_ep17_proj',subj:'phys',name:'June 2017 P1: Projectiles (Q12)',sub:'The shot put: launch height and range',gen(){
+{id:'p_ep17_proj',subj:'phys',name:'Year 13 June 2017 P1: Projectiles (Q12)',sub:'The shot put: launch height and range',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1753,7 +1753,7 @@ const T=[
      ['B','Height h',['Take up as positive, a = −9.81 m s⁻², and use s = ut + ½at²',`s = ${F(uy,2)} × ${F(t,2)} − ½ × 9.81 × ${F(t,2)}² = ${F(sv,2)} m`,`The shot lands ${F(Math.abs(sv),2)} m below where it started, so h = ${F(Math.abs(sv),2)} m`]],
      ['C','Range R',[`u(x) = ${F(sp,1)} cos ${ang}° = ${F(ux,2)} m s⁻¹ (constant: no horizontal force)`,`R = u(x) × t = ${F(ux,2)} × ${F(t,2)} = ${F(ux*t,1)} m`]]]};
 }},
-{id:'p_ep17_pump',subj:'phys',name:'June 2017 P1: Magnetic pump (Q14)',sub:'Resistivity of salt water and F = BIl',gen(){
+{id:'p_ep17_pump',subj:'phys',name:'Year 13 June 2017 P1: Magnetic pump (Q14)',sub:'Resistivity of salt water and F = BIl',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1770,7 +1770,7 @@ const T=[
      ['B','Current',[`I = V ÷ R = ${F(V,1)} ÷ ${Sig(r,3)} = ${Sci(i,3)} A = ${Sig(i*1000,3)} mA`]],
      ['C','Force',[`F = BIl sin θ, with θ = 90° and l = the gap, ${F(d,2)} mm`,`F = ${F(B,2)} × ${Sci(i,3)} × ${Sci(ll,2)} = ${Sci(Fo,3)} N`]]]};
 }},
-{id:'p_ep17_cape',subj:'phys',name:'June 2017 P1: Capacitor energy (Q5)',sub:'Q = CV, W = ½QV and the effect of changing V',gen(){
+{id:'p_ep17_cape',subj:'phys',name:'Year 13 June 2017 P1: Capacitor energy (Q5)',sub:'Q = CV, W = ½QV and the effect of changing V',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1786,7 +1786,7 @@ const T=[
      ['B','Energy',[`W = ½QV = ½ × ${Sci(Q,3)} × ${N(V)} = ${Sci(W,3)} J`]],
      ['C','New energy',['Substitute Q = CV: W = ½CV², so energy ∝ (p.d.)²',`p.d. × ${N(k)}, so energy × ${N(k)}² = × ${N(k*k)}: W = ${Sci(W2,3)} J`,`Common error: × ${N(k)} only, forgetting that Q changes as well as V`]]]};
 }},
-{id:'p_ep17_rc',subj:'phys',name:'June 2017 P1: Charging a capacitor (Q15)',sub:'Time constant, p.d.s while charging, square waves',gen(){
+{id:'p_ep17_rc',subj:'phys',name:'Year 13 June 2017 P1: Charging a capacitor (Q15)',sub:'Time constant, p.d.s while charging, square waves',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1804,7 +1804,7 @@ const T=[
      ['B','p.d.s after '+N(t)+' ms',['Charging: V(C) = V₀(1 − e^(−t/RC)), and V(R) + V(C) = supply p.d.',`V(C) = ${N(E)}(1 − e^(−${N(t)}/${Sig(RCm,3)})) = ${F(VC,2)} V`,`V(R) = ${N(E)} − ${F(VC,2)} = ${F(VR,2)} V`]],
      ['C','Square wave',[`T = 1 ÷ ${N(fr)} = ${Sig(Tp,3)} ms, so each half-cycle lasts ${Sig(half,3)} ms = ${Sig(nn,3)} time constants`,`Full charge needs about 5RC: ${Sig(nn,3)} ${verdict}`]]]};
 }},
-{id:'p_ep17_mev',subj:'phys',name:'June 2017 P1: Baryons and MeV/c² (Q16)',sub:'Quark content from charge and strangeness; mass in kg',gen(){
+{id:'p_ep17_mev',subj:'phys',name:'Year 13 June 2017 P1: Baryons and MeV/c² (Q16)',sub:'Quark content from charge and strangeness; mass in kg',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1821,7 +1821,7 @@ const T=[
   p:[['A','Quark content',['Baryon → made of 3 quarks. Charges: u = +⅔e, d = −⅓e, s = −⅓e',`${qk}:${expr} = ${chs} (matches the charge)`]],
      ['B','Mass in kg',[`E = ${N(m)} × 10⁶ × 1.60 × 10⁻¹⁹ = ${Sci(E,3)} J`,`m = E ÷ c² = ${Sci(E,3)} ÷ (3.00 × 10⁸)² = ${Sci(ms,3)} kg`,`Check: m ÷ proton mass = ${Sig(ms/1.67e-27,3)}, close to ${N(m)} ÷ 938 = ${Sig(m/938,3)}`]]]};
 }},
-{id:'p_ep17_ramp',subj:'phys',name:'June 2017 P1: Ramp motion (Q17)',sub:'Tangent to a p.d.–time graph and a = g sin θ',gen(){
+{id:'p_ep17_ramp',subj:'phys',name:'Year 13 June 2017 P1: Ramp motion (Q17)',sub:'Tangent to a p.d.–time graph and a = g sin θ',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1838,7 +1838,7 @@ const T=[
      ['B','Acceleration',[`a = Δv ÷ Δt = (${F(v2,2)} − ${F(v1,2)}) ÷ 0.5 = ${F(ac,2)} m s⁻²`]],
      ['C','Ramp angle',['No friction: ma = mg sin θ, so a = g sin θ',`sin θ = ${F(ac,2)} ÷ 9.81 = ${F(sn,4)}, so θ = ${F(thc,1)}°`,`Allowed range ${thm-1}° to ${thm+1}°: ${F(thc,1)}° is ${inside?'inside, so the measurement IS within its uncertainty':'outside, so the measurement is NOT within its uncertainty'}`]]]};
 }},
-{id:'p_ep17_motor',subj:'phys',name:'June 2017 P1: Electrostatic motor (Q18)',sub:"Coulomb's law, moments and power",gen(){
+{id:'p_ep17_motor',subj:'phys',name:'Year 13 June 2017 P1: Electrostatic motor (Q18)',sub:"Coulomb's law, moments and power",gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1855,7 +1855,7 @@ const T=[
      ['B','Moment',[`Each sphere is ${N(L/2)} cm = ${F(d,3)} m from the pivot`,`Two forces turn the rod the same way: moment = 2 × ${Sig(Fo,3)} × ${F(d,3)} = ${Sci(Mo,3)} N m`]],
      ['C','Power',['Power = moment × angular velocity (P = W/t = F(rθ)/t = Fr × ω)',`P = ${Sci(Mo,3)} × ${N(W)} = ${Sig(P,3)} W`,`${Sig(P,3)} W ${ok?'≥ '+Sig(Pn,2)+' W, so YES in principle':'< '+Sig(Pn,2)+' W, so NO'}`]]]};
 }},
-{id:'p_ep17_mix',subj:'phys',name:'June 2017 P1: Independent practice',sub:'Six mixed questions from the paper',gen(){
+{id:'p_ep17_mix',subj:'phys',name:'Year 13 June 2017 P1: Independent practice',sub:'Six mixed questions from the paper',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1875,7 +1875,7 @@ const T=[
      ['E','Energy stored',[`W = ½CV² = ½ × ${N(C)} × 10⁻⁶ × ${V}² = ${Sci(W,3)} J`]],
      ['F','MeV to J',[`${E} × 10⁶ × 1.60 × 10⁻¹⁹ = ${Sci(E*1.6e-13,3)} J`]]]};
 }},
-{id:'p_ep17_hinge',subj:'phys',name:'June 2017 P1: Hinge questions',sub:'Multiple choice on units, work, capacitors, coils, nucleus, particles',gen(){
+{id:'p_ep17_hinge',subj:'phys',name:'Year 13 June 2017 P1: Hinge questions',sub:'Multiple choice on units, work, capacitors, coils, nucleus, particles',gen(){
   const Q=[['A volt can be defined as a',['coulomb per joule','coulomb per second','joule per coulomb','joule per second'],'C','V = W/Q: energy transferred per unit charge.','Q1'],
    ['An object of mass m is moved from the ground onto a bench of height h, along a slope at angle θ. The work done against gravity is',['mgh ÷ sin θ','mgh ÷ cos θ','mgh','mgh sin θ'],'C','Only the vertical height matters (ΔE = mgΔh).','Q4'],
    ['A capacitor charged to p.d. V stores energy W. What is the energy stored if the p.d. is 2V?',['W/4','W/2','2W','4W'],'D','W = ½CV², so doubling V gives 2² = 4 times the energy.','Q5'],
@@ -1887,7 +1887,7 @@ const T=[
   const a2='ABCD'[o2.indexOf(ok)];
   return{q:[`June 2017 Paper 1, ${src}. Write A, B, C or D.`,s,...o2.map((x,i)=>'ABCD'[i]+'   '+x)],p:[['A','Answer',[`Answer ${a2}: ${ok}`,w]]]};
 }},
-{id:'p_ep17_long',subj:'phys',name:'June 2017 P1: 6-mark questions',sub:'The cyclist, the cyclotron, lambda decays (model answers)',gen(){
+{id:'p_ep17_long',subj:'phys',name:'Year 13 June 2017 P1: 6-mark questions',sub:'The cyclist, the cyclotron, lambda decays (model answers)',gen(){
   const Q=[['Q11: the cyclist',['A cyclist starts from rest on a horizontal lawn. Their velocity–time graph rises steeply from the origin, gets less steep, and then levels off at a constant velocity.','(a) Explain the shape of this graph. Include a consideration of force in your answer. (3)','(b) A student says: "The work done by the cyclist is converted into the kinetic energy of the cyclist and bicycle." Criticise this statement. (3)'],
      ['(a) Gradient = acceleration, which decreases to zero.','Resistive forces (air resistance) increase as speed increases, so the resultant force decreases (F = ma).','When driving force = resistive force, the resultant force is zero: constant (terminal) velocity.','(b) Only some of the work increases KE (only while accelerating).','Work is also done against resistive forces, heating the surroundings.','At constant velocity KE is constant, so ALL the work goes into overcoming resistive forces.']],
    ['Q13(a): the cyclotron',['Proton beam therapy uses a cyclotron to accelerate protons to 23 MeV. The cyclotron has two hollow D-shaped electrodes ("dees") with a gap between them. A uniform magnetic field acts at right angles to the dees, and an alternating p.d. is connected across the gap.','Explain how the cyclotron produces the high-energy proton beam. (6)','Key words to use: electric field, gap, magnetic force, perpendicular, centripetal, semicircle, alternating, radius.'],
@@ -1897,7 +1897,7 @@ const T=[
   const [t,q,a]=Q[R(3)];
   return{q:[`June 2017 Paper 1, ${t}. Write your answer in full sentences, then self-assess against the model answer.`,...q],p:[['A','Model answer',a]]};
 }},
-{id:'p_ep17_exit',subj:'phys',name:'June 2017 P1: Exit ticket',sub:'Three quick questions: momentum, capacitor energy, potential divider',gen(){
+{id:'p_ep17_exit',subj:'phys',name:'Year 13 June 2017 P1: Exit ticket',sub:'Three quick questions: momentum, capacitor energy, potential divider',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1914,7 +1914,7 @@ const T=[
      ['B','Energy factor',[`W = ½CV², so energy × ${N(k)}² = × ${N(k*k)}`]],
      ['C','Potential divider',[`V = ${N(E)} × ${F(R2,1)} ÷ (${F(R1,1)} + ${F(R2,1)}) = ${F(E*R2/(R1+R2),2)} V`]]]};
 }},
-{id:'p_ep17p2_diver',subj:'phys',name:"June 2017 P2: Cartesian diver (Q16)",sub:"Upthrust and Boyle's law",gen(){
+{id:'p_ep17p2_diver',subj:'phys',name:"Year 13 June 2017 P2: Cartesian diver (Q16)",sub:"Upthrust and Boyle's law",gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1930,7 +1930,7 @@ const T=[
      ['B','New volume',['At rest mid-water: upthrust = weight, so displaced volume = m ÷ ρ',`V(air) = ${F(m,4)} ÷ 1000 = ${Sci(Va,2)} m³`]],
      ['C','New pressure',[`Boyle's law p₁V₁ = p₂V₂: p₂ = 1.01 × 10⁵ × ${F(v,1)} ÷ ${F(Va*1e6,2)} = ${Sci(p2,3)} Pa`]]]};
 }},
-{id:'p_ep17p2_donow',subj:'phys',name:"June 2017 P2: Do Now",sub:'Five warm-up questions',gen(){
+{id:'p_ep17p2_donow',subj:'phys',name:"Year 13 June 2017 P2: Do Now",sub:'Five warm-up questions',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1948,7 +1948,7 @@ const T=[
   return{q:["Answer in silence in your book. 5 minutes.",`1. A ${N(m)} kg mass moves in a circle of radius ${F(r,2)} m at ${F(v,1)} m s⁻¹. Find the centripetal force.`,`2. A spring extends ${F(x,1)} cm under a force of ${F(Fs,1)} N. Find its spring constant in N m⁻¹.`,`3. Write ${law[0]} and state what r means.`,`4. ${mw} g of ${c[1]} (c = ${c[0]} J kg⁻¹ K⁻¹) is heated from ${t1} °C to ${t2} °C. Find the energy needed.`,`5. Convert ${yl} years into seconds.`],
   p:[["A","Question 1",[`F = mv²/r = ${N(m)} × ${F(v,1)}² ÷ ${F(r,2)} = ${Sig(Fc,3)} N`]],["B","Question 2",[`k = F/Δx = ${F(Fs,1)} ÷ ${F(x/100,3)} = ${Sig(Fs/(x/100),3)} N m⁻¹ (cm → m first)`]],["C","Question 3",[law[1]]],["D","Question 4",[`ΔE = mcΔθ = ${F(mw/1000,3)} × ${c[0]} × ${t2-t1} = ${Sig(Eh,3)} J`]],["E","Question 5",[`${yl} × 365 × 24 × 3600 = ${Sci(sec,3)} s`]]]};
 }},
-{id:'p_ep17p2_dopp',subj:'phys',name:'June 2017 P2: Redshift (Q8 and Q13)',sub:'Doppler shift and Hubble\'s law',gen(){
+{id:'p_ep17p2_dopp',subj:'phys',name:'Year 13 June 2017 P2: Redshift (Q8 and Q13)',sub:'Doppler shift and Hubble\'s law',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1965,7 +1965,7 @@ const T=[
      ['B','Velocity',[`v = zc = ${Sci(z,3)} × 3.00 × 10⁸ = ${Sci(v,3)} m s⁻¹`,'The wavelength is longer (redshift), so the galaxy is moving AWAY from us (receding)']],
      ['C','Distance',[`Hubble's law: v = H₀d, so d = v/H₀`,`d = ${Sci(v,3)} ÷ 2.2 × 10⁻¹⁸ = ${Sci(d,2)} m = ${Sci(d/9.46e15,2)} light-years`]]]};
 }},
-{id:'p_ep17p2_exit',subj:'phys',name:'June 2017 P2: Exit ticket',sub:'Three quick questions',gen(){
+{id:'p_ep17p2_exit',subj:'phys',name:'Year 13 June 2017 P2: Exit ticket',sub:'Three quick questions',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -1983,7 +1983,7 @@ const T=[
      ['B','Springs',[`Each spring took ${N(F1/2)} N for ${F(x,1)} cm, so k = ${Sig(k1,3)} N cm⁻¹`,`x = ${N(F2)} ÷ ${Sig(k1,3)} = ${Sig(F2/k1,3)} cm`]],
      ['C','Activity',[`λ = ln 2 ÷ (${ths} × 3.15 × 10⁷) = ${Sci(lam,3)} s⁻¹; A = λN = ${Sig(lam*Nn,3)} Bq`]]]};
 }},
-{id:'p_ep17p2_eye',subj:'phys',name:'June 2017 P2: The eye (Q18)',sub:'Lens power and refraction',gen(){
+{id:'p_ep17p2_eye',subj:'phys',name:'Year 13 June 2017 P2: The eye (Q18)',sub:'Lens power and refraction',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2000,7 +2000,7 @@ const T=[
      ['B','Object distance',[`1/u = 1/f − 1/v = 1/${F(fs,1)} − 1/${F(vr,1)}, so u = ${Sig(uo,2)} cm`]],
      ['C','Angle in the cornea',[`n = c(air) ÷ c(cornea) = 3.00 ÷ ${F(vc,2)} = ${F(Nn,3)}`,`1 × sin ${ang}° = ${F(Nn,3)} × sin θ, so θ = ${F(th,1)}°`]]]};
 }},
-{id:'p_ep17p2_gw',subj:'phys',name:'June 2017 P2: Gravitational waves (Q20)',sub:'Wavelength and strain',gen(){
+{id:'p_ep17p2_gw',subj:'phys',name:'Year 13 June 2017 P2: Gravitational waves (Q20)',sub:'Wavelength and strain',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2017,7 +2017,7 @@ const T=[
      ['B','Change in length',[`Strain = ΔL/L, so ΔL = ${F(st,1)} × 10⁻²¹ × 4000 = ${Sci(dl,2)} m`]],
      ['C','The article',[`ΔL ÷ proton diameter = ${Sci(dl,2)} ÷ 8.8 × 10⁻¹⁶ = ${Sig(fp,2)}`,`${Sig(fp,2)} is about ${Sig(rat,2)} times 0.001, so the statement ${ok?'roughly applies':'does NOT apply'}`]]]};
 }},
-{id:'p_ep17p2_h12',subj:'phys',name:"June 2017 P2: Hinge questions: lenses and gratings",sub:'Multiple choice: write A, B, C or D',gen(){
+{id:'p_ep17p2_h12',subj:'phys',name:"Year 13 June 2017 P2: Hinge questions: lenses and gratings",sub:'Multiple choice: write A, B, C or D',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2039,7 +2039,7 @@ const T=[
   return{q:["June 2017 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
   p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
-{id:'p_ep17p2_h6',subj:'phys',name:"June 2017 P2: Hinge questions: waves and fields",sub:'Multiple choice: write A, B, C or D',gen(){
+{id:'p_ep17p2_h6',subj:'phys',name:"Year 13 June 2017 P2: Hinge questions: waves and fields",sub:'Multiple choice: write A, B, C or D',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2061,7 +2061,7 @@ const T=[
   return{q:["June 2017 · Q1 and Q4. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
   p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
-{id:'p_ep17p2_h9',subj:'phys',name:"June 2017 P2: Hinge questions: latent heat and luminosity",sub:'Multiple choice: write A, B, C or D',gen(){
+{id:'p_ep17p2_h9',subj:'phys',name:"Year 13 June 2017 P2: Hinge questions: latent heat and luminosity",sub:'Multiple choice: write A, B, C or D',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2086,7 +2086,7 @@ const T=[
   return{q:["June 2017 · Q5 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
   p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
-{id:'p_ep17p2_k40',subj:'phys',name:'June 2017 P2: Potassium-40 (Q19)',sub:'Activity and detector efficiency',gen(){
+{id:'p_ep17p2_k40',subj:'phys',name:'Year 13 June 2017 P2: Potassium-40 (Q19)',sub:'Activity and detector efficiency',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2105,7 +2105,7 @@ const T=[
      ['B','Activity',[`t½ = 1.25 × 10⁹ × 365 × 24 × 3600 = ${Sci(ths,3)} s; λ = ln 2 ÷ t½ = ${Sci(lam,3)} s⁻¹`,`A = λN = ${Sci(lam,3)} × ${Sci(Nn,2)} = ${Sig(a,2)} Bq`]],
      ['C','Efficiency',[`Background in 10 min = ${bg} × 10 = ${bg*10}; counts from source = ${C} − ${bg*10} = ${sc}`,`Detected rate = ${sc} ÷ 600 s = ${Sig(r,2)} Bq = ${Sig(pc,2)}% of the activity`,`${Sig(pc,2)}% ${ok?'≥ '+N(thr)+'%, so it IS efficient':'< '+N(thr)+'%, so it is NOT efficient'}`]]]};
 }},
-{id:'p_ep17p2_mix',subj:'phys',name:'June 2017 P2: Independent practice',sub:'Six mixed questions from the paper',gen(){
+{id:'p_ep17p2_mix',subj:'phys',name:'Year 13 June 2017 P2: Independent practice',sub:'Six mixed questions from the paper',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2129,7 +2129,7 @@ const T=[
      ['E','Grating angle',[`d = 1 ÷ (${Ng} × 10³) = ${Sci(1/(Ng*1000),3)} m; sin θ = λ/d = ${F(sn,3)}; θ = ${F(th,1)}°`]],
      ['F','Photoelectric effect',[`E = hc/λ = ${Sci(EJ,3)} J = ${F(Eph,2)} eV; ${Eph>phi?'> '+N(phi)+' eV, so YES':'< '+N(phi)+' eV, so NO'}`]]]};
 }},
-{id:'p_ep17p2_orbit',subj:'phys',name:'June 2017 P2: Black hole orbits (Q12)',sub:'Gravitation and circular orbits',gen(){
+{id:'p_ep17p2_orbit',subj:'phys',name:'Year 13 June 2017 P2: Black hole orbits (Q12)',sub:'Gravitation and circular orbits',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2145,7 +2145,7 @@ const T=[
   p:[['A','Force',[`Separation = ${F(rA,1)} + ${F(rB,1)} = ${F(d,1)} × 10¹⁰ m; m(A) = ${Sci(MAk,3)} kg, m(B) = ${Sci(MBk,3)} kg`,`F = Gm₁m₂ ÷ r² = 6.67 × 10⁻¹¹ × ${Sci(MAk,3)} × ${Sci(MBk,3)} ÷ (${F(d,1)} × 10¹⁰)² = ${Sci(Fo,2)} N`]],
      ['B','Period',[`For B, gravity is the centripetal force: F = mω²r with r = B's own orbit radius, ${F(rB,1)} × 10¹⁰ m`,`ω = 2π/T, so T² = 4π²m(B)r(B) ÷ F = ${Sci(Tsq,3)} s²`,`T = ${Sci(t,2)} s = ${Sig(t/86400,3)} days`]]]};
 }},
-{id:'p_ep17p2_shc',subj:'phys',name:'June 2017 P2: Specific heat capacity (Q11)',sub:'Can the iron reach its working temperature in time?',gen(){
+{id:'p_ep17p2_shc',subj:'phys',name:'Year 13 June 2017 P2: Specific heat capacity (Q11)',sub:'Can the iron reach its working temperature in time?',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2161,7 +2161,7 @@ const T=[
   p:[['A','Energy needed',[`Δθ = ${T2} − ${T1} = ${dt} K (a change in °C equals a change in K)`,`ΔE = mcΔθ = ${F(m/1000,3)} × ${N(C)} × ${dt} = ${Sig(E,3)} J`]],
      ['B','Time and verdict',[`t = E ÷ P = ${Sig(E,3)} ÷ ${N(P)} = ${Sig(t,3)} s`,`${Sig(t,3)} s ${t<lim?'< '+lim+' s, so YES it could':'≥ '+lim+' s, so NO it could not'}`,`Alternative: in ${lim} s the iron supplies ${N(P)} × ${lim} = ${Sig(P*lim,3)} J, compared with ${Sig(E,3)} J needed`]]]};
 }},
-{id:'p_ep17p2_spr',subj:'phys',name:'June 2017 P2: Springs in parallel and series (Q2)',sub:'Spring constant, one spring alone, springs end to end',gen(){
+{id:'p_ep17p2_spr',subj:'phys',name:'Year 13 June 2017 P2: Springs in parallel and series (Q2)',sub:'Spring constant, one spring alone, springs end to end',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2177,23 +2177,23 @@ const T=[
      ['B','One spring',[`x = F ÷ k = ${N(F2)} ÷ ${Sig(k,3)} = ${Sig(x1,3)} cm`]],
      ['C','In series',[`In series, EACH spring carries the full ${N(F2)} N, so each stretches ${Sig(x1,3)} cm`,`Total extension = 2 × ${Sig(x1,3)} = ${Sig(2*x1,3)} cm (series: k halves; parallel: k doubles)`]]]};
 }},
-{id:'p_ep17p2_x15',subj:'phys',name:"June 2017 P2: fusion and fission (Q14 (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep17p2_x15',subj:'phys',name:"Year 13 June 2017 P2: fusion and fission (Q14 (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2017 · Q14 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "The binding energy per nucleon rises steeply for light nuclei, peaks near iron-56, then falls slowly for heavy nuclei.", "(a) Use the binding energy per nucleon curve to explain how fusion and fission both release energy.  (3)", "(b) Explain the conditions required to bring about and maintain nuclear fusion.  (3)"],
   p:[['A','Model answer',["(a) Fusion: binding energy per nucleon increases as nucleon number increases (left of the peak).", "Fission: binding energy per nucleon increases as nucleon number decreases (right of the peak).", "When binding energy per nucleon increases, energy is released.", "(b) Very high temperature AND very high density (pressure).", "High temperature: nuclei have enough kinetic energy to overcome electrostatic repulsion.", "High density: a high enough collision rate to maintain the reaction."]]]};
 }},
-{id:'p_ep17p2_x16',subj:'phys',name:"June 2017 P2: polarising filters (*Q15 (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep17p2_x16',subj:'phys',name:"Year 13 June 2017 P2: polarising filters (*Q15 (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2017 · *Q15 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Light passes through filter 1, then filter 2, then into a light detector. With no filters the intensity is I₀.", "With both filters aligned the intensity is I₀/2. As filter 2 is rotated through θ, the intensity falls to zero at 90° and returns to I₀/2 at 180°.", "*Explain the effect of the filters on the intensity of light and why the intensity varies as shown.  (6)"],
   p:[['A','Model answer',["Light from the source is unpolarised (oscillations in all planes).", "Filter 1 reduces the intensity to ½ I₀ (light is now plane polarised).", "It absorbs the perpendicular components / transmits the parallel components.", "At 0° and 180° filter 2 is aligned with filter 1, so all the light passes.", "As filter 2 rotates, only the component in its plane passes, so intensity falls.", "At 90° the planes are at right angles: all light is absorbed."]]]};
 }},
-{id:'p_ep17p2_x17',subj:'phys',name:"June 2017 P2: the photoelectric effect (*Q17(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep17p2_x17',subj:'phys',name:"Year 13 June 2017 P2: the photoelectric effect (*Q17(a) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2017 · *Q17(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A negatively charged zinc sheet sits on a coulombmeter.", "Under normal lighting the charge stays constant.", "Under ultraviolet light the charge decreases with time.", "With a larger sheet of zinc the charge decreases more rapidly.", "*Explain these observations.  (6)"],
   p:[['A','Model answer',["Photon energy E = hf.", "Photon energy must exceed the work function for an electron to be emitted.", "UV photons have enough energy; lab-light photons do not.", "One photon interacts with one electron.", "A larger sheet absorbs more photons per second.", "So more electrons are emitted per second and the charge falls faster."]]]};
 }},
-{id:'p_ep17p2_x18',subj:'phys',name:"June 2017 P2: the LIGO interferometer (Q20(b)(ii), (iii) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep17p2_x18',subj:'phys',name:"Year 13 June 2017 P2: the LIGO interferometer (Q20(b)(ii), (iii) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2017 · Q20(b)(ii), (iii) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A laser beam is split at B into the two 4 km arms, reflected by mirrors and recombined at a photodetector.", "With no gravitational wave, the beams have a path difference of half a wavelength at the photodetector.", "(ii) Explain how the photodetector detects very small changes in the length of one arm.  (4)", "(iii) Explain whether a starting path difference of half a wavelength is more sensitive than zero path difference.  (2)"],
   p:[['A','Model answer',["(ii) Half a wavelength path difference means the waves arrive in antiphase.", "So destructive interference occurs.", "The resultant amplitude is zero: no signal.", "A change in arm length changes the path (phase) difference, so a signal appears.", "(iii) Zero path difference gives a maximum signal to start with.", "A tiny change from a maximum is a very small percentage change; a change from zero is easy to detect, so half a wavelength is more sensitive."]]]};
 }},
-{id:'p_ep17p3_donow',subj:'phys',name:"June 2017 P3: Do Now",sub:'Five warm-up questions',gen(){
+{id:'p_ep17p3_donow',subj:'phys',name:"Year 13 June 2017 P3: Do Now",sub:'Five warm-up questions',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2212,7 +2212,7 @@ const T=[
   return{q:["Answer in silence in your book. 5 minutes.",q1[0],`2. A diameter is ${F(d,2)} mm ± ${N(dd)} mm. Find its percentage uncertainty.`,`3. If ${q3[0]}, what should you plot to get a straight line? What is the gradient?`,'4. '+q4[0],`5. Convert ${F(u,2)} u into kg. (1 u = 1.66 × 10⁻²⁷ kg)`],
   p:[["A","Question 1",[q1[1]]],["B","Question 2",[`${N(dd)} ÷ ${F(d,2)} × 100 = ${Sig(dd/d*100,2)}%`]],["C","Question 3",[q3[1]]],["D","Question 4",[q4[1]]],["E","Question 5",[`${F(u,2)} × 1.66 × 10⁻²⁷ = ${Sci(u*1.66e-27,3)} kg`]]]};
 }},
-{id:'p_ep17p3_dopgr',subj:'phys',name:'June 2017 P3: Doppler and the grating (Q12)',sub:'Star velocity and grating angles',gen(){
+{id:'p_ep17p3_dopgr',subj:'phys',name:'Year 13 June 2017 P3: Doppler and the grating (Q12)',sub:'Star velocity and grating angles',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2230,7 +2230,7 @@ const T=[
      ['B','Grating angles',[`d sin θ = nλ with n = 1: sin θ = λ ÷ (${F(dg,1)} × 10⁻⁶)`,`θ = ${F(t1,3)}° for ${F(lab,1)} nm and ${F(t2,3)}° for ${F(obs,1)} nm`]],
      ['C','Suitable?',[`Difference = ${F(Math.abs(t2-t1),3)}°`,'Far too small to measure with school equipment, so the grating is NOT suitable']]]};
 }},
-{id:'p_ep17p3_exit',subj:'phys',name:'June 2017 P3: Exit ticket',sub:'Three quick questions',gen(){
+{id:'p_ep17p3_exit',subj:'phys',name:'Year 13 June 2017 P3: Exit ticket',sub:'Three quick questions',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2247,7 +2247,7 @@ const T=[
      ['B','Springs in series',[`k(total) = ${k} ÷ ${nn} = ${Sig(k/nn,3)} N m⁻¹ (each spring carries the full load)`]],
      ['C','Radius',[`r = mv/BQ, so r ∝ m: r = ${F(r,3)} × ${N(u2)} ÷ ${N(u1)} = ${Sig(r*u2/u1,3)} m`]]]};
 }},
-{id:'p_ep17p3_gamma',subj:'phys',name:'June 2017 P3: Gamma inverse square (Q10)',sub:'Corrected count rate and distance',gen(){
+{id:'p_ep17p3_gamma',subj:'phys',name:'Year 13 June 2017 P3: Gamma inverse square (Q10)',sub:'Corrected count rate and distance',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2264,7 +2264,7 @@ const T=[
      ['B','Prediction',[`Distance × ${N(k)} → rate ÷ ${N(k)}²: C = ${Sig(C1,3)} ÷ ${N(k*k)} = ${Sig(C2,3)} Bq`]],
      ['C','C^(−½) ∝ d',[`C^(−½): ${Sig(C1**-0.5,3)} at ${F(d1,1)} cm and ${Sig(C2**-0.5,3)} at ${F(d2,1)} cm`,`Ratio ${Sig(C2**-0.5/C1**-0.5,3)} = distance ratio ${N(k)}, so C^(−½) ∝ d (straight line through the origin)`]]]};
 }},
-{id:'p_ep17p3_h12',subj:'phys',name:"June 2017 P3: Hinge questions: springs and ions",sub:'Multiple choice: write A, B, C or D',gen(){
+{id:'p_ep17p3_h12',subj:'phys',name:"Year 13 June 2017 P3: Hinge questions: springs and ions",sub:'Multiple choice: write A, B, C or D',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2286,7 +2286,7 @@ const T=[
   return{q:["June 2017 · Q11 and Q13. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
   p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
-{id:'p_ep17p3_h5',subj:'phys',name:"June 2017 P3: Hinge questions: measurement",sub:'Multiple choice: write A, B, C or D',gen(){
+{id:'p_ep17p3_h5',subj:'phys',name:"Year 13 June 2017 P3: Hinge questions: measurement",sub:'Multiple choice: write A, B, C or D',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2314,7 +2314,7 @@ const T=[
   return{q:["June 2017 · Q1 and Q2. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
   p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
-{id:'p_ep17p3_h8',subj:'phys',name:"June 2017 P3: Hinge questions: forces and uncertainties",sub:'Multiple choice: write A, B, C or D',gen(){
+{id:'p_ep17p3_h8',subj:'phys',name:"Year 13 June 2017 P3: Hinge questions: forces and uncertainties",sub:'Multiple choice: write A, B, C or D',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2335,7 +2335,7 @@ const T=[
   return{q:["June 2017 · Q5 and Q6. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
   p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
-{id:'p_ep17p3_kt',subj:'phys',name:'June 2017 P3: Atoms in a star (Q12c)',sub:'Mean kinetic energy and r.m.s. speed',gen(){
+{id:'p_ep17p3_kt',subj:'phys',name:'Year 13 June 2017 P3: Atoms in a star (Q12c)',sub:'Mean kinetic energy and r.m.s. speed',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2351,7 +2351,7 @@ const T=[
      ['B','r.m.s. speeds',[`H: c(rms) = √(2E/m) = √(2 × ${Sci(E,2)} ÷ 1.67 × 10⁻²⁷) = ${Sci(Math.sqrt(2*E/1.67e-27),2)} m s⁻¹`,`He: c(rms) = √(2 × ${Sci(E,2)} ÷ 6.64 × 10⁻²⁷) = ${Sci(Math.sqrt(2*E/6.64e-27),2)} m s⁻¹ (4 times the mass → half the speed)`]],
      ['C','Emitting light',['Electrons in the atoms drop to lower energy levels, emitting photons with hf = ΔE']]]};
 }},
-{id:'p_ep17p3_led',subj:'phys',name:'June 2017 P3: LED circuit (Q8)',sub:'Series resistor for an LED',gen(){
+{id:'p_ep17p3_led',subj:'phys',name:'Year 13 June 2017 P3: LED circuit (Q8)',sub:'Series resistor for an LED',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2367,7 +2367,7 @@ const T=[
      ['B','Resistance',[`R = V ÷ I = ${F(VR,1)} ÷ ${Sci(I/1000,2)} = ${Sig(r,3)} Ω (≈ ${Sig(r,2)} Ω)`]],
      ['C','Power',[`P = I²R = (${Sci(I/1000,2)})² × ${Sig(r,3)} = ${Sig(P,2)} W`,'Reminder: an ohmic conductor has a straight I–V line THROUGH THE ORIGIN; an LED does not']]]};
 }},
-{id:'p_ep17p3_log',subj:'phys',name:'June 2017 P3: Mass–luminosity (Q9)',sub:'Log graphs: finding p and L(Sun)',gen(){
+{id:'p_ep17p3_log',subj:'phys',name:'Year 13 June 2017 P3: Mass–luminosity (Q9)',sub:'Log graphs: finding p and L(Sun)',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2385,7 +2385,7 @@ const T=[
   p:[['A','Straight line',['log L = p log M + log L(Sun): the form y = mx + c, with gradient p and intercept log L(Sun)']],
      ['B','p and L(Sun)',[`Star 1: log M = ${Par(x1)}, log L = ${F(y1,3)}`,`Star 2: log M = ${F(x2,3)}, log L = ${F(y2,3)}`,`p = gradient = (${F(y2,3)} − ${F(y1,3)}) ÷ (${F(x2,3)} − ${Par(x1)}) = ${F(pg,2)}`,`Intercept: log L(Sun) = ${F(y1,3)} − ${F(pg,2)} × ${Par(x1)} = ${F(c,2)}`,`L(Sun) = 10^${F(c,2)} = ${Sci(10**c,2)} W, so L = ${Sci(10**c,2)} M^${F(pg,1)} W`]]]};
 }},
-{id:'p_ep17p3_mass',subj:'phys',name:'June 2017 P3: Mass spectrometer (Q13)',sub:'Velocity selector and path radius',gen(){
+{id:'p_ep17p3_mass',subj:'phys',name:'Year 13 June 2017 P3: Mass spectrometer (Q13)',sub:'Velocity selector and path radius',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2405,7 +2405,7 @@ const T=[
      ['B','Velocity selector',[`Selector: EQ = BQv, so it passes v = E/B; E = V/d = ${Vp} ÷ ${F(ds/100,3)} = ${Sig(E,3)} V m⁻¹`,`E/B = ${Sig(E,3)} ÷ ${Sci(Bs/1000,3)} = ${Sci(vsel,3)} m s⁻¹: ${ok?'matches, so it IS suitable':'does not match, so it is NOT suitable'}`]],
      ['C','Radius',[`r = mv/BQ = ${Sci(m,3)} × ${Sci(v,3)} ÷ (${F(Bf,2)} × 1.6 × 10⁻¹⁹) = ${Sig(r1,3)} m`,`${n2}: r = ${Sig(r2,3)} m (more mass, same charge and speed → larger radius, less curved)`]]]};
 }},
-{id:'p_ep17p3_mix',subj:'phys',name:'June 2017 P3: Independent practice',sub:'Six mixed questions from the paper',gen(){
+{id:'p_ep17p3_mix',subj:'phys',name:'Year 13 June 2017 P3: Independent practice',sub:'Six mixed questions from the paper',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2429,7 +2429,7 @@ const T=[
      ['E','Doppler shift',[`v = ${F(Math.abs(obs-lab),1)} ÷ ${F(lab,1)} × 3.00 × 10⁸ = ${Sci(vv,2)} m s⁻¹, ${obs<lab?'towards us':'away from us'}`]],
      ['F','Springs in series',[`k = ${k}/${nn} = ${Sig(k/nn,3)} N m⁻¹; T = 2π√(m/k) = ${Sig(Tm,3)} s; f = ${Sig(1/Tm,2)} Hz`]]]};
 }},
-{id:'p_ep17p3_pend',subj:'phys',name:'June 2017 P3: Simple pendulum (Q4)',sub:'Period, length and timing uncertainty',gen(){
+{id:'p_ep17p3_pend',subj:'phys',name:'Year 13 June 2017 P3: Simple pendulum (Q4)',sub:'Period, length and timing uncertainty',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2445,7 +2445,7 @@ const T=[
      ['B','Length',[`T = 2π√(L/g), so L = gT² ÷ 4π²`,`L = 9.81 × ${F(T,2)}² ÷ 4π² = ${Sig(L,3)} m`]],
      ['C','Uncertainty',[`One oscillation: 0.2 ÷ ${F(T,2)} × 100 = ${Sig(0.2/T*100,2)}%`,`${nn} oscillations take ${Sig(tot,3)} s: 0.2 ÷ ${Sig(tot,3)} × 100 = ${Sig(0.2/tot*100,2)}%`,'Timing many oscillations divides the same reaction-time uncertainty by a bigger time']]]};
 }},
-{id:'p_ep17p3_sound',subj:'phys',name:'June 2017 P3: Pulse in a rod (Q7)',sub:'Speed of sound and the Young modulus',gen(){
+{id:'p_ep17p3_sound',subj:'phys',name:'Year 13 June 2017 P3: Pulse in a rod (Q7)',sub:'Speed of sound and the Young modulus',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2462,7 +2462,7 @@ const T=[
   p:[['A','Speed',[`t = ${T2} − ${t1} = ${T2-t1} μs = ${Sci(T,3)} s`,`Distance = there and back = 2 × ${F(L,2)} = ${F(2*L,2)} m`,`v = ${F(2*L,2)} ÷ ${Sci(T,3)} = ${Sig(v,3)} m s⁻¹`]],
      ['B','Young modulus',[`v = √(E/ρ), so E = v²ρ`,`E = ${Sig(v,3)}² × ${N(rho)} = ${Sci(Ey,2)} Pa`]]]};
 }},
-{id:'p_ep17p3_sprs',subj:'phys',name:'June 2017 P3: Springs in series (Q11)',sub:'Spring constant and oscillation frequency',gen(){
+{id:'p_ep17p3_sprs',subj:'phys',name:'Year 13 June 2017 P3: Springs in series (Q11)',sub:'Spring constant and oscillation frequency',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2478,7 +2478,7 @@ const T=[
      ['B','In series',[`In series each spring carries the full load, so the total extension is ${nn} times larger`,`k(total) = ${k} ÷ ${nn} = ${Sig(Kt,3)} N m⁻¹`]],
      ['C','Frequency',[`T = 2π√(m/k) = 2π√(${F(m/1000,3)} ÷ ${Sig(Kt,3)}) = ${Sig(T,3)} s`,`f = 1/T = ${Sig(1/T,2)} Hz`]]]};
 }},
-{id:'p_ep17p3_unc',subj:'phys',name:'June 2017 P3: Resistivity uncertainties (Q6)',sub:'Percentage uncertainties and the minimum value',gen(){
+{id:'p_ep17p3_unc',subj:'phys',name:'Year 13 June 2017 P3: Resistivity uncertainties (Q6)',sub:'Percentage uncertainties and the minimum value',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
   const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
@@ -2497,288 +2497,288 @@ const T=[
      ['B','Resistivity',[`A = π × (${F(d/2,3)} × 10⁻³)² = ${Sci(a,3)} m²`,`ρ = ${F(r,1)} × ${Sci(a,3)} ÷ ${F(L,2)} = ${Sci(rho,3)} Ω m`]],
      ['C','Minimum ρ',[`Minimum: smallest R and d, LARGEST L: R = ${F(r-dR,1)} Ω, d = ${F(d-dd,3)} mm, L = ${F(L+dl,3)} m`,`ρ(min) = ${F(r-dR,1)} × ${Sci(Amin,3)} ÷ ${F(L+dl,3)} = ${Sci(rmin,3)} Ω m`]]]};
 }},
-{id:'p_ep17p3_x17',subj:'phys',name:"June 2017 P3: forces in pairs (*Q5 (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep17p3_x17',subj:'phys',name:"Year 13 June 2017 P3: forces in pairs (*Q5 (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2017 · *Q5 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A children's website says:", "“Forces act in pairs. The lift force on a plane pushing it up into the sky is paired with gravity, which pulls the plane back towards the centre of the Earth. If both forces in the pair are equal, the plane will stay at rest in the same place.”", "*Criticise this extract.  (6)"],
   p:[['A','Model answer',["A Newton's third law pair must be the same type of force acting on different bodies.", "Lift and weight both act on the plane, so they are not a third-law pair ('gravity' is also a poor name for a force).", "Lift on plane pairs with plane pushing air; Earth's pull on plane pairs with plane's pull on Earth.", "If the vertical forces balance, the vertical resultant is zero: no vertical acceleration.", "So the plane could be at rest OR moving at constant vertical velocity.", "A plane needs horizontal motion to fly, so it cannot stay in the same place."]]]};
 }},
-{id:'p_ep17p3_x18',subj:'phys',name:"June 2017 P3: resonance (*Q11(d) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep17p3_x18',subj:'phys',name:"Year 13 June 2017 P3: resonance (*Q11(d) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2017 · *Q11(d) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Two identical magnets hang from identical springs, each with its north pole inside a coil. The two coils are connected together.", "Magnet A is set oscillating vertically with simple harmonic motion. Magnet B, initially at rest, starts to oscillate and its amplitude increases over time.", "*Explain why magnet B starts to oscillate with an increasing amplitude.  (6)"],
   p:[['A','Model answer',["As magnet A moves, the magnetic flux linkage in its coil changes.", "The changing flux linkage induces an e.m.f. in the coil.", "The induced e.m.f. causes a current in both coils.", "The current in the second coil produces a force on magnet B, driving it to oscillate.", "Both mass–spring systems have the same natural frequency.", "So resonance occurs and magnet B's amplitude increases."]]]};
 }},
-{id:'p_ep17p3_x19',subj:'phys',name:"June 2017 P3: inverse square law (Q10(c)(ii), (d) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep17p3_x19',subj:'phys',name:"Year 13 June 2017 P3: inverse square law (Q10(c)(ii), (d) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2017 · Q10(c)(ii), (d) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Theory: C = K/4πd² for gamma rays from a point source.", "A student plots C^(−½) against d and gets a straight line that crosses the vertical axis above the origin.", "(c)(ii) Discuss the extent to which the data support an inverse square law.  (4)", "(d) Justify the suggestion that the experiment could use a radium-226 source, which emits α, β and γ radiation, with the GM tube side-on.  (2)"],
   p:[['A','Model answer',["(c)(ii) Rearranging: C^(−½) = √(4π/K) × d.", "So the graph should be a straight line with constant gradient √(4π/K).", "The graph is straight, so the data are consistent with an inverse square law.", "But the line does not pass through the origin: a systematic error in measuring d.", "(d) α particles travel only a few cm in air, so would not reach the tube.", "β particles would not pass through the side of the tube, so only γ is detected."]]]};
 }},
-{id:'p_ep17p3_x20',subj:'phys',name:"June 2017 P3: method and precision (Q2 and Q4(c) (9 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep17p3_x20',subj:'phys',name:"Year 13 June 2017 P3: method and precision (Q2 and Q4(c) (9 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2017 · Q2 and Q4(c) (9 marks). Write your answer in full sentences, then self-assess against the model answer.", "Q2 A student has 20 glass microscope slides, each about 75 mm × 25 mm × 1 mm.", "(a) Describe how to determine an accurate value for the density of the glass, including the instruments.  (4)", "(b) State one precaution to ensure accurate measurements.  (1)", "Q4(c) A light gate and data logger (resolution 0.01 s) is suggested instead of a stopwatch (resolution 0.01 s) to time a pendulum. Comment on the suggestion.  (4)"],
   p:[['A','Model answer',["Q2(a) Micrometer for the thickness (y), and z if needed.", "Vernier or digital calipers for the length (x) and width (z).", "Top-pan balance for the mass.", "Repeat measurements and average (best: measure all 20 slides together).", "(b) Check/zero the balance and instruments, or measure in several places.", "Q4(c) Stopwatch has reaction time, so its uncertainty is larger than the data logger's.", "But timing many swings reduces the stopwatch's % uncertainty; light gates are hard to use with a pendulum bob."]]]};
 }},
-{id:'p_ep18p1_beam',subj:'phys',name:"June 2018 P1: Moments: the beam engine (Q13(a))",sub:"Moments",gen(){return epq(EPV['18p1']('BEAM'),'gen')}},
-{id:'p_ep18p1_bridge',subj:'phys',name:"June 2018 P1: Resistivity and the metre bridge (Q11)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p1']('BRIDGE'),'gen')}},
-{id:'p_ep18p1_cent',subj:'phys',name:"June 2018 P1: Circular motion: the centrifuge (Q17(b))",sub:"Circular motion",gen(){return epq(EPV['18p1']('CENT'),'gen')}},
-{id:'p_ep18p1_donow',subj:'phys',name:"June 2018 P1: Do Now",sub:'Five warm-up questions',gen(){return EPV['18p1']('DONOW')}},
-{id:'p_ep18p1_eff',subj:'phys',name:"June 2018 P1: Work, power and efficiency (Q13(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p1']('EFF'),'gen')}},
-{id:'p_ep18p1_exit',subj:'phys',name:"June 2018 P1: Exit ticket",sub:"Three quick questions: Q8, Q17, Q18",gen(){return epq(EPV['18p1']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
-{id:'p_ep18p1_field',subj:'phys',name:"June 2018 P1: Field and potential of a sphere (Q16(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p1']('FIELD'),'gen')}},
-{id:'p_ep18p1_gauss',subj:'phys',name:"June 2018 P1: Capacitors and projectiles: Gauss gun (Q18(b))",sub:"Capacitors and projectiles",gen(){return epq(EPV['18p1']('GAUSS'),'gen')}},
-{id:'p_ep18p1_h11',subj:'phys',name:"June 2018 P1: Hinge questions: accelerators and decays",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Which correctly describes a cyclotron?", ["magnetic field not used; electric field accelerates", "magnetic field used; electric field accelerates", "magnetic field accelerates; no electric field", "both fields accelerate"], 1, "the magnetic field bends the path; the electric field (in the gap) accelerates"], ["Which equation is correct for a proton decaying inside a nucleus?", ["p → n + β⁺", "p → n + β⁻", "p → n + β⁺ + ν", "p → n + β⁻ + ν"], 2, "charge +1 → 0 + 1; lepton number 0 → −1 + 1"]])}},
-{id:'p_ep18p1_h5',subj:'phys',name:"June 2018 P1: Hinge questions: cells and terminal velocity",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q2 and Q3. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A cell's internal resistance increases. What happens to the current and the terminal p.d.?", ["both decrease", "current decreases, p.d. increases", "current increases, p.d. decreases", "both increase"], 0, "more total resistance → less current; more lost volts → lower terminal p.d."], ["An object falls at terminal velocity. Which is NOT a valid conclusion?", ["its acceleration is zero", "a resistive force acts on it", "a resultant force acts on it", "it has weight"], 2, "at terminal velocity the resultant force is ZERO"]])}},
-{id:'p_ep18p1_h8',subj:'phys',name:"June 2018 P1: Hinge questions: LDRs and uniform fields",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q4 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["The light on an LDR (connected to a cell) increases. The current", ["decreases: more conduction electrons", "increases: more conduction electrons", "decreases: smaller lattice vibrations", "increases: larger lattice vibrations"], 1, "light frees more conduction electrons, so resistance falls"], ["An electron midway between charged parallel plates feels force F. Halfway to one plate, the force is", ["2F", "F", "F/2", "F/4"], 1, "the field between parallel plates is uniform (E = V/d)"]])}},
-{id:'p_ep18p1_higgs',subj:'phys',name:"June 2018 P1: Mass–energy and momentum in the LHC (Q15(b), (c))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p1']('HIGGS'),'gen')}},
-{id:'p_ep18p1_mix',subj:'phys',name:"June 2018 P1: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['18p1']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
-{id:'p_ep18p1_par',subj:'phys',name:"June 2018 P1: Parallel circuits (Q1)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p1']('PAR'),'gen')}},
-{id:'p_ep18p1_x15',subj:'phys',name:"June 2018 P1: the motor's back e.m.f. (*Q12 (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p1_beam',subj:'phys',name:"Year 13 June 2018 P1: Moments: the beam engine (Q13(a))",sub:"Moments",gen(){return epq(EPV['18p1']('BEAM'),'gen')}},
+{id:'p_ep18p1_bridge',subj:'phys',name:"Year 13 June 2018 P1: Resistivity and the metre bridge (Q11)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p1']('BRIDGE'),'gen')}},
+{id:'p_ep18p1_cent',subj:'phys',name:"Year 13 June 2018 P1: Circular motion: the centrifuge (Q17(b))",sub:"Circular motion",gen(){return epq(EPV['18p1']('CENT'),'gen')}},
+{id:'p_ep18p1_donow',subj:'phys',name:"Year 13 June 2018 P1: Do Now",sub:'Five warm-up questions',gen(){return EPV['18p1']('DONOW')}},
+{id:'p_ep18p1_eff',subj:'phys',name:"Year 13 June 2018 P1: Work, power and efficiency (Q13(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p1']('EFF'),'gen')}},
+{id:'p_ep18p1_exit',subj:'phys',name:"Year 13 June 2018 P1: Exit ticket",sub:"Three quick questions: Q8, Q17, Q18",gen(){return epq(EPV['18p1']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_ep18p1_field',subj:'phys',name:"Year 13 June 2018 P1: Field and potential of a sphere (Q16(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p1']('FIELD'),'gen')}},
+{id:'p_ep18p1_gauss',subj:'phys',name:"Year 13 June 2018 P1: Capacitors and projectiles: Gauss gun (Q18(b))",sub:"Capacitors and projectiles",gen(){return epq(EPV['18p1']('GAUSS'),'gen')}},
+{id:'p_ep18p1_h11',subj:'phys',name:"Year 13 June 2018 P1: Hinge questions: accelerators and decays",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Which correctly describes a cyclotron?", ["magnetic field not used; electric field accelerates", "magnetic field used; electric field accelerates", "magnetic field accelerates; no electric field", "both fields accelerate"], 1, "the magnetic field bends the path; the electric field (in the gap) accelerates"], ["Which equation is correct for a proton decaying inside a nucleus?", ["p → n + β⁺", "p → n + β⁻", "p → n + β⁺ + ν", "p → n + β⁻ + ν"], 2, "charge +1 → 0 + 1; lepton number 0 → −1 + 1"]])}},
+{id:'p_ep18p1_h5',subj:'phys',name:"Year 13 June 2018 P1: Hinge questions: cells and terminal velocity",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q2 and Q3. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A cell's internal resistance increases. What happens to the current and the terminal p.d.?", ["both decrease", "current decreases, p.d. increases", "current increases, p.d. decreases", "both increase"], 0, "more total resistance → less current; more lost volts → lower terminal p.d."], ["An object falls at terminal velocity. Which is NOT a valid conclusion?", ["its acceleration is zero", "a resistive force acts on it", "a resultant force acts on it", "it has weight"], 2, "at terminal velocity the resultant force is ZERO"]])}},
+{id:'p_ep18p1_h8',subj:'phys',name:"Year 13 June 2018 P1: Hinge questions: LDRs and uniform fields",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q4 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["The light on an LDR (connected to a cell) increases. The current", ["decreases: more conduction electrons", "increases: more conduction electrons", "decreases: smaller lattice vibrations", "increases: larger lattice vibrations"], 1, "light frees more conduction electrons, so resistance falls"], ["An electron midway between charged parallel plates feels force F. Halfway to one plate, the force is", ["2F", "F", "F/2", "F/4"], 1, "the field between parallel plates is uniform (E = V/d)"]])}},
+{id:'p_ep18p1_higgs',subj:'phys',name:"Year 13 June 2018 P1: Mass–energy and momentum in the LHC (Q15(b), (c))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p1']('HIGGS'),'gen')}},
+{id:'p_ep18p1_mix',subj:'phys',name:"Year 13 June 2018 P1: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['18p1']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_ep18p1_par',subj:'phys',name:"Year 13 June 2018 P1: Parallel circuits (Q1)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p1']('PAR'),'gen')}},
+{id:'p_ep18p1_x15',subj:'phys',name:"Year 13 June 2018 P1: the motor's back e.m.f. (*Q12 (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · *Q12 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A student connects a simple motor (a coil free to rotate in a magnetic field) to a battery and an ammeter.", "When the switch is closed, the current rises to a maximum then decreases.", "*Explain why. Your answer should include a reference to Faraday's and Lenz's laws.  (6)"],
   p:[['A','Model answer',["At switch-on the current is the battery e.m.f. divided by the resistance.", "The coil rotates (motor effect).", "The moving coil cuts the magnetic flux (its flux linkage changes).", "This induces an e.m.f. (Faraday's law).", "The induced e.m.f. opposes the battery e.m.f. (Lenz's law).", "The faster the coil rotates, the bigger the back e.m.f., so the smaller the current."]]]};
 }},
-{id:'p_ep18p1_x16',subj:'phys',name:"June 2018 P1: the standard model (Q15(a), (c)(i) (8 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p1_x16',subj:'phys',name:"Year 13 June 2018 P1: the standard model (Q15(a), (c)(i) (8 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q15(a), (c)(i) (8 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a) Describe the standard model for subatomic particles. Identify the fundamental particles and the composition of the particles we can observe.  (5)", "(c)(i) The Higgs particle was found by colliding very high-energy protons. Explain the need for such high-energy collisions.  (3)"],
   p:[['A','Model answer',["(a) Fundamental particles: quarks and leptons.", "6 quarks and 6 leptons.", "Baryons are 3 quarks (proton uud, neutron udd).", "Mesons are a quark and an antiquark.", "Every particle has an antiparticle.", "(c)(i) Kinetic energy is converted into the mass of new particles, ΔE = c²Δm; the Higgs is very massive, so a lot of energy is needed."]]]};
 }},
-{id:'p_ep18p1_x17',subj:'phys',name:"June 2018 P1: fields and the Faraday cage (Q16(a), (c) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p1_x17',subj:'phys',name:"Year 13 June 2018 P1: fields and the Faraday cage (Q16(a), (c) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q16(a), (c) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a) Sketch the electric field around a positive point charge.  (3)", "(c) A magician stands midway between two highly charged spheres, wearing an earthed chain-mail suit and a metal-cage helmet. A scientist says 'there is no danger in this'.", "Explain whether this statement is justified.  (3)"],
   p:[['A','Model answer',["(a) At least 4 straight radial lines.", "Arrows pointing outwards.", "Symmetrical and evenly spaced.", "(c) There cannot be a p.d. across his body.", "The field inside the metal cage is zero, as there is no potential gradient (a Faraday cage).", "Any current would flow through the suit, not through his body, so the scientist is justified."]]]};
 }},
-{id:'p_ep18p1_x18',subj:'phys',name:"June 2018 P1: deriving a = v²/r (Q17(a) (5 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p1_x18',subj:'phys',name:"Year 13 June 2018 P1: deriving a = v²/r (Q17(a) (5 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q17(a) (5 marks). Write your answer in full sentences, then self-assess against the model answer.", "A particle moves in a circle of radius r with constant speed v.", "Derive the equation for centripetal acceleration a = v²/r by considering the velocity at two positions.", "Your answer should include a vector diagram.  (5)"],
   p:[['A','Model answer',["Draw the two velocity vectors tail to tail; the third side of the triangle is Δv.", "a = Δv/Δt.", "For a small angle Δθ: Δv/v ≈ Δθ, so Δv = vΔθ.", "Arc length: vΔt = rΔθ, so Δt = rΔθ/v.", "a = vΔθ ÷ (rΔθ/v) = v²/r."]]]};
 }},
-{id:'p_ep18p2_debrog',subj:'phys',name:"June 2018 P2: de Broglie: electron interference (Q14)",sub:"de Broglie",gen(){return epq(EPV['18p2']('DEBROG'),'gen')}},
-{id:'p_ep18p2_decay',subj:'phys',name:"June 2018 P2: Radioactive decay: how long to store it (Q18(a))",sub:"Radioactive decay",gen(){return epq(EPV['18p2']('DECAY'),'gen')}},
-{id:'p_ep18p2_donow',subj:'phys',name:"June 2018 P2: Do Now",sub:'Five warm-up questions',gen(){return EPV['18p2']('DONOW')}},
-{id:'p_ep18p2_exit',subj:'phys',name:"June 2018 P2: Exit ticket",sub:"Three quick questions: Q2, Q10, Q1",gen(){return epq(EPV['18p2']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
-{id:'p_ep18p2_fall',subj:'phys',name:"June 2018 P2: Gravitational potential: falling from orbit (Q15(b))",sub:"Gravitational potential",gen(){return epq(EPV['18p2']('FALL'),'gen')}},
-{id:'p_ep18p2_h12',subj:'phys',name:"June 2018 P2: Hinge questions: photons and gratings",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q6 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['18p2']('H12'))}},
-{id:'p_ep18p2_h5',subj:'phys',name:"June 2018 P2: Hinge questions: lenses and gases",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q1 and Q2. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['18p2']('H5'))}},
-{id:'p_ep18p2_h8',subj:'phys',name:"June 2018 P2: Hinge questions: stiffness and TIR",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q3 and Q4. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Which graph has a gradient equal to the stiffness k?", ["extension against force", "force against length", "stress against strain", "strain against length"], 1, "force ÷ change in length = k (extension against force gives 1/k)"], ["For total internal reflection the angle of incidence must be", ["greater than or equal to the critical angle", "greater than the critical angle", "less than or equal to the critical angle", "less than the critical angle"], 1, "at exactly C the ray refracts along the boundary"]])}},
-{id:'p_ep18p2_lens',subj:'phys',name:"June 2018 P2: Converging lenses: the VR headset (Q17(a))",sub:"Converging lenses",gen(){return epq(EPV['18p2']('LENS'),'gen')}},
-{id:'p_ep18p2_mix',subj:'phys',name:"June 2018 P2: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['18p2']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
-{id:'p_ep18p2_orbit',subj:'phys',name:"June 2018 P2: Gravitation: the period of an orbit (Q15(a))",sub:"Gravitation",gen(){return epq(EPV['18p2']('ORBIT'),'gen')}},
-{id:'p_ep18p2_pend',subj:'phys',name:"June 2018 P2: The simple pendulum (Q16(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p2']('PEND'),'gen')}},
-{id:'p_ep18p2_rms',subj:'phys',name:"June 2018 P2: Kinetic theory: root-mean-square speed (Q11)",sub:"Kinetic theory",gen(){return epq(EPV['18p2']('RMS'),'gen')}},
-{id:'p_ep18p2_star',subj:'phys',name:"June 2018 P2: Luminosity and temperature of a star (Q19(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p2']('STAR'),'gen')}},
-{id:'p_ep18p2_stokes',subj:'phys',name:"June 2018 P2: Stokes' law and terminal velocity (Q13)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p2']('STOKES'),'gen')}},
-{id:'p_ep18p2_wien',subj:'phys',name:"June 2018 P2: Wien's law: infrared cameras (Q12)",sub:"Wien's law",gen(){return epq(EPV['18p2']('WIEN'),'gen')}},
-{id:'p_ep18p2_x17',subj:'phys',name:"June 2018 P2: coupled pendulums (*Q16(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p2_debrog',subj:'phys',name:"Year 13 June 2018 P2: de Broglie: electron interference (Q14)",sub:"de Broglie",gen(){return epq(EPV['18p2']('DEBROG'),'gen')}},
+{id:'p_ep18p2_decay',subj:'phys',name:"Year 13 June 2018 P2: Radioactive decay: how long to store it (Q18(a))",sub:"Radioactive decay",gen(){return epq(EPV['18p2']('DECAY'),'gen')}},
+{id:'p_ep18p2_donow',subj:'phys',name:"Year 13 June 2018 P2: Do Now",sub:'Five warm-up questions',gen(){return EPV['18p2']('DONOW')}},
+{id:'p_ep18p2_exit',subj:'phys',name:"Year 13 June 2018 P2: Exit ticket",sub:"Three quick questions: Q2, Q10, Q1",gen(){return epq(EPV['18p2']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_ep18p2_fall',subj:'phys',name:"Year 13 June 2018 P2: Gravitational potential: falling from orbit (Q15(b))",sub:"Gravitational potential",gen(){return epq(EPV['18p2']('FALL'),'gen')}},
+{id:'p_ep18p2_h12',subj:'phys',name:"Year 13 June 2018 P2: Hinge questions: photons and gratings",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q6 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['18p2']('H12'))}},
+{id:'p_ep18p2_h5',subj:'phys',name:"Year 13 June 2018 P2: Hinge questions: lenses and gases",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q1 and Q2. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['18p2']('H5'))}},
+{id:'p_ep18p2_h8',subj:'phys',name:"Year 13 June 2018 P2: Hinge questions: stiffness and TIR",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q3 and Q4. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Which graph has a gradient equal to the stiffness k?", ["extension against force", "force against length", "stress against strain", "strain against length"], 1, "force ÷ change in length = k (extension against force gives 1/k)"], ["For total internal reflection the angle of incidence must be", ["greater than or equal to the critical angle", "greater than the critical angle", "less than or equal to the critical angle", "less than the critical angle"], 1, "at exactly C the ray refracts along the boundary"]])}},
+{id:'p_ep18p2_lens',subj:'phys',name:"Year 13 June 2018 P2: Converging lenses: the VR headset (Q17(a))",sub:"Converging lenses",gen(){return epq(EPV['18p2']('LENS'),'gen')}},
+{id:'p_ep18p2_mix',subj:'phys',name:"Year 13 June 2018 P2: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['18p2']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_ep18p2_orbit',subj:'phys',name:"Year 13 June 2018 P2: Gravitation: the period of an orbit (Q15(a))",sub:"Gravitation",gen(){return epq(EPV['18p2']('ORBIT'),'gen')}},
+{id:'p_ep18p2_pend',subj:'phys',name:"Year 13 June 2018 P2: The simple pendulum (Q16(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p2']('PEND'),'gen')}},
+{id:'p_ep18p2_rms',subj:'phys',name:"Year 13 June 2018 P2: Kinetic theory: root-mean-square speed (Q11)",sub:"Kinetic theory",gen(){return epq(EPV['18p2']('RMS'),'gen')}},
+{id:'p_ep18p2_star',subj:'phys',name:"Year 13 June 2018 P2: Luminosity and temperature of a star (Q19(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p2']('STAR'),'gen')}},
+{id:'p_ep18p2_stokes',subj:'phys',name:"Year 13 June 2018 P2: Stokes' law and terminal velocity (Q13)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p2']('STOKES'),'gen')}},
+{id:'p_ep18p2_wien',subj:'phys',name:"Year 13 June 2018 P2: Wien's law: infrared cameras (Q12)",sub:"Wien's law",gen(){return epq(EPV['18p2']('WIEN'),'gen')}},
+{id:'p_ep18p2_x17',subj:'phys',name:"Year 13 June 2018 P2: coupled pendulums (*Q16(a) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · *Q16(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Two identical pendulums A and B hang side by side with a rubber band over both strings.", "A is set swinging; B starts to swing, its amplitude growing as A's falls, until A stops. Then the process reverses.", "When the pendulums have different lengths, B swings with only a very small amplitude and A never stops.", "*Explain this behaviour.  (6)"],
   p:[['A','Model answer',["Same length, so the same natural frequency (period).", "The first pendulum causes forced oscillations of the second.", "The driving frequency equals the natural frequency.", "Resonance: maximum energy transfer; amplitude grows until all energy is transferred.", "The second pendulum then drives the first (the process repeats).", "Different lengths: driving frequency ≠ natural frequency, so little energy is transferred."]]]};
 }},
-{id:'p_ep18p2_x18',subj:'phys',name:"June 2018 P2: electron interference (Q14 (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p2_x18',subj:'phys',name:"Year 13 June 2018 P2: electron interference (Q14 (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q14 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Electrons of energy 9.6 × 10⁻¹⁷ J pass through two slits. At band X (no electrons) the path difference is 2.5 × 10⁻¹¹ m; at band Y (electrons detected) it is 5.0 × 10⁻¹¹ m.", "Explain why this pattern is observed. The electrons are non-relativistic.  (6)"],
   p:[['A','Model answer',["Use E(k) = p²/2m to find p = 1.32 × 10⁻²³ kg m s⁻¹.", "Use λ = h/p.", "λ = 5.0 × 10⁻¹¹ m.", "Path difference at X = λ/2; at Y = λ.", "At X the electron waves are in antiphase; at Y in phase.", "Destructive interference at X; constructive at Y."]]]};
 }},
-{id:'p_ep18p2_x19',subj:'phys',name:"June 2018 P2: spectra and parallax (Q19(b), (c) (8 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p2_x19',subj:'phys',name:"Year 13 June 2018 P2: spectra and parallax (Q19(b), (c) (8 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q19(b), (c) (8 marks). Write your answer in full sentences, then self-assess against the model answer.", "(b) The composition of a star can be found from its absorption spectrum. Explain why certain specific frequencies are missing.  (5)", "(c) Describe how the distance to nearby stars like Proxima Centauri is determined.  (3)"],
   p:[['A','Model answer',["(b) Electrons in atoms have discrete energy levels.", "Electrons are excited by absorbing photons.", "Photon energy absorbed = difference between energy levels.", "Only certain transitions are possible, so only certain frequencies (E = hf) are absorbed.", "The set of absorbed frequencies depends on the element.", "(c) View the star six months apart (opposite sides of Earth's orbit); measure the change in angle against distant stars; use trigonometry with the radius of Earth's orbit."]]]};
 }},
-{id:'p_ep18p3_alpha',subj:'phys',name:"June 2018 P3: Closest approach of an alpha particle (Q12(b)(i))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p3']('ALPHA'),'gen')}},
-{id:'p_ep18p3_discs',subj:'phys',name:"June 2018 P3: Choosing how many discs to weigh (Q3)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p3']('DISCS'),'gen')}},
-{id:'p_ep18p3_donow',subj:'phys',name:"June 2018 P3: Do Now",sub:'Five warm-up questions',gen(){return EPV['18p3']('DONOW')}},
-{id:'p_ep18p3_exit',subj:'phys',name:"June 2018 P3: Exit ticket",sub:"Three quick questions: Q3, Q8, Q11",gen(){return epq(EPV['18p3']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
-{id:'p_ep18p3_h12',subj:'phys',name:"June 2018 P3: Hinge questions: brightness and SHM",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q8 and Q11. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["The distance from a projector to a screen doubles. The image brightness becomes", ["¼ of the original", "½ of the original", "the same", "twice as bright"], 0, "intensity ∝ 1/d²"], ["An oscillator's amplitude doubles at the same frequency. Its maximum kinetic energy", ["halves", "stays the same", "doubles", "quadruples"], 3, "v(max) = ωA doubles, so KE × 4"]])}},
-{id:'p_ep18p3_h5',subj:'phys',name:"June 2018 P3: Hinge questions: measurement",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q1 and Q3. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Repeated readings agree closely but are all 2 °C too high. The readings are", ["accurate and precise", "precise but not accurate", "accurate but not precise", "neither"], 1, "close together = precise; a systematic error means not accurate"], ["The best instrument to measure a 2 mm disc thickness is a", ["metre rule", "30 cm ruler", "protractor", "micrometer"], 3, "micrometer (resolution 0.01 mm)"]])}},
-{id:'p_ep18p3_h8',subj:'phys',name:"June 2018 P3: Hinge questions: Ohm's law and springs",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q4 and Q6. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A component obeys Ohm's law if its I–V graph is", ["any straight line", "a straight line through the origin", "a curve through the origin", "steeper at higher V"], 1, "I directly proportional to V"], ["Two identical springs (each k) side by side support a load. The effective stiffness is", ["k/2", "k", "2k", "4k"], 2, "the load is shared, so each extends half as much"]])}},
-{id:'p_ep18p3_intr',subj:'phys',name:"June 2018 P3: Internal resistance from terminal p.d. (Q2)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p3']('INTR'),'gen')}},
-{id:'p_ep18p3_latent',subj:'phys',name:"June 2018 P3: Specific latent heat of vaporisation (Q7)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p3']('LATENT'),'gen')}},
-{id:'p_ep18p3_maglev',subj:'phys',name:"June 2018 P3: Kinematics: the maglev train (Q10(a))",sub:"Kinematics",gen(){return epq(EPV['18p3']('MAGLEV'),'gen')}},
-{id:'p_ep18p3_mix',subj:'phys',name:"June 2018 P3: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['18p3']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
-{id:'p_ep18p3_penda',subj:'phys',name:"June 2018 P3: Anomalies and the mean: the pendulum (Q5(a))",sub:"Anomalies and the mean",gen(){return epq(EPV['18p3']('PENDA'),'gen')}},
-{id:'p_ep18p3_proj',subj:'phys',name:"June 2018 P3: Projector lens and the inverse square law (Q8)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p3']('PROJ'),'gen')}},
-{id:'p_ep18p3_rings',subj:'phys',name:"June 2018 P3: Log–log graphs: Newton's rings (Q13(a))",sub:"Log–log graphs",gen(){return epq(EPV['18p3']('RINGS'),'gen')}},
-{id:'p_ep18p3_shm',subj:'phys',name:"June 2018 P3: SHM: measuring the astronaut's platform (Q11)",sub:"SHM",gen(){return epq(EPV['18p3']('SHM'),'gen')}},
-{id:'p_ep18p3_x16',subj:'phys',name:"June 2018 P3: the ring follows the magnet (*Q10(c) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p3_alpha',subj:'phys',name:"Year 13 June 2018 P3: Closest approach of an alpha particle (Q12(b)(i))",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p3']('ALPHA'),'gen')}},
+{id:'p_ep18p3_discs',subj:'phys',name:"Year 13 June 2018 P3: Choosing how many discs to weigh (Q3)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p3']('DISCS'),'gen')}},
+{id:'p_ep18p3_donow',subj:'phys',name:"Year 13 June 2018 P3: Do Now",sub:'Five warm-up questions',gen(){return EPV['18p3']('DONOW')}},
+{id:'p_ep18p3_exit',subj:'phys',name:"Year 13 June 2018 P3: Exit ticket",sub:"Three quick questions: Q3, Q8, Q11",gen(){return epq(EPV['18p3']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_ep18p3_h12',subj:'phys',name:"Year 13 June 2018 P3: Hinge questions: brightness and SHM",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q8 and Q11. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["The distance from a projector to a screen doubles. The image brightness becomes", ["¼ of the original", "½ of the original", "the same", "twice as bright"], 0, "intensity ∝ 1/d²"], ["An oscillator's amplitude doubles at the same frequency. Its maximum kinetic energy", ["halves", "stays the same", "doubles", "quadruples"], 3, "v(max) = ωA doubles, so KE × 4"]])}},
+{id:'p_ep18p3_h5',subj:'phys',name:"Year 13 June 2018 P3: Hinge questions: measurement",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q1 and Q3. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Repeated readings agree closely but are all 2 °C too high. The readings are", ["accurate and precise", "precise but not accurate", "accurate but not precise", "neither"], 1, "close together = precise; a systematic error means not accurate"], ["The best instrument to measure a 2 mm disc thickness is a", ["metre rule", "30 cm ruler", "protractor", "micrometer"], 3, "micrometer (resolution 0.01 mm)"]])}},
+{id:'p_ep18p3_h8',subj:'phys',name:"Year 13 June 2018 P3: Hinge questions: Ohm's law and springs",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q4 and Q6. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A component obeys Ohm's law if its I–V graph is", ["any straight line", "a straight line through the origin", "a curve through the origin", "steeper at higher V"], 1, "I directly proportional to V"], ["Two identical springs (each k) side by side support a load. The effective stiffness is", ["k/2", "k", "2k", "4k"], 2, "the load is shared, so each extends half as much"]])}},
+{id:'p_ep18p3_intr',subj:'phys',name:"Year 13 June 2018 P3: Internal resistance from terminal p.d. (Q2)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p3']('INTR'),'gen')}},
+{id:'p_ep18p3_latent',subj:'phys',name:"Year 13 June 2018 P3: Specific latent heat of vaporisation (Q7)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p3']('LATENT'),'gen')}},
+{id:'p_ep18p3_maglev',subj:'phys',name:"Year 13 June 2018 P3: Kinematics: the maglev train (Q10(a))",sub:"Kinematics",gen(){return epq(EPV['18p3']('MAGLEV'),'gen')}},
+{id:'p_ep18p3_mix',subj:'phys',name:"Year 13 June 2018 P3: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['18p3']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_ep18p3_penda',subj:'phys',name:"Year 13 June 2018 P3: Anomalies and the mean: the pendulum (Q5(a))",sub:"Anomalies and the mean",gen(){return epq(EPV['18p3']('PENDA'),'gen')}},
+{id:'p_ep18p3_proj',subj:'phys',name:"Year 13 June 2018 P3: Projector lens and the inverse square law (Q8)",sub:"Randomised question with worked steps",gen(){return epq(EPV['18p3']('PROJ'),'gen')}},
+{id:'p_ep18p3_rings',subj:'phys',name:"Year 13 June 2018 P3: Log–log graphs: Newton's rings (Q13(a))",sub:"Log–log graphs",gen(){return epq(EPV['18p3']('RINGS'),'gen')}},
+{id:'p_ep18p3_shm',subj:'phys',name:"Year 13 June 2018 P3: SHM: measuring the astronaut's platform (Q11)",sub:"SHM",gen(){return epq(EPV['18p3']('SHM'),'gen')}},
+{id:'p_ep18p3_x16',subj:'phys',name:"Year 13 June 2018 P3: the ring follows the magnet (*Q10(c) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · *Q10(c) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A teacher quickly pulls a bar magnet out of a suspended aluminium ring. The ring moves in the same direction as the magnet.", "*Explain, using the laws of electromagnetic induction, why the ring moves in the direction of the magnet.  (6)"],
   p:[['A','Model answer',["Removing the magnet changes the magnetic flux linked with the ring.", "This induces an e.m.f. in the ring (Faraday's law).", "The e.m.f. causes a current in the ring.", "The current produces a magnetic field (or is in the magnet's field).", "The fields interact (the current experiences a force).", "By Lenz's law the effect opposes the change: the ring is attracted after the magnet."]]]};
 }},
-{id:'p_ep18p3_x17',subj:'phys',name:"June 2018 P3: gas pressure (*Q12(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p3_x17',subj:'phys',name:"Year 13 June 2018 P3: gas pressure (*Q12(a) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · *Q12(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Gas atoms can be modelled as hard spheres moving rapidly and randomly.", "*Explain, using ideas of momentum, why the pressure of a gas increases as its temperature increases.  (6)"],
   p:[['A','Model answer',["As temperature rises the mean speed (KE) of the atoms increases.", "So the momentum of each atom increases.", "Atoms hit the walls more often (less time between collisions).", "So the rate of change of momentum at the walls increases.", "Rate of change of momentum = force.", "Pressure = force/area, so the pressure increases."]]]};
 }},
-{id:'p_ep18p3_x18',subj:'phys',name:"June 2018 P3: finding h from a graph (Q9(b), (c) (7 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p3_x18',subj:'phys',name:"Year 13 June 2018 P3: finding h from a graph (Q9(b), (c) (7 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q9(b), (c) (7 marks). Write your answer in full sentences, then self-assess against the model answer.", "A student shines light of known frequency f on a photocell and adjusts a potential divider until the current is zero, recording the stopping voltage V(s). He repeats for other frequencies. At zero current, KE(max) = eV(s).", "(b) Explain how he can find the Planck constant h using a graph.  (5)", "(c) Explain what is meant by the particle nature of light.  (2)"],
   p:[['A','Model answer',["(b) Photoelectric equation: hf = ϕ + KE(max).", "So eV(s) = hf − ϕ.", "Compare with y = mx + c.", "Plot V(s) against f.", "Gradient = h/e, so h = gradient × e (or plot eV(s) and gradient = h).", "(c) Light consists of photons: discrete packets (quanta) of energy."]]]};
 }},
-{id:'p_ep18p3_x19',subj:'phys',name:"June 2018 P3: springs versus resistors (Q6 (9 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p3_x19',subj:'phys',name:"Year 13 June 2018 P3: springs versus resistors (Q6 (9 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q6 (9 marks). Write your answer in full sentences, then self-assess against the model answer.", "A student suggests that springs in parallel can be modelled by resistors in parallel.", "(a) Derive an expression for the effective resistance of two resistors R₁ and R₂ in parallel.  (3)", "(b) Assess the student's suggestion by considering the effective stiffness of two identical springs in parallel.  (6)"],
   p:[['A','Model answer',["(a) Currents add: I = I₁ + I₂; same V across each: V/R = V/R₁ + V/R₂, so 1/R = 1/R₁ + 1/R₂.", "(b) Parallel springs share the stretching force.", "So the extension for a given force halves.", "So the stiffness doubles (2k).", "Two identical resistors in parallel give R/2.", "Parallel resistors halve the resistance: the opposite of springs, so the suggestion is invalid."]]]};
 }},
-{id:'p_ep19p1_cable',subj:'phys',name:"June 2019 P1: Power loss in a copper cable (Q12(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('CABLE'),'gen')}},
-{id:'p_ep19p1_coins',subj:'phys',name:"June 2019 P1: Friction proportional to mass (Q14(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('COINS'),'gen')}},
-{id:'p_ep19p1_coll',subj:'phys',name:"June 2019 P1: Momentum in two dimensions (Q14(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('COLL'),'gen')}},
-{id:'p_ep19p1_diode',subj:'phys',name:"June 2019 P1: Diodes and r.m.s. values (Q15)",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('DIODE'),'gen')}},
-{id:'p_ep19p1_donow',subj:'phys',name:"June 2019 P1: Do Now",sub:'Five warm-up questions',gen(){return EPV['19p1']('DONOW')}},
-{id:'p_ep19p1_efield',subj:'phys',name:"June 2019 P1: Equipotentials and field strength (Q13(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('EFIELD'),'gen')}},
-{id:'p_ep19p1_exit',subj:'phys',name:"June 2019 P1: Exit ticket",sub:"Three quick questions: Q15, Q13, Q11",gen(){return epq(EPV['19p1']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
-{id:'p_ep19p1_h12',subj:'phys',name:"June 2019 P1: Hinge questions: discharge and induction",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q8 and Q9. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A capacitor discharges with initial current I₀. After a time RC the current is", ["I₀/e", "I₀/2", "I₀e", "I₀ ln 2"], 0, "I = I₀e^(−t/RC) = I₀e⁻¹"], ["An aluminium sheet on a glider enters, crosses and leaves a magnetic field. Its velocity is", ["constant, decreasing, constant", "decreasing, constant, increasing", "decreasing, constant, decreasing", "decreasing throughout"], 2, "induced (eddy) currents oppose the motion only while the flux is changing"]])}},
-{id:'p_ep19p1_h5',subj:'phys',name:"June 2019 P1: Hinge questions: moments and rockets",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q2 and Q3. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A lever at angle θ to the horizontal supports a weight W at distance d from the pivot. The moment of W is", ["Wd", "Wd cos θ", "Wd sin θ", "Wd tan θ"], 1, "perpendicular distance from the pivot to the vertical line of action is d cos θ"], ["A rocket lifts off because", ["the gases push on the ground", "the gases push on the rocket", "the ground pushes on the rocket", "the rocket pushes on the ground"], 1, "Newton's third law pair — rocket pushes gases down, gases push rocket up"]])}},
-{id:'p_ep19p1_h9',subj:'phys',name:"June 2019 P1: Hinge questions: bulbs and I–V graphs",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q4 and Q6. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Bulbs Y and Z are in series across 3 V. Bulb X is switched in parallel with Y. What happens?", ["Y and Z both brighter", "Y brighter, Z dimmer", "Y dimmer, Z brighter", "Y and Z both dimmer"], 2, "X ∥ Y halves that branch's resistance: Y gets 1 V, Z gets 2 V"], ["An I–V graph curves UPWARDS (current rises faster and faster). The component is", ["a filament bulb", "a metal wire", "an NTC thermistor", "an ohmic resistor"], 2, "as it warms up, its resistance FALLS"]])}},
-{id:'p_ep19p1_hall',subj:'phys',name:"June 2019 P1: The Hall effect and the Earth's field (Q17)",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('HALL'),'gen')}},
-{id:'p_ep19p1_loop',subj:'phys',name:"June 2019 P1: Circular motion: the toy car loop (Q11)",sub:"Circular motion",gen(){return epq(EPV['19p1']('LOOP'),'gen')}},
-{id:'p_ep19p1_mix',subj:'phys',name:"June 2019 P1: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['19p1']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
-{id:'p_ep19p1_muon',subj:'phys',name:"June 2019 P1: Muons: mass–energy and time dilation (Q16)",sub:"Muons",gen(){return epq(EPV['19p1']('MUON'),'gen')}},
-{id:'p_ep19p1_x15',subj:'phys',name:"June 2019 P1: coins and friction (Q14(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p1_cable',subj:'phys',name:"Year 13 June 2019 P1: Power loss in a copper cable (Q12(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('CABLE'),'gen')}},
+{id:'p_ep19p1_coins',subj:'phys',name:"Year 13 June 2019 P1: Friction proportional to mass (Q14(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('COINS'),'gen')}},
+{id:'p_ep19p1_coll',subj:'phys',name:"Year 13 June 2019 P1: Momentum in two dimensions (Q14(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('COLL'),'gen')}},
+{id:'p_ep19p1_diode',subj:'phys',name:"Year 13 June 2019 P1: Diodes and r.m.s. values (Q15)",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('DIODE'),'gen')}},
+{id:'p_ep19p1_donow',subj:'phys',name:"Year 13 June 2019 P1: Do Now",sub:'Five warm-up questions',gen(){return EPV['19p1']('DONOW')}},
+{id:'p_ep19p1_efield',subj:'phys',name:"Year 13 June 2019 P1: Equipotentials and field strength (Q13(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('EFIELD'),'gen')}},
+{id:'p_ep19p1_exit',subj:'phys',name:"Year 13 June 2019 P1: Exit ticket",sub:"Three quick questions: Q15, Q13, Q11",gen(){return epq(EPV['19p1']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_ep19p1_h12',subj:'phys',name:"Year 13 June 2019 P1: Hinge questions: discharge and induction",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q8 and Q9. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A capacitor discharges with initial current I₀. After a time RC the current is", ["I₀/e", "I₀/2", "I₀e", "I₀ ln 2"], 0, "I = I₀e^(−t/RC) = I₀e⁻¹"], ["An aluminium sheet on a glider enters, crosses and leaves a magnetic field. Its velocity is", ["constant, decreasing, constant", "decreasing, constant, increasing", "decreasing, constant, decreasing", "decreasing throughout"], 2, "induced (eddy) currents oppose the motion only while the flux is changing"]])}},
+{id:'p_ep19p1_h5',subj:'phys',name:"Year 13 June 2019 P1: Hinge questions: moments and rockets",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q2 and Q3. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A lever at angle θ to the horizontal supports a weight W at distance d from the pivot. The moment of W is", ["Wd", "Wd cos θ", "Wd sin θ", "Wd tan θ"], 1, "perpendicular distance from the pivot to the vertical line of action is d cos θ"], ["A rocket lifts off because", ["the gases push on the ground", "the gases push on the rocket", "the ground pushes on the rocket", "the rocket pushes on the ground"], 1, "Newton's third law pair — rocket pushes gases down, gases push rocket up"]])}},
+{id:'p_ep19p1_h9',subj:'phys',name:"Year 13 June 2019 P1: Hinge questions: bulbs and I–V graphs",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q4 and Q6. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Bulbs Y and Z are in series across 3 V. Bulb X is switched in parallel with Y. What happens?", ["Y and Z both brighter", "Y brighter, Z dimmer", "Y dimmer, Z brighter", "Y and Z both dimmer"], 2, "X ∥ Y halves that branch's resistance: Y gets 1 V, Z gets 2 V"], ["An I–V graph curves UPWARDS (current rises faster and faster). The component is", ["a filament bulb", "a metal wire", "an NTC thermistor", "an ohmic resistor"], 2, "as it warms up, its resistance FALLS"]])}},
+{id:'p_ep19p1_hall',subj:'phys',name:"Year 13 June 2019 P1: The Hall effect and the Earth's field (Q17)",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p1']('HALL'),'gen')}},
+{id:'p_ep19p1_loop',subj:'phys',name:"Year 13 June 2019 P1: Circular motion: the toy car loop (Q11)",sub:"Circular motion",gen(){return epq(EPV['19p1']('LOOP'),'gen')}},
+{id:'p_ep19p1_mix',subj:'phys',name:"Year 13 June 2019 P1: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['19p1']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_ep19p1_muon',subj:'phys',name:"Year 13 June 2019 P1: Muons: mass–energy and time dilation (Q16)",sub:"Muons",gen(){return epq(EPV['19p1']('MUON'),'gen')}},
+{id:'p_ep19p1_x15',subj:'phys',name:"Year 13 June 2019 P1: coins and friction (Q14(a) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q14(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A student taps a coin so that it slides along a horizontal surface with initial speed u and comes to rest after a distance s. She repeats with a coin of a different mass.", "She reads that friction is directly proportional to mass, and suggests that u is directly proportional to √s and independent of the coin's mass.", "Discuss the validity of this suggestion.  (6)"],
   p:[['A','Model answer',["Use v² = u² + 2as.", "v = 0, so u = √(2as).", "The deceleration is caused by friction.", "F = ma, where F is the friction force.", "If F ∝ m (F = km), then a = k is constant.", "So u ∝ √s whatever the mass: the statement is correct."]]]};
 }},
-{id:'p_ep19p1_x16',subj:'phys',name:"June 2019 P1: muons reaching the ground (*Q16(b)(iv) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p1_x16',subj:'phys',name:"Year 13 June 2019 P1: muons reaching the ground (*Q16(b)(iv) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · *Q16(b)(iv) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Muons are produced at a height of 10 km and travel at 0.99c. Their average lifetime is normally 2.2 μs, yet significant numbers are found at sea level.", "*Discuss this apparent anomaly.  (6)"],
   p:[['A','Model answer',["Use velocity = distance ÷ time.", "t = 10 000 ÷ (0.99 × 3.00 × 10⁸) = 3.4 × 10⁻⁵ s.", "This is about 15 times longer than 2.2 μs (or: in 2.2 μs they travel only about 650 m).", "The muons travel at relativistic speeds (close to c).", "So time dilation occurs: time runs slower for the moving muon.", "So the muon lifetime measured from Earth is increased."]]]};
 }},
-{id:'p_ep19p1_x17',subj:'phys',name:"June 2019 P1: the step-up transformer (Q12(a) (4 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p1_x17',subj:'phys',name:"Year 13 June 2019 P1: the step-up transformer (Q12(a) (4 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q12(a) (4 marks). Write your answer in full sentences, then self-assess against the model answer.", "A step-up transformer has an iron core with a primary and a secondary coil. An alternating p.d. is applied to the primary coil.", "Explain how a higher p.d. is produced across the secondary coil.  (4)"],
   p:[['A','Model answer',["The alternating current in the primary produces a changing (alternating) magnetic flux.", "The iron core links the flux to the secondary coil.", "The changing flux induces an e.m.f. in the secondary (Faraday's law).", "The secondary has more turns, so the rate of change of flux linkage, and the e.m.f., is greater (V₂/V₁ = N₂/N₁)."]]]};
 }},
-{id:'p_ep19p1_x18',subj:'phys',name:"June 2019 P1: deriving the Hall voltage (Q17(c) (4 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p1_x18',subj:'phys',name:"Year 13 June 2019 P1: deriving the Hall voltage (Q17(c) (4 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q17(c) (4 marks). Write your answer in full sentences, then self-assess against the model answer.", "Electrons collect at the top edge of a slice of semiconductor (thickness t, depth d) until the magnetic force on a moving electron equals the electric force.", "Derive V(H) = BI/(nte), where n is the number of charge carriers per unit volume.  (4)"],
   p:[['A','Model answer',["Equate the forces: Bev = eE.", "E = V(H)/d, so Bev = eV(H)/d.", "From I = nevA: v = I/(neA).", "A = dt, so V(H) = Bvd = BId/(ne × dt) = BI/(nte)."]]]};
 }},
-{id:'p_ep19p2_donow',subj:'phys',name:"June 2019 P2: Do Now",sub:'Five warm-up questions',gen(){return EPV['19p2']('DONOW')}},
-{id:'p_ep19p2_exit',subj:'phys',name:"June 2019 P2: Exit ticket",sub:"Three quick questions: Q12, Q15, Q14",gen(){return epq(EPV['19p2']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
-{id:'p_ep19p2_eyep',subj:'phys',name:"June 2019 P2: The eyepiece lens (Q17(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('EYEP'),'gen')}},
-{id:'p_ep19p2_fouc',subj:'phys',name:"June 2019 P2: The Foucault pendulum (Q16(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('FOUC'),'gen')}},
-{id:'p_ep19p2_grat',subj:'phys',name:"June 2019 P2: Gratings and photon energy (Q17(b)(ii), (c))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('GRAT'),'gen')}},
-{id:'p_ep19p2_h12',subj:'phys',name:"June 2019 P2: Hinge questions: decay chains and SHM",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q4 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['19p2']('H12'))}},
-{id:'p_ep19p2_h5',subj:'phys',name:"June 2019 P2: Hinge questions: springs and upthrust",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q2 and Q8. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A mass on one spring stores strain energy E. The same mass hangs from two such springs side by side. The total energy is", ["¼E", "½E", "E", "2E"], 1, "each spring has half the force and half the extension: ¼ each, ½ total"], ["An object of volume V and density ρ(o) sits in a fluid of density ρ(f). The upthrust is", ["ρ(o)Vg", "ρ(f)Vg", "(ρ(o) − ρ(f))Vg", "(ρ(o) + ρ(f))Vg"], 1, "the weight of fluid displaced"]])}},
-{id:'p_ep19p2_h8',subj:'phys',name:"June 2019 P2: Hinge questions: polarisers and stars",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q5 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Light passes through polariser Y set at 45°. Polariser Z blocks most light when it is rotated to", ["90°", "135°", "180°", "225°"], 1, "45° + 90°, perpendicular to Y"], ["A star has half the diameter and twice the temperature of a star of luminosity L. Its luminosity is", ["L/4", "L", "4L", "16L"], 2, "L ∝ D²T⁴: ¼ × 16 = 4"]])}},
-{id:'p_ep19p2_mix',subj:'phys',name:"June 2019 P2: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['19p2']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
-{id:'p_ep19p2_planet',subj:'phys',name:"June 2019 P2: Doppler wobble and orbits (Q14(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('PLANET'),'gen')}},
-{id:'p_ep19p2_selen',subj:'phys',name:"June 2019 P2: Refractive index and critical angle (Q12)",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('SELEN'),'gen')}},
-{id:'p_ep19p2_steam',subj:'phys',name:"June 2019 P2: Heating and boiling: drying a handkerchief (Q11)",sub:"Heating and boiling",gen(){return epq(EPV['19p2']('STEAM'),'gen')}},
-{id:'p_ep19p2_thor',subj:'phys',name:"June 2019 P2: Decay and the ideal gas: the gas mantle (Q18(b))",sub:"Decay and the ideal gas",gen(){return epq(EPV['19p2']('THOR'),'gen')}},
-{id:'p_ep19p2_wave',subj:'phys',name:"June 2019 P2: Standing waves: the mouse repeller (Q15)",sub:"Standing waves",gen(){return epq(EPV['19p2']('WAVE'),'gen')}},
-{id:'p_ep19p2_wire',subj:'phys',name:"June 2019 P2: Breaking stress and extension (Q16(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('WIRE'),'gen')}},
-{id:'p_ep19p2_x16',subj:'phys',name:"June 2019 P2: the singing bowl (*Q13 (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p2_donow',subj:'phys',name:"Year 13 June 2019 P2: Do Now",sub:'Five warm-up questions',gen(){return EPV['19p2']('DONOW')}},
+{id:'p_ep19p2_exit',subj:'phys',name:"Year 13 June 2019 P2: Exit ticket",sub:"Three quick questions: Q12, Q15, Q14",gen(){return epq(EPV['19p2']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_ep19p2_eyep',subj:'phys',name:"Year 13 June 2019 P2: The eyepiece lens (Q17(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('EYEP'),'gen')}},
+{id:'p_ep19p2_fouc',subj:'phys',name:"Year 13 June 2019 P2: The Foucault pendulum (Q16(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('FOUC'),'gen')}},
+{id:'p_ep19p2_grat',subj:'phys',name:"Year 13 June 2019 P2: Gratings and photon energy (Q17(b)(ii), (c))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('GRAT'),'gen')}},
+{id:'p_ep19p2_h12',subj:'phys',name:"Year 13 June 2019 P2: Hinge questions: decay chains and SHM",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q4 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['19p2']('H12'))}},
+{id:'p_ep19p2_h5',subj:'phys',name:"Year 13 June 2019 P2: Hinge questions: springs and upthrust",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q2 and Q8. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A mass on one spring stores strain energy E. The same mass hangs from two such springs side by side. The total energy is", ["¼E", "½E", "E", "2E"], 1, "each spring has half the force and half the extension: ¼ each, ½ total"], ["An object of volume V and density ρ(o) sits in a fluid of density ρ(f). The upthrust is", ["ρ(o)Vg", "ρ(f)Vg", "(ρ(o) − ρ(f))Vg", "(ρ(o) + ρ(f))Vg"], 1, "the weight of fluid displaced"]])}},
+{id:'p_ep19p2_h8',subj:'phys',name:"Year 13 June 2019 P2: Hinge questions: polarisers and stars",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q5 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Light passes through polariser Y set at 45°. Polariser Z blocks most light when it is rotated to", ["90°", "135°", "180°", "225°"], 1, "45° + 90°, perpendicular to Y"], ["A star has half the diameter and twice the temperature of a star of luminosity L. Its luminosity is", ["L/4", "L", "4L", "16L"], 2, "L ∝ D²T⁴: ¼ × 16 = 4"]])}},
+{id:'p_ep19p2_mix',subj:'phys',name:"Year 13 June 2019 P2: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['19p2']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_ep19p2_planet',subj:'phys',name:"Year 13 June 2019 P2: Doppler wobble and orbits (Q14(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('PLANET'),'gen')}},
+{id:'p_ep19p2_selen',subj:'phys',name:"Year 13 June 2019 P2: Refractive index and critical angle (Q12)",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('SELEN'),'gen')}},
+{id:'p_ep19p2_steam',subj:'phys',name:"Year 13 June 2019 P2: Heating and boiling: drying a handkerchief (Q11)",sub:"Heating and boiling",gen(){return epq(EPV['19p2']('STEAM'),'gen')}},
+{id:'p_ep19p2_thor',subj:'phys',name:"Year 13 June 2019 P2: Decay and the ideal gas: the gas mantle (Q18(b))",sub:"Decay and the ideal gas",gen(){return epq(EPV['19p2']('THOR'),'gen')}},
+{id:'p_ep19p2_wave',subj:'phys',name:"Year 13 June 2019 P2: Standing waves: the mouse repeller (Q15)",sub:"Standing waves",gen(){return epq(EPV['19p2']('WAVE'),'gen')}},
+{id:'p_ep19p2_wire',subj:'phys',name:"Year 13 June 2019 P2: Breaking stress and extension (Q16(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p2']('WIRE'),'gen')}},
+{id:'p_ep19p2_x16',subj:'phys',name:"Year 13 June 2019 P2: the singing bowl (*Q13 (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · *Q13 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "When its rim is rubbed, a singing bowl produces a loud note of 720 Hz.", "A vibration generator drives the bowl at frequencies from 600 Hz to 800 Hz. The bowl produces a sound at every applied frequency, but it is quiet except at 720 Hz, when it is much louder.", "*Explain these observations.  (6)"],
   p:[['A','Model answer',["720 Hz is the natural frequency of the bowl.", "The generator (or the hand) causes forced oscillations.", "At other frequencies little energy is transferred, so the sound is quiet.", "The loud sound at 720 Hz is resonance.", "Resonance: the driving frequency equals the natural frequency.", "Maximum energy transfer, so maximum amplitude."]]]};
 }},
-{id:'p_ep19p2_x17',subj:'phys',name:"June 2019 P2: standing waves and mice (Q15(c) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p2_x17',subj:'phys',name:"Year 13 June 2019 P2: standing waves and mice (Q15(c) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q15(c) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Ultrasound of wavelength 0.013 m reflects off a wall directly opposite the repeller.", "A student says: \"A standing wave is formed, so there will be areas in the room where the mice will not hear the ultrasound.\"", "Evaluate this suggestion.  (6)"],
   p:[['A','Model answer',["The wave and its reflection meet.", "They superpose (interfere).", "Where they are in antiphase there is destructive interference.", "At nodes the amplitude is zero, so the mice would not hear it there.", "But nodes are only λ/2 ≈ 7 mm apart,", "far too small for a mouse, so the suggestion is not correct."]]]};
 }},
-{id:'p_ep19p2_x18',subj:'phys',name:"June 2019 P2: line spectra (Q17(b)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p2_x18',subj:'phys',name:"Year 13 June 2019 P2: line spectra (Q17(b)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q17(b)(i) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Sodium vapour emits light when a current passes through it. The light gives a line spectrum.", "Explain why only certain wavelengths are observed.  (6)"],
   p:[['A','Model answer',["Electrons in the atoms can only exist in discrete energy levels.", "They are excited to higher levels.", "They fall to lower levels, emitting photons.", "Each photon's energy equals the difference between two levels.", "E = hf and c = fλ, so the wavelength depends on the energy.", "Only certain transitions are possible, so only certain wavelengths."]]]};
 }},
-{id:'p_ep19p2_x19',subj:'phys',name:"June 2019 P2: the heavy pendulum (Q16(c) (3 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p2_x19',subj:'phys',name:"Year 13 June 2019 P2: the heavy pendulum (Q16(c) (3 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q16(c) (3 marks). Write your answer in full sentences, then self-assess against the model answer.", "A Foucault pendulum must swing for several hours.", "Explain why a heavy sphere is better than a light sphere of the same diameter.  (3)"],
   p:[['A','Model answer',["Air resistance (the damping force) is the same for both: same shape, area and speed.", "For the larger mass this force gives a smaller deceleration (a = F/m).", "So its amplitude decreases less each swing, and it oscillates for longer."]]]};
 }},
-{id:'p_ep19p3_atten',subj:'phys',name:"June 2019 P3: Attenuation and Wien's law: the oximeter (Q5)",sub:"Attenuation and Wien's law",gen(){return epq(EPV['19p3']('ATTEN'),'gen')}},
-{id:'p_ep19p3_beau',subj:'phys',name:"June 2019 P3: Log–log graphs: the Beaufort scale (Q9)",sub:"Log–log graphs",gen(){return epq(EPV['19p3']('BEAU'),'gen')}},
-{id:'p_ep19p3_belt',subj:'phys',name:"June 2019 P3: Stress–strain energy: the seat belt (Q10)",sub:"Stress–strain energy",gen(){return epq(EPV['19p3']('BELT'),'gen')}},
-{id:'p_ep19p3_curl',subj:'phys',name:"June 2019 P3: Power and friction: curling (Q8(a))",sub:"Power and friction",gen(){return epq(EPV['19p3']('CURL'),'gen')}},
-{id:'p_ep19p3_donow',subj:'phys',name:"June 2019 P3: Do Now",sub:'Five warm-up questions',gen(){return EPV['19p3']('DONOW')}},
-{id:'p_ep19p3_exit',subj:'phys',name:"June 2019 P3: Exit ticket",sub:"Three quick questions: Q3, Q6, Q7",gen(){return epq(EPV['19p3']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
-{id:'p_ep19p3_h12',subj:'phys',name:"June 2019 P3: Hinge questions: kinetic energy factors",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q12(a) and Q7(c). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A clay sphere's diameter is doubled; it is dropped from the same height. Its KE at impact is multiplied by", ["2", "4", "6", "8"], 3, "same speed; mass ∝ diameter³ = 8"], ["An SHM oscillator's amplitude is doubled at the same frequency. Its maximum KE is multiplied by", ["√2", "2", "4", "8"], 2, "v(max) = ωA doubles, KE ∝ v²"]])}},
-{id:'p_ep19p3_h5',subj:'phys',name:"June 2019 P3: Hinge questions: errors",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q1 and Q3(b). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Checking a micrometer's zero reading avoids", ["a random error", "a systematic error", "a parallax error", "an anomaly"], 1, "a zero error shifts every reading the same way"], ["The purpose of calculating a mean from repeat readings is to", ["remove systematic errors", "reduce the effect of random errors", "improve the resolution", "remove the zero error"], 1, "averaging only helps with random scatter"]])}},
-{id:'p_ep19p3_h8',subj:'phys',name:"June 2019 P3: Hinge questions: uncertainty and orbits",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q3(b) and Q6(a). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['19p3']('H8'))}},
-{id:'p_ep19p3_hst',subj:'phys',name:"June 2019 P3: Orbits: the Hubble Space Telescope (Q6(a))",sub:"Orbits",gen(){return epq(EPV['19p3']('HST'),'gen')}},
-{id:'p_ep19p3_lens',subj:'phys',name:"June 2019 P3: Focal length from intercepts (Q4)",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p3']('LENS'),'gen')}},
-{id:'p_ep19p3_mix',subj:'phys',name:"June 2019 P3: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['19p3']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
-{id:'p_ep19p3_shc',subj:'phys',name:"June 2019 P3: Specific heat capacity from a graph (Q2(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p3']('SHC'),'gen')}},
-{id:'p_ep19p3_shm',subj:'phys',name:"June 2019 P3: SHM: the trolley between springs (Q7)",sub:"SHM",gen(){return epq(EPV['19p3']('SHM'),'gen')}},
-{id:'p_ep19p3_turn',subj:'phys',name:"June 2019 P3: Uncertainties: the coin on a turntable (Q3)",sub:"Uncertainties",gen(){return epq(EPV['19p3']('TURN'),'gen')}},
-{id:'p_ep19p3_x16',subj:'phys',name:"June 2019 P3: measuring the SHM period (Q7(a)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p3_atten',subj:'phys',name:"Year 13 June 2019 P3: Attenuation and Wien's law: the oximeter (Q5)",sub:"Attenuation and Wien's law",gen(){return epq(EPV['19p3']('ATTEN'),'gen')}},
+{id:'p_ep19p3_beau',subj:'phys',name:"Year 13 June 2019 P3: Log–log graphs: the Beaufort scale (Q9)",sub:"Log–log graphs",gen(){return epq(EPV['19p3']('BEAU'),'gen')}},
+{id:'p_ep19p3_belt',subj:'phys',name:"Year 13 June 2019 P3: Stress–strain energy: the seat belt (Q10)",sub:"Stress–strain energy",gen(){return epq(EPV['19p3']('BELT'),'gen')}},
+{id:'p_ep19p3_curl',subj:'phys',name:"Year 13 June 2019 P3: Power and friction: curling (Q8(a))",sub:"Power and friction",gen(){return epq(EPV['19p3']('CURL'),'gen')}},
+{id:'p_ep19p3_donow',subj:'phys',name:"Year 13 June 2019 P3: Do Now",sub:'Five warm-up questions',gen(){return EPV['19p3']('DONOW')}},
+{id:'p_ep19p3_exit',subj:'phys',name:"Year 13 June 2019 P3: Exit ticket",sub:"Three quick questions: Q3, Q6, Q7",gen(){return epq(EPV['19p3']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_ep19p3_h12',subj:'phys',name:"Year 13 June 2019 P3: Hinge questions: kinetic energy factors",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q12(a) and Q7(c). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A clay sphere's diameter is doubled; it is dropped from the same height. Its KE at impact is multiplied by", ["2", "4", "6", "8"], 3, "same speed; mass ∝ diameter³ = 8"], ["An SHM oscillator's amplitude is doubled at the same frequency. Its maximum KE is multiplied by", ["√2", "2", "4", "8"], 2, "v(max) = ωA doubles, KE ∝ v²"]])}},
+{id:'p_ep19p3_h5',subj:'phys',name:"Year 13 June 2019 P3: Hinge questions: errors",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q1 and Q3(b). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Checking a micrometer's zero reading avoids", ["a random error", "a systematic error", "a parallax error", "an anomaly"], 1, "a zero error shifts every reading the same way"], ["The purpose of calculating a mean from repeat readings is to", ["remove systematic errors", "reduce the effect of random errors", "improve the resolution", "remove the zero error"], 1, "averaging only helps with random scatter"]])}},
+{id:'p_ep19p3_h8',subj:'phys',name:"Year 13 June 2019 P3: Hinge questions: uncertainty and orbits",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q3(b) and Q6(a). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['19p3']('H8'))}},
+{id:'p_ep19p3_hst',subj:'phys',name:"Year 13 June 2019 P3: Orbits: the Hubble Space Telescope (Q6(a))",sub:"Orbits",gen(){return epq(EPV['19p3']('HST'),'gen')}},
+{id:'p_ep19p3_lens',subj:'phys',name:"Year 13 June 2019 P3: Focal length from intercepts (Q4)",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p3']('LENS'),'gen')}},
+{id:'p_ep19p3_mix',subj:'phys',name:"Year 13 June 2019 P3: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['19p3']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_ep19p3_shc',subj:'phys',name:"Year 13 June 2019 P3: Specific heat capacity from a graph (Q2(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['19p3']('SHC'),'gen')}},
+{id:'p_ep19p3_shm',subj:'phys',name:"Year 13 June 2019 P3: SHM: the trolley between springs (Q7)",sub:"SHM",gen(){return epq(EPV['19p3']('SHM'),'gen')}},
+{id:'p_ep19p3_turn',subj:'phys',name:"Year 13 June 2019 P3: Uncertainties: the coin on a turntable (Q3)",sub:"Uncertainties",gen(){return epq(EPV['19p3']('TURN'),'gen')}},
+{id:'p_ep19p3_x16',subj:'phys',name:"Year 13 June 2019 P3: measuring the SHM period (Q7(a)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q7(a)(i) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A trolley is attached between two springs and oscillates with simple harmonic motion.", "A student has a stopwatch and a metre rule.", "Explain the procedure she should follow to make an accurate determination of the time period T.  (6)"],
   p:[['A','Model answer',["Time n oscillations (n ≥ 5) and divide by n.", "Timing a longer interval reduces the % uncertainty in T.", "Repeat and calculate a mean.", "Use a fiducial marker at the reference position.", "Use the equilibrium position as the reference position.", "The trolley moves fastest there, so the timing uncertainty is least."]]]};
 }},
-{id:'p_ep19p3_x17',subj:'phys',name:"June 2019 P3: the curling collision (*Q8(b) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p3_x17',subj:'phys',name:"Year 13 June 2019 P3: the curling collision (*Q8(b) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · *Q8(b) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Stone B (mass m) is stationary. Stone A (mass m) hits it head-on at velocity v. The collision is elastic, and afterwards stone B moves off with velocity v.", "*Discuss how the relevant conservation laws apply to this collision.  (6)"],
   p:[['A','Model answer',["On ice there is minimal friction: external forces are negligible.", "Momentum is conserved.", "A's momentum before equals B's momentum after (mv = mv).", "So stone A must be at rest after the collision.", "All of A's kinetic energy is transferred to B.", "Kinetic energy is conserved because the collision is elastic."]]]};
 }},
-{id:'p_ep19p3_x18',subj:'phys',name:"June 2019 P3: the impact craters (*Q12(b) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p3_x18',subj:'phys',name:"Year 13 June 2019 P3: the impact craters (*Q12(b) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · *Q12(b) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Drop height 0.30 m: spheres of 2.0, 4.0, 6.0 cm give craters of 3.6, 7.0, 6.8 cm.  Drop height 0.60 m: 4.8, 7.5, 7.3 cm.  Drop height 0.90 m: 5.6, 8.0, 8.3 cm.", "Conclusion: \"The greater the drop height, the greater the crater diameter, because the impact velocity increases. Also, the bigger the sphere the bigger the crater.\"", "*Assess the validity of the student's conclusion.  (6)"],
   p:[['A','Model answer',["The table shows that a greater drop height does give a bigger crater.", "A greater drop height increases the impact velocity (KE).", "There is more time to accelerate (more GPE transferred to KE).", "The table does NOT show that bigger spheres always make bigger craters.", "2 → 4 cm does increase the crater, but 4 → 6 cm has little effect.", "More data is needed for firmer conclusions."]]]};
 }},
-{id:'p_ep19p3_x19',subj:'phys',name:"June 2019 P3: absolute zero (Q11(b) (7 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p3_x19',subj:'phys',name:"Year 13 June 2019 P3: absolute zero (Q11(b) (7 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q11(b) (7 marks). Write your answer in full sentences, then self-assess against the model answer.", "A student heats trapped air and plots its length l against temperature θ (°C). She extrapolates the straight line back to the θ axis.", "(i) Explain the significance of the intercept on the x-axis.  (3)", "(ii) She writes: \"Uncertainties were minimised by using high-resolution instruments. The points lie on a perfect straight line, so the investigation is accurate.\" Discuss this conclusion.  (4)"],
   p:[['A','Model answer',["(i) The intercept is where the volume would be zero.", "This is absolute zero,", "the lowest possible temperature (molecules have zero kinetic energy).", "(ii) High resolution would reduce uncertainty, but these instruments are not high resolution.", "There could be a systematic error; the points are not on a perfect line.", "The long extrapolation makes the intercept uncertain; more points and a wider range are needed."]]]};
 }},
-{id:'p_ep20p1_cap',subj:'phys',name:"June 2020 P1: Capacitors: the timing circuit (Q15)",sub:"Capacitors",gen(){return epq(EPV['20p1']('CAP'),'gen')}},
-{id:'p_ep20p1_donow',subj:'phys',name:"June 2020 P1: Do Now",sub:'Five warm-up questions',gen(){return EPV['20p1']('DONOW')}},
-{id:'p_ep20p1_exit',subj:'phys',name:"June 2020 P1: Exit ticket",sub:"Three quick questions: Q9, Q13, Q15",gen(){return epq(EPV['20p1']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
-{id:'p_ep20p1_gen',subj:'phys',name:"June 2020 P1: Internal resistance: the hybrid car (Q17(b))",sub:"Internal resistance",gen(){return epq(EPV['20p1']('GEN'),'gen')}},
-{id:'p_ep20p1_h11',subj:'phys',name:"June 2020 P1: Hinge questions: inverse square and LDRs",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q3 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["The distance between a proton and an electron is doubled. The force becomes", ["2F", "F/2", "√2 F", "F/4"], 3, "Coulomb's law is an inverse square law"], ["The light on an LDR increases. Resistance R and carriers per unit volume n:", ["R down, n down", "R down, n up", "R up, n down", "R up, n up"], 1, "more charge carriers, so lower resistance"]])}},
-{id:'p_ep20p1_h5',subj:'phys',name:"June 2020 P1: Hinge questions: scalars and SI units",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q1 and Q4. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Which is a scalar quantity?", ["displacement", "energy", "momentum", "velocity"], 1, "energy has no direction"], ["Which is an SI base unit?", ["ampere", "coulomb", "joule", "newton"], 0, "the coulomb is A s; J and N are derived"]])}},
-{id:'p_ep20p1_h8',subj:'phys',name:"June 2020 P1: Hinge questions: rotation and collisions",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p1']('H8'))}},
-{id:'p_ep20p1_mix',subj:'phys',name:"June 2020 P1: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['20p1']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
-{id:'p_ep20p1_pion',subj:'phys',name:"June 2020 P1: Particle tracks and momentum vectors (Q18(d), (e))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p1']('PION'),'gen')}},
-{id:'p_ep20p1_shunt',subj:'phys',name:"June 2020 P1: Parallel circuits: the ammeter shunt (Q12)",sub:"Parallel circuits",gen(){return epq(EPV['20p1']('SHUNT'),'gen')}},
-{id:'p_ep20p1_slab',subj:'phys',name:"June 2020 P1: Moments: the paving-slab step (Q11)",sub:"Moments",gen(){return epq(EPV['20p1']('SLAB'),'gen')}},
-{id:'p_ep20p1_spider',subj:'phys',name:"June 2020 P1: Projectiles and work: the jumping spider (Q16(a))",sub:"Projectiles and work",gen(){return epq(EPV['20p1']('SPIDER'),'gen')}},
-{id:'p_ep20p1_track',subj:'phys',name:"June 2020 P1: Circular motion: model racing cars (Q13)",sub:"Circular motion",gen(){return epq(EPV['20p1']('TRACK'),'gen')}},
-{id:'p_ep20p1_x14',subj:'phys',name:"June 2020 P1: motor and generator (*Q17(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p1_cap',subj:'phys',name:"Year 13 June 2020 P1: Capacitors: the timing circuit (Q15)",sub:"Capacitors",gen(){return epq(EPV['20p1']('CAP'),'gen')}},
+{id:'p_ep20p1_donow',subj:'phys',name:"Year 13 June 2020 P1: Do Now",sub:'Five warm-up questions',gen(){return EPV['20p1']('DONOW')}},
+{id:'p_ep20p1_exit',subj:'phys',name:"Year 13 June 2020 P1: Exit ticket",sub:"Three quick questions: Q9, Q13, Q15",gen(){return epq(EPV['20p1']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_ep20p1_gen',subj:'phys',name:"Year 13 June 2020 P1: Internal resistance: the hybrid car (Q17(b))",sub:"Internal resistance",gen(){return epq(EPV['20p1']('GEN'),'gen')}},
+{id:'p_ep20p1_h11',subj:'phys',name:"Year 13 June 2020 P1: Hinge questions: inverse square and LDRs",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q3 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["The distance between a proton and an electron is doubled. The force becomes", ["2F", "F/2", "√2 F", "F/4"], 3, "Coulomb's law is an inverse square law"], ["The light on an LDR increases. Resistance R and carriers per unit volume n:", ["R down, n down", "R down, n up", "R up, n down", "R up, n up"], 1, "more charge carriers, so lower resistance"]])}},
+{id:'p_ep20p1_h5',subj:'phys',name:"Year 13 June 2020 P1: Hinge questions: scalars and SI units",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q1 and Q4. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Which is a scalar quantity?", ["displacement", "energy", "momentum", "velocity"], 1, "energy has no direction"], ["Which is an SI base unit?", ["ampere", "coulomb", "joule", "newton"], 0, "the coulomb is A s; J and N are derived"]])}},
+{id:'p_ep20p1_h8',subj:'phys',name:"Year 13 June 2020 P1: Hinge questions: rotation and collisions",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p1']('H8'))}},
+{id:'p_ep20p1_mix',subj:'phys',name:"Year 13 June 2020 P1: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['20p1']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_ep20p1_pion',subj:'phys',name:"Year 13 June 2020 P1: Particle tracks and momentum vectors (Q18(d), (e))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p1']('PION'),'gen')}},
+{id:'p_ep20p1_shunt',subj:'phys',name:"Year 13 June 2020 P1: Parallel circuits: the ammeter shunt (Q12)",sub:"Parallel circuits",gen(){return epq(EPV['20p1']('SHUNT'),'gen')}},
+{id:'p_ep20p1_slab',subj:'phys',name:"Year 13 June 2020 P1: Moments: the paving-slab step (Q11)",sub:"Moments",gen(){return epq(EPV['20p1']('SLAB'),'gen')}},
+{id:'p_ep20p1_spider',subj:'phys',name:"Year 13 June 2020 P1: Projectiles and work: the jumping spider (Q16(a))",sub:"Projectiles and work",gen(){return epq(EPV['20p1']('SPIDER'),'gen')}},
+{id:'p_ep20p1_track',subj:'phys',name:"Year 13 June 2020 P1: Circular motion: model racing cars (Q13)",sub:"Circular motion",gen(){return epq(EPV['20p1']('TRACK'),'gen')}},
+{id:'p_ep20p1_x14',subj:'phys',name:"Year 13 June 2020 P1: motor and generator (*Q17(a) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · *Q17(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A hybrid car uses one device, a coil that can rotate between magnets, both as a generator and as an electric motor.", "*Describe how the device can be used as both a generator and an electric motor.  (6)"],
   p:[['A','Model answer',["Generator: the coil is rotated (by the wheels);", "it cuts the magnetic flux (flux linkage changes);", "so an e.m.f. is induced.", "Motor: a current is supplied to the coil;", "the sides perpendicular to the field feel forces (F = BIl);", "the forces give a moment that turns the coil."]]]};
 }},
-{id:'p_ep20p1_x15',subj:'phys',name:"June 2020 P1: alpha scattering model (Q14 (7 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p1_x15',subj:'phys',name:"Year 13 June 2020 P1: alpha scattering model (Q14 (7 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q14 (7 marks). Write your answer in full sentences, then self-assess against the model answer.", "A ball bearing rolls towards a curved metal \"hill\" whose height h is inversely proportional to the distance r from its centre.", "(a) Explain why the hill is suitable as a model for the field around a nucleus.  (3)", "(b) Describe the results of alpha scattering and how they can be shown by moving the track.  (4)"],
   p:[['A','Model answer',["(a) The surface is like a radial field.", "h ∝ 1/r, so potential energy ∝ 1/r,", "like V ∝ 1/r around a point charge.", "(b) Most alphas pass straight through: aim to miss the hill.", "Some are deflected through small angles: aim close to the centre line.", "A few bounce back: aim straight at the centre."]]]};
 }},
-{id:'p_ep20p1_x16',subj:'phys',name:"June 2020 P1: racing cars and friction (Q13(a), (c) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p1_x16',subj:'phys',name:"Year 13 June 2020 P1: racing cars and friction (Q13(a), (c) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q13(a), (c) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a) Explain why a model car slips off a curved track if it exceeds a maximum speed.  (3)", "(c) Identical cars race on an inner and an outer lane, each at its highest speed for that lane. Explain why the outcome is difficult to predict.  (3)"],
   p:[['A','Model answer',["(a) A resultant force towards the centre is needed for circular motion.", "Friction between the car and the track provides it.", "As v increases, the force needed (mv²/r) exceeds the maximum friction, so it slides off.", "(c) The inner lane is a shorter distance,", "but it has a smaller radius of curvature,", "so (same maximum force) the car on the outer lane can go faster."]]]};
 }},
-{id:'p_ep20p1_x17',subj:'phys',name:"June 2020 P1: spider motion and thread (Q16(a)(i), (b) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p1_x17',subj:'phys',name:"Year 13 June 2020 P1: spider motion and thread (Q16(a)(i), (b) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q16(a)(i), (b) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a)(i) Images of a jumping spider taken every 0.02 s are shown. Deduce whether the horizontal motion is independent of the vertical motion.  (4)", "(b) A student says: \"If the silk thread can withstand a tension equal to the spider's weight, the safety line will work.\" Deduce whether this is correct.  (2)"],
   p:[['A','Model answer',["(a) Measure the distances between at least two pairs of images.", "Horizontal spacings are equal.", "Vertical spacings change, so the vertical velocity changes.", "Constant horizontal velocity: the motions are independent.", "(b) Stopping a fall needs a resultant force: T − mg = ma,", "so T = mg + ma > mg: the statement is incorrect."]]]};
 }},
-{id:'p_ep20p2_bulb',subj:'phys',name:"June 2020 P2: Black-body radiation: the filament (Q14)",sub:"Black-body radiation",gen(){return epq(EPV['20p2']('BULB'),'gen')}},
-{id:'p_ep20p2_coffee',subj:'phys',name:"June 2020 P2: Mixtures: milk in coffee (Q11)",sub:"Mixtures",gen(){return epq(EPV['20p2']('COFFEE'),'gen')}},
-{id:'p_ep20p2_donow',subj:'phys',name:"June 2020 P2: Do Now",sub:'Five warm-up questions',gen(){return EPV['20p2']('DONOW')}},
-{id:'p_ep20p2_exit',subj:'phys',name:"June 2020 P2: Exit ticket",sub:"Three quick questions: Q15, Q14, Q16",gen(){return epq(EPV['20p2']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
-{id:'p_ep20p2_fuse',subj:'phys',name:"June 2020 P2: Mass defect: fusion energy (Q18(a))",sub:"Mass defect",gen(){return epq(EPV['20p2']('FUSE'),'gen')}},
-{id:'p_ep20p2_grav',subj:'phys',name:"June 2020 P2: Gravitational potential and orbits (Q16(b), (c))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p2']('GRAV'),'gen')}},
-{id:'p_ep20p2_guitar',subj:'phys',name:"June 2020 P2: Standing waves: the guitar string (Q15(b))",sub:"Standing waves",gen(){return epq(EPV['20p2']('GUITAR'),'gen')}},
-{id:'p_ep20p2_h13',subj:'phys',name:"June 2020 P2: Hinge questions: binding energy and counts",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q2 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p2']('H13'))}},
-{id:'p_ep20p2_h5',subj:'phys',name:"June 2020 P2: Hinge questions: springs and pendulums",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q3 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A spring of stiffness k with force F stores energy E. With force 2F and stiffness 2k, it stores", ["E/2", "E", "2E", "8E"], 2, "E = F²/2k: (2F)² ÷ 2(2k) = 2E"], ["A pendulum of length l and mass m has frequency f. With length 4l and mass 2m, the frequency is", ["4f", "2f", "f", "f/2"], 3, "f ∝ 1/√l; mass makes no difference"]])}},
-{id:'p_ep20p2_h9',subj:'phys',name:"June 2020 P2: Hinge questions: resonance and lenses",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q5 and Q8. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Damping is decreased. The maximum amplitude and the frequency at which it occurs", ["both decrease", "amplitude down, frequency up", "amplitude up, frequency down", "both increase"], 3, "a taller peak, slightly nearer the natural frequency"], ["An object is 15 cm from a lens. Which lens gives a real image?", ["converging, f = 10 cm", "converging, f = 20 cm", "diverging, f = 10 cm", "diverging, f = 20 cm"], 0, "a real image needs a converging lens with u > f"]])}},
-{id:'p_ep20p2_mix',subj:'phys',name:"June 2020 P2: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['20p2']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
-{id:'p_ep20p2_photo',subj:'phys',name:"June 2020 P2: Millikan: h from a graph (Q17(b)–(d))",sub:"Millikan",gen(){return epq(EPV['20p2']('PHOTO'),'gen')}},
-{id:'p_ep20p2_plasma',subj:'phys',name:"June 2020 P2: Ideal gases and the Doppler effect (Q18(c))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p2']('PLASMA'),'gen')}},
-{id:'p_ep20p2_shadow',subj:'phys',name:"June 2020 P2: Refractive index from a shadow (Q12)",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p2']('SHADOW'),'gen')}},
-{id:'p_ep20p2_strip',subj:'phys',name:"June 2020 P2: SHM: mass on a metal strip (Q13(b))",sub:"SHM",gen(){return epq(EPV['20p2']('STRIP'),'gen')}},
-{id:'p_ep20p2_uran',subj:'phys',name:"June 2020 P2: Decay chains and radiometric dating (Q16(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p2']('URAN'),'gen')}},
-{id:'p_ep20p2_x17',subj:'phys',name:"June 2020 P2: photons or waves? (*Q17(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p2_bulb',subj:'phys',name:"Year 13 June 2020 P2: Black-body radiation: the filament (Q14)",sub:"Black-body radiation",gen(){return epq(EPV['20p2']('BULB'),'gen')}},
+{id:'p_ep20p2_coffee',subj:'phys',name:"Year 13 June 2020 P2: Mixtures: milk in coffee (Q11)",sub:"Mixtures",gen(){return epq(EPV['20p2']('COFFEE'),'gen')}},
+{id:'p_ep20p2_donow',subj:'phys',name:"Year 13 June 2020 P2: Do Now",sub:'Five warm-up questions',gen(){return EPV['20p2']('DONOW')}},
+{id:'p_ep20p2_exit',subj:'phys',name:"Year 13 June 2020 P2: Exit ticket",sub:"Three quick questions: Q15, Q14, Q16",gen(){return epq(EPV['20p2']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_ep20p2_fuse',subj:'phys',name:"Year 13 June 2020 P2: Mass defect: fusion energy (Q18(a))",sub:"Mass defect",gen(){return epq(EPV['20p2']('FUSE'),'gen')}},
+{id:'p_ep20p2_grav',subj:'phys',name:"Year 13 June 2020 P2: Gravitational potential and orbits (Q16(b), (c))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p2']('GRAV'),'gen')}},
+{id:'p_ep20p2_guitar',subj:'phys',name:"Year 13 June 2020 P2: Standing waves: the guitar string (Q15(b))",sub:"Standing waves",gen(){return epq(EPV['20p2']('GUITAR'),'gen')}},
+{id:'p_ep20p2_h13',subj:'phys',name:"Year 13 June 2020 P2: Hinge questions: binding energy and counts",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q2 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p2']('H13'))}},
+{id:'p_ep20p2_h5',subj:'phys',name:"Year 13 June 2020 P2: Hinge questions: springs and pendulums",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q3 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["A spring of stiffness k with force F stores energy E. With force 2F and stiffness 2k, it stores", ["E/2", "E", "2E", "8E"], 2, "E = F²/2k: (2F)² ÷ 2(2k) = 2E"], ["A pendulum of length l and mass m has frequency f. With length 4l and mass 2m, the frequency is", ["4f", "2f", "f", "f/2"], 3, "f ∝ 1/√l; mass makes no difference"]])}},
+{id:'p_ep20p2_h9',subj:'phys',name:"Year 13 June 2020 P2: Hinge questions: resonance and lenses",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q5 and Q8. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Damping is decreased. The maximum amplitude and the frequency at which it occurs", ["both decrease", "amplitude down, frequency up", "amplitude up, frequency down", "both increase"], 3, "a taller peak, slightly nearer the natural frequency"], ["An object is 15 cm from a lens. Which lens gives a real image?", ["converging, f = 10 cm", "converging, f = 20 cm", "diverging, f = 10 cm", "diverging, f = 20 cm"], 0, "a real image needs a converging lens with u > f"]])}},
+{id:'p_ep20p2_mix',subj:'phys',name:"Year 13 June 2020 P2: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['20p2']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_ep20p2_photo',subj:'phys',name:"Year 13 June 2020 P2: Millikan: h from a graph (Q17(b)–(d))",sub:"Millikan",gen(){return epq(EPV['20p2']('PHOTO'),'gen')}},
+{id:'p_ep20p2_plasma',subj:'phys',name:"Year 13 June 2020 P2: Ideal gases and the Doppler effect (Q18(c))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p2']('PLASMA'),'gen')}},
+{id:'p_ep20p2_shadow',subj:'phys',name:"Year 13 June 2020 P2: Refractive index from a shadow (Q12)",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p2']('SHADOW'),'gen')}},
+{id:'p_ep20p2_strip',subj:'phys',name:"Year 13 June 2020 P2: SHM: mass on a metal strip (Q13(b))",sub:"SHM",gen(){return epq(EPV['20p2']('STRIP'),'gen')}},
+{id:'p_ep20p2_uran',subj:'phys',name:"Year 13 June 2020 P2: Decay chains and radiometric dating (Q16(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p2']('URAN'),'gen')}},
+{id:'p_ep20p2_x17',subj:'phys',name:"Year 13 June 2020 P2: photons or waves? (*Q17(a) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · *Q17(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "*Discuss the extent to which our current understanding of observations of the photoelectric effect supports the idea that light behaves as photons rather than as waves.  (6)"],
   p:[['A','Model answer',["Photoelectrons are emitted instantly.", "No emission below the threshold frequency.", "Maximum KE is independent of intensity.", "Rate of emission ∝ intensity.", "Photon model: one photon gives all its energy to one electron.", "Wave model: energy supplied continuously, so it could \"build up\"."]]]};
 }},
-{id:'p_ep20p2_x18',subj:'phys',name:"June 2020 P2: standing waves on a string (Q15(a), (c)(ii) (5 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p2_x18',subj:'phys',name:"Year 13 June 2020 P2: standing waves on a string (Q15(a), (c)(ii) (5 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q15(a), (c)(ii) (5 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a) Explain how a standing wave is created on a plucked guitar string.  (3)", "(c)(ii) Turning the tuning peg tightens the string; the vibrating length is unchanged. Explain the effect on the frequency.  (2)"],
   p:[['A','Model answer',["(a) Waves reflect at the ends of the string.", "The reflected waves meet and superpose.", "In phase: constructive (antinodes); antiphase: destructive (nodes).", "(c)(ii) More tension increases the wave speed (v = √(T/μ)).", "λ is fixed by the length, so f = v/λ increases."]]]};
 }},
-{id:'p_ep20p2_x19',subj:'phys',name:"June 2020 P2: why fusion needs extremes (Q18(b), Q14(b)(ii) (4 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p2_x19',subj:'phys',name:"Year 13 June 2020 P2: why fusion needs extremes (Q18(b), Q14(b)(ii) (4 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q18(b), Q14(b)(ii) (4 marks). Write your answer in full sentences, then self-assess against the model answer.", "Q18(b) Explain why very high densities and very high temperatures are needed to bring about and maintain nuclear fusion in stars.  (2)", "Q14(b)(ii) Use a black-body graph to explain why filament light bulbs are considered inefficient.  (2)"],
   p:[['A','Model answer',["High temperature: nuclei have enough KE to overcome their electrostatic repulsion.", "High density: nuclei are close enough together to keep the collision rate high.", "Most radiation from the filament is infrared (λ(max) is not visible),", "so only a small proportion of the energy is useful light."]]]};
 }},
-{id:'p_ep20p3_cool',subj:'phys',name:"June 2020 P3: Log-linear graphs: cooling (Q8)",sub:"Log-linear graphs",gen(){return epq(EPV['20p3']('COOL'),'gen')}},
-{id:'p_ep20p3_donow',subj:'phys',name:"June 2020 P3: Do Now",sub:'Five warm-up questions',gen(){return EPV['20p3']('DONOW')}},
-{id:'p_ep20p3_exit',subj:'phys',name:"June 2020 P3: Exit ticket",sub:"Three quick questions: Q10, Q7, Q9",gen(){return epq(EPV['20p3']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
-{id:'p_ep20p3_h12',subj:'phys',name:"June 2020 P3: Hinge questions: uncertainty and nodes",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q10 and Q9. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p3']('H12'))}},
-{id:'p_ep20p3_h5',subj:'phys',name:"June 2020 P3: Hinge questions: precision and timing",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q1 and Q2(b). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Arrows land in a tight group away from the centre of the target. The results are", ["accurate and precise", "precise but not accurate", "accurate but not precise", "neither"], 1, "small spread = precise; off-centre = not accurate"], ["The main advantage of a phone video over a stopwatch is", ["higher resolution of distance", "no reaction-time error", "no parallax error", "no systematic error"], 1, "so the uncertainty in the time is smaller"]])}},
-{id:'p_ep20p3_h9',subj:'phys',name:"June 2020 P3: Hinge questions: heat loss and electrons",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q6 and Q7(b). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Heat is lost to the surroundings while measuring L by boiling. The calculated L is", ["too small", "too large", "unaffected", "zero"], 1, "you assume ALL the heater's energy boils liquid"], ["An electron in a uniform magnetic field (no other forces) moves in a circle because the force is", ["parallel to its velocity", "perpendicular to its velocity", "zero", "opposite to its velocity"], 1, "a constant-size force at right angles gives centripetal acceleration"]])}},
-{id:'p_ep20p3_latent',subj:'phys',name:"June 2020 P3: Latent heat from a mass–time graph (Q6(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p3']('LATENT'),'gen')}},
-{id:'p_ep20p3_light',subj:'phys',name:"June 2020 P3: Charge, energy and resistivity: lightning (Q5)",sub:"Charge, energy and resistivity",gen(){return epq(EPV['20p3']('LIGHT'),'gen')}},
-{id:'p_ep20p3_mix',subj:'phys',name:"June 2020 P3: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['20p3']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
-{id:'p_ep20p3_pend',subj:'phys',name:"June 2020 P3: Linearising: g from a T²–d graph (Q3(b))",sub:"Linearising",gen(){return epq(EPV['20p3']('PEND'),'gen')}},
-{id:'p_ep20p3_spring',subj:'phys',name:"June 2020 P3: Uncertainties: the density of steel (Q10)",sub:"Uncertainties",gen(){return epq(EPV['20p3']('SPRING'),'gen')}},
-{id:'p_ep20p3_sun',subj:'phys',name:"June 2020 P3: Solar intensity and panel area (Q11(a), (b)(ii))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p3']('SUN'),'gen')}},
-{id:'p_ep20p3_term',subj:'phys',name:"June 2020 P3: Terminal velocity from video frames (Q2(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p3']('TERM'),'gen')}},
-{id:'p_ep20p3_thom',subj:'phys',name:"June 2020 P3: Crossed fields: e/m for the electron (Q7(c))",sub:"Crossed fields",gen(){return epq(EPV['20p3']('THOM'),'gen')}},
-{id:'p_ep20p3_tube',subj:'phys',name:"June 2020 P3: Standing waves in a tube of sand (Q9(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p3']('TUBE'),'gen')}},
-{id:'p_ep20p3_x16',subj:'phys',name:"June 2020 P3: why radium stays warm (*Q4 (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p3_cool',subj:'phys',name:"Year 13 June 2020 P3: Log-linear graphs: cooling (Q8)",sub:"Log-linear graphs",gen(){return epq(EPV['20p3']('COOL'),'gen')}},
+{id:'p_ep20p3_donow',subj:'phys',name:"Year 13 June 2020 P3: Do Now",sub:'Five warm-up questions',gen(){return EPV['20p3']('DONOW')}},
+{id:'p_ep20p3_exit',subj:'phys',name:"Year 13 June 2020 P3: Exit ticket",sub:"Three quick questions: Q10, Q7, Q9",gen(){return epq(EPV['20p3']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_ep20p3_h12',subj:'phys',name:"Year 13 June 2020 P3: Hinge questions: uncertainty and nodes",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q10 and Q9. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p3']('H12'))}},
+{id:'p_ep20p3_h5',subj:'phys',name:"Year 13 June 2020 P3: Hinge questions: precision and timing",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q1 and Q2(b). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Arrows land in a tight group away from the centre of the target. The results are", ["accurate and precise", "precise but not accurate", "accurate but not precise", "neither"], 1, "small spread = precise; off-centre = not accurate"], ["The main advantage of a phone video over a stopwatch is", ["higher resolution of distance", "no reaction-time error", "no parallax error", "no systematic error"], 1, "so the uncertainty in the time is smaller"]])}},
+{id:'p_ep20p3_h9',subj:'phys',name:"Year 13 June 2020 P3: Hinge questions: heat loss and electrons",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q6 and Q7(b). Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",[["Heat is lost to the surroundings while measuring L by boiling. The calculated L is", ["too small", "too large", "unaffected", "zero"], 1, "you assume ALL the heater's energy boils liquid"], ["An electron in a uniform magnetic field (no other forces) moves in a circle because the force is", ["parallel to its velocity", "perpendicular to its velocity", "zero", "opposite to its velocity"], 1, "a constant-size force at right angles gives centripetal acceleration"]])}},
+{id:'p_ep20p3_latent',subj:'phys',name:"Year 13 June 2020 P3: Latent heat from a mass–time graph (Q6(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p3']('LATENT'),'gen')}},
+{id:'p_ep20p3_light',subj:'phys',name:"Year 13 June 2020 P3: Charge, energy and resistivity: lightning (Q5)",sub:"Charge, energy and resistivity",gen(){return epq(EPV['20p3']('LIGHT'),'gen')}},
+{id:'p_ep20p3_mix',subj:'phys',name:"Year 13 June 2020 P3: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['20p3']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_ep20p3_pend',subj:'phys',name:"Year 13 June 2020 P3: Linearising: g from a T²–d graph (Q3(b))",sub:"Linearising",gen(){return epq(EPV['20p3']('PEND'),'gen')}},
+{id:'p_ep20p3_spring',subj:'phys',name:"Year 13 June 2020 P3: Uncertainties: the density of steel (Q10)",sub:"Uncertainties",gen(){return epq(EPV['20p3']('SPRING'),'gen')}},
+{id:'p_ep20p3_sun',subj:'phys',name:"Year 13 June 2020 P3: Solar intensity and panel area (Q11(a), (b)(ii))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p3']('SUN'),'gen')}},
+{id:'p_ep20p3_term',subj:'phys',name:"Year 13 June 2020 P3: Terminal velocity from video frames (Q2(a))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p3']('TERM'),'gen')}},
+{id:'p_ep20p3_thom',subj:'phys',name:"Year 13 June 2020 P3: Crossed fields: e/m for the electron (Q7(c))",sub:"Crossed fields",gen(){return epq(EPV['20p3']('THOM'),'gen')}},
+{id:'p_ep20p3_tube',subj:'phys',name:"Year 13 June 2020 P3: Standing waves in a tube of sand (Q9(b))",sub:"Randomised question with worked steps",gen(){return epq(EPV['20p3']('TUBE'),'gen')}},
+{id:'p_ep20p3_x16',subj:'phys',name:"Year 13 June 2020 P3: why radium stays warm (*Q4 (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · *Q4 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Radium has a half-life of almost two thousand years. A sample can stay warmer than its surroundings for a long time.", "*Explain how a sample of radium is able to release significant amounts of energy over a long period of time.  (6)"],
   p:[['A','Model answer',["The rate of decay depends on the number of unstable nuclei (A = λN).", "A long half-life means unstable nuclei remain for a long time.", "Each decay involves a small decrease in mass.", "Energy is released: ΔE = c²Δm.", "Δm is small but c² is huge, so the energy is significant.", "It becomes kinetic energy of the atoms, so the sample is warm."]]]};
 }},
-{id:'p_ep20p3_x17',subj:'phys',name:"June 2020 P3: the loudspeaker (*Q9(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p3_x17',subj:'phys',name:"Year 13 June 2020 P3: the loudspeaker (*Q9(a) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · *Q9(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A loudspeaker in a wooden box: an alternating p.d. makes the cone oscillate at the same frequency as the p.d.; at particular frequencies the box vibrates with a large amplitude.", "*Explain these observations.  (6)"],
   p:[['A','Model answer',["The current in the coil is in a magnetic field, so there is a force on it.", "The current alternates, so the force reverses at the same frequency.", "So the cone oscillates at the frequency of the p.d.", "The loudspeaker forces the box into oscillation.", "At some frequencies this equals a natural frequency of the box.", "Resonance: maximum energy transfer and a large amplitude."]]]};
 }},
-{id:'p_ep20p3_x18',subj:'phys',name:"June 2020 P3: timing methods (Q3(a), Q2(a)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p3_x18',subj:'phys',name:"Year 13 June 2020 P3: timing methods (Q3(a), Q2(a)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q3(a), Q2(a)(i) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Q3(a) A student times one swing, releasing the bob from its highest position and stopping when it returns. Criticise her method.  (2)", "Q2(a)(i) Explain how a phone recording at 60 images per second can be used to find the terminal velocity of a falling ball.  (4)"],
   p:[['A','Model answer',["Q3(a): use a fiducial marker at the equilibrium position, not the highest point;", "time many oscillations, not one (and let it settle first).", "Q2(a)(i): find where the distance between frames is constant;", "measure the distance over several frames (or average);", "v = distance ÷ time,", "with 1/60 s between frames."]]]};
 }},
-{id:'p_ep20p3_x19',subj:'phys',name:"June 2020 P3: solar power from space (Q11(b)(i), (c)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p3_x19',subj:'phys',name:"Year 13 June 2020 P3: solar power from space (Q11(b)(i), (c)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q11(b)(i), (c)(i) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "(b)(i) The average intensity at the Earth's surface is much less than at the top of the atmosphere. Explain why.  (4)", "(c)(i) Explain one advantage of a solar space station in a geostationary orbit.  (2)"],
   p:[['A','Model answer',["(b)(i) Radiation is absorbed and scattered by the atmosphere.", "Some is reflected from the top of the atmosphere.", "Only half the Earth is lit at any time.", "The intensity is lower away from the equator.", "(c)(i) It stays above the same point on the Earth,", "so contact with the ground station is continuous."]]]};
 }},
@@ -16229,18 +16229,18 @@ const PAREAS=[
  ["Photoelectric Effect",[['p_photo1','P']]],
  ["Capacitors",[['p_cap1','P']]],
  ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
-const EXAMS=[['June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
- ['June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
- ['June 2017 P3',['p_ep17p3_donow','p_ep17p3_pend','p_ep17p3_unc','p_ep17p3_h5','p_ep17p3_sound','p_ep17p3_led','p_ep17p3_h8','p_ep17p3_log','p_ep17p3_gamma','p_ep17p3_sprs','p_ep17p3_h12','p_ep17p3_dopgr','p_ep17p3_kt','p_ep17p3_mass','p_ep17p3_mix','p_ep17p3_x17','p_ep17p3_x18','p_ep17p3_x19','p_ep17p3_x20','p_ep17p3_exit']],
-  ["June 2018 P1",["p_ep18p1_donow", "p_ep18p1_par", "p_ep18p1_bridge", "p_ep18p1_h5", "p_ep18p1_beam", "p_ep18p1_eff", "p_ep18p1_h8", "p_ep18p1_higgs", "p_ep18p1_field", "p_ep18p1_h11", "p_ep18p1_cent", "p_ep18p1_gauss", "p_ep18p1_mix", "p_ep18p1_x15", "p_ep18p1_x16", "p_ep18p1_x17", "p_ep18p1_x18", "p_ep18p1_exit"]],
-  ["June 2018 P2",["p_ep18p2_donow", "p_ep18p2_rms", "p_ep18p2_wien", "p_ep18p2_h5", "p_ep18p2_stokes", "p_ep18p2_debrog", "p_ep18p2_h8", "p_ep18p2_orbit", "p_ep18p2_fall", "p_ep18p2_pend", "p_ep18p2_h12", "p_ep18p2_lens", "p_ep18p2_decay", "p_ep18p2_star", "p_ep18p2_mix", "p_ep18p2_x17", "p_ep18p2_x18", "p_ep18p2_x19", "p_ep18p2_exit"]],
-  ["June 2018 P3",["p_ep18p3_donow", "p_ep18p3_intr", "p_ep18p3_discs", "p_ep18p3_h5", "p_ep18p3_penda", "p_ep18p3_latent", "p_ep18p3_h8", "p_ep18p3_proj", "p_ep18p3_maglev", "p_ep18p3_shm", "p_ep18p3_h12", "p_ep18p3_alpha", "p_ep18p3_rings", "p_ep18p3_mix", "p_ep18p3_x16", "p_ep18p3_x17", "p_ep18p3_x18", "p_ep18p3_x19", "p_ep18p3_exit"]],
-  ["June 2019 P1",["p_ep19p1_donow", "p_ep19p1_loop", "p_ep19p1_cable", "p_ep19p1_h5", "p_ep19p1_efield", "p_ep19p1_coins", "p_ep19p1_coll", "p_ep19p1_h9", "p_ep19p1_diode", "p_ep19p1_muon", "p_ep19p1_h12", "p_ep19p1_hall", "p_ep19p1_mix", "p_ep19p1_x15", "p_ep19p1_x16", "p_ep19p1_x17", "p_ep19p1_x18", "p_ep19p1_exit"]],
-  ["June 2019 P2",["p_ep19p2_donow", "p_ep19p2_steam", "p_ep19p2_selen", "p_ep19p2_h5", "p_ep19p2_wave", "p_ep19p2_planet", "p_ep19p2_h8", "p_ep19p2_fouc", "p_ep19p2_wire", "p_ep19p2_eyep", "p_ep19p2_h12", "p_ep19p2_grat", "p_ep19p2_thor", "p_ep19p2_mix", "p_ep19p2_x16", "p_ep19p2_x17", "p_ep19p2_x18", "p_ep19p2_x19", "p_ep19p2_exit"]],
-  ["June 2019 P3",["p_ep19p3_donow", "p_ep19p3_shc", "p_ep19p3_turn", "p_ep19p3_h5", "p_ep19p3_lens", "p_ep19p3_atten", "p_ep19p3_h8", "p_ep19p3_hst", "p_ep19p3_shm", "p_ep19p3_curl", "p_ep19p3_h12", "p_ep19p3_beau", "p_ep19p3_belt", "p_ep19p3_mix", "p_ep19p3_x16", "p_ep19p3_x17", "p_ep19p3_x18", "p_ep19p3_x19", "p_ep19p3_exit"]],
-  ["June 2020 P1",["p_ep20p1_donow", "p_ep20p1_slab", "p_ep20p1_shunt", "p_ep20p1_h5", "p_ep20p1_track", "p_ep20p1_spider", "p_ep20p1_h8", "p_ep20p1_cap", "p_ep20p1_gen", "p_ep20p1_h11", "p_ep20p1_pion", "p_ep20p1_mix", "p_ep20p1_x14", "p_ep20p1_x15", "p_ep20p1_x16", "p_ep20p1_x17", "p_ep20p1_exit"]],
-  ["June 2020 P2",["p_ep20p2_donow", "p_ep20p2_coffee", "p_ep20p2_shadow", "p_ep20p2_h5", "p_ep20p2_strip", "p_ep20p2_guitar", "p_ep20p2_bulb", "p_ep20p2_h9", "p_ep20p2_uran", "p_ep20p2_grav", "p_ep20p2_photo", "p_ep20p2_h13", "p_ep20p2_fuse", "p_ep20p2_plasma", "p_ep20p2_mix", "p_ep20p2_x17", "p_ep20p2_x18", "p_ep20p2_x19", "p_ep20p2_exit"]],
-  ["June 2020 P3",["p_ep20p3_donow", "p_ep20p3_term", "p_ep20p3_pend", "p_ep20p3_h5", "p_ep20p3_light", "p_ep20p3_latent", "p_ep20p3_thom", "p_ep20p3_h9", "p_ep20p3_cool", "p_ep20p3_tube", "p_ep20p3_h12", "p_ep20p3_spring", "p_ep20p3_sun", "p_ep20p3_mix", "p_ep20p3_x16", "p_ep20p3_x17", "p_ep20p3_x18", "p_ep20p3_x19", "p_ep20p3_exit"]]]; // physics exam papers: [paper, [topic ids in page order]]
+const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
+ ['Year 13 June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
+ ['Year 13 June 2017 P3',['p_ep17p3_donow','p_ep17p3_pend','p_ep17p3_unc','p_ep17p3_h5','p_ep17p3_sound','p_ep17p3_led','p_ep17p3_h8','p_ep17p3_log','p_ep17p3_gamma','p_ep17p3_sprs','p_ep17p3_h12','p_ep17p3_dopgr','p_ep17p3_kt','p_ep17p3_mass','p_ep17p3_mix','p_ep17p3_x17','p_ep17p3_x18','p_ep17p3_x19','p_ep17p3_x20','p_ep17p3_exit']],
+  ["Year 13 June 2018 P1",["p_ep18p1_donow", "p_ep18p1_par", "p_ep18p1_bridge", "p_ep18p1_h5", "p_ep18p1_beam", "p_ep18p1_eff", "p_ep18p1_h8", "p_ep18p1_higgs", "p_ep18p1_field", "p_ep18p1_h11", "p_ep18p1_cent", "p_ep18p1_gauss", "p_ep18p1_mix", "p_ep18p1_x15", "p_ep18p1_x16", "p_ep18p1_x17", "p_ep18p1_x18", "p_ep18p1_exit"]],
+  ["Year 13 June 2018 P2",["p_ep18p2_donow", "p_ep18p2_rms", "p_ep18p2_wien", "p_ep18p2_h5", "p_ep18p2_stokes", "p_ep18p2_debrog", "p_ep18p2_h8", "p_ep18p2_orbit", "p_ep18p2_fall", "p_ep18p2_pend", "p_ep18p2_h12", "p_ep18p2_lens", "p_ep18p2_decay", "p_ep18p2_star", "p_ep18p2_mix", "p_ep18p2_x17", "p_ep18p2_x18", "p_ep18p2_x19", "p_ep18p2_exit"]],
+  ["Year 13 June 2018 P3",["p_ep18p3_donow", "p_ep18p3_intr", "p_ep18p3_discs", "p_ep18p3_h5", "p_ep18p3_penda", "p_ep18p3_latent", "p_ep18p3_h8", "p_ep18p3_proj", "p_ep18p3_maglev", "p_ep18p3_shm", "p_ep18p3_h12", "p_ep18p3_alpha", "p_ep18p3_rings", "p_ep18p3_mix", "p_ep18p3_x16", "p_ep18p3_x17", "p_ep18p3_x18", "p_ep18p3_x19", "p_ep18p3_exit"]],
+  ["Year 13 June 2019 P1",["p_ep19p1_donow", "p_ep19p1_loop", "p_ep19p1_cable", "p_ep19p1_h5", "p_ep19p1_efield", "p_ep19p1_coins", "p_ep19p1_coll", "p_ep19p1_h9", "p_ep19p1_diode", "p_ep19p1_muon", "p_ep19p1_h12", "p_ep19p1_hall", "p_ep19p1_mix", "p_ep19p1_x15", "p_ep19p1_x16", "p_ep19p1_x17", "p_ep19p1_x18", "p_ep19p1_exit"]],
+  ["Year 13 June 2019 P2",["p_ep19p2_donow", "p_ep19p2_steam", "p_ep19p2_selen", "p_ep19p2_h5", "p_ep19p2_wave", "p_ep19p2_planet", "p_ep19p2_h8", "p_ep19p2_fouc", "p_ep19p2_wire", "p_ep19p2_eyep", "p_ep19p2_h12", "p_ep19p2_grat", "p_ep19p2_thor", "p_ep19p2_mix", "p_ep19p2_x16", "p_ep19p2_x17", "p_ep19p2_x18", "p_ep19p2_x19", "p_ep19p2_exit"]],
+  ["Year 13 June 2019 P3",["p_ep19p3_donow", "p_ep19p3_shc", "p_ep19p3_turn", "p_ep19p3_h5", "p_ep19p3_lens", "p_ep19p3_atten", "p_ep19p3_h8", "p_ep19p3_hst", "p_ep19p3_shm", "p_ep19p3_curl", "p_ep19p3_h12", "p_ep19p3_beau", "p_ep19p3_belt", "p_ep19p3_mix", "p_ep19p3_x16", "p_ep19p3_x17", "p_ep19p3_x18", "p_ep19p3_x19", "p_ep19p3_exit"]],
+  ["Year 13 June 2020 P1",["p_ep20p1_donow", "p_ep20p1_slab", "p_ep20p1_shunt", "p_ep20p1_h5", "p_ep20p1_track", "p_ep20p1_spider", "p_ep20p1_h8", "p_ep20p1_cap", "p_ep20p1_gen", "p_ep20p1_h11", "p_ep20p1_pion", "p_ep20p1_mix", "p_ep20p1_x14", "p_ep20p1_x15", "p_ep20p1_x16", "p_ep20p1_x17", "p_ep20p1_exit"]],
+  ["Year 13 June 2020 P2",["p_ep20p2_donow", "p_ep20p2_coffee", "p_ep20p2_shadow", "p_ep20p2_h5", "p_ep20p2_strip", "p_ep20p2_guitar", "p_ep20p2_bulb", "p_ep20p2_h9", "p_ep20p2_uran", "p_ep20p2_grav", "p_ep20p2_photo", "p_ep20p2_h13", "p_ep20p2_fuse", "p_ep20p2_plasma", "p_ep20p2_mix", "p_ep20p2_x17", "p_ep20p2_x18", "p_ep20p2_x19", "p_ep20p2_exit"]],
+  ["Year 13 June 2020 P3",["p_ep20p3_donow", "p_ep20p3_term", "p_ep20p3_pend", "p_ep20p3_h5", "p_ep20p3_light", "p_ep20p3_latent", "p_ep20p3_thom", "p_ep20p3_h9", "p_ep20p3_cool", "p_ep20p3_tube", "p_ep20p3_h12", "p_ep20p3_spring", "p_ep20p3_sun", "p_ep20p3_mix", "p_ep20p3_x16", "p_ep20p3_x17", "p_ep20p3_x18", "p_ep20p3_x19", "p_ep20p3_exit"]]]; // physics exam papers: [paper, [topic ids in page order]]
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year 11'};
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]

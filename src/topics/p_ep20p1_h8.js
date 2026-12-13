@@ -1,1 +1,1 @@
-{id:'p_ep20p1_h8',subj:'phys',name:"June 2020 P1: Hinge questions: rotation and collisions",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p1']('H8'))}}
+{id:'p_ep20p1_h8',subj:'phys',name:"Year 13 June 2020 P1: Hinge questions: rotation and collisions",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p1']('H8'))}}

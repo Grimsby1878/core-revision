@@ -1,1 +1,1 @@
-{id:'p_ep20p3_mix',subj:'phys',name:"June 2020 P3: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['20p3']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}}
+{id:'p_ep20p3_mix',subj:'phys',name:"Year 13 June 2020 P3: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['20p3']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}}

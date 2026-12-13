@@ -1,4 +1,4 @@
-{id:'p_ep18p1_x15',subj:'phys',name:"June 2018 P1: the motor's back e.m.f. (*Q12 (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p1_x15',subj:'phys',name:"Year 13 June 2018 P1: the motor's back e.m.f. (*Q12 (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · *Q12 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A student connects a simple motor (a coil free to rotate in a magnetic field) to a battery and an ammeter.", "When the switch is closed, the current rises to a maximum then decreases.", "*Explain why. Your answer should include a reference to Faraday's and Lenz's laws.  (6)"],
   p:[['A','Model answer',["At switch-on the current is the battery e.m.f. divided by the resistance.", "The coil rotates (motor effect).", "The moving coil cuts the magnetic flux (its flux linkage changes).", "This induces an e.m.f. (Faraday's law).", "The induced e.m.f. opposes the battery e.m.f. (Lenz's law).", "The faster the coil rotates, the bigger the back e.m.f., so the smaller the current."]]]};
 }}
