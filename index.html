@@ -536,6 +536,19 @@ const T=[
   return{q:[`Find $${D}$ in terms of $x$ and $y$, where`,{t:`$$${E}$$`,m:4}],
   p:[['A','Implicit differentiation',[`Consider $${pr}$ using the product rule:`,gridHtml(L),...w.map(s=>`$$${s}$$`)]]]};
 }},
+{id:'diffeq1',name:'Differential Equations 1',sub:'General solution by separating variables',gen(){
+  const a1=R(5)+2;
+  return{q:['Find the general solution to the differential equation',`$$e^{x + y}\\frac{dy}{dx} = ${a1}x + xe^y$$`,{t:'giving your answer in the form $\\ln|g(y)| = f(x)$.',m:6}],
+  p:[['A','General solution',[`$$e^x \\times e^y\\frac{dy}{dx} = x(${a1} + e^y)$$`,`$$\\frac{e^y}{${a1} + e^y}\\,dy = \\frac{x}{e^x}\\,dx$$`,`$$\\int \\frac{e^y}{${a1} + e^y}\\,dy = \\int xe^{-x}\\,dx$$`,
+    "By parts: $\\displaystyle\\int uv' = uv - \\int vu'$",gridHtml([['u = x',"v' = e^{-x}"],["u' = 1",'v = -e^{-x}']]),'$$\\int xe^{-x}\\,dx = -xe^{-x} + \\int e^{-x}\\,dx = -xe^{-x} - e^{-x} = -e^{-x}(x + 1)$$',
+    `$$\\ln(${a1} + e^y) = -e^{-x}(x + 1) + c$$`]]]};
+}},
+{id:'diffeq2',name:'Differential Equations 2',sub:'Particular solution by separating variables',gen(){
+  const a1=R(5)+2,a2=a1*a1,b2=a1-1;let b1=R(4)+2;if(b1===b2)b1++;
+  return{q:[`Find the particular solution to the differential equation, with boundary condition $y = ${b1}$ at $x = ${b2}$, giving your answer in the form $y = f(x)$.`,{t:`$$(${a2} - x^2)\\frac{dy}{dx} = y(x + ${a1})$$`,m:8}],
+  p:[['A','Particular solution',[`$$\\frac{1}{y}\\,dy = \\frac{x + ${a1}}{${a2} - x^2}\\,dx$$`,`$$\\frac{1}{y}\\,dy = \\frac{x + ${a1}}{(x + ${a1})(${a1} - x)}\\,dx$$`,`$$\\int \\frac{1}{y}\\,dy = \\int \\frac{1}{${a1} - x}\\,dx$$`,
+    `$$\\ln y = -\\ln(${a1} - x) + c$$`,`$$\\ln ${b1} = -\\ln(${a1} - ${b2}) + c = -\\ln 1 + c$$`,`$$c = \\ln ${b1}$$`,`$$\\ln y = -\\ln(${a1} - x) + \\ln ${b1} = \\ln\\frac{${b1}}{${a1} - x}$$`,`$$y = \\frac{${b1}}{${a1} - x}$$`]]]};
+}},
 {id:'eq1',name:'Equations 1',sub:'Line through two points',gen(){
   let a1,a2,a3,a4,b1,b2;
   do{a1=R(6)+2;a2=R(4)+5;a3=R(4)+5;a4=R(6)+2;b1=-a4-a2;b2=a3+a1}while(ab(b1)===ab(b2));
@@ -730,6 +743,41 @@ const T=[
    ['B','Value of a',[`$$${a1}a^2 + ${a2}a - ${b1} = 0$$`,`$$a = ${b4},\\quad a \\ne ${b5}$$`,'(since $a$ is positive)']],
    ['C','Solve',[`$$f(x) = ${a1}x^3 + ${a2}x^2 - ${a3}x + ${b6}$$`,`$$${a1}x^3 + ${a2}x^2 - ${a3}x + ${b6} = ${b6}$$`,`$$${a1}x^3 + ${a2}x^2 - ${a3}x = 0$$`,
     `$$x(${a1}x^2 + ${a2}x - ${a3}) = 0$$`,`$$x = 0 \\text{ or } ${a1}x^2 + ${a2}x - ${a3} = 0$$`,`$$x = \\frac{-${a2} \\pm \\sqrt{${c1}}}{${c2}}$$`,`$$x = 0,\\quad x = ${r1},\\quad x = ${r2}$$`]]]};
+}},
+{id:'func1',name:'Functions 1',sub:'Modulus inequality',gen(){
+  let a1,a2=0,a3=0;while(!(a3>a2)){a1=R(4)+3;a2=R(7)+8;a3=R(17)+8}
+  const b1=a1+1,b2=a3-a2,c1=a1-1,c2=a3+a2,x1=b2/b1,x2=-c2/c1,lo=Math.min(x2,-a2/a1)-2,hi=Math.max(x1,2)+2;
+  const Y1=Math.max(a3-lo,ab(a1*lo+a2))*1.05,fig=graph({x:[lo,hi],y:[-3,Y1],fns:[x=>ab(a1*x+a2),x=>a3-x],txt:[[lo+1,ab(a1*(lo+1)+a2),`y = |${a1}x + ${a2}|`,'start'],[hi-0.3,a3-hi+0.3-Y1*0.1,`y = ${a3} − x`,'end']]});
+  return{q:['Solve the inequality',{t:`$$|${a1}x + ${a2}| < ${a3} - x$$`,m:4}],
+  p:[['A','Solution',[{html:fig},'To find the key points:',`$$(${a1}x + ${a2}) = ${a3} - x \\Rightarrow ${b1}x = ${b2} \\Rightarrow x = ${fr(b2,b1)}$$`,
+    `$$-(${a1}x + ${a2}) = ${a3} - x \\Rightarrow ${c1===1?'':c1}x = -${c2} \\Rightarrow x = ${fr(-c2,c1)}$$`,'The modulus graph is below the line between these points:',`$$${fr(-c2,c1)} < x < ${fr(b2,b1)}$$`]]]};
+}},
+{id:'func2',name:'Functions 2',sub:'Range and inverse of a quadratic function',gen(){
+  let a1,a2,a3,b2=0;while(b2===0){a1=R(3)+2;a2=a1*2;a3=R(5)+2;b2=a3-a1*a1}
+  const sq=v=>`(${v} - ${a1})^2 ${b2>0?'+':'-'} ${ab(b2)}`,inv=`x ${b2>0?'-':'+'} ${ab(b2)}`;
+  return{q:['The function f is defined by',`$$f(x) = x^2 - ${a2}x + ${a3},\\quad x \\in \\mathbb{R},\\ x \\ge ${a1}$$`,{t:'a) State the range of f.',m:1},{t:'b) Find an expression for $f^{-1}(x)$ and state its domain.',m:4}],
+  p:[['A','Range',['Complete the square to find the minimum point:',`$$f(x) = ${sq('x')}$$`,`Minimum point $= (${a1}, ${b2})$`,`Range: $f(x) \\ge ${b2}$`]],
+   ['B','Inverse',['Complete the square to have one occurrence of $x$:',`$$f(x) = ${sq('x')}$$`,'Step 1: change $f(x)$ to $y$',`$$y = ${sq('x')}$$`,'Step 2: swap $x$ and $y$',`$$x = ${sq('y')}$$`,
+    'Step 3: make $y$ the subject',`$$${inv} = (y - ${a1})^2$$`,`$$\\sqrt{${inv}} = y - ${a1}\\quad(\\text{positive root, as }y \\ge ${a1})$$`,`$$y = ${a1} + \\sqrt{${inv}}$$`,
+    'Step 4: change $y$ back to $f^{-1}(x)$',`$$f^{-1}(x) = ${a1} + \\sqrt{${inv}}$$`,`Domain: $x \\ge ${b2}$ (the range of f)`]]]};
+}},
+{id:'func3',name:'Functions 3',sub:'Composite function and modulus graph',gen(){
+  let a1=0,a2=0;while(a1===a2){a1=R(5)+3;a2=R(5)+3}
+  const b1=R(3)+4,a3=b1*a2,a4=R(3)+1,b2=a1-a4,b3=a1+a4;
+  const fig=graph({x:[-2,2*a1+2],y:[-1.5,a1+2.5],fns:[x=>ab(a1-x)],pts:[[0,a1,`${a1}`,8,4],[a1,0,`${a1}`,0,18,'middle']],txt:[[2*a1-0.5,a1+1.3,'y = |f(x)|','end']]});
+  return{q:['Functions f and g are defined by',`$$f : x \\mapsto ${a1} - x,\\quad x \\in \\mathbb{R}$$`,`$$g : x \\mapsto ${a2}x^2,\\quad x \\in \\mathbb{R}$$`,{t:'a) Write down the range of g.',m:1},
+    {t:`b) Solve $gf(x) = ${a3}$`,m:4},{t:`c) Sketch the graph of $y = |f(x)|$ and hence find the values of $x$ for which $|f(x)| = ${a4}$`,m:4}],
+  p:[['A','Range of g',['Range: $g(x) \\ge 0$']],
+   ['B','Solve gf(x)',[`$$gf(x) = ${a2}(${a1} - x)^2$$`,`$$${a2}(${a1} - x)^2 = ${a3}$$`,`$$(${a1} - x)^2 = ${b1}$$`,`$$${a1} - x = \\pm\\sqrt{${b1}}$$`,`$$x = ${a1} \\pm ${surd(b1)}$$`]],
+   ['C','Modulus',[{html:fig},`$$${a1} - x = ${a4} \\Rightarrow x = ${b2}$$`,`$$-(${a1} - x) = ${a4} \\Rightarrow x = ${b3}$$`]]]};
+}},
+{id:'func4',name:'Functions 4',sub:'Where a point maps under transformations',gen(){
+  const a1=R(4)+5,a2=-(R(4)+5),a3=R(4)+2,a4=R(3)+2,a5=R(7)+3,b1=a1-a3,b2=-a2,b3=b2*a4,b4=b3-a5;
+  return{q:[`The point $P(${a1}, ${a2})$ lies on a curve with equation $y = f(x)$.`,'Find the point to which $P$ is mapped when the curve with equation $y = f(x)$ is transformed to the curve with equation:',
+    {t:`a) $y = f(x + ${a3})$`,m:1},{t:'b) $y = f^{-1}(x)$',m:1},{t:`c) $y = ${a4}|f(x)| - ${a5}$`,m:2}],
+  p:[['A','f(x + a)',[`$y = f(x + ${a3})$ is a translation of $-${a3}$ in the $x$ direction`,`$$P = (${b1}, ${a2})$$`]],
+   ['B','Inverse',['$y = f^{-1}(x)$ is a reflection in $y = x$, so swap the coordinates',`$$P = (${a2}, ${a1})$$`]],
+   ['C','Combined',[`Complete $y = ${a4}|f(x)| - ${a5}$ in steps:`,`$y = |f(x)| \\to P = (${a1}, ${b2})$`,`$y = ${a4}|f(x)| \\to P = (${a1}, ${b3})$`,`$y = ${a4}|f(x)| - ${a5} \\to P = (${a1}, ${b4})$`]]]};
 }},
 {id:'indices1',name:'Indices 1',sub:'Hidden quadratic in a power',gen(){
   let r1=0,r2=0;while(r1===r2){r1=R(4)+1;r2=R(4)+1}
@@ -1414,6 +1462,81 @@ const T=[
     `$$h(x) = -${a2}(x - ${a5})^2 + ${a7} + ${a1}$$`,`$$h(x) = ${a8} - ${a2}(x - ${a5})^2$$`,`Maximum height $= ${a8}$ metres`]],
    ['C','Straight-line distance',['The stone hits the ground when $h(x) = 0$',`$$${a1} + ${a3}x - ${a2}x^2 = 0$$`,`$$x = ${b4},\\quad x \\ne -${b3}$$`,
     'Use Pythagoras to find the distance $d$ between where the stone is thrown and where it lands.',`$$d^2 = ${a1}^2 + ${b4}^2$$`,`$$d^2 = ${c1}$$`,`$$d = ${c2}\\text{ m}$$`]]]};
+}},
+{id:'seq1',name:'Sequences 1',sub:'Geometric series from its sum to infinity',gen(){
+  const a=(R(5)+7)*100,a2=(R(3)+7)/10,r=rd((R(5)+4)/100+a2,2),s=rd(a/(1-r),2),s1=rd(1-r,2),b1=rd(a*r**4,3),b5=rd(a*(1-r**12)/(1-r),4);
+  return{q:[`A geometric series with common ratio $r = ${r}$ has sum to infinity of ${s}.`,{t:'a) Find the first term.',m:2},{t:'b) Find the fifth term.',m:2},{t:'c) Find the sum of the first twelve terms.',m:2}],
+  p:[['A','First term',[`$$\\frac{a}{1 - ${r}} = ${s}$$`,`$$\\frac{a}{${s1}} = ${s}$$`,`$$a = ${s} \\times ${s1} = ${a}$$`]],
+   ['B','Fifth term',['Fifth term $= ar^4$',`$$= ${a} \\times ${r}^4 = ${b1}$$`]],
+   ['C','Sum of 12 terms',[`$$S_{12} = \\frac{${a}(1 - ${r}^{12})}{1 - ${r}}$$`,`$$S_{12} = ${b5}$$`]]]};
+}},
+{id:'seq2',name:'Sequences 2',sub:'Arithmetic series: simultaneous equations',gen(){
+  const a1=(R(5)+12)*2+1,a2=a1-1,a=R(15)+23,d=R(3)+2,b1=a1/2*(2*a+(a1-1)*d),b2=b1*2/a1,b3=gcd(gcd(2,a2),b2),b4=a+d,b5=a+2*d,b6=b4+b5,b7=a+b6,b8=b1-b7,c1=2/b3,c2=a2/b3,c3=b2/b3,d1=a+11*d;
+  const v1=`${c1===1?'':c1}a + ${c2}d = ${c3}`;
+  return{q:['An arithmetic series has first term $a$ and common difference $d$.',`The sum of the first ${a1} terms is ${b1}.`,{t:`a) Show that $${v1}$`,m:2},`The sum of the second and third terms is ${b6}.`,
+    {t:'b) Find the value of $u_{12}$.',m:4},{t:`c) Find the value of $\\displaystyle\\sum_{n=4}^{${a1}} u_n$`,m:2}],
+  p:[['A','Show that',[`$$\\tfrac{1}{2} \\times ${a1}(2a + ${a2}d) = ${b1}$$`,`$$2a + ${a2}d = ${b2}$$`,...(b3>1?[`$$${v1}$$`]:[])]],
+   ['B','Twelfth term',['Second term $= a + d$, third term $= a + 2d$',`$$a + d + a + 2d = ${b6}$$`,`$$2a + 3d = ${b6}$$`,'Solving simultaneously:',`$$2a + 3d = ${b6}$$`,`$$${v1}$$`,`$$a = ${a},\\quad d = ${d}$$`,
+    'The twelfth term $= a + 11d$',`$$u_{12} = ${a} + 11 \\times ${d} = ${d1}$$`]],
+   ['C','Sum of terms 4 onwards',[`Sum of first ${a1} terms $= ${b1}$ (from the question)`,`Sum of first three terms $= ${a} + ${b6} = ${b7}$`,`Sum of terms 4 to ${a1} $= ${b1} - ${b7} = ${b8}$`]]]};
+}},
+{id:'seq3',name:'Sequences 3',sub:'Infinite geometric series',gen(){
+  const a=(R(24)+10)*2,r=(R(4)+6)/10,b1=rd(a*r*r,3),b2=rd(a/(1-r),3),b3=rd(a*r,3),b4=rd(a+b3+b1,3),b5=rd(b2-b4,3);
+  return{q:[`The first term of an infinite geometric series is ${a} and the common ratio is ${r}.`,{t:'a) Find the 3rd term of the series.',m:2},{t:'b) Find the sum to infinity of the series.',m:2},
+    {t:'c) The $n$th term of the series is $u_n$. Find the value of $\\displaystyle\\sum_{n=4}^{\\infty} u_n$',m:3}],
+  p:[['A','3rd term',['$$u_n = ar^{n-1}$$',`$$u_3 = ${a} \\times ${r}^2 = ${b1}$$`]],
+   ['B','Sum to infinity',[`$$S_\\infty = \\frac{${a}}{1 - ${r}} = ${b2}$$`]],
+   ['C','Sum from n = 4',[`$$u_2 = ${b3}$$`,`$$S_3 = ${a} + ${b3} + ${b1} = ${b4}$$`,`$$\\sum_{n=4}^{\\infty} u_n = ${b2} - ${b4} = ${b5}$$`]]]};
+}},
+{id:'seq4',name:'Sequences 4',sub:'Arithmetic series: nth term and sum',gen(){
+  const a=R(20)+20,d=R(8)+8,b1=(R(12)+25)*10,b2=b1-1,a5=a+b2*d,b3=a+99*d,b4=b1/2*(2*a+b2*d);
+  return{q:['The arithmetic series',`$$${a} + ${a+d} + ${a+2*d} + ${a+3*d} + \\dots + ${a5}$$`,`has ${b1} terms.`,{t:'a) Write down the common difference between the terms.',m:1},{t:'b) Find the 100th term of the sequence.',m:2},{t:`c) Find the sum of the ${b1} terms of the series.`,m:2}],
+  p:[['A','Common difference',[`$$d = ${a+d} - ${a} = ${d}$$`]],['B','100th term',['$$u_n = a + (n - 1)d$$',`$$u_{100} = ${a} + 99 \\times ${d} = ${b3}$$`]],
+   ['C','Sum',[`$$S = \\frac{${b1}}{2}(2 \\times ${a} + ${b2} \\times ${d})$$`,`$$S = ${b4}$$`]]]};
+}},
+{id:'seq5',name:'Sequences 5',sub:'Geometric series: ratio, terms and smallest n',gen(){
+  let a,r,a1=0,a2=1;while(!(a2<a1)){a=R(30)+80;r=(R(6)+13)*5/100;a1=rd(a/(1-r),2);a2=(R(5)+14)*10}
+  const b4=rd(a*r**3,4),b5=rd(a*r**4,4),b6=rd(b4-b5,4),b9=rd(a*(1-r**4)/(1-r),4),b10=rd(a2/a*(1-r),4),b11=rd(1-b10,4),b12=rd(Math.log(1-b10)/Math.log(r),4),b13=Math.floor(b12)+1;
+  return{q:[`The first term of a geometric series is ${a}. The sum to infinity of the series is ${a1}.`,{t:'a) Find the common ratio $r$.',m:2},{t:'b) Find the difference between the 4th term and the 5th term.',m:2},
+    {t:'c) Calculate the sum of the first four terms.',m:2},`The sum of the first $n$ terms of the series is greater than ${a2}.`,{t:'d) Calculate the smallest possible value of $n$.',m:3}],
+  p:[['A','Common ratio',[`$$\\frac{${a}}{1 - r} = ${a1}$$`,`$$${a} = ${a1}(1 - r)$$`,`$$1 - r = \\frac{${a}}{${a1}} = ${rd(a/a1,4)}$$`,`$$r = ${r}$$`]],
+   ['B','Difference',[`$$u_4 = ${a} \\times ${r}^3 = ${b4}$$`,`$$u_5 = ${a} \\times ${r}^4 = ${b5}$$`,`$$u_4 - u_5 = ${b4} - ${b5} = ${b6}$$`]],
+   ['C','Sum of four terms',[`$$S_4 = \\frac{${a}(1 - ${r}^4)}{1 - ${r}} = ${b9}$$`]],
+   ['D','Smallest n',[`$$\\frac{${a}(1 - ${r}^n)}{1 - ${r}} > ${a2}$$`,`$$1 - ${r}^n > ${b10}$$`,`$$${r}^n < ${b11}$$`,`$$n\\log ${r} < \\log ${b11}$$`,
+    `$$n > \\log ${b11} \\div \\log ${r}\\quad(\\text{dividing by a negative reverses the sign})$$`,`$$n > ${b12}$$`,`$$n = ${b13}$$`]]]};
+}},
+{id:'seq6',name:'Sequences 6',sub:'Arithmetic sequence with an unknown k',gen(){
+  let a1=0,a2=0;while(a1===a2){a1=R(4)+3;a2=R(8)+3}
+  const a3=(R(3)+3)*10,t1=6*a2,t2=4*a2,t3=2*a2,b1=2*t2,b2=-2*a2,b8=a3/2*(2*t1+(a3-1)*b2);
+  return{q:['The first three terms of an arithmetic sequence are',`$$6k,\\ ${t2},\\ 2k$$`,'where $k$ is a constant.',{t:'a) Find the value of $k$.',m:2},{t:`b) Hence find the sum of the first ${a3} terms of the sequence.`,m:3}],
+  p:[['A','Value of k',['The difference between each term is the same, so',`$$${t2} - 6k = 2k - ${t2}$$`,`$$8k = ${b1}$$`,`$$k = ${a2}$$`]],
+   ['B','Sum',[`Terms are: ${t1}, ${t2}, ${t3}`,`$a = ${t1}$, $d = ${b2}$`,`$$S = \\frac{${a3}}{2}(2 \\times ${t1} + (${a3} - 1) \\times (${b2}))$$`,`$$S = ${b8}$$`]]]};
+}},
+{id:'seq7',name:'Sequences 7',sub:'Geometric sequence with k: which value converges?',gen(){
+  let a1,a2,a3,k,r,a4,b1,b2,b3,c1,c2,c3,c4,c5,c6,c7,c8,c9,k2,r2;
+  for(;;){a3=R(5)+2;a2=R(5)+4;a1=R(5)+6;k=R(5)+3;r=(R(8)+1)/10;a4=R(200)+100;
+    const t2=a4*r,t3=t2*r;if(!(a1!==a2&&a1!==a3&&a2!==a3&&Number.isInteger(+t2.toFixed(9))&&Number.isInteger(+t3.toFixed(9))))continue;
+    b1=a4-a3*k;b2=Math.round(t2)-a2*k;b3=Math.round(t3)-a1*k;if(!(b1>0&&b2>0&&b3>0))continue;
+    c1=a2*a2;c2=2*a2*b2;c3=b2*b2;c4=a1*a3;c5=b1*a1+b3*a3;c6=b1*b3;c7=c1-c4;c8=c2-c5;c9=c3-c6;if(!(c7>0&&c8&&c9))continue;
+    k2=[c9,c7*k];const den=a3*c9+b1*c7*k;if(!den)continue;r2=[a2*c9+b2*c7*k,den];if(ab(r2[0])>=ab(r2[1])&&r2[0]!==r2[1])break}
+  const K2=fr(k2[0],k2[1]),u=v=>[a3*v+b1,a2*v+b2,a1*v+b3],T=u(k),R2=fr(r2[0],r2[1]),Sinf=rd(a4/(1-r),4);
+  return{q:['The first three terms of a geometric sequence are',`$$${a3}k + ${b1},\\ ${a2}k + ${b2},\\ ${a1}k + ${b3}$$`,'where $k$ is a constant.','a) Show that $k$ satisfies the equation',{t:`$$${poly([[c7,'k^2'],[c8,'k'],[c9,'']])} = 0$$`,m:2},
+    'Given that the sequence converges,',{t:'b) find the value of $k$, giving a reason for your answer,',m:3},{t:'c) find the value of $S_\\infty$.',m:2}],
+  p:[['A','Show that',[`$$\\frac{${a2}k + ${b2}}{${a3}k + ${b1}} = \\frac{${a1}k + ${b3}}{${a2}k + ${b2}}$$`,`$$(${a2}k + ${b2})^2 = (${a1}k + ${b3})(${a3}k + ${b1})$$`,
+    `$$${c1}k^2 + ${c2}k + ${c3} = ${c4}k^2 + ${c5}k + ${c6}$$`,`$$${poly([[c7,'k^2'],[c8,'k'],[c9,'']])} = 0$$`]],
+   ['B','Value of k',[`$$k = ${k},\\quad k = ${K2}$$`,`When $k = ${k}$, the sequence is ${T.join(', ')}, and $r = ${r}$`,`When $k = ${K2}$, $r = ${R2}$`,`$k = ${k}$, as $|r| < 1$ for the sequence to converge`]],
+   ['C','Sum to infinity',['$$S_\\infty = \\frac{a}{1 - r}$$',`$$S_\\infty = \\frac{${a4}}{1 - ${r}} = ${Sinf}$$`]]]};
+}},
+{id:'seq8',name:'Sequences 8',sub:'Recurrence relations and periodic sequences',gen(){
+  let aA,bA,k1,cK;do{aA=RI(2,5);bA=RI(-6,6);k1=RI(-4,4);cK=bA+aA*k1}while(!(bA&&k1&&cK&&cK!==-aA*k1));
+  const vV=aA*k1*k1+bA*k1+bA;let pC=0,rC=0;while(pC===rC){pC=RI(2,6);rC=RI(2,6)}
+  const qC=pC*rC,mC=RI(15,60),h=Math.floor(mC/2),tot=h*(pC+rC)+(mC%2)*pC,u2=poly([[aA,'k'],[bA,'']]),u3=poly([[aA,'k^2'],[bA,'k'],[bA,'']]),sc=bA<0?`- ${-bA}`:`+ ${bA}`;
+  return{q:['A sequence is defined by',`$$u_1 = ${aA},\\quad u_{n+1} = ku_n ${sc}$$`,'where $k$ is a constant.',{t:'a) Find $u_2$ and $u_3$ in terms of $k$.',m:2},{t:`b) Given that $u_3 = ${vV}$, find the possible values of $k$.`,m:4},
+    'A second sequence is defined by',`$$w_1 = ${pC},\\quad w_{n+1} = \\frac{${qC}}{w_n}$$`,{t:`c) Describe the behaviour of this sequence and find the sum of the first ${mC} terms.`,m:4}],
+  p:[['A','u₂ and u₃',[`$$u_2 = k \\times ${aA} ${sc} = ${u2}$$`,`$$u_3 = k(${u2}) ${sc} = ${u3}$$`]],
+   ['B','Values of k',[`$$${u3} = ${vV}$$`,`$$${poly([[aA,'k^2'],[bA,'k'],[bA-vV,'']])} = 0$$`,`$$(${poly([[1,'k'],[-k1,'']])})(${poly([[aA,'k'],[cK,'']])}) = 0$$`,`$$k = ${k1}\\quad\\text{or}\\quad k = ${fr(-cK,aA)}$$`]],
+   ['C','Periodic sequence',[`$$w_1 = ${pC},\\ w_2 = \\frac{${qC}}{${pC}} = ${rC},\\ w_3 = \\frac{${qC}}{${rC}} = ${pC},\\ w_4 = ${rC}$$`,`The sequence is periodic with order 2: ${pC}, ${rC}, ${pC}, ${rC}, …`,
+    `Each pair adds to ${pC} + ${rC} = ${pC+rC}`,mC%2===0?`${mC} terms = ${h} pairs, so sum $= ${h} \\times ${pC+rC} = ${tot}$`:`${mC} terms = ${h} pairs + one extra term (${pC}), so sum $= ${h} \\times ${pC+rC} + ${pC} = ${tot}$`]]]};
 }},
 {id:'surds1',name:'Surds 1',sub:'Rationalise the denominator: p√3 + q',gen(){
   let a1=0,a2=0,a3=0,b1=0,b2,b3,b4=0,c1,c2=0;
