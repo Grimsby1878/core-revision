@@ -1456,6 +1456,72 @@ const T=[
     `$$\\sin\\theta = ${b2},\\quad \\sin\\theta \\ne ${b3}$$`,
     `$$\\theta = ${b4}^\\circ,\\ \\ \\theta = ${b5}^\\circ$$`]]]};
 }},
+{id:'trig10',name:'Trigonometry 10',sub:'Quadratics in sec, cosec and tan',gen(){
+  const r1=R(3)+1,dg=x=>x*180/Math.PI;let a1,a2,a3,a4,b5,b6,L;
+  const roots=()=>{const b2=Math.sqrt(a2*a2+4*a3*a4);b5=rd((a2+b2)/(2*a3),2);b6=rd((a2-b2)/(2*a3),2)},qf=()=>`$$u = \\frac{${a2} \\pm \\sqrt{(-${a2})^2 - 4 \\times ${a3} \\times (-${a4})}}{2 \\times ${a3}}$$`;
+  if(r1===1){a1=R(8)+5;a2=R(3)+2;a3=R(3)+2;a4=a1-a3;roots();const c1=rd(dg(Math.atan(b5)),1),c3=rd(dg(Math.atan(b6))+180,1);
+    L={E:`${a3}\\sec^2 x = ${a1} + ${a2}\\tan x`,w:[`${a3}(\\tan^2 x + 1) = ${a1} + ${a2}\\tan x`,`${a3}\\tan^2 x - ${a2}\\tan x - ${a4} = 0`],f:'\\tan',
+      s:[`\\tan x = ${b5},\\quad \\tan x = ${b6}`,`x = ${c1}^\\circ,\\ ${rd(c1+180,1)}^\\circ`,`x = ${c3}^\\circ,\\ ${rd(c3+180,1)}^\\circ`]}}
+  if(r1===2){do{a1=R(12)+5;a2=R(5)+2;a3=R(3)+2;a4=a3+a1;roots()}while(!(ab(b5)>1&&ab(b6)>1));
+    const c3=rd(dg(Math.asin(1/b5)),1),c2=dg(Math.asin(1/b6));
+    L={E:`${a3}\\cot^2 x - ${a2}\\operatorname{cosec} x = ${a1}`,w:[`${a3}(\\operatorname{cosec}^2 x - 1) - ${a2}\\operatorname{cosec} x = ${a1}`,`${a3}\\operatorname{cosec}^2 x - ${a2}\\operatorname{cosec} x - ${a4} = 0`],f:'\\operatorname{cosec}',
+      s:[`\\operatorname{cosec} x = ${b5},\\quad \\operatorname{cosec} x = ${b6}`,`\\sin x = \\frac{1}{${b5}},\\quad \\sin x = \\frac{1}{${b6}}`,`x = ${c3}^\\circ,\\ ${rd(180-c3,1)}^\\circ`,`x = ${rd(180-c2,1)}^\\circ,\\ ${rd(360+c2,1)}^\\circ`]}}
+  if(r1===3){do{a1=R(8)+3;a2=R(8)+3;a3=R(8)+3;a4=a1+a3;roots()}while(!(a1<a3&&ab(b5)>1&&ab(b6)>1));
+    const c3=rd(dg(Math.acos(1/b5)),1),c5=rd(dg(Math.acos(1/b6)),1);
+    L={E:`${a3}\\tan^2 x - ${a2}\\sec x = ${a1}`,w:[`${a3}(\\sec^2 x - 1) - ${a2}\\sec x = ${a1}`,`${a3}\\sec^2 x - ${a2}\\sec x - ${a4} = 0`],f:'\\sec',
+      s:[`\\sec x = ${b5},\\quad \\sec x = ${b6}`,`\\cos x = \\frac{1}{${b5}},\\quad \\cos x = \\frac{1}{${b6}}`,`x = ${c3}^\\circ,\\ ${rd(360-c3,1)}^\\circ`,`x = ${c5}^\\circ,\\ ${rd(360-c5,1)}^\\circ`]}}
+  return{q:['Solve, for $0^\\circ \\le x \\le 360^\\circ$,',{t:`$$${L.E}$$`,m:4}],
+  p:[['A','Solutions',[...L.w.map(s=>`$$${s}$$`),`Let $u = ${L.f} x$`,`$$${a3}u^2 - ${a2}u - ${a4} = 0$$`,qf(),`$$u = ${b5},\\quad u = ${b6}$$`,...L.s.map(s=>`$$${s}$$`)]]]};
+}},
+{id:'trig11',name:'Trigonometry 11',sub:'Prove an identity, then solve with sec x',gen(){
+  const a1=R(8)+2,a2=(R(5)+1)*10,a3=a1+1,s=Math.sqrt(1+a3),b3=1+s,b4=1-s,F=(n,d)=>`\\frac{${n}}{${d}}`,dg=x=>x*180/Math.PI;
+  const cosSols=(c,lo,hi)=>{const b=dg(Math.acos(c)),o=[];for(let n=-2;n<=3;n++)for(const v of [b+360*n,-b+360*n])if(v>=lo-1e-9&&v<=hi+1e-9&&!o.some(w=>ab(w-v)<1e-6))o.push(v);return o.sort((x,y)=>x-y)};
+  const xs=[...cosSols(1/b3,0,360),...cosSols(1/b4,0,360)].sort((x,y)=>x-y).map(v=>rd(v,1));
+  const Xs=[...cosSols(1/b3,-a2,360-a2),...cosSols(1/b4,-a2,360-a2)].sort((x,y)=>x-y),ths=Xs.map(X=>rd((X+a2)/2,1));
+  const E=(x)=>`${F(`1 - \\sin ${x}`,`\\cos ${x}`)} + ${F(`\\cos ${x}`,`1 - \\sin ${x}`)}`,A=`(2\\theta - ${a2}^\\circ)`;
+  return{q:['a) Show that the expression',`$$${E('x')}$$`,{t:'can be written as $2\\sec x$.',m:4},'b) Hence solve, in the region $0^\\circ \\le x \\le 360^\\circ$, the equation',{t:`$$${E('x')} = \\tan^2 x - ${a1}$$`,m:6},
+    'c) Hence solve, for $0^\\circ \\le \\theta \\le 180^\\circ$, the equation',`$$${E(A)}$$`,{t:`$$= \\tan^2${A} - ${a1}$$`,m:2}],
+  p:[['A','Show that',['Add the fractions:',...['(1 - \\sin x)(1 - \\sin x) + \\cos^2 x','1 - 2\\sin x + \\sin^2 x + \\cos^2 x','1 - 2\\sin x + 1','2 - 2\\sin x','2(1 - \\sin x)'].map(n=>`$$= ${F(n,'(1 - \\sin x)\\cos x')}$$`),'$$= \\frac{2}{\\cos x} = 2\\sec x$$']],
+   ['B','Solve',[`$$2\\sec x = \\tan^2 x - ${a1}$$`,`$$2\\sec x = (\\sec^2 x - 1) - ${a1}$$`,`$$\\sec^2 x - 2\\sec x - ${a3} = 0$$`,'Let $u = \\sec x$',`$$u^2 - 2u - ${a3} = 0$$`,
+    `$$u = \\frac{2 \\pm \\sqrt{(-2)^2 - 4 \\times 1 \\times (-${a3})}}{2} = 1 \\pm ${surd(a3+1)}$$`,`$$\\sec x = ${rd(b3,3)},\\quad \\sec x = ${rd(b4,3)}$$`,`$$\\cos x = ${rd(1/b3,4)},\\quad \\cos x = ${rd(1/b4,4)}$$`,`$$x = ${xs.map(v=>v+'^\\circ').join(',\\ ')}$$`]],
+   ['C','Solve',[`$2\\theta - ${a2}$ takes the same values as $x$, in the range $-${a2}^\\circ \\le 2\\theta - ${a2} \\le ${360-a2}^\\circ$:`,`$$2\\theta - ${a2} = ${Xs.map(v=>rd(v,1)).join(',\\ ')}$$`,
+    `$$2\\theta = ${Xs.map(v=>rd(v+a2,1)).join(',\\ ')}$$`,`$$\\theta = ${ths.map(v=>v+'^\\circ').join(',\\ ')}$$`]]]};
+}},
+{id:'trig12',name:'Trigonometry 12',sub:'Identity in k, then solve a transformed equation',gen(){
+  const a1=R(6)+4,a2=a1-1,a3=a1+1,a4=(R(6)+2)*5,dg=x=>x*180/Math.PI,F=(n,d)=>`\\frac{${n}}{${d}}`;
+  const sol=(c,lo,hi)=>{const b=dg(Math.acos(c)),o=[];for(let n=-1;n<=2;n++)for(const v of [b+360*n,-b+360*n])if(v>=lo-1e-9&&v<=hi+1e-9&&!o.some(w=>ab(w-v)<1e-6))o.push(v);return o.sort((x,y)=>x-y)};
+  const c=1/Math.sqrt(a1),X=[...sol(c,a4,360+a4),...sol(-c,a4,360+a4)].sort((x,y)=>x-y),th=X.map(v=>rd((v-a4)/2,1));
+  return{q:[`Show that the equation $${a1}\\operatorname{cosec}^2 x - \\cot^2 x = k$, where $k \\ne ${a1}$, can be written in the form`,{t:`$$\\sec^2 x = \\frac{k - 1}{k - ${a1}}$$`,m:5},
+    'Hence, or otherwise, solve the equation',`$$${a1}\\operatorname{cosec}^2(2\\theta + ${a4}^\\circ) - \\cot^2(2\\theta + ${a4}^\\circ) = ${a3}$$`,{t:'giving all the values of $\\theta$ in the interval $0^\\circ \\le \\theta \\le 180^\\circ$.',m:5}],
+  p:[['A','Show that',[`$$${a1}(1 + \\cot^2 x) - \\cot^2 x = k$$`,`$$${a2}\\cot^2 x + ${a1} = k$$`,`$$\\cot^2 x = ${F(`k - ${a1}`,a2)}$$`,`$$\\tan^2 x = ${F(a2,`k - ${a1}`)}$$`,`$$\\sec^2 x - 1 = ${F(a2,`k - ${a1}`)}$$`,
+    `$$\\sec^2 x = ${F(`k - ${a1}`,`k - ${a1}`)} + ${F(a2,`k - ${a1}`)} = ${F(`k - ${a1} + ${a2}`,`k - ${a1}`)} = ${F('k - 1',`k - ${a1}`)}$$`]],
+   ['B','Solve',[`$k = ${a3}$`,`$$\\sec^2 x = ${F(`${a3} - 1`,`${a3} - ${a1}`)} = ${a1}$$`,`$$\\sec x = \\pm${surd(a1)}\\qquad \\cos x = \\pm\\frac{1}{${surd(a1)}}$$`,
+    `With $x = 2\\theta + ${a4}$ and $${a4}^\\circ \\le x \\le ${360+a4}^\\circ$:`,`$$2\\theta + ${a4} = ${X.map(v=>rd(v,1)).join(',\\ ')}$$`,`$$\\theta = ${th.map(v=>v+'^\\circ').join(',\\ ')}$$`]]]};
+}},
+{id:'trig13',name:'Trigonometry 13',sub:'Compound angle: cos(θ − a) = sin θ',gen(){
+  const a1=R(30)+30,b4=rd(Math.sin(a1*Math.PI/180),2),b5=rd(Math.cos(a1*Math.PI/180),2),b6=rd(1-b4,2),b7=rd(b5/b6,2),b9=rd(Math.atan(b7)*180/Math.PI,1),t='\\theta';
+  return{q:['Solve, for $0 \\le \\theta \\le 360^\\circ$,',{t:`$$\\cos(${t} - ${a1}^\\circ) = \\sin${t}$$`,m:4}],
+  p:[['A','Solutions',[`$$\\cos${t}\\cos ${a1}^\\circ + \\sin${t}\\sin ${a1}^\\circ = \\sin${t}$$`,`$$${b5}\\cos${t} + ${b4}\\sin${t} = \\sin${t}$$`,`$$${b5}\\cos${t} = ${b6}\\sin${t}$$`,
+    `$$${b5} = ${b6}\\tan${t}$$`,`$$\\tan${t} = ${b7}$$`,`$$${t} = \\tan^{-1}(${b7})$$`,`$$${t} = ${b9}^\\circ,\\quad ${t} = ${rd(b9+180,1)}^\\circ$$`]]]};
+}},
+{id:'trig14',name:'Trigonometry 14',sub:'Exact values of sin, cos and cot of A − B',gen(){
+  let a1=R(5)+3,a2=R(8)+9;while(gcd(a1,a2)>1)a2=R(8)+9;const a3=R(3)+3,a4=R(4)+7,b1=a2*a2-a1*a1,b2=a3*a3,b3=a4*a4,b4=b3-b2,c1=a2*a4,c2=a1*a3,F=(n,d)=>`\\frac{${n}}{${d}}`;
+  const sA=surd(b1),sB=surd(b4),sAB=surd(b1*b4);
+  const sinN=/^\d+$/.test(sAB)?`-${c2+(+sAB)}`:`-${c2} - ${sAB}`,cosN=`-${surd(a3*a3*b1)} + ${surd(a1*a1*b4)}`;
+  return{q:[`Given that $\\sin A = ${F(a1,a2)}$, where $A$ is acute, and that $\\cos B = -${F(a3,a4)}$, where $B$ is obtuse, calculate the exact value of`,'a) $\\sin(A - B)$','b) $\\cos(A - B)$',{t:'c) $\\cot(A - B)$',m:7}],
+  p:[['A','sin(A − B)',['Using Pythagoras to find the missing side of the triangle for $A$:',`$$x = \\sqrt{${a2}^2 - ${a1}^2} = \\sqrt{${b1}}${sA!==`\\sqrt{${b1}}`?` = ${sA}`:''}$$`,`$$\\cos A = ${F(sA,a2)}$$`,
+    '$$\\sin^2 B = 1 - \\cos^2 B$$',`$$\\sin^2 B = 1 - ${F(b2,b3)} = ${F(b4,b3)}$$`,`$$\\sin B = \\pm${F(sB,a4)}$$`,`$B$ is obtuse, so $\\sin B > 0$: $\\sin B = ${F(sB,a4)}$`,
+    '$$\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$$',`$$= ${F(a1,a2)} \\times \\left(-${F(a3,a4)}\\right) - ${F(sA,a2)} \\times ${F(sB,a4)}$$`,`$$\\sin(A - B) = ${F(sinN,c1)}$$`]],
+   ['B','cos(A − B)',['$$\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$$',`$$= ${F(sA,a2)} \\times \\left(-${F(a3,a4)}\\right) + ${F(a1,a2)} \\times ${F(sB,a4)}$$`,`$$\\cos(A - B) = ${F(cosN,c1)}$$`]],
+   ['C','cot(A − B)',['$$\\cot(A - B) = \\frac{\\cos(A - B)}{\\sin(A - B)}$$',`$$= ${F(cosN,sinN)}$$`]]]};
+}},
+{id:'trig15',name:'Trigonometry 15',sub:'Double angle: a cos 2θ = b sin θ',gen(){
+  let a1,a2,a3,b3=0,b4=1;while(!(ab(b3)>1&&ab(b4)<1)){a1=R(3)+2;a2=R(5)+4;a3=a1*2;const b2=Math.sqrt(a2*a2+4*a3*a1);b3=(a2+b2)/(2*a3);b4=(a2-b2)/(2*a3)}
+  const b5=rd(b3,2),b6=rd(ab(b4),2),d1=Math.asin(ab(b4))*180/Math.PI,t='\\theta';
+  return{q:['Solve, for $0 < \\theta \\le 360^\\circ$,',{t:`$$${a1}\\cos 2${t} = ${a2}\\sin${t}$$`,m:6}],
+  p:[['A','Solutions',[`$$\\cos 2${t} = 1 - 2\\sin^2${t}$$`,`$$${a1}(1 - 2\\sin^2${t}) = ${a2}\\sin${t}$$`,`$$${a1} - ${a3}\\sin^2${t} = ${a2}\\sin${t}$$`,`$$${a3}\\sin^2${t} + ${a2}\\sin${t} - ${a1} = 0$$`,
+    `$$\\sin${t} = \\frac{-${a2} \\pm \\sqrt{${a2}^2 - 4 \\times ${a3} \\times (-${a1})}}{2 \\times ${a3}}$$`,`$$\\sin${t} \\ne -${b5}\\text{ (less than }-1\\text{)},\\quad \\sin${t} = ${b6}$$`,`$$${t} = ${rd(d1,1)}^\\circ,\\ ${rd(180-d1,1)}^\\circ$$`]]]};
+}},
 {id:'trig16',name:'Trigonometry 16',sub:'Phone masts: bearings and the cosine rule',gen(){
   const D=Math.PI/180,a1=(R(20)+70)/10,a2=(R(20)+150)/10,a3=R(10)+65,a4=R(10)+35,a5=a3-a4;
   const b1=a1*a1+a2*a2,b2=2*a1*a2*Math.cos(a5*D),b4=rd(Math.sqrt(b1-b2),2);
@@ -1537,6 +1603,22 @@ const T=[
     `$$u = \\frac{-${a2} \\pm \\sqrt{${a2}^2 - 4\\times ${b2}\\times (-${b1})}}{2\\times ${b2}}$$`,`$$u = ${b4},\\quad u = ${b5}$$`,
     `$$\\cos x = ${b4},\\quad \\cos x \\ne ${b5}$$`,`$$x = -${b7}^\\circ,\\quad x = ${b7}^\\circ$$`]]]};
 }},
+{id:'trig20',name:'Trigonometry 20',sub:'R cos(θ − α): max/min and solving',gen(){
+  let a=0,b=0;while(a===b){a=RI(1,9);b=RI(1,9)}
+  const r2=a*a+b*b,r=Math.sqrt(r2),alD=Math.atan(b/a)*180/Math.PI,qq=Math.floor(r)+RI(1,4),p=RI(2,20);let kmax=Math.floor(r);if(kmax===r)kmax--;
+  let k=RI(1,kmax);if(Math.random()<0.4)k=-k;const beta=Math.acos(k/r)*180/Math.PI,sol=[];
+  for(const s of [-1,1])for(const n of [-1,0,1]){let t=alD+s*beta+360*n;if(ab(t)<1e-7)t=0;if(t>=0&&t<359.9999999)sol.push(t)}sol.sort((x,y)=>x-y);
+  const f2=x=>x.toFixed(2),t='\\theta',al=f2(alD),rS=surd(r2)===`\\sqrt{${r2}}`?`\\sqrt{${r2}}`:`\\sqrt{${r2}} = ${surd(r2)}`,ex=poly([[a,'\\cos\\theta'],[b,'\\sin\\theta']]),C=`\\cos(${t} - ${al}^\\circ)`;
+  return{q:[`a) Express $${ex}$ in the form $R\\cos(${t} - \\alpha)$, where $R > 0$ and $0 < \\alpha < 90^\\circ$.`,{t:'Give the exact value of $R$ and the value of $\\alpha$ to 2 decimal places.',m:3},
+    'b) Hence find the maximum value of',`$$\\frac{${p}}{${qq} + ${ex}}$$`,{t:`and the value of $${t}$, $0 \\le ${t} < 360^\\circ$, at which it occurs.`,m:3},
+    `c) Solve, for $0 \\le ${t} < 360^\\circ$,`,`$$${ex} = ${k}$$`,{t:'giving your answers to 1 decimal place.',m:4}],
+  p:[['A','R and α',[`$$R\\cos(${t} - \\alpha) = R\\cos${t}\\cos\\alpha + R\\sin${t}\\sin\\alpha$$`,`$$R\\cos\\alpha = ${a},\\quad R\\sin\\alpha = ${b}$$`,`$$R^2 = ${a}^2 + ${b}^2 = ${r2}$$`,`$$R = ${rS}$$`,
+    `$$\\tan\\alpha = \\frac{${b}}{${a}},\\quad \\alpha = ${al}^\\circ$$`,`$$${ex} = \\sqrt{${r2}}${C}$$`]],
+   ['B','Maximum',[`$$\\frac{${p}}{${qq} + \\sqrt{${r2}}${C}}$$`,'Maximum when the denominator is as SMALL as possible,',`so when $${C} = -1$`,`$$\\text{Max} = \\frac{${p}}{${qq} - \\sqrt{${r2}}} = ${+(p/(qq-r)).toPrecision(3)}$$`,
+    `$$${t} - ${al} = 180 \\Rightarrow ${t} = ${f2(alD+180)}^\\circ$$`]],
+   ['C','Solve',[`$$\\sqrt{${r2}}${C} = ${k}$$`,`$$${C} = \\frac{${k}}{\\sqrt{${r2}}}$$`,`Principal value: $\\cos^{-1}\\left(\\dfrac{${k}}{\\sqrt{${r2}}}\\right) = ${f2(beta)}^\\circ$`,
+    `Range: $${f2(-alD)} \\le ${t} - \\alpha < ${f2(360-alD)}$`,`$$${t} - ${al} = ${sol.map(s=>f2(s-alD)).join(',\\ ')}$$`,`$$${t} = ${sol.map(s=>s.toFixed(1)+'^\\circ').join(',\\ ')}$$`]]]};
+}},
 {id:'trig3',name:'Trigonometry 3',sub:'Roof structure: sine and cosine rules',gen(){
   const D=Math.PI/180;let a1,a2,a3,b4,b5=0,b6;
   while(!(b5>100)){a1=R(6)+11;a2=R(4)+5;a3=R(8)+20;const s=a1*Math.sin(a3*D)/a2;if(s>1)continue;b4=rd(Math.asin(s)/D,1);b5=rd(180-b4,1);b6=rd(180-(a3+b5),1)}
@@ -1556,6 +1638,53 @@ const T=[
     `Angle DCB = angle CDB = ${b4}°`,`Angle CBD = ${c6}°`,'Using the cosine rule to find length CD:',
     `$$CD^2 = ${a2}^2 + ${a2}^2 - 2 \\times ${a2} \\times ${a2} \\times \\cos ${c6}^\\circ$$`,`$$CD^2 = ${c9}$$`,`$$CD = ${c11}\\text{ m}$$`,
     `Total length $= ${a1} + ${a2} + ${a2} + ${c5} + ${c11} = ${c12}$ m`,`Need to buy ${c13} m`]]]};
+}},
+{id:'trig4',name:'Trigonometry 4',sub:'Quadratic in sin x, radians',gen(){
+  let a1,a2,a3,a4,b1,b2=-1,b5,b6=2;
+  while(!(b2>0&&ab(b6)<1)){a1=R(4)+6;a2=R(3)+4;a3=R(3)+4;a4=R(3)+1;b1=a4-a1-a3;b2=a2*a2-4*a1*b1;if(b2<0)continue;b5=rd((a2+Math.sqrt(b2))/(2*a1),2);b6=rd((a2-Math.sqrt(b2))/(2*a1),2)}
+  const c2=Math.asin(b6),c3=rd(Math.PI-c2,1),c4=rd(2*Math.PI+c2,1);
+  return{q:['Find all the solutions in the interval $0 \\le x \\le 2\\pi$ to the equation',`$$${a1}\\cos^2 x + ${a2}\\sin x + ${a3} = ${a4}$$`,{t:'Give each solution to one decimal place.',m:6}],
+  p:[['A','Solutions',[`$$${a1}(1 - \\sin^2 x) + ${a2}\\sin x + ${a3} = ${a4}$$`,`$$${a1} - ${a1}\\sin^2 x + ${a2}\\sin x + ${a3} = ${a4}$$`,`$$${a1}\\sin^2 x - ${a2}\\sin x - ${ab(b1)} = 0$$`,
+    'Let $u = \\sin x$',`$$${a1}u^2 - ${a2}u - ${ab(b1)} = 0$$`,`$$u = \\frac{${a2} \\pm \\sqrt{(-${a2})^2 - 4 \\times ${a1} \\times (${b1})}}{2 \\times ${a1}}$$`,`$$u = ${b5},\\quad u = ${b6}$$`,
+    `$\\sin x \\ne ${b5}$ (greater than 1), so $\\sin x = ${b6}$`,`$$\\sin^{-1}(${b6}) = ${rd(c2,2)}\\text{ (not in the interval)}$$`,`$$x = \\pi - (${rd(c2,2)}) = ${c3},\\quad x = 2\\pi + (${rd(c2,2)}) = ${c4}$$`]]]};
+}},
+{id:'trig5',name:'Trigonometry 5',sub:'Small angle approximations',gen(){
+  let a1,a2,a3,a4,a5,b1,b2,b3,b4,c1,c2,c3,d1=0,d3,d4;
+  while(!(d1>0)){a1=(R(10)+15)*2;a2=R(4)+3;a3=R(40)+180;a4=R(5)+8;a5=R(40)+120;b1=a1/2*a2*a2;b2=a3*a4;b3=a5-a1;if(b3<=0)continue;b4=gcd(gcd(b1,b2),b3);c1=b1/b4;c2=b2/b4;c3=b3/b4;d1=c2*c2-4*c1*c3;
+    if(d1>0){d3=rd((c2+Math.sqrt(d1))/(2*c1),2);d4=rd((c2-Math.sqrt(d1))/(2*c1),2)}}
+  const t='\\theta',E=`${a1}\\cos ${a2}${t} + ${a3}\\tan ${a4}${t} = ${a5}`,Q=`${c1}${t}^2 - ${c2}${t} + ${c3} = 0`,v=d=>`$${t} = ${d}$ is ${ab(d)<1?'valid as it is small':'not valid as it is not small'}`;
+  return{q:[`a) When $${t}$ is small, show that the equation`,`$$${E}$$`,'can be written as',{t:`$$${Q}$$`,m:4},'b) Hence find the solutions of the equation',{t:`$$${E}$$`,m:3},{t:'c) Comment on the validity of your results.',m:1}],
+  p:[['A','Show that',[`Using $\\cos ${t} \\approx 1 - \\dfrac{${t}^2}{2}$ and $\\tan ${t} \\approx ${t}$:`,`$$${a1}\\left(1 - \\frac{(${a2}${t})^2}{2}\\right) + ${a3}(${a4}${t}) = ${a5}$$`,`$$${a1} - ${b1}${t}^2 + ${b2}${t} = ${a5}$$`,
+    `$$${b1}${t}^2 - ${b2}${t} + ${b3} = 0$$`,...(b4>1?[`$$${Q}$$`]:[])]],
+   ['B','Solutions',[`$$${t} = \\frac{${c2} \\pm \\sqrt{(-${c2})^2 - 4 \\times ${c1} \\times ${c3}}}{2 \\times ${c1}}$$`,`$$${t} = ${d3},\\quad ${t} = ${d4}$$`]],
+   ['C','Validity',[v(d3),v(d4)]]]};
+}},
+{id:'trig6',name:'Trigonometry 6',sub:'Simplify (1 + cot x)/(1 + tan x) and solve',gen(){
+  const a1=R(12)+3,b3=rd(Math.atan(1/a1)*180/Math.PI,1),F=(n,d)=>`\\frac{${n}}{${d}}`;
+  return{q:['Solve, in the interval $0^\\circ \\le x \\le 360^\\circ$,',{t:`$$\\frac{1 + \\cot x}{1 + \\tan x} = ${a1}$$`,m:8}],
+  p:[['A','Solutions',[`$$${F(`1 + ${F('\\cos x','\\sin x')}`,`1 + ${F('\\sin x','\\cos x')}`)} = ${a1}$$`,`$$${F(F('\\sin x + \\cos x','\\sin x'),F('\\cos x + \\sin x','\\cos x'))} = ${a1}$$`,
+    `$$${F('\\sin x + \\cos x','\\sin x')} \\times ${F('\\cos x','\\cos x + \\sin x')} = ${a1}$$`,`$$${F('\\cos x','\\sin x')} = ${a1}$$`,`$$\\cot x = ${a1}$$`,`$$\\tan x = ${F(1,a1)}$$`,
+    `$$x = ${b3}^\\circ,\\quad x = ${rd(b3+180,1)}^\\circ$$`]]]};
+}},
+{id:'trig7',name:'Trigonometry 7',sub:'Small angle approximation of a quotient',gen(){
+  let a1,a2=0,a3=0;while(a2===a3){a1=(R(8)+2)*2;a2=R(12)+4;a3=R(12)+4}
+  const b1=a1*a1/2,b2=a2*a3,t='\\theta';
+  return{q:[`Given that $${t}$ is small and is measured in radians, use the small angle approximations to find an approximate value of`,{t:`$$\\frac{1 - \\cos ${a1}${t}}{${a2}${t}\\sin ${a3}${t}}$$`,m:3}],
+  p:[['A','Approximation',[`Using $\\cos ${t} \\approx 1 - \\dfrac{${t}^2}{2}$ and $\\sin ${t} \\approx ${t}$:`,`$$\\frac{1 - 1 + \\frac{(${a1}${t})^2}{2}}{${a2}${t} \\times ${a3}${t}}$$`,`$$= \\frac{${b1}${t}^2}{${b2}${t}^2}$$`,`$$= ${fr(b1,b2)}$$`]]]};
+}},
+{id:'trig8',name:'Trigonometry 8',sub:'Small angles: show that, then a limit',gen(){
+  const a1=R(10)+3,a2=a1-1,a3=a1*a1,t='\\theta',E=`\\frac{1 + \\sin ${t} + \\tan ${a2}${t}}{2\\cos ${a1}${t} - 1}`;
+  return{q:[`a) When $${t}$ is small and measured in radians, show that`,{t:`$$${E} \\approx \\frac{1}{1 - ${a1}${t}}$$`,m:4},'b) Hence write down the value of',`$$${E}$$`,{t:`when $${t}$ is small.`,m:1}],
+  p:[['A','Show that',[`$$\\frac{1 + ${t} + ${a2}${t}}{2\\left(1 - \\frac{(${a1}${t})^2}{2}\\right) - 1}$$`,`$$= \\frac{1 + ${a1}${t}}{2 - ${a3}${t}^2 - 1} = \\frac{1 + ${a1}${t}}{1 - ${a3}${t}^2}$$`,
+    `$$= \\frac{1 + ${a1}${t}}{(1 + ${a1}${t})(1 - ${a1}${t})} = \\frac{1}{1 - ${a1}${t}}$$`]],
+   ['B','Value',[`When $${t}$ is small, $${a1}${t}$ is small, so $1 - ${a1}${t} \\approx 1$`,'Hence the answer is 1']]]};
+}},
+{id:'trig9',name:'Trigonometry 9',sub:'Simplify (1 + cot x)/(1 + tan x), radians',gen(){
+  const a1=R(17)+4,b1=Math.atan(1/a1),b3=rd(b1,2),b4=rd(b1+Math.PI,1),F=(n,d)=>`\\frac{${n}}{${d}}`;
+  return{q:['Solve, in the interval $0 \\le x \\le 2\\pi$, the equation',{t:`$$\\frac{1 + \\cot x}{1 + \\tan x} = ${a1}$$`,m:8}],
+  p:[['A','Solutions',[`$$${F(`1 + ${F('\\cos x','\\sin x')}`,`1 + ${F('\\sin x','\\cos x')}`)} = ${a1}$$`,`$$${F(F('\\sin x + \\cos x','\\sin x'),F('\\cos x + \\sin x','\\cos x'))} = ${a1}$$`,
+    `$$${F('\\sin x + \\cos x','\\sin x')} \\times ${F('\\cos x','\\cos x + \\sin x')} = ${a1}$$`,`$$${F('\\cos x','\\sin x')} = ${a1}$$`,`$$\\cot x = ${a1}$$`,`$$\\tan x = ${F(1,a1)}$$`,
+    `$$x = ${b3},\\quad x = ${b4}$$`]]]};
 }},
 {id:'vect1',name:'Vectors 1',sub:'Bearing and speed of a boat',gen(){
   const a1=R(5)+3,a2=R(3)+2,a3=R(5)+3,a4=R(4)+5,r1=R(6);
