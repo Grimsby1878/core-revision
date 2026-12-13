@@ -46,6 +46,7 @@ main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 .dd ul{list-style:none;margin:0;padding:0;flex:0 0 230px;max-height:60vh;overflow:auto}
 .dd li a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700}
 .dd li a.sel{background:var(--panel)}
+.dd li a small.tg{font-size:12px;color:var(--red);margin-left:4px}
 .dd li.none{padding:9px 12px;color:var(--soft)}
 .gcard{flex:1;display:block;background:var(--panel);border:2px solid var(--edge);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none;min-height:120px;position:sticky;top:0}
 .gcard b{display:block;font-size:19px;line-height:1.25}
@@ -81,6 +82,7 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 table.gm{border-collapse:collapse;margin:8px 0 12px;color:inherit}
 table.gm td{border:1.5px solid currentColor;padding:6px 12px;text-align:center}
 table.gm tr:first-child td,table.gm td:first-child{font-weight:700}
+table.gm.tx td{text-align:left;font-weight:400;vertical-align:top;font-size:15px;min-width:110px}
 .scroll{overflow-x:auto}
 .terms{display:flex;flex-wrap:wrap;gap:8px 20px;margin:6px 0 10px}
 svg.fig{display:block;width:100%;max-width:320px;height:auto;margin:6px auto 10px;overflow:visible}
@@ -93,11 +95,11 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;p
 </head>
 <body>
 <header>
-<div class="top"><h1><a href="#menu">Core Revision</a></h1><p>A level Pure · randomised questions with worked answers</p></div>
+<div class="top"><h1><a href="#menu">Core Revision</a></h1><p>A level Maths and Physics · randomised questions with worked answers</p></div>
 </header>
 <main>
 <section id="menu" aria-label="Menu">
-<nav class="subj" aria-label="Subject"><button class="on" type="button">A level Maths</button><button type="button" disabled>A level Physics <small>coming soon</small></button></nav>
+<nav class="subj" id="subj" aria-label="Subject"></nav>
 <div class="mbar"><div class="yrs" id="yrs"></div><input id="find" type="search" placeholder="Search, e.g. logs 6" aria-label="Search questions"></div>
 <div class="alist" id="areas"></div>
 <div class="dd" id="dd" hidden><ul id="ddl"></ul><a class="gcard" id="card"></a></div>
@@ -1327,6 +1329,254 @@ const T=[
    ['C','Newton-Raphson',[`$$f'(x) = 3x^2 + ${aA}$$`,`$$x_1 = ${x1}$$`,`$$f(${x1}) = ${x1}^3 + ${aA} \\times ${x1} - ${bA} = ${+fx.toFixed(4)}$$`,`$$f'(${x1}) = 3 \\times ${x1}^2 + ${aA} = ${dfx}$$`,
     "$$x_2 = x_1 - \\frac{f(x_1)}{f'(x_1)}$$",`$$x_2 = ${x1} - \\frac{${+fx.toFixed(4)}}{${dfx}} = ${xn.toFixed(3)}$$`]]]};
 }},
+{id:'p_pp12q2suvat',subj:'phys',name:'SUVAT 20',sub:'Past paper 12 Q2: motorcyclist overtakes a cyclist',gen(){
+  const a1=(R(10)+15)/10,a2=(R(20)+30)/10,a3=(R(10)+40)/10,a4=nf(a1*a2),a5=rd(0.5*a4*a2,3),a6=rd(a3/2,1);
+  const b2=Math.sqrt(a4*a4+4*a6*a5),b3=rd((+a4+b2)/(2*a6),1),b4=rd((+a4-b2)/(2*a6),1);
+  const tE=a2+b3,vM=a3*b3,vmax=Math.max(vM,a4),X=t=>40+t*250/tE,Y=v=>170-v*140/vmax;
+  const g=svgWrap([0,0,380,200],`<g stroke="currentColor" fill="none" stroke-width="1.8"><line x1="40" y1="170" x2="350" y2="170"/><line x1="40" y1="178" x2="40" y2="12"/><path d="M346 166 L354 170 L346 174 M36 16 L40 8 L44 16"/><polyline points="40,170 ${X(a2)},${Y(a4)} 320,${Y(a4)}" stroke-width="2.4"/><line x1="${X(a2)}" y1="170" x2="${X(tE)}" y2="${Y(vM)}" stroke-width="2.4"/></g><g stroke="currentColor" stroke-dasharray="5 4"><line x1="40" y1="${Y(a4)}" x2="${X(a2)}" y2="${Y(a4)}"/><line x1="${X(a2)}" y1="${Y(a4)}" x2="${X(a2)}" y2="170"/><line x1="${X(tE)}" y1="${Y(vM)}" x2="${X(tE)}" y2="170"/></g>
+    <text x="34" y="${Y(a4)+5}" text-anchor="end">${a4}</text><text x="${X(a2)}" y="188" text-anchor="middle">${a2}</text><text x="${X(tE)}" y="188" text-anchor="middle">${a2} + T</text><text x="${X(tE)+6}" y="${Y(vM)+14}">motorcyclist</text><text x="322" y="${Y(a4)-8}" text-anchor="end">cyclist</text><text x="30" y="186" font-style="italic">O</text><text x="358" y="184" font-style="italic">t</text><text x="30" y="16" font-style="italic">v</text>`);
+  return{q:['A cyclist starts from rest at the point O on a straight horizontal road.',`The cyclist moves along the road with constant acceleration ${a1} m s⁻² for ${a2} seconds and then continues to move along the road at constant speed.`,`At the instant that the cyclist stops accelerating, a motorcyclist starts from rest at the point O and moves along the road with constant acceleration ${a3} m s⁻² in the same direction as the cyclist.`,'The motorcyclist has been moving for $T$ seconds when she overtakes the cyclist.',
+    {t:'a) On the same axes, sketch a speed-time graph for the motion of the cyclist and a speed-time graph for the motion of the motorcyclist, up to the time when the motorcyclist overtakes the cyclist.',m:4},{t:'b) Find, giving your answer to 1 decimal place, the value of $T$.',m:6}],
+  p:[['A','Speed-time graphs',[{html:g},`The cyclist's top speed is $${a1} \\times ${a2} = ${a4}$ m s⁻¹.`]],
+     ['B','Value of T',[`Speed of the motorcyclist after $T$ s $= ${a3}T$`,'The areas under the graphs (the distances travelled) are equal when she overtakes.',`$$\\text{Motorcyclist: } \\tfrac{1}{2} \\times ${a3}T \\times T = ${a6}T^2$$`,`$$\\text{Cyclist: } \\tfrac{1}{2} \\times ${a2} \\times ${a4} + ${a4}T = ${a5} + ${a4}T$$`,`$$${a6}T^2 = ${a5} + ${a4}T$$`,`$$${a6}T^2 - ${a4}T - ${a5} = 0$$`,`$$T = ${b3},\\quad T \\ne ${b4}$$`,`$$T = ${b3}\\text{ s}$$`]]]};
+}},
+{id:'p_pp14q3suvat',subj:'phys',name:'SUVAT 21',sub:'Past paper 14 Q3: train between two stations',gen(){
+  const a2=(R(4)+4)*10,a3=(R(5)+15)*10,a4=(R(3)+2)*10,a1=a2+a3+a4,a5=(R(4)+5)*4,a6=a5/4;
+  const B2=0.5*a2*a5+a3*a5+0.5*a4*a5,b1=rd(B2/1000,2),b3=rd(0.5*a2+a3+0.5*a4,2),b4=rd(0.5*a2*a5,2),b5=rd(B2/2-b4,1),b6=rd(b5/a5,2),b7=rd(b6+a2,2);
+  const c1=rd(a5/a2,2),c2=rd(a6/(a5/a2),2),c3=rd(a5/a4,2),c4=rd((a5-a6)/(a5/a4),2),c5=rd(a2+a3+c4,2);
+  const X=t=>40+t*280/a1,Y=v=>170-v*120/a5;
+  const g=svgWrap([0,0,370,200],`<g stroke="currentColor" fill="none" stroke-width="1.8"><line x1="40" y1="170" x2="350" y2="170"/><line x1="40" y1="178" x2="40" y2="20"/><path d="M346 166 L354 170 L346 174 M36 24 L40 16 L44 24"/><polyline points="40,170 ${X(a2)},${Y(a5)} ${X(a2+a3)},${Y(a5)} ${X(a1)},170" stroke-width="2.4"/></g><g stroke="currentColor" stroke-dasharray="5 4"><line x1="40" y1="${Y(a5)}" x2="${X(a2)}" y2="${Y(a5)}"/><line x1="${X(a2)}" y1="${Y(a5)}" x2="${X(a2)}" y2="170"/><line x1="${X(a2+a3)}" y1="${Y(a5)}" x2="${X(a2+a3)}" y2="170"/></g>
+    <text x="34" y="${Y(a5)+5}" text-anchor="end" font-style="italic">V</text><text x="${X(a2)}" y="188" text-anchor="middle">${a2}</text><text x="${X(a2+a3)}" y="188" text-anchor="middle">${a2+a3}</text><text x="${X(a1)}" y="188" text-anchor="middle">${a1}</text><text x="30" y="186" font-style="italic">O</text><text x="356" y="184">t (s)</text><text x="46" y="18">v (m s⁻¹)</text>`);
+  return{q:[`A train travels for a total of ${a1} s along a straight horizontal track between two stations A and B.`,`The train starts from rest at A and moves with constant acceleration for ${a2} s until it reaches a speed of $V$ m s⁻¹.`,`The train then travels at this constant speed $V$ m s⁻¹ before it moves with constant deceleration for ${a4} s, coming to rest at B.`,
+    {t:'a) Sketch a speed-time graph for the journey of the train between the two stations A and B.',m:2},`Given that the distance between the two stations is ${b1} km,`,{t:'b) find the value of $V$',m:3},{t:'c) find how long it takes the train to travel from station A to the point that is exactly halfway between the two stations.',m:4},
+    'The train is travelling at speed $\\tfrac{1}{4}V$ m s⁻¹ at times $T_1$ seconds and $T_2$ seconds after leaving station A.',{t:'d) Find the value of $T_1$ and the value of $T_2$.',m:5}],
+  p:[['A','Speed-time graph',[{html:g}]],
+     ['B','Value of V',['Distance = area under the speed-time graph.',`$$\\tfrac{1}{2} \\times ${a2} \\times V + ${a3} \\times V + \\tfrac{1}{2} \\times ${a4} \\times V = ${nf(B2)}$$`,`$$${b3}V = ${nf(B2)}$$`,`$$V = ${a5}\\text{ m s}^{-1}$$`]],
+     ['C','Time to the halfway point',[`Halfway is $${nf(B2)} \\div 2 = ${nf(B2/2)}$ m from A.`,'First part of the journey:',`$$D = \\tfrac{1}{2} \\times ${a2} \\times ${a5} = ${b4}\\text{ m in } ${a2}\\text{ s}$$`,`It then travels the remaining ${b5} m at constant speed:`,`$$\\text{time} = ${b5} \\div ${a5} = ${b6}\\text{ s}$$`,`$$\\text{Total time} = ${a2} + ${b6} = ${b7}\\text{ s}$$`]],
+     ['D','T₁ and T₂',[`$$\\tfrac{1}{4}V = ${a6}\\text{ m s}^{-1}$$`,'First part of the journey (acceleration = gradient):',`$$a = ${a5} \\div ${a2} = ${c1}\\text{ m s}^{-2}$$`,`$$${a6} = 0 + ${c1}t \\;\\Rightarrow\\; t = ${c2}\\text{ s}$$`,
+      'Last part of the journey:',`$$a = -${a5} \\div ${a4} = -${c3}\\text{ m s}^{-2}$$`,`$$${a6} = ${a5} - ${c3}t \\;\\Rightarrow\\; t = ${c4}\\text{ s after it starts slowing down}$$`,`$$T_1 = ${c2}\\text{ s},\\quad T_2 = ${a2+a3} + ${c4} = ${c5}\\text{ s}$$`]]]};
+}},
+{id:'p_suvat1',subj:'phys',name:'SUVAT 1',sub:'Cyclist speeding up: distance and acceleration',gen(){
+  let a1=0,a2=0;while(!(a2>a1)){a1=R(20)+10;a2=R(20)+30}
+  const a3=R(20)+30,a6=nf(0.5*(a1+a2)*a3),a9=rd((a2-a1)/a3,4);
+  return{q:[`A cyclist is travelling along a straight road. She accelerates uniformly from ${a1} m s⁻¹ to ${a2} m s⁻¹ in ${a3} seconds.`,
+    `a) Find the distance travelled in these ${a3} seconds.`,`b) Find her acceleration in these ${a3} seconds.`,suv('?',a1,a2,'?',a3)],
+  p:[['A','Distance',['$$s = \\tfrac{1}{2}(u + v)t$$',`$$s = \\tfrac{1}{2}(${a1} + ${a2}) \\times ${a3}$$`,`$$s = ${a6}\\text{ m}$$`]],
+     ['B','Acceleration',['$$v = u + at \\;\\Rightarrow\\; a = \\frac{v - u}{t}$$',`$$a = \\frac{${a2} - ${a1}}{${a3}}$$`,`$$a = ${a9}\\text{ m s}^{-2}$$`]]]};
+}},
+{id:'p_suvat10',subj:'phys',name:'SUVAT 10',sub:'Stone dropped and stone thrown up: when do they collide?',gen(){
+  const aa1=(R(10)+7)*10,aa2=R(10)+30,b2=rd(aa1/aa2,1);
+  return{q:[`A stone A falls vertically from rest from the top of a tower ${aa1} m high. At the same time as A begins to fall, another stone B is projected vertically upwards from the bottom of the tower with speed ${aa2} m s⁻¹.`,'The stones collide.',{t:'Find the time that passes until the collision.',m:5}],
+  p:[['A','Time to collision',['Stone A (downwards positive):',suv('s_A',0,'\\text{not needed}',9.8,'t'),'$$s_A = ut + \\tfrac{1}{2}at^2 = 4.9t^2$$',
+      'Stone B (upwards positive):',suv('s_B',aa2,'\\text{not needed}',-9.8,'t'),`$$s_B = ${aa2}t - 4.9t^2$$`,
+      `The distances travelled by A and B must add up to ${aa1} m:`,`$$4.9t^2 + ${aa2}t - 4.9t^2 = ${aa1}$$`,`$$${aa2}t = ${aa1}$$`,`$$t = ${b2}\\text{ s}$$`]]]};
+}},
+{id:'p_suvat11',subj:'phys',name:'SUVAT 11',sub:'Show that D = UT + ½aT² from a velocity-time graph',gen(){
+  const ax='<line x1="40" y1="170" x2="330" y2="170"/><line x1="40" y1="170" x2="40" y2="10"/><path d="M326 166 L334 170 L326 174 M36 14 L40 6 L44 14" fill="none"/>';
+  const lab='<text x="28" y="182" font-style="italic">O</text><text x="24" y="114" font-style="italic">U</text><text x="268" y="188" font-style="italic">T</text><text x="336" y="182" font-style="italic">t</text><text x="24" y="18" font-style="italic">v</text>';
+  const g1=svgWrap([0,0,350,195],`<g stroke="currentColor" stroke-width="1.8">${ax}<line x1="40" y1="110" x2="272" y2="60"/></g>${lab}`);
+  const g2=svgWrap([0,0,350,195],`<path d="M40 110 L272 60 L272 110 Z" fill="currentColor" opacity=".12"/><path d="M40 110 H272 V170 H40 Z" fill="currentColor" opacity=".06"/><g stroke="currentColor" stroke-width="1.8">${ax}<line x1="40" y1="110" x2="272" y2="60"/></g><g stroke="currentColor" stroke-dasharray="5 4"><line x1="40" y1="110" x2="272" y2="110"/><line x1="272" y1="60" x2="272" y2="170"/></g>${lab}<text x="150" y="146" text-anchor="middle">area = UT</text><text x="200" y="100" text-anchor="middle">area = ½ × T × aT</text><text x="280" y="88">height aT</text>`);
+  return{q:[{html:g1},'Figure 1','A car moves along a straight horizontal road. At time $t = 0$, the velocity of the car is $U$ m s⁻¹. The car then accelerates with constant acceleration $a$ m s⁻² for $T$ seconds. The car travels a distance $D$ metres during these $T$ seconds.','Figure 1 shows the velocity-time graph for the motion of the car for $0 \\le t \\le T$.','Using the graph, show that $D = UT + \\tfrac{1}{2}aT^2$.'],
+  p:[['A','Proof from the graph',[{html:g2},'The gradient of the line is the acceleration $a$, so in $T$ seconds the velocity rises by $aT$ above $U$.','The displacement $D$ is the area between the line and the $t$-axis: a rectangle plus a triangle.','$$D = UT + \\tfrac{1}{2} \\times T \\times aT$$','$$D = UT + \\tfrac{1}{2}aT^2$$']]]};
+}},
+{id:'p_suvat12',subj:'phys',name:'SUVAT 12',sub:'Train passing O, P and Q: speed at Q and distance PQ',gen(){
+  const aa1=R(6)+14,aa3=R(6)+10,aa4=R(6)+18,aa5=(R(4)+4)/10,aa6=aa4-aa3,aa2=nf(aa1+aa3*aa5),b1=rd(aa1+aa5*aa4,2),b2=rd((+aa2+b1)/2*aa6,2);
+  return{q:['A train is travelling with constant acceleration along a straight track.',`At time $t = 0$, the train passes point O with velocity ${aa1} m s⁻¹.`,`At time $t = ${aa3}$ s, the train passes point P with velocity ${aa2} m s⁻¹.`,`At time $t = ${aa4}$ s, the train passes point Q. Find`,{t:'a) the speed of the train at Q',m:5},{t:'b) the distance from P to Q.',m:2}],
+  p:[['A','Speed at Q',['First find the acceleration.',suv('\\text{not needed}',aa1,aa2,'?',aa3),'$$v = u + at$$',`$$${aa2} = ${aa1} + ${aa3}a$$`,`$$a = ${aa5}\\text{ m s}^{-2}$$`,'$$v = u + at$$',`$$v = ${aa1} + ${aa5} \\times ${aa4}$$`,`$$v = ${b1}\\text{ m s}^{-1}$$`]],
+     ['B','Distance PQ',[suv('?',aa2,b1,aa5,aa6),'$$s = \\tfrac{1}{2}(u + v)t$$',`$$s = \\tfrac{1}{2}(${aa2} + ${b1}) \\times ${aa6}$$`,`$$s = ${b2}\\text{ m}$$`]]]};
+}},
+{id:'p_suvat13',subj:'phys',name:'SUVAT 13',sub:'Time above a point B: find its height h',gen(){
+  const aa1=R(10)+27,aa2=(R(10)+20)/10,aa3=nf(aa2/2),b1=rd(aa1/9.8,2),b2=rd(b1-aa3,2),b3=rd(aa1*b2-4.9*b2*b2,2);
+  return{q:[`A particle is projected vertically upwards with a speed of ${aa1} m s⁻¹ from a point A.`,`The point B is $h$ metres above A. The particle moves freely under gravity and is above B for a time of ${aa2} s.`,{t:'Calculate the value of $h$.',m:5}],
+  p:[['A','Value of h',['At the top of the flight:',suv('\\text{not needed}',aa1,0,-9.8,'?'),'$$v = u + at$$',`$$0 = ${aa1} - 9.8t$$`,`$$t = ${b1}\\text{ s}$$`,
+      `The particle spends ${aa2} s above B, so by symmetry it takes ${aa3} s to rise from B to the top. It passes B ${aa3} s before the top:`,`$$${b1} - ${aa3} = ${b2}\\text{ s}$$`,
+      'At B:',suv('h',aa1,'\\text{not needed}',-9.8,b2),'$$s = ut + \\tfrac{1}{2}at^2$$',`$$h = ${aa1} \\times ${b2} - 4.9 \\times ${b2}^2$$`,`$$h = ${b3}\\text{ m}$$`]]]};
+}},
+{id:'p_suvat14',subj:'phys',name:'SUVAT 14',sub:'Two cars side by side: when does B overtake A?',gen(){
+  const aa1=R(10)+27,aa2=R(6)+18,aa3=(R(10)+35)/10,aa4=R(20)+65,aa5=nf(aa3/2),aa6=aa1-aa2;
+  const b1=rd(aa2*aa2+2*aa3*aa4,3),b2=rd(Math.sqrt(b1),1),b3=rd((b2-aa2)/aa3,3),b4=rd(aa1*b3,1),b5=rd(aa6/aa5,1);
+  return{q:['Two cars, A and B, are moving in the same direction along a straight horizontal road. At time $t = 0$, they are side by side, passing a point O on the road.',`Car A travels at a constant speed of ${aa1} m s⁻¹.`,`Car B passes O with a speed of ${aa2} m s⁻¹ and has a constant acceleration of ${aa3} m s⁻². Find:`,
+    {t:`a) the speed of B when it has travelled ${aa4} m from O`,m:2},{t:`b) the distance of A from O when B is ${aa4} m from O`,m:3},{t:'c) the time when B overtakes A.',m:4}],
+  p:[['A','Speed of B',[suv(aa4,aa2,'?',aa3,'\\text{not needed}'),'$$v^2 = u^2 + 2as$$',`$$v^2 = ${aa2}^2 + 2 \\times ${aa3} \\times ${aa4} = ${b1}$$`,`$$v = ${b2}\\text{ m s}^{-1}$$`]],
+     ['B','Distance of A',['Time for B to reach this point:','$$v = u + at \\;\\Rightarrow\\; t = \\frac{v - u}{a}$$',`$$t = \\frac{${b2} - ${aa2}}{${aa3}} = ${b3}\\text{ s}$$`,'Car A moves at constant speed:',`$$s = ${aa1} \\times ${b3} = ${b4}\\text{ m}$$`]],
+     ['C','Overtaking time',['Car A: $s = '+aa1+'t$','Car B: $s = ut + \\tfrac{1}{2}at^2 = '+aa2+'t + '+aa5+'t^2$','Equating displacements:',`$$${aa2}t + ${aa5}t^2 = ${aa1}t$$`,`$$${aa5}t^2 - ${aa6}t = 0$$`,`$$t(${aa5}t - ${aa6}) = 0$$`,`$$t = 0 \\text{ or } t = ${b5}$$`,`B overtakes A at $t = ${b5}$ s.`]]]};
+}},
+{id:'p_suvat15',subj:'phys',name:'SUVAT 15',sub:'Speed restriction sign: velocity-time graph and distance',gen(){
+  const aa1=R(10)+27,aa3=(R(10)+35)/10,aa4=R(3)+3,aa5=R(3)+3,aa2=aa1-aa5*aa4,aa6=nf(aa5+aa3),b1=nf(aa1*aa3),b4=rd((aa1*aa1-aa2*aa2)/(2*aa4),1),b5=rd(b4+ +b1,1);
+  const X=t=>40+t*230/(+aa6+3),Y=v=>170-v*130/aa1;
+  const g=svgWrap([0,0,360,200],`<g stroke="currentColor" stroke-width="1.8" fill="none"><line x1="40" y1="170" x2="340" y2="170"/><line x1="40" y1="180" x2="40" y2="20"/><path d="M336 166 L344 170 L336 174 M36 24 L40 16 L44 24"/><polyline points="40,${Y(aa1)} ${X(aa3)},${Y(aa1)} ${X(aa6)},${Y(aa2)} 320,${Y(aa2)}" stroke-width="2.4"/></g><g stroke="currentColor" stroke-dasharray="5 4"><line x1="${X(aa3)}" y1="${Y(aa1)}" x2="${X(aa3)}" y2="170"/><line x1="40" y1="${Y(aa2)}" x2="${X(aa6)}" y2="${Y(aa2)}"/><line x1="${X(aa6)}" y1="${Y(aa2)}" x2="${X(aa6)}" y2="170"/></g>
+    <text x="34" y="${Y(aa1)+5}" text-anchor="end">${aa1}</text><text x="34" y="${Y(aa2)+5}" text-anchor="end">${aa2}</text><text x="${X(aa3)}" y="188" text-anchor="middle">${aa3}</text><text x="${X(aa6)}" y="188" text-anchor="middle">${aa6}</text><text x="30" y="186" font-style="italic">O</text><text x="346" y="184">t (s)</text><text x="46" y="16">v (m s⁻¹)</text>`);
+  return{q:[`A car is being driven on a straight stretch of motorway at a constant velocity of ${aa1} m s⁻¹ when it passes a sign S warning of road works ahead and requiring speeds to be reduced to ${aa2} m s⁻¹.`,`The driver continues at this velocity for ${aa3} s after passing S.`,`She then reduces her velocity to ${aa2} m s⁻¹ with a constant deceleration of ${aa4} m s⁻², and continues at this lower velocity.`,
+    {t:'a) Draw a velocity-time graph to illustrate the motion of the car after it passes S.',m:2},{t:`b) Find the shortest distance before the road works that S should be placed on the road to make sure a car driven in this way has reduced its velocity to ${aa2} m s⁻¹ by the time it reaches the road works.`,m:4}],
+  p:[['A','Velocity-time graph',[{html:g},`Time spent decelerating $= \\dfrac{${aa1} - ${aa2}}{${aa4}} = ${aa5}$ s, so the deceleration ends at $t = ${aa3} + ${aa5} = ${aa6}$ s.`]],
+     ['B','Shortest distance',[`Distance at constant velocity: $${aa1} \\times ${aa3} = ${b1}$ m`,'Distance while decelerating:',suv('?',aa1,aa2,'-'+aa4,'\\text{not needed}'),'$$v^2 = u^2 + 2as \\;\\Rightarrow\\; s = \\frac{v^2 - u^2}{2a}$$',`$$s = \\frac{${aa2}^2 - ${aa1}^2}{2 \\times (-${aa4})} = ${b4}\\text{ m}$$`,`$$\\text{Total distance} = ${b1} + ${b4} = ${b5}\\text{ m}$$`]]]};
+}},
+{id:'p_suvat16',subj:'phys',name:'SUVAT 16',sub:'Vectors: acceleration from O to A, then time until moving north-east',gen(){
+  let aa1,aa2,aa3,aa4,aa5,aa7,aa8,b1,b2,b3,b4,b5,c1,c2,c3;
+  do{
+    do{aa1=R(3)+2;aa2=R(3)+2}while(aa1===aa2);
+    do{aa3=R(5)+7;aa4=R(10)+7}while(aa3===aa4);
+    aa5=R(3)+2;aa7=(R(15)+20)/10;aa8=(R(10)+70)/10;
+    b1=aa1*aa5;b2=rd(aa5*aa5/2,2);b3=rd((aa3-b1)/b2,2);b4=aa2*aa5;b5=rd((aa4-b4)/b2,2);
+    c1=+nf(aa1+aa5*b3);c2=+nf(aa2+aa5*b5);c3=rd((c1+c2)/(aa8-aa7),1);
+  }while(!(c3>0&&c1+aa7*c3>0));
+  const b7=rd(Math.sqrt(b3*b3+b5*b5),2),cv=nf(c1+aa7*c3);
+  return{q:['[In this question $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal unit vectors due east and due north respectively, and position vectors are given relative to the fixed point O.]',
+    `A particle P moves with constant acceleration. At time $t = 0$, the particle is at O and is moving with velocity $(${vec(aa1,-aa2)})$ m s⁻¹. At time $t = ${aa5}$ seconds, P is at the point A with position vector $(${vec(aa3,-aa4)})$ m.`,
+    {t:'a) Find the magnitude of the acceleration of P.',m:4},`At the instant when P leaves the point A, the acceleration of P changes so that P now moves with constant acceleration $(${vec(aa7,aa8)})$ m s⁻².`,'At the instant when P reaches the point B, the direction of motion of P is north-east.',{t:'b) Find the time it takes for P to travel from A to B.',m:4}],
+  p:[['A','Magnitude of the acceleration',['Let the acceleration be $(a\\mathbf{i} + b\\mathbf{j})$ m s⁻².',`$$\\mathbf{s} = ${vec(aa3,-aa4)},\\quad \\mathbf{u} = ${vec(aa1,-aa2)},\\quad t = ${aa5}$$`,'$$\\mathbf{s} = \\mathbf{u}t + \\tfrac{1}{2}\\mathbf{a}t^2$$',
+      `$$\\mathbf{i}:\\; ${aa3} = ${aa1} \\times ${aa5} + \\tfrac{1}{2}a \\times ${aa5}^2 \\;\\Rightarrow\\; ${aa3} = ${b1} + ${b2}a \\;\\Rightarrow\\; a = ${b3}$$`,
+      `$$\\mathbf{j}:\\; -${aa4} = -${aa2} \\times ${aa5} + \\tfrac{1}{2}b \\times ${aa5}^2 \\;\\Rightarrow\\; -${aa4} = -${b4} + ${b2}b \\;\\Rightarrow\\; b = ${nf(-b5)}$$`,
+      `$$|\\mathbf{a}| = \\sqrt{(${nf(b3)})^2 + (${nf(-b5)})^2} = ${b7}\\text{ m s}^{-2}$$`]],
+     ['B','Time from A to B',['Velocity at A:','$$\\mathbf{v} = \\mathbf{u} + \\mathbf{a}t$$',`$$\\mathbf{v} = (${vec(aa1,-aa2)}) + ${aa5}(${vec(b3,-b5)}) = ${vec(c1,-c2)}$$`,'This is the initial velocity for the motion from A to B.',
+      'At B the direction is north-east, so the $\\mathbf{i}$ and $\\mathbf{j}$ components of the velocity are equal.',`$$\\mathbf{v} = (${vec(c1,-c2)}) + (${vec(aa7,aa8)})t$$`,
+      `$$${nf(c1)} + ${aa7}t = ${nf(-c2)} + ${aa8}t$$`,`$$t = ${c3}\\text{ s}$$`,`(Check: both components are then about ${cv}, which is positive, so P is heading north-east.)`]]]};
+}},
+{id:'p_suvat17',subj:'phys',name:'SUVAT 17',sub:'Vectors: when is P moving parallel to a given direction?',gen(){
+  let aa1,aa2,aa3,aa4,aa5,aa6,aa7,b1,b2,b3,b4,b5,b6,b7=0,b8=0;
+  while(!(b7>0&&b8>0)){
+    do{aa1=R(4)+2;aa2=R(4)+2}while(aa1===aa2);
+    do{aa3=R(4)+2;aa4=R(4)+2}while(aa3===aa4);
+    do{aa5=R(5)+2;aa6=R(5)+2}while(aa5===aa6);
+    aa7=R(5)+4;b1=aa3*aa6;b2=aa1*aa6;b3=aa4*aa5;b4=aa2*aa5;b5=b3-b1;b6=b4-b2;
+    b7=b6===0?0:rd(b5/b6,2);b8=rd((aa1*b7-aa3)/aa5,2);
+  }
+  const c3=nf(aa7*aa7/2*aa1-aa3*aa7),c4=nf(aa4*aa7-aa7*aa7/2*aa2),c5=nf(c3*c3+c4*c4),c6=rd(Math.sqrt(c5),2);
+  return{q:[`A particle P moves with constant acceleration $(${vec(aa1,-aa2)})$ m s⁻².`,`At time $t = 0$, the particle is at the point A and is moving with velocity $(${vec(-aa3,aa4)})$ m s⁻¹.`,`At time $t = T$ seconds, P is moving in the direction of $(${vec(aa5,-aa6)})$.`,{t:'a) Find the value of $T$.',m:4},`At time $t = ${aa7}$ seconds, P is at the point B.`,{t:'b) Find the distance AB.',m:4}],
+  p:[['A','Value of T',[`P moves in the direction of $(${vec(aa5,-aa6)})$, so $\\mathbf{v} = k(${vec(aa5,-aa6)})$ with $k > 0$.`,'$$\\mathbf{v} = \\mathbf{u} + \\mathbf{a}t$$',`$$\\mathbf{i}:\\; ${aa5}k = -${aa3} + ${aa1}T$$`,`$$\\mathbf{j}:\\; -${aa6}k = ${aa4} - ${aa2}T$$`,
+      `Multiply the first by ${aa6}, the second by ${aa5}, and add:`,`$$0 = ${b5} ${sg(-b6)}T$$`,`$$T = ${b7}$$`,`(Then $k = ${b8}$, which is positive, so P really is moving in that direction.)`]],
+     ['B','Distance AB',['$$\\mathbf{s} = \\mathbf{u}t + \\tfrac{1}{2}\\mathbf{a}t^2$$',`$$\\mathbf{s} = (${vec(-aa3,aa4)}) \\times ${aa7} + \\tfrac{1}{2}(${vec(aa1,-aa2)}) \\times ${aa7}^2$$`,`$$\\mathbf{s} = ${vec(c3,c4)}$$`,`$$|\\mathbf{s}| = \\sqrt{(${c3})^2 + (${c4})^2} = \\sqrt{${c5}}$$`,`$$|\\mathbf{s}| = ${c6}\\text{ m}$$`]]]};
+}},
+{id:'p_suvat18',subj:'phys',name:'SUVAT 18',sub:'Practical: measuring g with a video camera',gen(){
+  const tb=rows=>({html:'<div class="scroll"><table class="gm tx">'+rows.map((r,i)=>'<tr>'+r.map(c=>(i?'<td>':'<td><b>')+c+(i?'</td>':'</b></td>')).join('')+'</tr>').join('')+'</table></div>'});
+  return{q:['A student carries out an experiment to find the acceleration of free fall.','The student releases a small steel ball in front of a vertical metre rule and uses a video camera on a tripod to record its motion. The camera captures 30 images per second, which can be played back one frame at a time.',
+    {t:'a) Explain how the acceleration of free fall can be determined using the recording.',m:4},{t:'b) Describe a systematic error that could arise.',m:1},{t:'c) Describe one property of the steel ball that makes it suitable to use in this experiment, and explain why this property makes it suitable.',m:2},{t:'d) Explain an advantage of using a video camera to take measurements for this experiment rather than using a stopwatch.',m:2}],
+  p:[['A','Method (any one row; one mark per column)',[tb([['Distance measured with the metre rule','Corresponding time','Use of the measurements','To calculate g'],
+      ['Record the position on the rule for each frame','Time between frames (1/30 s)','Plot distance against t²','g = 2 × gradient'],
+      ['Measure the distance between successive frames against the rule','Time between frames','Calculate the speed for each frame (distance ÷ time) and plot speed against time','g = gradient'],
+      ['Use the rule to measure the total distance the ball falls, or the height it was dropped from (e.g. 1 m)','Number of frames × time between frames, or total time of the fall','Use s = ut + ½at², i.e. s = ½gt²','g = 2s/t²'],
+      ['Measure the distance between frames at the beginning and end of the drop using the rule','Time between frames, and count the frames (or take u = 0 at the release)','Use speed = Δs/Δt to find the final velocity','g = (v − u)/t'],
+      ['Record the position on the rule for each frame','Time between frames','Calculate the speed for each frame and plot v² against s','g = gradient ÷ 2']])]],
+     ['B','Systematic error (any one)',['The ball may be released between the 1st and 2nd images, so all the times are too long (they include a short time before it is dropped).','Or the ball is released before the 1st image, so $u$ is not 0.','Or the ruler is not vertical or straight.','Or the camera has not been calibrated correctly, i.e. it runs too fast or too slow.','Or there is a parallax error between the camera and the ball (the word "parallax" alone is not enough).']],
+     ['C','Property of the ball',['Property: small, dense, streamlined, smooth or shiny. Then a matching explanation, e.g.:','Small surface area: keeps drag small.','Dense: weight is much greater than drag (or upthrust).','Streamlined or aerodynamic: keeps drag small, or keeps the flow laminar.','Smooth surface: keeps drag small, or keeps the flow laminar.','Shiny: easy to see on the recording.','Small: easier to read the scale precisely.']],
+     ['D','Advantage of the video camera',[tb([['Advantage','Explanation'],['No reaction time','Reduces uncertainties, or the times recorded are more precise or accurate'],['Can be paused or stopped to take readings','Measurements are taken at exact times, or positions against the rule are recorded more accurately, or velocities can be calculated frame by frame (more readings)'],['Allows repeated playback or rewinding','Values can be checked or confirmed, so the values obtained are more reliable']])]]]};
+}},
+{id:'p_suvat19',subj:'phys',name:'SUVAT 19',sub:'Cyclist freewheels to rest: average resistive force',gen(){
+  const aa1=(R(50)+40)/10,aa2=(R(15)+20)/10,aa3=R(30)+60,b1=rd(0.5*aa1*aa1,3),b2=rd(aa2/b1,4),b3=rd(b2*aa3,2);
+  return{q:['Mr Allen is riding his bike to work.',`He stops pedalling and comes to rest in a time of ${aa1} s.`,`During this time, Mr Allen travels ${aa2} m.`,'The mass of Mr Allen and the bike is '+aa3+' kg.',{t:'Calculate the average resistive force on Mr Allen and his bike.',m:4}],
+  p:[['A','Resistive force',['First find the deceleration.',suv(aa2,'\\text{not needed}',0,'?',aa1),'$$s = vt - \\tfrac{1}{2}at^2$$',`$$${aa2} = 0 - \\tfrac{1}{2}a \\times ${aa1}^2$$`,`$$a = \\frac{${aa2}}{-${b1}} = -${b2}\\text{ m s}^{-2}$$`,
+      'Then use $F = ma$. He has stopped pedalling, so there is no forward force, only the resistance $R$.',`$$0 - R = ${aa3} \\times (-${b2})$$`,`$$R = ${b3}\\text{ N}$$`]]]};
+}},
+{id:'p_suvat2',subj:'phys',name:'SUVAT 2',sub:'Road train: braking distance and length',gen(){
+  const a1=R(5)+13,a2=R(10)+65,a3=R(12)+22,b1=a1*a1,b2=2*a2,b4=rd(b1/b2,2),c1=a3*a3,c2=nf(2*b4),c4=rd(c1/(2*b4),2);
+  const d1=(R(7)+32)/10,d2=R(8)+25,d3=R(15)+125,d5=rd(d3/3.6,3),e1=rd(d5*d5,1),e2=d2*d2,e3=nf(2*d1),e6=rd((e1-e2)/(2*d1),1);
+  return{q:['Road trains are used in Australia to transport freight across large, flat areas of the country. They consist of at least three trailers connected to a cab unit that pulls them along.',
+    `a) The braking distance of a road train travelling at ${a1} m s⁻¹ is ${a2} m. Assuming that the same braking force is applied at all speeds, find the braking distance of a road train travelling at ${a3} m s⁻¹.`,
+    `b) A car accelerates uniformly at ${d1} m s⁻² as it passes a stationary road train. The initial speed of the car is ${d2} m s⁻¹ and it reaches the speed limit of ${d3} km h⁻¹ as it passes the front of the cab. Calculate the length of the road train.`],
+  p:[['A','Braking distance',['$$v^2 = u^2 + 2as$$',`$$0^2 = ${a1}^2 + 2 \\times a \\times ${a2}$$`,`$$-${b1} = ${b2}a$$`,`$$a = -${b4}\\text{ m s}^{-2}$$`,
+      '$$v^2 = u^2 + 2as$$',`$$0^2 = ${a3}^2 + 2 \\times (-${b4}) \\times s$$`,`$$-${c1} = -${c2}s$$`,`$$s = ${c4}\\text{ m}$$`]],
+     ['B','Length of the road train',[`$$${d3}\\text{ km h}^{-1} = ${d5}\\text{ m s}^{-1}$$`,'$$v^2 = u^2 + 2as$$',`$$${d5}^2 = ${d2}^2 + 2 \\times ${d1} \\times s$$`,`$$${e1} - ${e2} = ${e3}s$$`,`$$s = ${e6}\\text{ m}$$`]]]};
+}},
+{id:'p_suvat22',subj:'phys',name:'SUVAT 22',sub:'Practical: two groups measure g by dropping a ball',gen(){
+  const F=(x,d)=>rd(x,d).toFixed(d);
+  const a1=(R(151)+400)/100,tt=Math.sqrt(2*a1/9.81),oA=(R(3)-1)/100,oB=(R(3)+3)/100;
+  const tA=[1,-1,1,-1].map(s=>rd(tt+oA+s*(R(7)+4)/100,2)),tB=[1,-1,1,-1].map(s=>rd(tt+oB+s*R(3)/100,2));
+  const mA=rd(tA.reduce((a,b)=>a+b)/4,2),mB=rd(tB.reduce((a,b)=>a+b)/4,2),gA=2*a1/mA**2,gB=2*a1/mB**2,pA=Math.abs(gA-9.81)/9.81*100,pB=Math.abs(gB-9.81)/9.81*100;
+  const ra=(Math.max(...tA)-Math.min(...tA))/2,rb=(Math.max(...tB)-Math.min(...tB))/2;
+  const a2=(R(11)+10)*10,mk=a2/1000,gpe=mk*9.81*a1,a3=rd(gpe*(R(11)+85)/100,1),wd=gpe-a3,b1=wd/a1;
+  const c1=pB<pA?'Group B is more accurate (closer to 9.81 m s⁻²).':'Group A is more accurate (closer to 9.81 m s⁻²), so B is not more accurate.';
+  const c2=rb<ra?'Group B is more precise (smaller spread of results).':'Group A is more precise (smaller spread), so B is not more precise.';
+  return{q:['Two groups of students were challenged to find a value for the acceleration of free fall, $g$. Each group released a ball from rest out of a window and timed how long it took to reach the ground.',
+    'a) The students found the drop height by counting the number of bricks from the window to the ground. They used a metre rule to measure the height $h$ of ONE brick plus one line of mortar, and used: drop height = $h$ × number of bricks.',{t:'Explain how this method could be modified to reduce the percentage uncertainty in the drop height.',m:2},
+    `b) Drop height = ${F(a1,3)} m`,gridHtml([['\\text{Group A times / s}',...tA.map(t=>F(t,2))],['\\text{Group B times / s}',...tB.map(t=>F(t,2))]]),{t:"Group B claimed that their results were both more accurate and more precise than Group A's results. Assess the claim made by Group B. Your answer should include calculations.",m:4},
+    {t:`c) In one drop, the ball had a kinetic energy of ${F(a3,1)} J just before it hit the ground. Calculate the average resistive force acting on the ball as it fell. Mass of ball = ${a2} g.`,m:3},{t:"d) Suggest why all of Group B's times are longer than expected, and state the type of error this causes.",m:2}],
+  p:[['A','Reducing the uncertainty',['Measure the height of several bricks at once (e.g. 10 bricks and their mortar) and divide by the number of bricks.','Or measure the whole drop height directly with a tape measure.','The uncertainty in the reading stays the same (±1 mm) but the measured length is much larger, so the percentage uncertainty is smaller.']],
+     ['B','Assessing the claim',['$s = ut + \\tfrac{1}{2}at^2$ with $u = 0$, so $g = \\dfrac{2s}{t^2}$',`A: mean $t = ${F(mA,2)}$ s, $g = \\dfrac{2 \\times ${F(a1,3)}}{${F(mA,2)}^2} = ${F(gA,2)}$ m s⁻² (${F(pA,1)}% from 9.81)`,`B: mean $t = ${F(mB,2)}$ s, $g = \\dfrac{2 \\times ${F(a1,3)}}{${F(mB,2)}^2} = ${F(gB,2)}$ m s⁻² (${F(pB,1)}% from 9.81)`,`Half range: A = ±${F(ra,3)} s, B = ±${F(rb,3)} s`,c1+' '+c2]],
+     ['C','Average resistive force',[`Loss of GPE $= mgh = ${mk} \\times 9.81 \\times ${F(a1,3)} = ${F(gpe,2)}$ J`,`Work done against resistance $= ${F(gpe,2)} - ${F(a3,1)} = ${F(wd,2)}$ J`,`Work done = force × distance, so $F = ${F(wd,2)} \\div ${F(a1,3)}$`,`Average resistive force $= ${F(b1,3)}$ N`]],
+     ['D','Why B\'s times are long',['Reaction time: the stopwatch is stopped late (after the ball lands) every time.','This is a systematic error: it shifts every reading in the same direction, so repeating and averaging does not remove it.','Improvement: use light gates or a data logger, or video the fall.']]]};
+}},
+{id:'p_suvat3',subj:'phys',name:'SUVAT 3',sub:'Pebble catapulted upwards: greatest height and time',gen(){
+  const a1=R(20)+10,a4=a1*a1,a7=rd(a4/19.62,2),b1=nf(2*a7),b3=rd(2*a7/a1,2);
+  return{q:[`A pebble is catapulted vertically upwards with a speed of ${a1} m s⁻¹.`,'a) Find the greatest height above the point of projection reached by the pebble.','b) Find the time taken to reach this height.',suv('?',a1,0,-9.81,'?')],
+  p:[['A','Greatest height',['$$v^2 = u^2 + 2as$$',`$$0^2 = ${a1}^2 + 2 \\times (-9.81) \\times s$$`,`$$s = \\frac{-${a4}}{-19.62}$$`,`$$s = ${a7}\\text{ m}$$`]],
+     ['B','Time to reach it',['$$s = \\tfrac{1}{2}(u + v)t \\;\\Rightarrow\\; t = \\frac{2s}{u + v}$$',`$$t = \\frac{2 \\times ${a7}}{${a1} + 0} = \\frac{${b1}}{${a1}}$$`,`$$t = ${b3}\\text{ s}$$`]]]};
+}},
+{id:'p_suvat4',subj:'phys',name:'SUVAT 4',sub:'Thinking and braking distance: does the car stop in time?',gen(){
+  const aa1=(R(5)+2)*10,aa2=R(2)+2,aa3=(R(20)+30)/10,b1=aa1/5,b2=b1*8,b3=b2*1000,b4=rd(b3/3600,2),b5=rd(aa2*b4,1),b6=rd(b4*b4/(2*aa3),1),b7=rd(b5+b6,1),c1=Math.floor(b7/10+0.5)*10;
+  const hit=b7>c1;
+  return{q:[`Mr Allen is driving his car at ${aa1} mph.`,`He notices a pesky sixth-form student step out into the road ${c1} m in front of him.`,`It takes Mr Allen ${aa2} seconds to apply the brakes, and he then decelerates at ${aa3} m s⁻².`,'Did Mr Allen hit the pesky sixth-form student?'],
+  p:[['A','Distance to stop',['Change mph to km/h: divide by 5, multiply by 8.',`$$${aa1} \\div 5 = ${b1},\\quad ${b1} \\times 8 = ${b2}\\text{ km/h}$$`,`$$${b2}\\text{ km/h} = ${b3}\\text{ m/h} = ${b4}\\text{ m s}^{-1}$$`,
+      `In the first ${aa2} seconds he travels ${b5} m.`,suv('?',b4,0,'-'+aa3,'\\text{not needed}'),'$$v^2 = u^2 + 2as \\;\\Rightarrow\\; s = \\frac{v^2 - u^2}{2a}$$',`$$s = \\frac{0 - ${b4}^2}{2 \\times (-${aa3})} = ${b6}\\text{ m}$$`,
+      `$$\\text{Total distance} = ${b5} + ${b6} = ${b7}\\text{ m}$$`,hit?`Yes: ${b7} m is more than ${c1} m, so Mr Allen hits the pesky student.`:`No: ${b7} m is less than ${c1} m, so Mr Allen stops in time and the pesky student lives for another day!`]]]};
+}},
+{id:'p_suvat5',subj:'phys',name:'SUVAT 5',sub:'Runner: speed from kinetic energy, then distance',gen(){
+  const aa1=R(5)+2,aa2=(R(4)+5)*10,aa3=(R(4)+3)/10,aa4=R(5)+7,b1=nf(aa2*aa1*aa1/2),b3=rd((aa4*aa4-aa1*aa1)/(2*aa3),1);
+  return{q:[`Mr Allen has a mass of ${aa2} kg.`,`Whilst out running, he has kinetic energy of ${b1} J.`,`He accelerates at ${aa3} m s⁻² until he has a speed of ${aa4} m s⁻¹. (He is a very fast runner.)`,'What distance did Mr Allen cover during this acceleration?'],
+  p:[['A','Distance',['First find his speed before the acceleration, using kinetic energy.',`$$E_k = \\tfrac{1}{2}mv^2 \\;\\Rightarrow\\; v^2 = \\frac{2 \\times ${b1}}{${aa2}}$$`,`$$v = ${aa1}\\text{ m s}^{-1}$$`,'Now use SUVAT to find the distance.',suv('?',aa1,aa4,aa3,'\\text{not needed}'),
+      '$$v^2 = u^2 + 2as \\;\\Rightarrow\\; s = \\frac{v^2 - u^2}{2a}$$',`$$s = \\frac{${aa4}^2 - ${aa1}^2}{2 \\times ${aa3}}$$`,`$$s = ${b3}\\text{ m}$$`]]]};
+}},
+{id:'p_suvat6',subj:'phys',name:'SUVAT 6',sub:'Three points A, B, C: acceleration and speed at A',gen(){
+  let aa1=0,aa2=0;while(aa1===aa2){aa1=R(5)+5;aa2=R(6)+4}
+  const aa3=R(2)+3,aa4=R(4)+4,aa5=aa3+aa4,b1=nf(aa1*aa3+0.5*aa2*aa3*aa3),b2=nf(aa1*aa5+0.5*aa2*aa5*aa5-b1),b3=nf(aa3*aa3/2),b4=nf(aa4*aa4/2);
+  const c1=nf(b1*aa4),c2=aa3*aa4,c3=nf(b3*aa4),c4=nf(b2*aa3),c6=nf(b4*aa3),c7=nf(c4-c1),c8=nf(+c3+ +c6);
+  return{q:['Mr Allen is driving his sports car along a straight, horizontal road with constant acceleration.',`There are three points A, B and C, in that order, on the road, where AB = ${b1} m and BC = ${b2} m.`,`The car takes ${aa3} s to travel from A to B and ${aa4} s to travel from B to C.`,'a) Find the acceleration of the car.','b) Find the speed of the car at the instant it passes A.'],
+  p:[['A','Acceleration',[`Let the speed at B be $v$. From A to B: $s = ${b1},\\ v = v,\\ t = ${aa3}$`,'$$s = vt - \\tfrac{1}{2}at^2$$',`$$${b1} = ${aa3}v - ${b3}a$$`,`From B to C: $s = ${b2},\\ u = v,\\ t = ${aa4}$`,'$$s = ut + \\tfrac{1}{2}at^2$$',`$$${b2} = ${aa4}v + ${b4}a$$`,
+      `Solving simultaneously (multiply the first by ${aa4} and the second by ${aa3}):`,`$$${c4} = ${c2}v + ${c6}a$$`,`$$${c1} = ${c2}v - ${c3}a$$`,`$$${c7} = ${c8}a$$`,`$$a = ${aa2}\\text{ m s}^{-2}$$`]],
+     ['B','Speed at A',['$$s = ut + \\tfrac{1}{2}at^2$$',`$$${b1} = ${aa3}u + \\tfrac{1}{2} \\times ${aa2} \\times ${aa3}^2$$`,`$$u = ${aa1}\\text{ m s}^{-1}$$`]]]};
+}},
+{id:'p_suvat7',subj:'phys',name:'SUVAT 7',sub:'Time spent above a given height',gen(){
+  let aa1,aa2,b2=0,b3=0;
+  while(!(b2>0&&b3>0)){aa1=R(5)+13;aa2=R(6)+5;const d=aa1*aa1-19.6*aa2;if(d<0)continue;const b1=Math.sqrt(d);b2=rd((aa1+b1)/9.8,2);b3=rd((aa1-b1)/9.8,2)}
+  const b4=rd(b2-b3,2);
+  return{q:[`A particle is projected vertically upwards with a speed of ${aa1} m s⁻¹.`,{t:`Find the total time for which the particle is ${aa2} m or more above the point of projection.`,m:4}],
+  p:[['A','Time above the height',[suv(aa2,aa1,'\\text{not needed}',-9.8,'?'),'$$s = ut + \\tfrac{1}{2}at^2$$',`$$${aa2} = ${aa1}t + \\tfrac{1}{2} \\times (-9.8) \\times t^2$$`,`$$4.9t^2 - ${aa1}t + ${aa2} = 0$$`,`$$t = ${b3},\\quad t = ${b2}$$`,`$$\\text{Time above } ${aa2}\\text{ m} = ${b2} - ${b3} = ${b4}\\text{ s}$$`]]]};
+}},
+{id:'p_suvat8',subj:'phys',name:'SUVAT 8',sub:'Two pebbles from a tower land together',gen(){
+  const aa1=R(10)+25,b2=rd(Math.sqrt(aa1/4.9),2),b3=nf(b2-1),b4=4.9*b3*b3,b5=rd(aa1-b4,3),b6=rd(b5/b3,1);
+  return{q:[`Pebble A is dropped from a tower ${aa1} m high.`,'One second later, pebble B is thrown downwards from the same tower with initial velocity $u$ m s⁻¹.','The two pebbles hit the ground at the same time.',{t:'Find the value of $u$.',m:5}],
+  p:[['A','Value of u',['Pebble A:',suv(aa1,0,'\\text{not needed}',9.8,'?'),'$$s = ut + \\tfrac{1}{2}at^2$$',`$$${aa1} = 0 + 4.9t^2$$`,`$$t = ${b2}\\text{ s}$$`,
+      'Pebble B takes 1 second less than pebble A:',suv(aa1,'u','\\text{not needed}',9.8,b3),'$$s = ut + \\tfrac{1}{2}at^2$$',`$$${aa1} = ${b3}u + 4.9 \\times ${b3}^2$$`,`$$${b3}u = ${b5}$$`,`$$u = ${b6}\\text{ m s}^{-1}$$`]]]};
+}},
+{id:'p_suvat9',subj:'phys',name:'SUVAT 9',sub:'Ball thrown up lands with speed 2u: find u and the flight time',gen(){
+  const aa1=R(10)+7,b1=nf(19.6*aa1),b3r=Math.sqrt(19.6*aa1/3),b2=rd(19.6*aa1/3,2),b3=rd(b3r,2);
+  const b4r=b3r/9.8,b6r=2*b3r/9.8,b4=rd(b4r,2),b5=rd(2*b3r,2),b6=rd(b6r,2),b7=rd(b4r+b6r,2);
+  return{q:[`A ball is thrown vertically upwards, with speed $u$ m s⁻¹, from a point which is ${aa1} m above the ground. The ball hits the ground with speed $2u$ m s⁻¹.`,'Find:','a) the value of $u$','b) the time of flight of the ball.','(8 marks)'],
+  p:[['A','Value of u',[suv('-'+aa1,'u','2u',-9.8,'\\text{not needed}'),'$$v^2 = u^2 + 2as$$',`$$4u^2 = u^2 + 2 \\times (-9.8) \\times (-${aa1})$$`,`$$3u^2 = ${b1}$$`,`$$u^2 = ${b2}$$`,`$$u = ${b3}\\text{ m s}^{-1}$$`]],
+     ['B','Time of flight',['Upward motion: $u = '+b3+',\\ v = 0,\\ a = -9.8$','$$v = u + at$$',`$$0 = ${b3} - 9.8t$$`,`$$t = ${b4}\\text{ s}$$`,
+      'Downward motion (from the top): $u = 0,\\ v = '+b5+',\\ a = 9.8$','$$v = u + at$$',`$$${b5} = 9.8t$$`,`$$t = ${b6}\\text{ s}$$`,`$$\\text{Total time} = ${b4} + ${b6} = ${b7}\\text{ s}$$`]]]};
+}},
+{id:'p_var1',subj:'phys',name:'Variable Acceleration 1',sub:'v as a quadratic in t: at rest, acceleration, total distance',gen(){
+  let a1,a2,a3,a4,b1=0,b4=0;
+  while(!(b1>0&&b4<a4)){a1=(R(3)+1)*3;a2=(R(4)+3)*2;a3=R(8)+1;a4=R(3)+3;b1=a2*a2-4*a1*a3;if(b1>0)b4=rd((a2+Math.sqrt(b1))/(2*a1),2)}
+  const a5=a1*2,a6=a1/3,a7=a2/2,b5=rd((a2-Math.sqrt(b1))/(2*a1),2),b6=rd(a5*a4-a2,1),S=t=>a6*t**3-a7*t*t+a3*t;
+  const b7=rd(S(b5),3),b8=rd(S(b4),3),b9=rd(b8-b7,3),b10=Math.abs(b9),b11=rd(S(a4),3),b12=rd(b11-b8,3),b13=rd(b7+b10+b12,3);
+  const sv=t=>`${a6===1?'':a6} \\times ${t}^3 - ${a7} \\times ${t}^2 + ${a3} \\times ${t}`;
+  return{q:['A body moves in a straight line. Its velocity $v$ m s⁻¹ at time $t$ seconds is given by',`$$v = ${a1}t^2 - ${a2}t + ${a3}$$`,'Find:',{t:'a) the values of $t$ when the body is instantaneously at rest',m:3},{t:`b) the acceleration of the body when $t = ${a4}$`,m:3},{t:`c) the total distance travelled by the body in the interval $0 \\le t \\le ${a4}$.`,m:4}],
+  p:[['A','At rest',['At rest, $v = 0$:',`$$${a1}t^2 - ${a2}t + ${a3} = 0$$`,`$$t = ${b5},\\quad t = ${b4}$$`]],
+     ['B','Acceleration',['Acceleration: differentiate the velocity.',`$$a = \\frac{dv}{dt} = ${a5}t - ${a2}$$`,`$$t = ${a4}:\\quad a = ${a5} \\times ${a4} - ${a2} = ${b6}\\text{ m s}^{-2}$$`]],
+     ['C','Total distance',['Displacement: integrate the velocity (with $s = 0$ at $t = 0$).',`$$s = \\int (${a1}t^2 - ${a2}t + ${a3})\\,dt = ${a6===1?'':a6}t^3 - ${a7}t^2 + ${a3}t$$`,`The body changes direction at $t = ${b5}$ and $t = ${b4}$, so find each stage separately.`,
+      `From $t = 0$ to $t = ${b5}$: $s = ${sv(b5)} = ${b7}$ m`,`From $t = ${b5}$ to $t = ${b4}$: $s = ${b8} - ${b7} = ${b9}$, a distance of ${b10} m`,`From $t = ${b4}$ to $t = ${a4}$: $s = ${b11} - ${b8} = ${b12}$ m`,`$$\\text{Total distance} = ${b7} + ${b10} + ${b12} = ${b13}\\text{ m}$$`]]]};
+}},
+{id:'p_var2',subj:'phys',name:'Variable Acceleration 2',sub:'Acceleration proportional to (a − t²): find the displacement',gen(){
+  let a1,a2,n;do{a1=R(5)+5;a2=R(4)+3;n=3*a1*a2-a2**3}while(n<=0);
+  const a3=R(8)+5,k=3*a3/n,kf=fr(3*a3,n),b2=rd(k,2),b3=nf(a1/2);
+  return{q:['A particle P moves along a straight line. Initially, P is at rest at a point O on the line.',`At time $t$ seconds (where $t \\ge 0$), the acceleration of P is proportional to $(${a1} - t^2)$ and the displacement of P from O is $s$ metres.`,`When $t = ${a2}$, the velocity of P is ${a3} m s⁻¹.`,{t:'Find an expression for the displacement in terms of $t$.',m:7}],
+  p:[['A','Displacement',[`$$a = k(${a1} - t^2)$$`,`$$v = \\int k(${a1} - t^2)\\,dt = k\\left(${a1}t - \\tfrac{1}{3}t^3\\right) + c$$`,'When $t = 0$, $v = 0$ (initially at rest), so $c = 0$.',
+      `When $t = ${a2}$, $v = ${a3}$:`,`$$k\\left(${a1} \\times ${a2} - \\tfrac{1}{3} \\times ${a2}^3\\right) = ${a3}$$`,`$$k = ${kf}${Number.isInteger(k)?'':` \\approx ${b2}`}$$`,
+      `$$s = \\int ${kf}\\left(${a1}t - \\tfrac{1}{3}t^3\\right)dt = ${kf}\\left(${b3}t^2 - \\tfrac{1}{12}t^4\\right) + c$$`,'When $t = 0$, $s = 0$ (initially at O), so $c = 0$.',`$$s = ${kf}\\left(${b3}t^2 - \\tfrac{1}{12}t^4\\right)$$`]]]};
+}},
+{id:'p_var3',subj:'phys',name:'Variable Acceleration 3',sub:'Velocity vector with powers of t: speed, acceleration, position',gen(){
+  const a1=rd((R(10)+90)/10*3,1),a2=rd((R(40)+120)/10*1.5,1),a3=(R(3)+2)**2,a4=nf(a1*2),a5=nf(a2/2),a6=rd(a1/3,1),a7=rd(a2/1.5,1),a9=4;
+  let a10=R(5)+2,a11=R(5)+2;if(a10===a11)a10++;
+  const b1=rd(a3*a3*a1,2),b2=rd(Math.sqrt(a3)*a2,2),b4=rd(Math.sqrt(b1*b1+b2*b2),2);
+  const c1=nf(a6*64+a10),c2=nf(a7*8+a11),c3=nf(a6+a10),c4=nf(a7+a11);
+  return{q:['At time $t$ seconds, where $t > 0$, a particle P has velocity $\\mathbf{v}$ m s⁻¹ where',`$$\\mathbf{v} = ${a1}t^2\\,\\mathbf{i} - ${a2}t^{0.5}\\,\\mathbf{j}$$`,{t:`a) Find the speed of P at $t = ${a3}$ seconds.`,m:2},{t:'b) Find an expression in terms of $t$, $\\mathbf{i}$ and $\\mathbf{j}$ for the acceleration of P at time $t$ seconds, where $t > 0$.',m:2},
+    `At time $t = ${a9}$ seconds, the position vector of P is $(${vec(c1,-c2)})$ m.`,{t:'c) Find the position vector of P at time $t = 1$ second.',m:4}],
+  p:[['A','Speed',[`$$t = ${a3}:\\quad \\mathbf{v} = ${a1} \\times ${a3}^2\\,\\mathbf{i} - ${a2} \\times ${a3}^{0.5}\\,\\mathbf{j} = ${vec(b1,-b2)}$$`,`$$\\text{speed} = \\sqrt{${b1}^2 + ${b2}^2} = ${b4}\\text{ m s}^{-1}$$`]],
+     ['B','Acceleration',['$$\\mathbf{a} = \\frac{d\\mathbf{v}}{dt}$$',`$$\\mathbf{a} = ${a4}t\\,\\mathbf{i} - ${a5}t^{-0.5}\\,\\mathbf{j}$$`]],
+     ['C','Position at t = 1',['$$\\mathbf{r} = \\int \\mathbf{v}\\,dt$$',`$$\\mathbf{r} = (${a6}t^3 + c)\\,\\mathbf{i} - (${a7}t^{1.5} + k)\\,\\mathbf{j}$$`,`At $t = ${a9}$: $\\mathbf{r} = ${vec(c1,-c2)}$. Equating coefficients:`,`$$${a6} \\times ${a9}^3 + c = ${c1} \\;\\Rightarrow\\; c = ${a10}$$`,`$$${a7} \\times ${a9}^{1.5} + k = ${c2} \\;\\Rightarrow\\; k = ${a11}$$`,
+      `$$\\mathbf{r} = (${a6}t^3 + ${a10})\\,\\mathbf{i} - (${a7}t^{1.5} + ${a11})\\,\\mathbf{j}$$`,`$$t = 1:\\quad \\mathbf{r} = (${vec(c3,-c4)})\\text{ m}$$`]]]};
+}},
 {id:'par1',name:'Parametric Equations 1',sub:'Point, Cartesian equation and gradient',gen(){
   let a1,a2,a3,a4,a5,a6,b1,b2=1e9;
   while(!(new Set([a1,a2,a3,a4]).size===4&&ab(b2)<1000)){a1=R(6)+2;a2=R(6)+2;a3=R(6)+2;a4=R(6)+2;a5=R(6)+2;a6=R(5)+4;b1=a1-a5*a2;b2=a3*(b1+a4)**a6}
@@ -1994,6 +2244,10 @@ function gridHtml(rows){return '<div class="scroll"><table class="gm">'+rows.map
 // simplified surd sqrt(n) in LaTeX, e.g. surd(72) = 6\sqrt{2}; surdParts gives [outer, inner]
 function surdParts(n){let o=1,i=n;for(let k=Math.floor(Math.sqrt(n));k>=2;k--){while(i%(k*k)===0){o*=k;i/=k*k}}return[o,i]}
 function surd(n){const [o,i]=surdParts(n);return i===1?`${o}`:o===1?`\\sqrt{${i}}`:`${o}\\sqrt{${i}}`}
+const nf=x=>String(+(+x).toFixed(9)); // tidy float noise for display
+const suv=(s,u,v,a,t)=>gridHtml([['s',String(s)],['u',String(u)],['v',String(v)],['a',String(a)],['t',String(t)]]);
+const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
+const sg=x=>x<0?`- ${nf(-x)}`:`+ ${nf(x)}`; // signed term
 const RI=(lo,hi)=>Math.floor(Math.random()*(hi-lo+1))+lo;
 // equal-scale geometry sketch: o={x:[x0,x1],y:[y0,y1],circles:[[cx,cy,r]],lines:[[m,c,label]],segs:[[x1,y1,x2,y2,dashed]],pts:[[x,y,label,dx,dy,anchor]]}
 function geo(o){
@@ -2025,10 +2279,38 @@ const AREAS=[
  [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20]],[13,'Differential Equations','Differential Equations',[1,2]],
  [13,'Functions','Functions',[1,2,3,4]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8]],[13,'Numerical Methods','Numerical',[1,2,3]],
  [13,'Arcs and Sectors','Arcs and Sectors',[1]],[13,'Parametric Equations','Parametric Equations',[1,2,3]],[13,'Binomial','Binomial',[4]]];
-const order=AREAS.flatMap(a=>a[3].map(n=>a[2]+' '+n));T.sort((x,y)=>order.indexOf(x.name)-order.indexOf(y.name));
-const byName=Object.fromEntries(T.map(t=>[t.name,t]));
-for(const [y,,p,ns] of AREAS)for(const n of ns){const t=byName[p+' '+n];if(t){t.year=y}}
-const total=AREAS.reduce((s,a)=>s+a[3].length,0);
+const PAREAS=[
+ ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P']]],
+ ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
+ ["Forces",[['p_forces1','P'],['p_forces2',''],['p_forces3',''],['p_forces4','P'],['p_forces5','P'],['p_forces6','P'],['p_forces7',''],['p_forces8',''],['p_forces9',''],['p_forces10','P'],['p_forces11','P'],['p_forces12','P'],['p_pp14q2forces','M'],['p_forces14',''],['p_forces15','P']]],
+ ["Momentum",[['p_momentum1',''],['p_momentum2',''],['p_momentum3',''],['p_momentum4',''],['p_momentum5',''],['p_momentum6','P'],['p_momentum7','P']]],
+ ["Impulse",[['p_impulse1','P'],['p_impulse2','P'],['p_impulse3','P'],['p_impulse4','P'],['p_impulse5','P'],['p_impulse6','P'],['p_impulse7','P']]],
+ ["Moments",[['p_moments1',''],['p_moments2',''],['p_moments3','P'],['p_moments4',''],['p_moments5',''],['p_moments6',''],['p_moments7',''],['p_moments8',''],['p_moments9','P'],['p_moments10','P'],['p_moments11',''],['p_pp12q1moments',''],['p_pp14q1moments',''],['p_moments14',''],['p_moments15','']]],
+ ["Energy",[['p_energy1',''],['p_energy2',''],['p_energy3',''],['p_energy4',''],['p_energy5',''],['p_energy6','P'],['p_energy7','P'],['p_energy8','P'],['p_energy9','P'],['p_energy10','P'],['p_energy11','P']]],
+ ["Connected Particles",[['p_connected1',''],['p_connected2',''],['p_connected3',''],['p_connected4','M'],['p_connected5','M'],['p_connected6','M'],['p_pp12q5connected','']]],
+ ["Projectiles",[['p_project0',''],['p_project1','P'],['p_project2',''],['p_project3','P'],['p_project4',''],['p_project5',''],['p_project6',''],['p_project7',''],['p_project8',''],['p_project9','P'],['p_project10',''],['p_project11',''],['p_project12','P'],['p_project13',''],['p_project14','']]],
+ ["Work and Power",[['p_work1',''],['p_work2',''],['p_work3',''],['p_work4',''],['p_work5',''],['p_work6',''],['p_work7',''],['p_power8',''],['p_work9',''],['p_work10','P']]],
+ ["Youngs",[['p_youngs0','P'],['p_young1','P'],['p_young2','P'],['p_youngs3','P'],['p_youngs4','P'],['p_youngs5','P'],['p_youngs6','P'],['p_youngs7','P'],['p_youngs8','P'],['p_youngs9','P'],['p_youngs10','P']]],
+ ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P']]],
+ ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P']]],
+ ["SHM",[['p_shm1','P'],['p_shm2','P'],['p_shm3','P'],['p_shm4','P']]],
+ ["Friction",[['p_friction1',''],['p_friction2',''],['p_friction3',''],['p_friction4',''],['p_friction5',''],['p_pp12q3friction',''],['p_friction7',''],['p_friction8',''],['p_friction9','']]],
+ ["Circuits",[['p_elec1','P'],['p_elec2','P']]],
+ ["Photoelectric Effect",[['p_photo1','P']]],
+ ["Capacitors",[['p_cap1','P']]],
+ ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
+const SUBJ={maths:'A level Maths',phys:'A level Physics'};
+const TAGS={M:'Maths only',P:'Physics only','':'Maths or Physics'};
+for(const t of T)t.subj=t.subj||'maths';
+const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
+const byId=Object.fromEntries(T.map(t=>[t.id,t]));
+// menu areas: {subj, label, group, items:[topics]}
+const MENU=[...AREAS.map(([y,label,p,ns])=>({subj:'maths',label,group:y,items:ns.map(n=>byName[p+' '+n]).filter(Boolean)})),
+  ...PAREAS.map(([label,its])=>({subj:'phys',label,items:its.map(([id,tag])=>{const t=byId[id];if(t&&t.tag===undefined)t.tag=tag;return t}).filter(Boolean)}))];
+for(const a of MENU)for(const t of a.items)if(a.group&&!t.year)t.year=a.group;
+const order=[];for(const a of MENU)for(const t of a.items)if(!order.includes(t))order.push(t);
+T.sort((x,y)=>order.indexOf(x)-order.indexOf(y));
+const label=t=>t.subj==='phys'?`Physics · ${TAGS[t.tag||'']}`:`Year ${t.year}`;
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function math(s){
@@ -2041,25 +2323,31 @@ function math(s){
 const line=l=>typeof l==='string'?(l.startsWith('<div class="scroll">')?l:`<p class="ln">${math(l)}</p>`):l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
 const $=id=>document.getElementById(id);
 
-$('count').textContent=`${T.length} randomised question types. Hover over a question to see what it covers; on a phone or tablet, tap once to see it and again to open it.`;
-let mYear=+(localStorage.getItem('cr-year')||12),mArea=null,mSel=null,lastTouch=false;
-const topicsOf=a=>a[3].map(n=>byName[a[2]+' '+n]).filter(Boolean);
-function showCard(id){mSel=id;const t=T.find(x=>x.id===id);const c=$('card');
+let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:+(localStorage.getItem('cr-year')||12),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
+if(!T.some(t=>t.subj===mSubj))mSubj='maths';
+const GROUPS={maths:[[12,'Year 12'],[13,'Year 13']],phys:[['all','All questions'],['M','For maths classes'],['P','For physics classes']]};
+const shows=(a,t)=>a.subj==='maths'?a.group===mGroup.maths:(mGroup.phys==='all'||!t.tag||t.tag===mGroup.phys);
+const topicsOf=a=>a.items.filter(t=>shows(a,t));
+function showCard(id){mSel=id;const t=byId[id];const c=$('card');
   if(!t){c.hidden=true;return}c.hidden=false;c.href='#'+t.id;
-  c.innerHTML=`<i>Year ${t.year}</i><b>${t.name}</b><span>${t.sub}</span><em>Open →</em>`;
+  c.innerHTML=`<i>${label(t)}</i><b>${t.name}</b><span>${t.sub}</span><em>Open →</em>`;
   for(const a of $('ddl').querySelectorAll('a'))a.classList.toggle('sel',a.dataset.t===id)}
 function openDD(list,anchor){const dd=$('dd');if(!list){dd.hidden=true;return}
-  $('ddl').innerHTML=list.length?list.map(t=>`<li><a href="#${t.id}" data-t="${t.id}">${t.name}</a></li>`).join(''):'<li class="none">No question matches that.</li>';
+  $('ddl').innerHTML=list.length?list.map(t=>`<li><a href="#${t.id}" data-t="${t.id}">${t.name}${t.subj==='phys'&&t.tag?` <small class="tg">${t.tag}</small>`:''}</a></li>`).join(''):'<li class="none">No question matches that.</li>';
   dd.hidden=false;showCard(list[0]?.id);
   const r=anchor.getBoundingClientRect(),m=$('menu').getBoundingClientRect();
   dd.style.top=(r.bottom-m.top+6)+'px';let left=r.left-m.left;const w=dd.offsetWidth;if(left+w>m.width)left=Math.max(0,m.width-w);dd.style.left=left+'px'}
 function drawMenu(){
-  $('yrs').innerHTML=[12,13].map(y=>`<button type="button" data-y="${y}" aria-pressed="${y===mYear}">Year ${y}</button>`).join('');
-  $('areas').innerHTML=AREAS.map((a,i)=>a[0]!==mYear?'':`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a[1]}<small>${topicsOf(a).length}</small></button>`).join('')}
+  $('subj').innerHTML=Object.entries(SUBJ).map(([k,v])=>{const n=T.filter(t=>t.subj===k).length;return`<button type="button" data-s="${k}" class="${k===mSubj?'on':''}"${n?'':' disabled'}>${v}${n?'':' <small>coming soon</small>'}</button>`}).join('');
+  $('yrs').innerHTML=GROUPS[mSubj].map(([g,l])=>`<button type="button" data-y="${g}" aria-pressed="${g===mGroup[mSubj]}">${l}</button>`).join('');
+  $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;return n?`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.label}<small>${n}</small></button>`:''}).join('');
+  const n=T.filter(t=>t.subj===mSubj).length;
+  $('count').textContent=`${n} randomised question types in ${SUBJ[mSubj]}${mSubj==='phys'?' (M = maths only, P = physics only)':''}. Hover over a question to see what it covers; on a phone or tablet, tap once to see it and again to open it.`}
 function closeDD(){mArea=null;$('dd').hidden=true;drawMenu()}
-$('yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;mYear=+b.dataset.y;localStorage.setItem('cr-year',mYear);$('find').value='';closeDD()});
+$('yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;e.stopPropagation();const g=b.dataset.y;mGroup[mSubj]=mSubj==='maths'?+g:g;localStorage.setItem(mSubj==='maths'?'cr-year':'cr-pf',g);$('find').value='';closeDD()});
+$('subj').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;e.stopPropagation();mSubj=b.dataset.s;localStorage.setItem('cr-subj',mSubj);$('find').value='';closeDD()});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.stopPropagation();const i=+b.dataset.a;
-  if(mArea===i){closeDD();return}mArea=i;$('find').value='';drawMenu();openDD(topicsOf(AREAS[i]),$('areas').querySelector(`[data-a="${i}"]`))});
+  if(mArea===i){closeDD();return}mArea=i;$('find').value='';drawMenu();openDD(topicsOf(MENU[i]),$('areas').querySelector(`[data-a="${i}"]`))});
 $('find').addEventListener('input',()=>{const q=$('find').value.trim().toLowerCase();mArea=null;drawMenu();
   if(!q){$('dd').hidden=true;return}const w=q.split(/\s+/);
   openDD(T.filter(t=>{const s=(t.name+' '+t.sub).toLowerCase();return w.every(x=>new RegExp('(^|\\W)'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(s))}),$('find'))});
@@ -2081,18 +2369,18 @@ function render(){
   $('menu').hidden=!!t;$('view').hidden=!t;$('foot').hidden=!t;
   if(!t){document.title='Core Revision';closeDD();return}
   document.title=t.name+' · Core Revision';
-  $('title').innerHTML=`${t.name}<span>${t.sub} · Year ${t.year}</span>`;
+  $('title').innerHTML=`${t.name}<span>${t.sub} · ${label(t)}</span>`;
   $('q').innerHTML=st.q.q.map(line).join('');
   $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}"><h3>Part ${k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'} ${k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
   $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';
-  const i=T.indexOf(t),pv=T[i-1],nx=T[i+1];
+  const S=T.filter(x=>x.subj===t.subj),i=S.indexOf(t),pv=S[i-1],nx=S[i+1];
   $('nav2').innerHTML=(pv?`<a href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${nx.name} →</a>`:'');
 }
 function fresh(){if(!topic())return;st.q=topic().gen();st.open=[];render()}
 function toggle(k){if(!st.q||!st.q.p.some(p=>p[0]===k))return;st.open=st.open.includes(k)?st.open.filter(x=>x!==k):[...st.open,k];render()}
 function route(){const id=location.hash.slice(1),t=T.find(x=>x.id===id);
   if(!t){st.topic=null;render();return}
-  if(id!==st.topic){st.topic=id;fresh();scrollTo(0,0)}}
+  if(id!==st.topic){st.topic=id;mSubj=t.subj;fresh();scrollTo(0,0)}}
 $('new').addEventListener('click',fresh);
 $('all').addEventListener('click',()=>{st.open=st.open.length===st.q.p.length?[]:st.q.p.map(p=>p[0]);render()});
 $('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)toggle(b.dataset.p)});
