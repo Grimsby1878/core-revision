@@ -246,7 +246,7 @@ function math(s){
     if(p.startsWith('$'))return katex.renderToString(p.slice(1,-1),{throwOnError:false});
     return esc(p);}).join('');
 }
-const line=l=>typeof l==='string'?`<p class="ln">${math(l)}</p>`:l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
+const line=l=>typeof l==='string'?(l.startsWith('<div class="scroll">')?l:`<p class="ln">${math(l)}</p>`):l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
 const $=id=>document.getElementById(id);
 
 $('count').textContent=`${T.length} of the workbook's ${total} question sheets are in the app so far.`;

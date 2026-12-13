@@ -173,6 +173,18 @@ function quadSvg(a1,a2,c1,b3,roots,a3=1){
   return svgWrap([-10,-10,W+20,H+20],b);
 }
 const T=[
+{id:'arc1',name:'Arcs and Sectors 1',sub:'Triangle containing a sector: cosine rule and area',gen(){
+  let a1,a2,a3;do{a1=(R(10)+60)/10;a2=(R(30)+115)/10;a3=(R(20)+70)/10}while(!(a1+a3>a2+0.5));
+  const b3=(a2*a2+a3*a3-a1*a1)/(2*a2*a3),b4=rd(Math.acos(b3),3),b5=rd(0.5*a2*a3*Math.sin(b4),3),b6=rd(0.5*a3*a3*b4,3),b7=rd(b5-b6,3);
+  const Ax=a3*Math.cos(b4),Ay=a3*Math.sin(b4),arc=[];for(let i=0;i<24;i++){const t1=b4*i/24,t2=b4*(i+1)/24;arc.push([a3*Math.cos(t1),a3*Math.sin(t1),a3*Math.cos(t2),a3*Math.sin(t2)])}
+  const m=a2*0.05,fig=geo({axes:false,x:[-m*2,a2+m*2],y:[-m*3,Ay+m*3],segs:[[0,0,a2,0],[0,0,Ax,Ay],[Ax,Ay,a2,0],...arc],
+    pts:[[0,0,'B',-6,6,'end'],[a3,0,'C',0,18,'middle'],[a2,0,'D',6,6],[Ax,Ay,'A',0,-10,'middle']],txt:[[(Ax+a2)/2+m*0.6,(Ay)/2+m*0.6,`${a1} cm`,'start'],[(a3+a2)/2,-m*1.8,`${a2} cm`],[Ax/2-m*0.6,Ay/2+m*0.4,`${a3} cm`,'end'],[(a3+a2)/2-m*1.5,Ay*0.22,'R']]});
+  return{q:['The shape ABCD consists of a triangle ABD containing a sector ABC of a circle with centre B.',{html:fig},'Given that:',`AD = ${a1} cm, BD = ${a2} cm, BA = BC = ${a3} cm`,{t:'a) Work out the angle ABC in radians.',m:2},
+    'The region $R$ is bounded by the line CD, the line DA and the arc AC.',{t:'b) Find the area of $R$.',m:3}],
+  p:[['A','Angle ABC',['Using the cosine rule:',`$$\\cos(ABC) = \\frac{${a2}^2 + ${a3}^2 - ${a1}^2}{2 \\times ${a2} \\times ${a3}} = ${rd(b3,3)}$$`,`$$ABC = ${b4}\\text{ radians}$$`]],
+   ['B','Area of R',['Shaded area = area of triangle − area of sector',`$$\\text{Triangle} = \\tfrac{1}{2} \\times ${a2} \\times ${a3} \\times \\sin ${b4} = ${b5}\\text{ cm}^2$$`,`$$\\text{Sector} = \\tfrac{1}{2} \\times ${a3}^2 \\times ${b4} = ${b6}\\text{ cm}^2$$`,
+    `$$\\text{Shaded area} = ${b5} - ${b6} = ${b7}\\text{ cm}^2$$`]]]};
+}},
 {id:'bin1',name:'Binomial 1',sub:'Expansion with unknown k',gen(){
   const a1=R(6)+10,a2=R(3)+1,a3=R(3)+2;
   const C=r=>{let x=1;for(let i=1;i<=r;i++)x=x*(a1-(r-i))/i;return x};
@@ -209,6 +221,26 @@ const T=[
    ['B','Coefficient of x¹⁰',[`In $(${a2} + x)^7$ the terms needed are $x^7$ (coefficient 1), $\\binom{7}{6}${a2}x^6 = ${7*a2}x^6$ and $\\binom{7}{5}${a2}^2x^5 = ${21*a2**2}x^5$.`,
     `$x^3 \\times x^7$: $-${f[3]}\\times 1 = -${g1}$`,`$x^4 \\times x^6$: $${f[4]}\\times 7\\times ${a2} = ${g2}$`,`$x^5 \\times x^5$: $-${f[5]}\\times 21\\times ${a2}^2 = -${g3}$`,
     `$$\\text{Coefficient} = -${g1} + ${g2} - ${g3} = ${g4}$$`]]]};
+}},
+{id:'bin4',name:'Binomial 4',sub:'Binomial expansion for negative and fractional n',gen(){
+  const typ=RI(0,4),[nN,nd]=[[-1,1],[-2,1],[-3,1],[1,2],[-1,2]][typ],vV=nd===2?[1,4,9]:[1,2,3];let c,d;
+  do{c=vV[R(3)];d=RI(-5,5)}while(!(d!==0&&!(c===1&&ab(d)===1)&&gcd(c,d)===1));
+  const red=(n,dd)=>{const g=gcd(n,dd);n/=g;dd/=g;if(dd<0){n=-n;dd=-dd}return[n,dd]};
+  let preN,preD;if(nd===1){preN=1;preD=c**ab(nN)}else{const s=Math.sqrt(c);if(nN===1){preN=s;preD=1}else{preN=1;preD=s}}
+  const gN=[1],gD=[1];for(let k=1;k<=3;k++){[gN[k],gD[k]]=red(gN[k-1]*(nN-(k-1)*nd),gD[k-1]*nd*k)}
+  const h=[],a=[];for(let k=0;k<=3;k++){h[k]=red(gN[k]*d**k,gD[k]*c**k);a[k]=red(h[k][0]*preN,h[k][1]*preD)}
+  let pp,qv,cN;do{pp=RI(1,5);qv=RI(-5,5);cN=pp*a[3][0]*a[2][1]+qv*a[2][0]*a[3][1]}while(!(qv!==0&&cN!==0));const cD=a[3][1]*a[2][1];
+  const nS=nd===1?`${nN}`:nN===1?'\\frac{1}{2}':'-\\frac{1}{2}',base=`(${poly([[c,''],[d,'x']])})^{${nS}}`,yS=c===1?`${d}x`:`\\left(${fr(d,c)}\\right)x`,yP=c===1?`${d}x`:`${fr(d,c)}x`;
+  const ser=(arr,v)=>poly(arr.map((q,k)=>[q,k===0?'':k===1?v:`${v}^${k}`])),e1=ser(gN.map((n,k)=>[n,gD[k]]),'y'),e2=ser(h,'x'),e3=ser(a,'x'),pre=fr(preN,preD);
+  const preS=nd===1?`${c}^{${nS}}`:nN===1?`\\sqrt{${c}}`:`${c}^{${nS}}`,lin=poly([[pp,''],[qv,'x']]),term=(q,v)=>poly([[q,v]]);
+  return{q:['a) Find the first four terms, in ascending powers of $x$, of the binomial expansion of',`$$${base}$$`,{t:'giving each coefficient in its simplest form.',m:5},
+    {t:'b) State the range of values of $x$ for which the expansion is valid.',m:1},'c) Hence find the coefficient of $x^3$ in the expansion of',{t:`$$(${lin})${base}$$`,m:3}],
+  p:[['A','Expansion',[...(c!==1?[`Take out a factor of ${c}:`,`$$${base} = ${preS}\\left(1 + ${yP}\\right)^{${nS}}$$`,`$$${preS} = ${pre}$$`]:[]),
+    '$$(1 + y)^n = 1 + ny + \\frac{n(n-1)}{2!}y^2 + \\frac{n(n-1)(n-2)}{3!}y^3 + \\dots$$',`$n = ${nS}$, $y = ${yS}$`,`$$= ${e1}$$`,`Replace $y$ with $${yS}$:`,`$$= ${e2}$$`,
+    ...(c!==1?[`Multiply by $${pre}$:`]:[]),`$$${base} = ${e3} + \\dots$$`]],
+   ['B','Validity',[`Valid when $\\left|${yP}\\right| < 1$`,`$$|x| < ${fr(c,ab(d))}$$`,`$$-${fr(c,ab(d))} < x < ${fr(c,ab(d))}$$`]],
+   ['C','Coefficient of x³',[`$$(${lin})(${e3} + \\dots)$$`,'$x^3$ terms come from:',`$$${pp} \\times ${term(a[3],'x^3')}\\quad\\text{and}\\quad ${term(qv,'x')} \\times ${term(a[2],'x^2')}$$`,
+    `$$\\text{Coefficient} = ${pp} \\times ${fr(...a[3])} + ${neg(qv)} \\times ${fr(...a[2]).replace(/^-(.*)$/,'($&)')}$$`,`$$\\text{Coefficient} = ${fr(cN,cD)}$$`]]]};
 }},
 {id:'circ1',name:'Circles 1',sub:'Tangent to a circle',gen(){
   let a1,a2,a4,a5,b1,b2,d1,d2,g,a3;
@@ -1245,6 +1277,82 @@ const T=[
     `$$\\frac{dV}{dt} = -${k}(V - ${a1})$$`]],
    ['C','Limitation',[`The model says the value of the car will never fall below £${a1}, which may not be realistic (for example if the car is damaged or scrapped).`]]]};
 }},
+{id:'num1',name:'Numerical 1',sub:'Trapezium rule with unknown table values',gen(){
+  const a1=R(4)+3,a2=R(4)+3,a3=(R(20)+150)/10,a4=R(5)+18,a5=(R(20)+150)/10,a6=(R(20)+120)/10,a7=(R(20)+80)/10;
+  const b3=rd(0.1*(a2+a7+2*(a3+a4+a5+a6)),4),b4=a2+2*a4,b5=rd(a2+a3+a4+a5+a6+a7,4),c1=rd(a3+a5+a6,4),c2=rd(2*c1+a7,4),c3=rd(10*b3,4),c4=rd(a3+a5+a6+a7,4),c5=rd(b5-c4,4);
+  const xs=[0,0.2,0.4,0.6,0.8,1].map(d=>rd(a1+d,1)),ys=['a',a3,'b',a5,a6,a7];
+  return{q:['A continuous curve has equation $y = f(x)$.','The table shows corresponding $x$ and $y$ values for this curve, where $a$ and $b$ are constants.',
+    {html:'<div class="scroll"><table class="gm"><tr><td>'+math('$x$')+'</td>'+xs.map(x=>'<td>'+math(`$${x}$`)+'</td>').join('')+'</tr><tr><td>'+math('$y$')+'</td>'+ys.map(y=>'<td>'+math(`$${y}$`)+'</td>').join('')+'</tr></table></div>'},
+    `The trapezium rule is used with all the values in the table to find an approximate area under the curve between $x = ${a1}$ and $x = ${a1+1}$.`,`Given that this area is ${b3},`,{t:`a) show that $a + 2b = ${b4}$`,m:3},
+    `Given also that the sum of all the $y$ values in the table is ${b5},`,{t:'b) find the value of $a$ and the value of $b$.',m:3}],
+  p:[['A','Show that',['$h = 0.2$',`$$\\tfrac{1}{2} \\times 0.2 \\times (a + ${a7} + 2(${a3} + b + ${a5} + ${a6})) = ${b3}$$`,`$$0.1 \\times (a + ${a7} + 2(b + ${c1})) = ${b3}$$`,`$$a + 2b + ${c2} = ${c3}$$`,`$$a + 2b = ${b4}$$`]],
+   ['B','a and b',[`$$a + ${a3} + b + ${a5} + ${a6} + ${a7} = ${b5}$$`,`$$a + b + ${c4} = ${b5}$$`,`$$a + b = ${c5}$$`,'Solving simultaneously:',`$$a + 2b = ${b4},\\quad a + b = ${c5}$$`,`$$a = ${a2},\\quad b = ${a4}$$`]]]};
+}},
+{id:'num2',name:'Numerical 2',sub:'Racing car speed: iteration for maximum',gen(){
+  const a1=R(9)+11,a2=(R(4)+2)/10,a3=R(4)+6,T=Math.log(a1)/a2,b1=rd(T,1),b2=a1*10,b3=a2*10,b4=gcd(b3,10),b6=b3/b4,b5=10/b4,k=`${a2}`;
+  const K=b6===1?`${b5}`:`\\frac{${b5}}{${b6}}`,it=t=>b5/b6*Math.log(b2/(b3*t+10));let t=a3;const ts=[];for(let i=0;i<30;i++){t=it(t);ts.push(t)}
+  const V=x=>a1*x-x*Math.exp(a2*x),tm=ts[29],fig=graph({x:[-T*0.08,T*1.12],y:[-V(tm)*0.1,V(tm)*1.2],fns:[x=>x>=0&&x<=T?V(x):NaN],xl:'t',yl:'V',pts:[[T,0,'T',0,-8,'middle']]});
+  return{q:['A racing car is driven along a straight road.','The figure shows a graph of the speed of the car as it travels along the road.',{html:fig},'The car starts from rest and is driven for $T$ seconds before stopping.',
+    'The speed of the car is modelled by the equation',`$$V = ${a1}t - te^{${k}t},\\quad 0 \\le t \\le T$$`,'where $t$ is the time after the car starts to move.','According to the model,',{t:'a) find the value of $T$.',m:2},
+    'b) show that the maximum speed of the car occurs when',{t:`$$t = ${K}\\ln\\left[\\frac{${b2}}{${b3}t + 10}\\right]$$`,m:4},'Using the iterative formula',`$$t_{n+1} = ${K}\\ln\\left[\\frac{${b2}}{${b3}t_n + 10}\\right],\\quad t_1 = ${a3}$$`,
+    {t:'c) find the value of $t_3$ to 3 decimal places and, by repeated iteration, the time taken for the car to reach maximum speed.',m:3}],
+  p:[['A','Value of T',['$V = 0$:',`$$${a1}t - te^{${k}t} = 0$$`,`$$t(${a1} - e^{${k}t}) = 0$$`,'$t = 0$ (the start) or',`$$e^{${k}t} = ${a1}$$`,`$$${k}t = \\ln ${a1}$$`,`$$T = ${b1}$$`]],
+   ['B','Show that',['Maximum when $\\dfrac{dV}{dt} = 0$','Using the product rule on $te^{'+k+'t}$:',gridHtml([["u = t","u' = 1"],[`v = e^{${k}t}`,`v' = ${k}e^{${k}t}`]]),
+    `$$\\frac{dV}{dt} = ${a1} - (${k}te^{${k}t} + e^{${k}t})$$`,`$$${a1} - e^{${k}t}(${k}t + 1) = 0$$`,`$$e^{${k}t} = \\frac{${a1}}{${k}t + 1} = \\frac{${b2}}{${b3}t + 10}$$`,
+    `$$${k}t = \\ln\\left[\\frac{${b2}}{${b3}t + 10}\\right]$$`,`$$t = ${K}\\ln\\left[\\frac{${b2}}{${b3}t + 10}\\right]$$`]],
+   ['C','Iteration',[`$$t_2 = ${K}\\ln\\left[\\frac{${b2}}{${b3} \\times ${a3} + 10}\\right] = ${rd(ts[0],4)}$$`,`$$t_3 = ${rd(ts[1],3)}$$`,`Maximum speed after ${rd(tm,2)} seconds`]]]};
+}},
+{id:'num3',name:'Numerical 3',sub:'Sign change, iteration and Newton-Raphson',gen(){
+  const f=(x,a,b)=>x**3+a*x-b;let aA,bA,rt,nN,fl,fh;
+  for(;;){aA=RI(2,9);bA=RI(5,70);let lo=0,hi=10;for(let j=0;j<60;j++){const m=(lo+hi)/2;if(f(m,aA,bA)<0)lo=m;else hi=m}rt=(lo+hi)/2;nN=Math.floor(rt);
+    if(nN>=1){fl=f(nN,aA,bA);fh=f(nN+1,aA,bA);if(aA<2*rt*rt&&ab(fl)>=0.5&&ab(fh)>=0.5&&rt-nN>0.15&&rt-nN<0.85)break}}
+  const it=[nN];for(let j=1;j<4;j++)it.push(Math.cbrt(bA-aA*it[j-1]));const x1=nN+0.5,fx=f(x1,aA,bA),dfx=3*x1*x1+aA,xn=x1-fx/dfx,F4=v=>v.toFixed(4),fS=`x^3 + ${aA}x - ${bA}`,cr=v=>`\\sqrt[3]{${bA} - ${aA}${v}}`;
+  return{q:[`$$f(x) = ${fS}$$`,{t:`a) Show that the equation $f(x) = 0$ has a root $\\alpha$ in the interval $[${nN}, ${nN+1}]$.`,m:2},
+    `b) Show that $f(x) = 0$ can be written as $x = ${cr('x')}$.`,'Using the iteration formula',`$$x_{n+1} = ${cr('x_n')},\\quad x_1 = ${nN}$$`,{t:'find $x_2$, $x_3$ and $x_4$, giving each to 4 decimal places.',m:4},
+    {t:`c) Taking ${x1} as a first approximation to $\\alpha$, apply the Newton-Raphson method once to $f(x)$ to find a second approximation to $\\alpha$. Give your answer to 3 decimal places.`,m:4}],
+  p:[['A','Sign change',[`$$f(${nN}) = ${nN}^3 + ${aA} \\times ${nN} - ${bA} = ${fl}$$`,`$$f(${nN+1}) = ${nN+1}^3 + ${aA} \\times ${nN+1} - ${bA} = ${fh}$$`,`$f(${nN}) < 0$ and $f(${nN+1}) > 0$`,
+    `There is a change of sign and $f(x)$ is continuous, so there is a root $\\alpha$ in $[${nN}, ${nN+1}]$.`]],
+   ['B','Iteration',[`$$${fS} = 0$$`,`$$x^3 = ${bA} - ${aA}x$$`,`$$x = ${cr('x')}$$`,`$$x_2 = \\sqrt[3]{${bA} - ${aA} \\times ${nN}} = ${F4(it[1])}$$`,`$$x_3 = \\sqrt[3]{${bA} - ${aA} \\times ${F4(it[1])}\\ldots} = ${F4(it[2])}$$`,
+    `$$x_4 = \\sqrt[3]{${bA} - ${aA} \\times ${F4(it[2])}\\ldots} = ${F4(it[3])}$$`,'(use the full calculator value each time)']],
+   ['C','Newton-Raphson',[`$$f'(x) = 3x^2 + ${aA}$$`,`$$x_1 = ${x1}$$`,`$$f(${x1}) = ${x1}^3 + ${aA} \\times ${x1} - ${bA} = ${+fx.toFixed(4)}$$`,`$$f'(${x1}) = 3 \\times ${x1}^2 + ${aA} = ${dfx}$$`,
+    "$$x_2 = x_1 - \\frac{f(x_1)}{f'(x_1)}$$",`$$x_2 = ${x1} - \\frac{${+fx.toFixed(4)}}{${dfx}} = ${xn.toFixed(3)}$$`]]]};
+}},
+{id:'par1',name:'Parametric Equations 1',sub:'Point, Cartesian equation and gradient',gen(){
+  let a1,a2,a3,a4,a5,a6,b1,b2=1e9;
+  while(!(new Set([a1,a2,a3,a4]).size===4&&ab(b2)<1000)){a1=R(6)+2;a2=R(6)+2;a3=R(6)+2;a4=R(6)+2;a5=R(6)+2;a6=R(5)+4;b1=a1-a5*a2;b2=a3*(b1+a4)**a6}
+  const b3=a1+a4,b4=a6*a3,b5=a2*b4,b6=b3-a2*a5,b8=b5*b6**(a6-1);
+  return{q:['The curve $C$ has parametric equations',`$$x = \\frac{t - ${a1}}{${a2}},\\quad y = ${a3}(t + ${a4})^{${a6}}$$`,`The point $P$ with $x$-coordinate $-${a5}$ lies on $C$.`,{t:'a) Find the $y$-coordinate of $P$.',m:2},
+    {t:'b) Find a Cartesian equation for $C$, giving your answer in the form $y = f(x)$.',m:2},{t:'c) Hence, or otherwise, find the gradient of $C$ at the point $P$.',m:3}],
+  p:[['A','y-coordinate',[`When $x = -${a5}$:`,`$$-${a5} = \\frac{t - ${a1}}{${a2}}$$`,`$$t = ${b1}$$`,`$$y = ${a3}(${neg(b1)} + ${a4})^{${a6}} = ${b2}$$`]],
+   ['B','Cartesian equation',[`$$t = ${a2}x + ${a1}$$`,`$$y = ${a3}(${a2}x + ${a1} + ${a4})^{${a6}}$$`,`$$y = ${a3}(${a2}x + ${b3})^{${a6}}$$`]],
+   ['C','Gradient at P',[`$u = ${a2}x + ${b3} \\to u' = ${a2}$`,`$y = ${a3}u^{${a6}} \\to y' = ${b4}u^{${a6-1}}$`,`$$\\frac{dy}{dx} = ${b5}(${a2}x + ${b3})^{${a6-1}}$$`,`When $x = -${a5}$:`,
+    `$$\\frac{dy}{dx} = ${b5}(${a2} \\times (-${a5}) + ${b3})^{${a6-1}} = ${b5} \\times (${b6})^{${a6-1}} = ${b8}$$`]]]};
+}},
+{id:'par2',name:'Parametric Equations 2',sub:'Parametric differentiation and the normal',gen(){
+  const p=RI(1,4),qC=RI(-5,5),r=RI(1,3),kk=RI(1,2),s=3*r*kk*kk;let t0=0;while(!(t0!==0&&ab(t0)!==kk))t0=RI(-3,3);
+  const xt=poly([[p,'t^2'],[qC,'']]),yt=poly([[r,'t^3'],[-s,'t']]),x0=p*t0*t0+qC,y0=r*t0**3-s*t0,nm=3*r*t0*t0-s,dm=2*p*t0,dy=poly([[3*r,'t^2'],[-s,'']]);
+  let g=gcd(3*r,2*p);const dy2=g>1?`\\frac{${poly([[3*r/g,'t^2'],[-s/g,'']])}}{${2*p/g===1?'':2*p/g}t}`:'';
+  let la=dm,lb=nm,lc=-(dm*x0+nm*y0);g=gcd(gcd(la,lb),lc);la/=g;lb/=g;lc/=g;if(la<0){la=-la;lb=-lb;lc=-lc}
+  const gx=p*kk*kk+qC,yy=2*r*kk**3,sh=v=>v===0?'':v>0?` - ${v}`:` + ${-v}`;
+  return{q:['The curve $C$ has parametric equations',`$$x = ${xt},\\quad y = ${yt},\\quad t \\in \\mathbb{R}$$`,{t:'a) Find $\\dfrac{dy}{dx}$ in terms of $t$.',m:2},`The point $P$ lies on $C$ where $t = ${t0}$.`,
+    {t:'b) Find an equation of the normal to $C$ at $P$, giving your answer in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers.',m:5},{t:'c) Find the coordinates of the points on $C$ where $\\dfrac{dy}{dx} = 0$.',m:3}],
+  p:[['A','dy/dx',[`$$\\frac{dx}{dt} = ${2*p}t\\qquad \\frac{dy}{dt} = ${dy}$$`,'$$\\frac{dy}{dx} = \\frac{dy}{dt} \\div \\frac{dx}{dt}$$',`$$\\frac{dy}{dx} = \\frac{${dy}}{${2*p}t}${dy2?` = ${dy2}`:''}$$`]],
+   ['B','Normal',[`When $t = ${t0}$:`,`$$x = ${p===1?'':p}(${t0})^2${qC?(qC>0?` + ${qC}`:` - ${-qC}`):''} = ${x0}$$`,`$$y = ${r===1?'':r}(${t0})^3 - ${s}(${t0}) = ${y0}$$`,
+    `Gradient of tangent $= \\dfrac{${nm}}{${dm}} = ${fr(nm,dm)}$`,`Gradient of normal $= ${fr(-dm,nm)}$`,`$$y${sh(y0)} = ${fr(-dm,nm)}(x${sh(x0)})$$`,`$$${poly([[la,'x'],[lb,'y'],[lc,'']])} = 0$$`]],
+   ['C','Stationary points',['$\\dfrac{dy}{dx} = 0$ when the numerator is 0',`$$${dy} = 0$$`,`$$t^2 = ${kk*kk}$$`,`$t = \\pm${kk}$ ($\\dfrac{dx}{dt} \\ne 0$ here)`,`$t = ${kk}$: $x = ${gx}$, $y = ${-yy}$`,`$t = -${kk}$: $x = ${gx}$, $y = ${yy}$`,
+    `$$(${gx}, ${-yy})\\ \\text{and}\\ (${gx}, ${yy})$$`]]]};
+}},
+{id:'par3',name:'Parametric Equations 3',sub:'Area under a parametric curve',gen(){
+  const pA=RI(1,4),qA=RI(1,4),mA=RI(2,5),kk=2*pA*qA,ci=a=>a===1?'':a,xS=`${ci(pA)}t^2`,yS=`${ci(qA)}t(${mA} - t)`,X=pA*mA*mA;
+  const fig=(()=>{const pts=[];for(let i=0;i<=60;i++){const t=mA*i/60;pts.push([pA*t*t,qA*t*(mA-t)])}const Ym=qA*mA*mA/4,segs=[];for(let i=0;i<60;i++)segs.push([...pts[i],...pts[i+1]]);
+    return geo({x:[-X*0.08,X*1.1],y:[-Ym*0.25,Ym*1.3],segs:segs,pts:[[X,0,`(${X}, 0)`,0,16,'middle']],txt:[[X*0.55,Ym*0.4,'R']]})})();
+  return{q:['The curve $C$ has parametric equations',`$$x = ${xS},\\quad y = ${yS},\\quad t \\ge 0$$`,{html:fig},'The finite region $R$ is bounded by $C$ and the $x$-axis.',
+    {t:'a) Find the coordinates of the points where $C$ meets the $x$-axis.',m:3},'b) Show that the area of $R$ is given by',`$$\\int_0^{${mA}} K(${mA}t^2 - t^3)\\,dt$$`,{t:'where $K$ is a constant to be found.',m:4},{t:'c) Hence find the exact area of $R$.',m:3}],
+  p:[['A','Meets the x-axis',['$C$ meets the $x$-axis when $y = 0$',`$$${yS} = 0$$`,`$t = 0$ or $t = ${mA}$`,'$t = 0$: $x = 0$',`$t = ${mA}$: $x = ${pA===1?'':pA+' \\times '}${mA}^2 = ${X}$`,`$$(0, 0)\\ \\text{and}\\ (${X}, 0)$$`]],
+   ['B','Show that',['$$\\text{Area} = \\int y\\frac{dx}{dt}\\,dt$$',`$$\\frac{dx}{dt} = ${2*pA}t$$`,`$$y\\frac{dx}{dt} = ${yS} \\times ${2*pA}t = ${kk}t^2(${mA} - t) = ${kk}(${mA}t^2 - t^3)$$`,`$x$ goes from 0 to ${X} as $t$ goes from 0 to ${mA}`,
+    `$$\\text{Area} = \\int_0^{${mA}} ${kk}(${mA}t^2 - t^3)\\,dt,\\quad K = ${kk}$$`]],
+   ['C','Exact area',[`$$${kk}\\left[${fr(mA,3)}t^3 - \\tfrac{1}{4}t^4\\right]_0^{${mA}}$$`,`$$= ${kk}\\left(${fr(mA**4,3)} - ${fr(mA**4,4)}\\right) - 0$$`,`$$= ${kk} \\times ${fr(mA**4,12)}$$`,`$$\\text{Area} = ${fr(pA*qA*mA**4,6)}$$`]]]};
+}},
 {id:'part1',name:'Partial Fractions 1',sub:'Two distinct linear factors',gen(){
   let a1,a2,a3,a4,b1,b2;
   do{do{a1=R(5)+3;a2=R(5)+3;a3=R(5)+3;a4=R(5)+3}while(!(a1!==a2&&a3!==a4));
@@ -1920,7 +2028,7 @@ function math(s){
     if(p.startsWith('$'))return katex.renderToString(p.slice(1,-1),{throwOnError:false});
     return esc(p);}).join('');
 }
-const line=l=>typeof l==='string'?`<p class="ln">${math(l)}</p>`:l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
+const line=l=>typeof l==='string'?(l.startsWith('<div class="scroll">')?l:`<p class="ln">${math(l)}</p>`):l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
 const $=id=>document.getElementById(id);
 
 $('count').textContent=`${T.length} of the workbook's ${total} question sheets are in the app so far.`;
