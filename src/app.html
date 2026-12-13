@@ -269,8 +269,8 @@ const PAREAS=[
  ["Circuits",[['p_elec1','P'],['p_elec2','P']]],
  ["Photoelectric Effect",[['p_photo1','P']]],
  ["Capacitors",[['p_cap1','P']]],
- ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]],
- ["Exam Papers",[['p_ep17_donow','P'],['p_ep17_mom','P'],['p_ep17_pdiv','P'],['p_ep17_proj','P'],['p_ep17_hinge','P'],['p_ep17_pump','P'],['p_ep17_cape','P'],['p_ep17_rc','P'],['p_ep17_mev','P'],['p_ep17_ramp','P'],['p_ep17_motor','P'],['p_ep17_mix','P'],['p_ep17_long','P'],['p_ep17_exit','P']]]];
+ ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
+const EXAMS=[['June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']]]; // physics exam papers: [paper, [topic ids in page order]]
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10'};
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']]]; // [area,[topic ids]]
 const TAGS={M:'maths classes only',P:'physics classes only','':'maths or physics classes'};
@@ -280,11 +280,13 @@ const byId=Object.fromEntries(T.map(t=>[t.id,t]));
 // menu areas: {subj, label, group, items:[topics]}
 const MENU=[...AREAS.map(([y,label,p,ns])=>({subj:'maths',label,group:y,items:ns.map(n=>byName[p+' '+n]).filter(Boolean)})),
   ...Y10AREAS.map(([label,ids])=>({subj:'y10',label,items:ids.map(id=>byId[id]).filter(Boolean)})),
+  ...EXAMS.map(([label,ids])=>({subj:'phys',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t){t.paper=label;t.tag='P'}return t}).filter(Boolean)})),
   ...PAREAS.map(([label,its])=>({subj:'phys',label,items:its.map(([id,tag])=>{const t=byId[id];if(t&&t.tag===undefined)t.tag=tag;return t}).filter(Boolean)}))];
 for(const a of MENU)for(const t of a.items)if(a.group&&!t.year)t.year=a.group;
 const order=[];for(const a of MENU)for(const t of a.items)if(!order.includes(t))order.push(t);
 T.sort((x,y)=>order.indexOf(x)-order.indexOf(y));
-const label=t=>t.subj==='y10'?'Year 10':t.subj==='phys'?`Physics · ${TAGS[t.tag||'']}`:`Year ${t.year}`;
+const paperOf=t=>MENU.find(a=>a.exam&&a.label===t.paper);
+const label=t=>t.paper?`${t.paper} · page ${paperOf(t).items.indexOf(t)+1} of ${paperOf(t).items.length}`:t.subj==='y10'?'Year 10':t.subj==='phys'?`Physics · ${TAGS[t.tag||'']}`:`Year ${t.year}`;
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function math(s){
@@ -299,8 +301,8 @@ const $=id=>document.getElementById(id);
 
 let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:+(localStorage.getItem('cr-year')||12),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
 if(!T.some(t=>t.subj===mSubj))mSubj='maths';
-const GROUPS={maths:[[12,'Year 12'],[13,'Year 13']],phys:[['all','All questions'],['M','For maths classes'],['P','For physics classes']],y10:[]};
-const shows=(a,t)=>a.subj==='maths'?a.group===mGroup.maths:a.subj==='phys'?(mGroup.phys==='all'||!t.tag||t.tag===mGroup.phys):true;
+const GROUPS={maths:[[12,'Year 12'],[13,'Year 13']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[]};
+const shows=(a,t)=>a.subj==='maths'?a.group===mGroup.maths:a.subj==='phys'?(mGroup.phys==='exam'?!!a.exam:!a.exam&&(mGroup.phys==='all'||!t.tag||t.tag===mGroup.phys)):true;
 const topicsOf=a=>a.items.filter(t=>shows(a,t));
 function showCard(id){mSel=id;const t=byId[id];const c=$('card');
   if(!t){c.hidden=true;return}c.hidden=false;c.href='#'+t.id;
@@ -316,11 +318,12 @@ function drawMenu(){
   $('yrs').innerHTML=GROUPS[mSubj].map(([g,l])=>`<button type="button" data-y="${g}" aria-pressed="${g===mGroup[mSubj]}">${l}</button>`).join('');
   $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;return n?`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.label}<small>${n}</small></button>`:''}).join('');
   const n=T.filter(t=>t.subj===mSubj).length;
+  if(mSubj==='phys'&&mGroup.phys==='exam'){const k=MENU.filter(a=>a.exam).length;$('count').textContent=`${k} exam paper${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
   $('count').textContent=`${n} randomised question types in ${SUBJ[mSubj]}${mSubj==='phys'?' (M = maths only, P = physics only)':''}. Hover over a question to see what it covers; on a phone or tablet, tap once to see it and again to open it.`}
 function closeDD(){mArea=null;$('dd').hidden=true;drawMenu()}
 $('yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;e.stopPropagation();const g=b.dataset.y;mGroup[mSubj]=mSubj==='maths'?+g:g;localStorage.setItem(mSubj==='maths'?'cr-year':'cr-pf',g);$('find').value='';closeDD()});
 $('subj').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;e.stopPropagation();mSubj=b.dataset.s;localStorage.setItem('cr-subj',mSubj);$('find').value='';closeDD()});
-$('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.stopPropagation();const i=+b.dataset.a;
+$('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.stopPropagation();const i=+b.dataset.a;if(MENU[i].exam){location.hash=MENU[i].items[0].id;return}
   if(mArea===i){closeDD();return}mArea=i;$('find').value='';drawMenu();openDD(topicsOf(MENU[i]),$('areas').querySelector(`[data-a="${i}"]`))});
 $('find').addEventListener('input',()=>{const q=$('find').value.trim().toLowerCase();mArea=null;drawMenu();
   if(!q){$('dd').hidden=true;return}const w=q.split(/\s+/);
@@ -347,8 +350,8 @@ function render(){
   $('q').innerHTML=st.q.q.map(line).join('');
   $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}"><h3>Part ${k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'} ${k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
   $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';
-  const S=T.filter(x=>x.subj===t.subj),i=S.indexOf(t),pv=S[i-1],nx=S[i+1];
-  $('nav2').innerHTML=(pv?`<a href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${nx.name} →</a>`:'');
+  const S=t.paper?paperOf(t).items:T.filter(x=>x.subj===t.subj&&!x.paper),i=S.indexOf(t),pv=S[i-1],nx=S[i+1];
+  $('nav2').innerHTML=(pv?`<a class="pv" href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}">${nx.name} →</a>`:'');
 }
 function fresh(){if(!topic())return;st.q=topic().gen();st.open=[];render()}
 function toggle(k){if(!st.q||!st.q.p.some(p=>p[0]===k))return;st.open=st.open.includes(k)?st.open.filter(x=>x!==k):[...st.open,k];render()}
@@ -360,6 +363,7 @@ $('all').addEventListener('click',()=>{st.open=st.open.length===st.q.p.length?[]
 $('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)toggle(b.dataset.p)});
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!topic()||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toUpperCase();
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('nav2').querySelector(e.key==='ArrowLeft'?'a.pv':'a.nx');if(a)location.hash=a.getAttribute('href').slice(1);return}
   if(k==='N')fresh();else if(/^[A-F]$/.test(k))toggle(k);else if(k==='S')$('all').click();else if(k==='M')location.hash='menu'});
 function start(d){
   if(d&&d.q&&T.some(t=>t.id===d.topic)&&location.hash.slice(1)===d.topic){st=d;render()}else route();
