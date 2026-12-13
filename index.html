@@ -1849,6 +1849,460 @@ const T=[
      ['B','Energy factor',[`W = ½CV², so energy × ${N(k)}² = × ${N(k*k)}`]],
      ['C','Potential divider',[`V = ${N(E)} × ${F(R2,1)} ÷ (${F(R1,1)} + ${F(R2,1)}) = ${F(E*R2/(R1+R2),2)} V`]]]};
 }},
+{id:'p_ep17p2_diver',subj:'phys',name:"June 2017 P2: Cartesian diver (Q16)",sub:"Upthrust and Boyle's law",gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const v=RS(6,10,0.5),m=RDv(v*0.001*RS(0.6,0.85,0.01),4),Vm=v*1e-6,Up=Vm*1000*G,W=m*G,Lf=Up-W,Va=m/1000,p2=101000*Vm/Va;
+  return{q:[`A Cartesian diver of volume ${F(v,1)} × 10⁻⁶ m³ and mass ${F(m,4)} kg floats up and is held against the lid of a bottle full of water (density 1.0 × 10³ kg m⁻³). The air inside it is at 1.01 × 10⁵ Pa.`,'(a) Find the downward force of the lid on the diver.','(b) The bottle is squeezed until the diver hangs at rest mid-water. Find the new volume of air in it.','(c) Find the new air pressure.'],
+  p:[['A','Force of the lid',[`Upthrust = Vρg = ${Sci(Vm,2)} × 1000 × 9.81 = ${Sig(Up,3)} N`,`Weight = mg = ${F(m,4)} × 9.81 = ${Sig(W,3)} N`,`Equilibrium: upthrust = weight + lid force, so lid force = ${Sig(Up,3)} − ${Sig(W,3)} = ${Sig(Lf,2)} N`]],
+     ['B','New volume',['At rest mid-water: upthrust = weight, so displaced volume = m ÷ ρ',`V(air) = ${F(m,4)} ÷ 1000 = ${Sci(Va,2)} m³`]],
+     ['C','New pressure',[`Boyle's law p₁V₁ = p₂V₂: p₂ = 1.01 × 10⁵ × ${F(v,1)} ÷ ${F(Va*1e6,2)} = ${Sci(p2,3)} Pa`]]]};
+}},
+{id:'p_ep17p2_donow',subj:'phys',name:"June 2017 P2: Do Now",sub:'Five warm-up questions',gen(){
+  return{q:["Answer in silence in your book. 5 minutes.", "1. A 0.50 kg mass moves in a circle of radius 0.80 m at 4.0 m s⁻¹. Find the centripetal force.", "2. A spring extends 5.0 cm under a force of 2.0 N. Find its spring constant in N m⁻¹.", "3. Write Newton's law of gravitation and state what r means.", "4. 200 g of water (c = 4200 J kg⁻¹ K⁻¹) is heated from 20 °C to 70 °C. Find the energy needed.", "5. Convert 1.25 × 10⁹ years into seconds."],
+  p:[["A", "Question 1", ["F = mv²/r = 0.50 × 4.0² ÷ 0.80 = 10 N"]], ["B", "Question 2", ["k = F/Δx = 2.0 ÷ 0.050 = 40 N m⁻¹"]], ["C", "Question 3", ["F = Gm₁m₂/r², where r is the distance between the CENTRES of the masses"]], ["D", "Question 4", ["ΔE = mcΔθ = 0.200 × 4200 × 50 = 42 000 J"]], ["E", "Question 5", ["1.25 × 10⁹ × 365 × 24 × 3600 = 3.94 × 10¹⁶ s"]]]};
+}},
+{id:'p_ep17p2_dopp',subj:'phys',name:'June 2017 P2: Redshift (Q8 and Q13)',sub:'Doppler shift and Hubble\'s law',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const [nm,lab]=Pick(['hydrogen-alpha',656.3],['hydrogen-beta',486.1],['hydrogen-gamma',434.0],['calcium K',393.4]);
+  const z0=RS(0.002,0.05,0.001),obs=RDv(lab*(1+z0),1),dl=RDv(obs-lab,1),z=dl/lab,v=z*3e8,d=v/2.2e-18;
+  return{q:[`The ${nm} line has a laboratory wavelength of ${F(lab,1)} nm. In the spectrum of a distant galaxy it is observed at ${F(obs,1)} nm. Take the Hubble constant H₀ = 2.2 × 10⁻¹⁸ s⁻¹.`,'(a) Find the redshift z.','(b) Find the galaxy\'s velocity relative to Earth and say whether it is approaching or receding.','(c) Estimate the galaxy\'s distance.'],
+  p:[['A','Redshift',[`Δλ = ${F(obs,1)} − ${F(lab,1)} = ${F(dl,1)} nm`,`z = Δλ/λ = ${F(dl,1)} ÷ ${F(lab,1)} = ${Sci(z,3)} (λ is the LAB wavelength)`]],
+     ['B','Velocity',[`v = zc = ${Sci(z,3)} × 3.00 × 10⁸ = ${Sci(v,3)} m s⁻¹`,'The wavelength is longer (redshift), so the galaxy is moving AWAY from us (receding)']],
+     ['C','Distance',[`Hubble's law: v = H₀d, so d = v/H₀`,`d = ${Sci(v,3)} ÷ 2.2 × 10⁻¹⁸ = ${Sci(d,2)} m = ${Sci(d/9.46e15,2)} light-years`]]]};
+}},
+{id:'p_ep17p2_exit',subj:'phys',name:'June 2017 P2: Exit ticket',sub:'Three quick questions',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const a=Pick(0.5,2,3,4),k=Pick(0.5,2,3);
+  const F1=RS(10,40,2),x=RS(4,12,0.5),F2=RS(2,20,1),k1=F1/2/x;
+  const Nn=RS(1,9,0.1)*10**RI(15,20),th=Pick(1.25e9,4.5e9,5730,29),ths=th>=10000?Sci(th,3):N(th),lam=Math.LN2/(th*3.15e7);
+  return{q:[`a) A star's surface area is multiplied by ${N(a)} and its surface temperature by ${N(k)}. By what factor does its luminosity change?`,`b) Two identical springs side by side extend ${F(x,1)} cm under a ${N(F1)} N load. What is the extension of ONE spring under ${N(F2)} N?`,`c) A source contains ${Sci(Nn,2)} nuclei with a half-life of ${ths} years. Find its activity. (1 year = 3.15 × 10⁷ s)`],
+  p:[['A','Luminosity',[`L = σAT⁴, so factor = ${N(a)} × ${N(k)}⁴ = ${N(a*k**4)}`]],
+     ['B','Springs',[`Each spring took ${N(F1/2)} N for ${F(x,1)} cm, so k = ${Sig(k1,3)} N cm⁻¹`,`x = ${N(F2)} ÷ ${Sig(k1,3)} = ${Sig(F2/k1,3)} cm`]],
+     ['C','Activity',[`λ = ln 2 ÷ (${ths} × 3.15 × 10⁷) = ${Sci(lam,3)} s⁻¹; A = λN = ${Sig(lam*Nn,3)} Bq`]]]};
+}},
+{id:'p_ep17p2_eye',subj:'phys',name:'June 2017 P2: The eye (Q18)',sub:'Lens power and refraction',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const fc=RS(2,2.6,0.01),fl=RS(4,7,0.01),claim=Pick(65,70,75,80),fs=RS(1.5,1.8,0.1),vr=RS(2.2,2.6,0.1),ang=RI(10,40),vc=RS(2.1,2.25,0.01);
+  const pc=100/fc,Pl=100/fl,Pt=pc+Pl,pc2=pc/Pt*100,uo=1/(1/fs-1/vr),Nn=3/vc,th=Math.asin(Math.sin(rad(ang))/Nn)*180/Math.PI,ok=Math.abs(pc2-claim)<=2;
+  return{q:[`The cornea has focal length ${F(fc,2)} cm and the eye lens ${F(fl,2)} cm. It is claimed the cornea provides ${claim}% of the eye's focusing power. Together they act as one lens of focal length ${F(fs,1)} cm, ${F(vr,1)} cm from the retina. Light travels at 3.00 × 10⁸ m s⁻¹ in air and ${F(vc,2)} × 10⁸ m s⁻¹ in the cornea.`,'(a) Is the claim correct?','(b) Find the object distance for a focused image.',`(c) A ray hits the cornea at ${ang}° to the normal. Find its angle in the cornea.`],
+  p:[['A','The claim',[`P = 1/f (f in m): P(cornea) = 1 ÷ ${F(fc/100,4)} = ${F(pc,1)} D; P(lens) = 1 ÷ ${F(fl/100,4)} = ${F(Pl,1)} D`,`Total power = ${F(pc,1)} + ${F(Pl,1)} = ${F(Pt,1)} D; cornea = ${F(pc,1)} ÷ ${F(Pt,1)} = ${F(pc2,0)}%`,`${F(pc2,0)}% ${ok?'≈ '+claim+'%, so the claim is correct':'is not '+claim+'%, so the claim is NOT correct'}`]],
+     ['B','Object distance',[`1/u = 1/f − 1/v = 1/${F(fs,1)} − 1/${F(vr,1)}, so u = ${Sig(uo,2)} cm`]],
+     ['C','Angle in the cornea',[`n = c(air) ÷ c(cornea) = 3.00 ÷ ${F(vc,2)} = ${F(Nn,3)}`,`1 × sin ${ang}° = ${F(Nn,3)} × sin θ, so θ = ${F(th,1)}°`]]]};
+}},
+{id:'p_ep17p2_gw',subj:'phys',name:'June 2017 P2: Gravitational waves (Q20)',sub:'Wavelength and strain',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const nw=Pick(1.5,2,2.5,3),dt=RS(0.03,0.08,0.01),st=RS(0.5,2,0.1);
+  const t=dt/nw,fr=1/t,lam=3e8/fr,dl=st*1e-21*4000,fp=dl/8.8e-16,rat=fp/0.001,ok=rat>=0.5&&rat<=2;
+  return{q:[`A gravitational-wave signal shows ${N(nw)} complete waves in ${F(dt,2)} s. Its maximum strain is ${F(st,1)} × 10⁻²¹. The waves travel at 3.00 × 10⁸ m s⁻¹ and each LIGO arm is 4.0 km long. Diameter of a proton = 8.8 × 10⁻¹⁶ m.`,'(a) Find the mean wavelength.','(b) Find the maximum change in arm length.','(c) An article says the change is about 0.001 proton diameters. Does that apply here?'],
+  p:[['A','Wavelength',[`T = ${F(dt,2)} ÷ ${N(nw)} = ${Sig(t,3)} s; f = 1/T = ${Sig(fr,3)} Hz`,`λ = v/f = 3.00 × 10⁸ ÷ ${Sig(fr,3)} = ${Sci(lam,2)} m`]],
+     ['B','Change in length',[`Strain = ΔL/L, so ΔL = ${F(st,1)} × 10⁻²¹ × 4000 = ${Sci(dl,2)} m`]],
+     ['C','The article',[`ΔL ÷ proton diameter = ${Sci(dl,2)} ÷ 8.8 × 10⁻¹⁶ = ${Sig(fp,2)}`,`${Sig(fp,2)} is about ${Sig(rat,2)} times 0.001, so the statement ${ok?'roughly applies':'does NOT apply'}`]]]};
+}},
+{id:'p_ep17p2_h12',subj:'phys',name:"June 2017 P2: Hinge questions: lenses and gratings",sub:'Multiple choice: write A, B, C or D',gen(){
+  return{q:["June 2017 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. An object is 6.5 cm from a lens of focal length 3.9 cm; the image is 9.8 cm from the lens. The magnification is", "A   0.60", "B   0.66", "C   1.5", "D   1.7", "2. Which brings the first-order maxima CLOSER to the central maximum?", "A   laser closer to the grating", "B   screen further from the grating", "C   grating with more lines per metre", "D   light of higher frequency"],
+  p:[["A", "Question 1", ["Answer C: m = v/u = 9.8 ÷ 6.5 = 1.5 (focal length not needed)"]], ["B", "Question 2", ["Answer D: higher f → shorter λ → smaller θ (nλ = d sinθ)"]]]};
+}},
+{id:'p_ep17p2_h6',subj:'phys',name:"June 2017 P2: Hinge questions: waves and fields",sub:'Multiple choice: write A, B, C or D',gen(){
+  return{q:["June 2017 · Q1 and Q4. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. Which property is NOT shown by sound waves?", "A   diffraction", "B   interference", "C   polarisation", "D   refraction", "2. Which is NOT a similarity between gravitational and electric fields?", "A   inverse square law for a point source", "B   radial field for a point source", "C   both act at a distance", "D   both act on all particles"],
+  p:[["A", "Question 1", ["Answer C: sound is longitudinal, so it cannot be polarised"]], ["B", "Question 2", ["Answer D: electric fields act only on charged particles"]]]};
+}},
+{id:'p_ep17p2_h9',subj:'phys',name:"June 2017 P2: Hinge questions: latent heat and luminosity",sub:'Multiple choice: write A, B, C or D',gen(){
+  return{q:["June 2017 · Q5 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. 545 J is released when ethanol CONDENSES. L(fusion) = 109 kJ kg⁻¹, L(vaporisation) = 838 kJ kg⁻¹. The mass is", "A   545 ÷ 109 000", "B   545 ÷ 838 000", "C   109 000 ÷ 545", "D   838 000 ÷ 545", "2. A black body has area A, temperature T and luminosity L. With area A/2 and temperature 2T its luminosity is", "A   L/2", "B   L", "C   4L", "D   8L"],
+  p:[["A", "Question 1", ["Answer B: condensing is the reverse of boiling, so use vaporisation; Δm = ΔE/L"]], ["B", "Question 2", ["Answer D: ½ × 2⁴ = 8"]]]};
+}},
+{id:'p_ep17p2_k40',subj:'phys',name:'June 2017 P2: Potassium-40 (Q19)',sub:'Activity and detector efficiency',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const mg=RS(100,500,10),bg=RI(10,30),thr=Pick(5,7.5,10);
+  const Nn=mg/1000*8.1e21*0.00012,ths=1.25e9*365*24*3600,lam=Math.LN2/ths,a=lam*Nn;
+  let src=Math.round(a*600*Pick(0.005,0.01,0.02,0.06,0.09,0.12));if(src<3)src=3;
+  const C=bg*10+src,sc=C-bg*10,r=sc/600,pc=r/a*100,ok=pc>=thr;
+  return{q:[`A ${N(mg)} mg potassium chloride source contains 8.1 × 10²¹ potassium nuclei per gram; 0.012% of them are potassium-40 (half-life 1.25 × 10⁹ years). The background count is ${bg} counts per minute. With the source present, ${C} counts are recorded in 10 minutes.`,'(a) Find the number of K-40 nuclei.','(b) Find the activity of the source.',`(c) A detector is efficient if it detects at least ${N(thr)}% of the emissions. Is this one efficient?`],
+  p:[['A','Number of nuclei',[`N = ${F(mg/1000,3)} g × 8.1 × 10²¹ × 0.012/100 = ${Sci(Nn,2)}`]],
+     ['B','Activity',[`t½ = 1.25 × 10⁹ × 365 × 24 × 3600 = ${Sci(ths,3)} s; λ = ln 2 ÷ t½ = ${Sci(lam,3)} s⁻¹`,`A = λN = ${Sci(lam,3)} × ${Sci(Nn,2)} = ${Sig(a,2)} Bq`]],
+     ['C','Efficiency',[`Background in 10 min = ${bg} × 10 = ${bg*10}; counts from source = ${C} − ${bg*10} = ${sc}`,`Detected rate = ${sc} ÷ 600 s = ${Sig(r,2)} Bq = ${Sig(pc,2)}% of the activity`,`${Sig(pc,2)}% ${ok?'≥ '+N(thr)+'%, so it IS efficient':'< '+N(thr)+'%, so it is NOT efficient'}`]]]};
+}},
+{id:'p_ep17p2_mix',subj:'phys',name:'June 2017 P2: Independent practice',sub:'Six mixed questions from the paper',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const Nn=RI(5,40),t=Pick(10,20,30,60);
+  const E=RS(100,2000,5),L=Pick(838,2260,334,109);
+  const a=Pick(0.5,2,3,4),k=Pick(0.5,2,3);
+  const uo=RS(4,20,0.1),v=RS(4,30,0.1);
+  const Ng=Pick(100,300,500,600),lam=Pick(405,532,633,650),sn=lam*1e-6*Ng,th=Math.asin(sn)*180/Math.PI;
+  const lam2=Pick(200,250,300,400,500,600),phi=Pick(2.3,3.6,4.3,5.1),EJ=6.63e-34*3e8/(lam2*1e-9),Eph=EJ/1.6e-19;
+  return{q:[`a) A swing completes ${Nn} oscillations in ${t} s. Find the frequency and the period.`,`b) ${N(E)} J is transferred when a vapour condenses. Its specific latent heat of vaporisation is ${N(L)} kJ kg⁻¹. Find the mass that condenses.`,`c) A black body's surface area is multiplied by ${N(a)} and its temperature by ${N(k)}. By what factor does its luminosity change?`,`d) An object is ${F(uo,1)} cm from a lens and its image is ${F(v,1)} cm from the lens. Find the magnification.`,`e) Light of wavelength ${lam} nm passes through a grating with ${Ng} lines per mm. Find the angle of the first-order maximum.`,`f) Light of wavelength ${lam2} nm falls on a metal of work function ${N(phi)} eV. Are electrons emitted?`],
+  p:[['A','Frequency and period',[`f = ${Nn} ÷ ${t} = ${Sig(Nn/t,2)} Hz; T = 1/f = ${Sig(t/Nn,2)} s`]],
+     ['B','Latent heat',[`Δm = ΔE ÷ L = ${N(E)} ÷ ${N(L*1000)} = ${Sci(E/(L*1000),2)} kg`]],
+     ['C','Luminosity factor',[`L = σAT⁴: factor = ${N(a)} × ${N(k)}⁴ = ${N(a*k**4)}`]],
+     ['D','Magnification',[`m = v/u = ${F(v,1)} ÷ ${F(uo,1)} = ${Sig(v/uo,2)}`]],
+     ['E','Grating angle',[`d = 1 ÷ (${Ng} × 10³) = ${Sci(1/(Ng*1000),3)} m; sin θ = λ/d = ${F(sn,3)}; θ = ${F(th,1)}°`]],
+     ['F','Photoelectric effect',[`E = hc/λ = ${Sci(EJ,3)} J = ${F(Eph,2)} eV; ${Eph>phi?'> '+N(phi)+' eV, so YES':'< '+N(phi)+' eV, so NO'}`]]]};
+}},
+{id:'p_ep17p2_orbit',subj:'phys',name:'June 2017 P2: Black hole orbits (Q12)',sub:'Gravitation and circular orbits',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const mA=RI(15,40),mB=RI(10,35),d0=RS(3,9,0.5),rA=RDv(d0*mB/(mA+mB),1),rB=RDv(d0-rA,1),d=rA+rB,MAk=mA*1.99e30,MBk=mB*1.99e30;
+  const Fo=6.67e-11*MAk*MBk/(d*1e10)**2,Tsq=4*Math.PI**2*MBk*rB*1e10/Fo,t=Math.sqrt(Tsq);
+  return{q:[`Two black holes orbit their common centre of mass. Black hole A (${mA} solar masses) has an orbit radius of ${F(rA,1)} × 10¹⁰ m; black hole B (${mB} solar masses) has an orbit radius of ${F(rB,1)} × 10¹⁰ m. Mass of the Sun = 1.99 × 10³⁰ kg.`,'(a) Calculate the force between the black holes.','(b) By considering the orbit of B, find the period of the orbit.'],
+  p:[['A','Force',[`Separation = ${F(rA,1)} + ${F(rB,1)} = ${F(d,1)} × 10¹⁰ m; m(A) = ${Sci(MAk,3)} kg, m(B) = ${Sci(MBk,3)} kg`,`F = Gm₁m₂ ÷ r² = 6.67 × 10⁻¹¹ × ${Sci(MAk,3)} × ${Sci(MBk,3)} ÷ (${F(d,1)} × 10¹⁰)² = ${Sci(Fo,2)} N`]],
+     ['B','Period',[`For B, gravity is the centripetal force: F = mω²r with r = B's own orbit radius, ${F(rB,1)} × 10¹⁰ m`,`ω = 2π/T, so T² = 4π²m(B)r(B) ÷ F = ${Sci(Tsq,3)} s²`,`T = ${Sci(t,2)} s = ${Sig(t/86400,3)} days`]]]};
+}},
+{id:'p_ep17p2_shc',subj:'phys',name:'June 2017 P2: Specific heat capacity (Q11)',sub:'Can the iron reach its working temperature in time?',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const P=RS(1000,3000,100),m=RS(500,1500,10),[mat,C]=[['steel',450],['aluminium',900],['copper',385],['cast iron',460]][RI(0,3)];
+  const T1=RI(15,22),T2=RI(150,250),lim=Pick(30,60,90),dt=T2-T1,E=m/1000*C*dt,t=E/P,art='aeiou'.includes(mat[0])?'an':'a';
+  return{q:[`An electric iron rated at ${N(P)} W has ${art} ${mat} plate of mass ${N(m)} g (specific heat capacity ${N(C)} J kg⁻¹ K⁻¹). Room temperature is ${T1} °C and the working temperature is ${T2} °C.`,`Deduce whether the plate could reach its working temperature in less than ${lim} s. Assume all the energy heats the plate.`],
+  p:[['A','Energy needed',[`Δθ = ${T2} − ${T1} = ${dt} K (a change in °C equals a change in K)`,`ΔE = mcΔθ = ${F(m/1000,3)} × ${N(C)} × ${dt} = ${Sig(E,3)} J`]],
+     ['B','Time and verdict',[`t = E ÷ P = ${Sig(E,3)} ÷ ${N(P)} = ${Sig(t,3)} s`,`${Sig(t,3)} s ${t<lim?'< '+lim+' s, so YES it could':'≥ '+lim+' s, so NO it could not'}`,`Alternative: in ${lim} s the iron supplies ${N(P)} × ${lim} = ${Sig(P*lim,3)} J, compared with ${Sig(E,3)} J needed`]]]};
+}},
+{id:'p_ep17p2_spr',subj:'phys',name:'June 2017 P2: Springs in parallel and series (Q2)',sub:'Spring constant, one spring alone, springs end to end',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const F1=RS(10,40,2),x=RS(4,12,0.5),F2=RS(2,20,1),k=(F1/2)/x,x1=F2/k;
+  return{q:[`Two identical springs hang side by side and together support a load of ${N(F1)} N. The extension is ${F(x,1)} cm.`,'(a) Find the spring constant of one spring.',`(b) Find the extension when a force of ${N(F2)} N is applied to one spring on its own.`,`(c) Find the total extension if the two springs were joined end to end (in series) and the ${N(F2)} N load hung from them.`],
+  p:[['A','Spring constant',[`Side by side (parallel): each spring takes ${N(F1)} ÷ 2 = ${N(F1/2)} N`,`k = F ÷ x = ${N(F1/2)} ÷ ${F(x,1)} = ${Sig(k,3)} N cm⁻¹ = ${Sig(k*100,3)} N m⁻¹`]],
+     ['B','One spring',[`x = F ÷ k = ${N(F2)} ÷ ${Sig(k,3)} = ${Sig(x1,3)} cm`]],
+     ['C','In series',[`In series, EACH spring carries the full ${N(F2)} N, so each stretches ${Sig(x1,3)} cm`,`Total extension = 2 × ${Sig(x1,3)} = ${Sig(2*x1,3)} cm (series: k halves; parallel: k doubles)`]]]};
+}},
+{id:'p_ep17p2_x15',subj:'phys',name:"June 2017 P2: fusion and fission (Q14 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2017 · Q14 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "The binding energy per nucleon rises steeply for light nuclei, peaks near iron-56, then falls slowly for heavy nuclei.", "(a) Use the binding energy per nucleon curve to explain how fusion and fission both release energy.  (3)", "(b) Explain the conditions required to bring about and maintain nuclear fusion.  (3)"],
+  p:[['A','Model answer',["(a) Fusion: binding energy per nucleon increases as nucleon number increases (left of the peak).", "Fission: binding energy per nucleon increases as nucleon number decreases (right of the peak).", "When binding energy per nucleon increases, energy is released.", "(b) Very high temperature AND very high density (pressure).", "High temperature: nuclei have enough kinetic energy to overcome electrostatic repulsion.", "High density: a high enough collision rate to maintain the reaction."]]]};
+}},
+{id:'p_ep17p2_x16',subj:'phys',name:"June 2017 P2: polarising filters (*Q15 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2017 · *Q15 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Light passes through filter 1, then filter 2, then into a light detector. With no filters the intensity is I₀.", "With both filters aligned the intensity is I₀/2. As filter 2 is rotated through θ, the intensity falls to zero at 90° and returns to I₀/2 at 180°.", "*Explain the effect of the filters on the intensity of light and why the intensity varies as shown.  (6)"],
+  p:[['A','Model answer',["Light from the source is unpolarised (oscillations in all planes).", "Filter 1 reduces the intensity to ½ I₀ (light is now plane polarised).", "It absorbs the perpendicular components / transmits the parallel components.", "At 0° and 180° filter 2 is aligned with filter 1, so all the light passes.", "As filter 2 rotates, only the component in its plane passes, so intensity falls.", "At 90° the planes are at right angles: all light is absorbed."]]]};
+}},
+{id:'p_ep17p2_x17',subj:'phys',name:"June 2017 P2: the photoelectric effect (*Q17(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2017 · *Q17(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A negatively charged zinc sheet sits on a coulombmeter.", "Under normal lighting the charge stays constant.", "Under ultraviolet light the charge decreases with time.", "With a larger sheet of zinc the charge decreases more rapidly.", "*Explain these observations.  (6)"],
+  p:[['A','Model answer',["Photon energy E = hf.", "Photon energy must exceed the work function for an electron to be emitted.", "UV photons have enough energy; lab-light photons do not.", "One photon interacts with one electron.", "A larger sheet absorbs more photons per second.", "So more electrons are emitted per second and the charge falls faster."]]]};
+}},
+{id:'p_ep17p2_x18',subj:'phys',name:"June 2017 P2: the LIGO interferometer (Q20(b)(ii), (iii) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2017 · Q20(b)(ii), (iii) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A laser beam is split at B into the two 4 km arms, reflected by mirrors and recombined at a photodetector.", "With no gravitational wave, the beams have a path difference of half a wavelength at the photodetector.", "(ii) Explain how the photodetector detects very small changes in the length of one arm.  (4)", "(iii) Explain whether a starting path difference of half a wavelength is more sensitive than zero path difference.  (2)"],
+  p:[['A','Model answer',["(ii) Half a wavelength path difference means the waves arrive in antiphase.", "So destructive interference occurs.", "The resultant amplitude is zero: no signal.", "A change in arm length changes the path (phase) difference, so a signal appears.", "(iii) Zero path difference gives a maximum signal to start with.", "A tiny change from a maximum is a very small percentage change; a change from zero is easy to detect, so half a wavelength is more sensitive."]]]};
+}},
+{id:'p_ep17p3_donow',subj:'phys',name:"June 2017 P3: Do Now",sub:'Five warm-up questions',gen(){
+  return{q:["Answer in silence in your book. 5 minutes.", "1. Write the equations for the period of a simple pendulum and of a mass on a spring.", "2. A diameter is 0.27 mm ± 0.01 mm. Find its percentage uncertainty.", "3. If y = axⁿ, what should you plot to get a straight line? What is the gradient?", "4. State Newton's third law.", "5. Convert 34.97 u into kg. (1 u = 1.66 × 10⁻²⁷ kg)"],
+  p:[["A", "Question 1", ["T = 2π√(l/g);  T = 2π√(m/k)"]], ["B", "Question 2", ["0.01 ÷ 0.27 × 100 = 3.7%"]], ["C", "Question 3", ["Plot log y against log x; gradient = n, intercept = log a"]], ["D", "Question 4", ["If A exerts a force on B, B exerts an equal and opposite force of the same type on A"]], ["E", "Question 5", ["34.97 × 1.66 × 10⁻²⁷ = 5.81 × 10⁻²⁶ kg"]]]};
+}},
+{id:'p_ep17p3_dopgr',subj:'phys',name:'June 2017 P3: Doppler and the grating (Q12)',sub:'Star velocity and grating angles',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const lab=Pick(656.2,486.1,589.0),obs=RDv(lab+RS(0.1,0.6,0.1)*Pick(1,-1),1),dg=RS(1,3,0.2);
+  const dl=RDv(obs-lab,1),v=Math.abs(dl)/lab*3e8,way=dl<0?'TOWARDS Earth (blueshift)':'AWAY from Earth (redshift)';
+  const t1=Math.asin(lab*1e-9/(dg*1e-6))*180/Math.PI,t2=Math.asin(obs*1e-9/(dg*1e-6))*180/Math.PI;
+  return{q:[`A spectral line has a laboratory wavelength of ${F(lab,1)} nm. In the light from a nearby star it is measured at ${F(obs,1)} nm. A diffraction grating of spacing ${F(dg,1)} × 10⁻⁶ m is suggested for measuring the difference.`,'(a) Find the star\'s velocity relative to Earth and its direction.','(b) Find the first-order angles for both wavelengths.','(c) Comment on whether the grating is suitable.'],
+  p:[['A','Velocity',[`Δλ = ${F(obs,1)} − ${F(lab,1)} = ${F(dl,1)} nm`,`v = (Δλ/λ)c = ${F(Math.abs(dl),1)} ÷ ${F(lab,1)} × 3.00 × 10⁸ = ${Sci(v,2)} m s⁻¹, ${way}`]],
+     ['B','Grating angles',[`d sin θ = nλ with n = 1: sin θ = λ ÷ (${F(dg,1)} × 10⁻⁶)`,`θ = ${F(t1,3)}° for ${F(lab,1)} nm and ${F(t2,3)}° for ${F(obs,1)} nm`]],
+     ['C','Suitable?',[`Difference = ${F(Math.abs(t2-t1),3)}°`,'Far too small to measure with school equipment, so the grating is NOT suitable']]]};
+}},
+{id:'p_ep17p3_exit',subj:'phys',name:'June 2017 P3: Exit ticket',sub:'Three quick questions',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const d=RS(0.2,0.9,0.01),dd=Pick(0.01,0.02),k=RI(15,40),nn=Pick(2,3,4);
+  const [u1,u2]=Pick([34.97,36.97],[19.99,21.99],[23.99,25.98]),r=RS(0.1,0.4,0.01);
+  return{q:[`a) A diameter is measured as ${F(d,2)} mm ± ${N(dd)} mm. What is the percentage uncertainty in the cross-sectional area?`,`b) ${nn} identical springs, each with k = ${k} N m⁻¹, are joined in series. What is the spring constant of the combination?`,`c) Ions of mass ${N(u1)} u follow a circle of radius ${F(r,3)} m in a magnetic field. Find the radius for ions of mass ${N(u2)} u with the same charge and speed.`],
+  p:[['A','Area uncertainty',[`2 × (${N(dd)} ÷ ${F(d,2)} × 100) = ${Sig(2*dd/d*100,2)}%`]],
+     ['B','Springs in series',[`k(total) = ${k} ÷ ${nn} = ${Sig(k/nn,3)} N m⁻¹ (each spring carries the full load)`]],
+     ['C','Radius',[`r = mv/BQ, so r ∝ m: r = ${F(r,3)} × ${N(u2)} ÷ ${N(u1)} = ${Sig(r*u2/u1,3)} m`]]]};
+}},
+{id:'p_ep17p3_gamma',subj:'phys',name:'June 2017 P3: Gamma inverse square (Q10)',sub:'Corrected count rate and distance',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const Nb=RI(20,60),tb=5,Ns=RI(800,4000),ts=2,d1=RS(5,10,0.5),k=Pick(2,1.5,3);
+  const rb=Nb/(tb*60),rt=Ns/(ts*60),C1=rt-rb,d2=d1*k,C2=C1/k**2;
+  return{q:[`Background: ${Nb} counts in ${tb} minutes. With a gamma source ${F(d1,1)} cm from a GM tube: ${Ns} counts in ${ts} minutes. Gamma intensity should obey an inverse square law: C = K/4πd².`,'(a) Find the corrected count rate.',`(b) Predict the corrected count rate at ${F(d2,1)} cm.`,'(c) Show that C^(−½) is proportional to d for these two values.'],
+  p:[['A','Corrected rate',[`Background rate = ${Nb} ÷ ${tb*60} s = ${Sig(rb,3)} Bq`,`Total rate = ${Ns} ÷ ${ts*60} s = ${Sig(rt,3)} Bq`,`Corrected rate = ${Sig(rt,3)} − ${Sig(rb,3)} = ${Sig(C1,3)} Bq`]],
+     ['B','Prediction',[`Distance × ${N(k)} → rate ÷ ${N(k)}²: C = ${Sig(C1,3)} ÷ ${N(k*k)} = ${Sig(C2,3)} Bq`]],
+     ['C','C^(−½) ∝ d',[`C^(−½): ${Sig(C1**-0.5,3)} at ${F(d1,1)} cm and ${Sig(C2**-0.5,3)} at ${F(d2,1)} cm`,`Ratio ${Sig(C2**-0.5/C1**-0.5,3)} = distance ratio ${N(k)}, so C^(−½) ∝ d (straight line through the origin)`]]]};
+}},
+{id:'p_ep17p3_h12',subj:'phys',name:"June 2017 P3: Hinge questions: springs and ions",sub:'Multiple choice: write A, B, C or D',gen(){
+  return{q:["June 2017 · Q11 and Q13. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. Two identical springs, each of spring constant k, are joined in series. The combined spring constant is", "A   k/2", "B   k", "C   2k", "D   4k", "2. Chlorine-37 ions enter the same magnetic field at the same speed as chlorine-35 ions. Their path radius is", "A   smaller", "B   the same", "C   larger", "D   zero"],
+  p:[["A", "Question 1", ["Answer A: each spring carries the full load, so extension doubles and k halves"]], ["B", "Question 2", ["Answer C: r = mv/BQ, more mass with the same charge gives a larger radius"]]]};
+}},
+{id:'p_ep17p3_h5',subj:'phys',name:"June 2017 P3: Hinge questions: measurement",sub:'Multiple choice: write A, B, C or D',gen(){
+  return{q:["June 2017 · Q1 and Q2. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. The difference between a measured value and the true value is the", "A   uncertainty", "B   error", "C   resolution", "D   precision", "2. The best instrument to measure the 1 mm thickness of a microscope slide is a", "A   metre rule", "B   30 cm ruler", "C   vernier caliper", "D   micrometer"],
+  p:[["A", "Question 1", ["Answer B: error. Uncertainty is the RANGE the true value lies within"]], ["B", "Question 2", ["Answer D: micrometer (resolution 0.01 mm) — or stack many slides"]]]};
+}},
+{id:'p_ep17p3_h8',subj:'phys',name:"June 2017 P3: Hinge questions: forces and uncertainties",sub:'Multiple choice: write A, B, C or D',gen(){
+  return{q:["June 2017 · Q5 and Q6. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. Which is a Newton's third law pair for a plane in flight?", "A   lift on plane and weight of plane", "B   lift on plane and push of plane on air", "C   weight of plane and engine thrust", "D   lift on plane and drag on plane", "2. A diameter is 0.27 mm ± 0.01 mm. The percentage uncertainty in the cross-sectional area is about", "A   1.9%", "B   3.7%", "C   7.4%", "D   14.8%"],
+  p:[["A", "Question 1", ["Answer B: same type of force, acting on DIFFERENT bodies"]], ["B", "Question 2", ["Answer C: A ∝ d², so double 3.7%"]]]};
+}},
+{id:'p_ep17p3_kt',subj:'phys',name:'June 2017 P3: Atoms in a star (Q12c)',sub:'Mean kinetic energy and r.m.s. speed',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const T=RI(25,100)*100,E=1.5*1.38e-23*T;
+  return{q:[`Hydrogen and helium atoms in a star's photosphere are at ${T} K. Mass of a hydrogen atom = 1.67 × 10⁻²⁷ kg; mass of a helium atom = 6.64 × 10⁻²⁷ kg.`,'(a) Calculate the mean kinetic energy of an atom.','(b) Find the root-mean-square speed of each type of atom.','(c) Describe how the atoms emit visible light.'],
+  p:[['A','Mean KE',[`½m⟨c²⟩ = 3/2 kT = 1.5 × 1.38 × 10⁻²³ × ${T} = ${Sci(E,2)} J`,'The SAME for hydrogen and helium: mean KE depends only on temperature']],
+     ['B','r.m.s. speeds',[`H: c(rms) = √(2E/m) = √(2 × ${Sci(E,2)} ÷ 1.67 × 10⁻²⁷) = ${Sci(Math.sqrt(2*E/1.67e-27),2)} m s⁻¹`,`He: c(rms) = √(2 × ${Sci(E,2)} ÷ 6.64 × 10⁻²⁷) = ${Sci(Math.sqrt(2*E/6.64e-27),2)} m s⁻¹ (4 times the mass → half the speed)`]],
+     ['C','Emitting light',['Electrons in the atoms drop to lower energy levels, emitting photons with hf = ΔE']]]};
+}},
+{id:'p_ep17p3_led',subj:'phys',name:'June 2017 P3: LED circuit (Q8)',sub:'Series resistor for an LED',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const Vs=Pick(3,5,6,9,12),VL=Pick(1.8,2,2.2),I=RI(10,30),VR=Vs-VL,r=VR/(I/1000),P=(I/1000)**2*r;
+  return{q:[`An LED needs a current of ${I} mA for normal brightness; at that current the p.d. across it (read from its I–V graph) is ${F(VL,1)} V. It is connected in series with a resistor to a ${N(Vs)} V supply.`,'(a) Find the p.d. across the resistor.','(b) Find the resistance needed.','(c) Find the power dissipated in the resistor.'],
+  p:[['A','P.d. across R',[`Series circuit: the p.d.s add up to the supply, V(LED) + V(R) = ${N(Vs)} V`,`V(R) = ${N(Vs)} − ${F(VL,1)} = ${F(VR,1)} V`]],
+     ['B','Resistance',[`R = V ÷ I = ${F(VR,1)} ÷ ${Sci(I/1000,2)} = ${Sig(r,3)} Ω (≈ ${Sig(r,2)} Ω)`]],
+     ['C','Power',[`P = I²R = (${Sci(I/1000,2)})² × ${Sig(r,3)} = ${Sig(P,2)} W`,'Reminder: an ohmic conductor has a straight I–V line THROUGH THE ORIGIN; an LED does not']]]};
+}},
+{id:'p_ep17p3_log',subj:'phys',name:'June 2017 P3: Mass–luminosity (Q9)',sub:'Log graphs: finding p and L(Sun)',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const RSg=(x,n)=>{const k=10**(Ex(x)-n+1);return Math.floor(x/k+0.5)*k},Par=x=>x<0?'('+F(x,3)+')':F(x,3);
+  const pp=RS(2.5,4.5,0.1),a=RS(2,6,0.5),M1=RS(0.5,2,0.1),M2=RS(5,15,0.5);
+  const L1=RSg(a*1e26*M1**pp,3),L2=RSg(a*1e26*M2**pp,3),x1=Math.log10(M1),y1=Math.log10(L1),x2=Math.log10(M2),y2=Math.log10(L2);
+  const pg=(y2-y1)/(x2-x1),c=y1-pg*x1,m1s=M1<1?F(M1,3):F(M1,2);
+  return{q:[`Main sequence stars obey L = L(Sun) Mᵖ, where M is in solar masses. Star 1: M = ${m1s} solar masses, L = ${Sci(L1,3)} W. Star 2: M = ${F(M2,2)} solar masses, L = ${Sci(L2,3)} W.`,'(a) Explain why a graph of log L against log M is a straight line.','(b) Use the two stars to find p and L(Sun).'],
+  p:[['A','Straight line',['log L = p log M + log L(Sun): the form y = mx + c, with gradient p and intercept log L(Sun)']],
+     ['B','p and L(Sun)',[`Star 1: log M = ${Par(x1)}, log L = ${F(y1,3)}`,`Star 2: log M = ${F(x2,3)}, log L = ${F(y2,3)}`,`p = gradient = (${F(y2,3)} − ${F(y1,3)}) ÷ (${F(x2,3)} − ${Par(x1)}) = ${F(pg,2)}`,`Intercept: log L(Sun) = ${F(y1,3)} − ${F(pg,2)} × ${Par(x1)} = ${F(c,2)}`,`L(Sun) = 10^${F(c,2)} = ${Sci(10**c,2)} W, so L = ${Sci(10**c,2)} M^${F(pg,1)} W`]]]};
+}},
+{id:'p_ep17p3_mass',subj:'phys',name:'June 2017 P3: Mass spectrometer (Q13)',sub:'Velocity selector and path radius',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const RSg=(x,n)=>{const k=10**(Ex(x)-n+1);return Math.floor(x/k+0.5)*k};
+  const [n1,u1,n2,u2]=Pick(['chlorine-35',34.97,'chlorine-37',36.97],['neon-20',19.99,'neon-22',21.99],['magnesium-24',23.99,'magnesium-26',25.98],['boron-10',10.01,'boron-11',11.01]);
+  const kV=RS(2,10,0.5),ds=RS(1,5,0.5),Vp=RI(50,300),Bf=RS(0.2,0.6,0.05);
+  const m=u1*1.66e-27,v=Math.sqrt(2*1.6e-19*kV*1000/m),E=Vp/(ds/100),Bs=RSg(E/v*Pick(1,1,0.8,1.25)*1000,3),vsel=E/(Bs/1000),ok=Math.abs(vsel-v)/v<0.05;
+  const r1=m*v/(Bf*1.6e-19),r2=u2*1.66e-27*v/(Bf*1.6e-19);
+  return{q:[`Singly charged ${n1} ions (${N(u1)} u) are accelerated through ${F(kV,2)} kV. A velocity selector has plates ${F(ds,1)} cm apart with ${Vp} V across them and a magnetic field of ${Sig(Bs,3)} mT. The ions then enter a uniform field of ${F(Bf,2)} T. (1 u = 1.66 × 10⁻²⁷ kg)`,'(a) Find the speed of the ions.','(b) Is the selector set correctly for this speed?',`(c) Find the radius of their path, and of ${n2} ions (${N(u2)} u) at the same speed.`],
+  p:[['A','Speed',[`m = ${N(u1)} × 1.66 × 10⁻²⁷ = ${Sci(m,3)} kg; ½mv² = QV`,`v = √(2QV/m) = √(2 × 1.6 × 10⁻¹⁹ × ${N(kV*1000)} ÷ ${Sci(m,3)}) = ${Sci(v,3)} m s⁻¹`]],
+     ['B','Velocity selector',[`Selector: EQ = BQv, so it passes v = E/B; E = V/d = ${Vp} ÷ ${F(ds/100,3)} = ${Sig(E,3)} V m⁻¹`,`E/B = ${Sig(E,3)} ÷ ${Sci(Bs/1000,3)} = ${Sci(vsel,3)} m s⁻¹: ${ok?'matches, so it IS suitable':'does not match, so it is NOT suitable'}`]],
+     ['C','Radius',[`r = mv/BQ = ${Sci(m,3)} × ${Sci(v,3)} ÷ (${F(Bf,2)} × 1.6 × 10⁻¹⁹) = ${Sig(r1,3)} m`,`${n2}: r = ${Sig(r2,3)} m (more mass, same charge and speed → larger radius, less curved)`]]]};
+}},
+{id:'p_ep17p3_mix',subj:'phys',name:'June 2017 P3: Independent practice',sub:'Six mixed questions from the paper',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const T=RS(0.8,3,0.05),Lp=G*T*T/(4*Math.PI**2);
+  const [v,rho]=Pick([5100,2700],[5900,7850],[3400,8500],[3700,8960]);
+  const d=RS(0.2,0.9,0.01),dd=Pick(0.01,0.02);
+  const T2=RI(20,100)*100;
+  const lab=656.2,obs=RDv(lab+RS(0.1,0.6,0.1)*Pick(1,-1),1),vv=Math.abs(obs-lab)/lab*3e8;
+  const k=RI(15,40),nn=Pick(2,3),m=RS(80,300,10),Tm=2*Math.PI*Math.sqrt(m/1000/(k/nn));
+  return{q:[`a) Find the length of a simple pendulum with a period of ${F(T,2)} s.`,`b) Sound travels at ${N(v)} m s⁻¹ in a rod of density ${N(rho)} kg m⁻³. Find the Young modulus (v = √(E/ρ)).`,`c) A wire's diameter is ${F(d,2)} mm ± ${N(dd)} mm. Find the percentage uncertainty in its cross-sectional area.`,`d) Find the mean kinetic energy of a gas atom at ${T2} K.`,`e) A line of lab wavelength ${F(lab,1)} nm is measured at ${F(obs,1)} nm in a star's spectrum. Find the star's speed and direction.`,`f) ${nn} identical springs (k = ${k} N m⁻¹ each) are joined in series and a ${N(m)} g mass hangs from them. Find the frequency of oscillation.`],
+  p:[['A','Pendulum length',[`L = gT²/4π² = 9.81 × ${F(T,2)}² ÷ 4π² = ${Sig(Lp,3)} m`]],
+     ['B','Young modulus',[`E = v²ρ = ${N(v)}² × ${N(rho)} = ${Sci(v*v*rho,2)} Pa`]],
+     ['C','Area uncertainty',[`% in d = ${Sig(dd/d*100,2)}%; A ∝ d², so % in A = ${Sig(2*dd/d*100,2)}%`]],
+     ['D','Mean KE',[`3/2 kT = 1.5 × 1.38 × 10⁻²³ × ${T2} = ${Sci(1.5*1.38e-23*T2,2)} J`]],
+     ['E','Doppler shift',[`v = ${F(Math.abs(obs-lab),1)} ÷ ${F(lab,1)} × 3.00 × 10⁸ = ${Sci(vv,2)} m s⁻¹, ${obs<lab?'towards us':'away from us'}`]],
+     ['F','Springs in series',[`k = ${k}/${nn} = ${Sig(k/nn,3)} N m⁻¹; T = 2π√(m/k) = ${Sig(Tm,3)} s; f = ${Sig(1/Tm,2)} Hz`]]]};
+}},
+{id:'p_ep17p3_pend',subj:'phys',name:'June 2017 P3: Simple pendulum (Q4)',sub:'Period, length and timing uncertainty',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const th=RS(0.5,1.5,0.05),nn=Pick(10,20,25),T=2*th,L=G*T*T/(4*Math.PI**2),tot=nn*T;
+  return{q:[`A simple pendulum takes ${F(th,2)} s to swing from its highest point on one side to its highest point on the other side. A student times ${nn} oscillations with a stopwatch; her reaction time is about 0.2 s.`,'(a) Find the period T.','(b) Find the length L of the pendulum.',`(c) Find the percentage uncertainty in T from timing one oscillation and from timing ${nn} oscillations.`],
+  p:[['A','Period',[`Highest point to highest point is HALF an oscillation, so T = 2 × ${F(th,2)} = ${F(T,2)} s`]],
+     ['B','Length',[`T = 2π√(L/g), so L = gT² ÷ 4π²`,`L = 9.81 × ${F(T,2)}² ÷ 4π² = ${Sig(L,3)} m`]],
+     ['C','Uncertainty',[`One oscillation: 0.2 ÷ ${F(T,2)} × 100 = ${Sig(0.2/T*100,2)}%`,`${nn} oscillations take ${Sig(tot,3)} s: 0.2 ÷ ${Sig(tot,3)} × 100 = ${Sig(0.2/tot*100,2)}%`,'Timing many oscillations divides the same reaction-time uncertainty by a bigger time']]]};
+}},
+{id:'p_ep17p3_sound',subj:'phys',name:'June 2017 P3: Pulse in a rod (Q7)',sub:'Speed of sound and the Young modulus',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const [nm,rho,E]=Pick(['steel',7850,2.7e11],['aluminium',2700,7e10],['brass',8500,1e11],['copper',8960,1.2e11]);
+  const L=RS(0.8,1.6,0.02),v0=Math.sqrt(E/rho),t1=RI(5,15)*100,T2=t1+Math.floor(2*L/v0*1e6/10+0.5)*10;
+  const T=(T2-t1)*1e-6,v=2*L/T,Ey=v*v*rho;
+  return{q:[`A ${nm} rod of length ${F(L,2)} m is tapped at one end. A data logger shows the hammer is in contact from ${t1} μs to ${T2} μs: the time for the pulse to travel to the far end and back. Density of ${nm} = ${N(rho)} kg m⁻³.`,'(a) Find the speed of the pulse.','(b) Use v = √(E/ρ) to find the Young modulus.'],
+  p:[['A','Speed',[`t = ${T2} − ${t1} = ${T2-t1} μs = ${Sci(T,3)} s`,`Distance = there and back = 2 × ${F(L,2)} = ${F(2*L,2)} m`,`v = ${F(2*L,2)} ÷ ${Sci(T,3)} = ${Sig(v,3)} m s⁻¹`]],
+     ['B','Young modulus',[`v = √(E/ρ), so E = v²ρ`,`E = ${Sig(v,3)}² × ${N(rho)} = ${Sci(Ey,2)} Pa`]]]};
+}},
+{id:'p_ep17p3_sprs',subj:'phys',name:'June 2017 P3: Springs in series (Q11)',sub:'Spring constant and oscillation frequency',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const Fm=RS(1,2,0.1),x=RS(4,8,0.5),k=RI(15,40),nn=Pick(2,3),m=RS(80,300,10),kk=Fm/(x/100),Kt=k/nn,T=2*Math.PI*Math.sqrt(m/1000/Kt);
+  return{q:[`The best-fit line on a force–extension graph for a spring passes through the origin and the point (${F(x,1)} cm, ${F(Fm,1)} N). Separately, ${nn} identical springs, each of spring constant ${k} N m⁻¹, are joined in series and a ${N(m)} g magnet hangs from them.`,'(a) Find the spring constant from the graph.','(b) Find the spring constant of the series combination.','(c) Find the frequency of vertical oscillations of the magnet.'],
+  p:[['A','From the graph',[`k = gradient = ${F(Fm,1)} N ÷ ${F(x/100,3)} m = ${Sig(kk,3)} N m⁻¹ (convert cm to m!)`]],
+     ['B','In series',[`In series each spring carries the full load, so the total extension is ${nn} times larger`,`k(total) = ${k} ÷ ${nn} = ${Sig(Kt,3)} N m⁻¹`]],
+     ['C','Frequency',[`T = 2π√(m/k) = 2π√(${F(m/1000,3)} ÷ ${Sig(Kt,3)}) = ${Sig(T,3)} s`,`f = 1/T = ${Sig(1/T,2)} Hz`]]]};
+}},
+{id:'p_ep17p3_unc',subj:'phys',name:'June 2017 P3: Resistivity uncertainties (Q6)',sub:'Percentage uncertainties and the minimum value',gen(){
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const r=RS(5,30,0.1),d=RS(0.2,0.5,0.01),L=RS(0.5,1.5,0.05),dR=0.1,dd=Pick(0.01,0.005),dl=Pick(0.05,0.01,0.005);
+  const pR=dR/r*100,pd=dd/d*100,pL=dl/L*100;
+  let big='R';if(pL>pR)big='L';if(2*pd>pR&&2*pd>pL)big='d (doubled)';
+  const a=Math.PI*(d/2*0.001)**2,rho=r*a/L,Amin=Math.PI*((d-dd)/2*0.001)**2,rmin=(r-dR)*Amin/(L+dl);
+  return{q:[`A student measures a resistance wire: R = ${F(r,1)} Ω ± ${N(dR)} Ω, diameter d = ${F(d,2)} mm ± ${N(dd)} mm, length L = ${F(L,2)} m ± ${N(dl)} m. Resistivity ρ = RA/L, with A = πd²/4.`,'(a) Which measurement contributes the greatest uncertainty to ρ?','(b) Calculate ρ.','(c) Calculate the minimum possible value of ρ.'],
+  p:[['A','Largest uncertainty',[`% uncertainties: R ${Sig(pR,2)}%, L ${Sig(pL,2)}%, d ${Sig(pd,2)}%`,`A ∝ d², so d contributes 2 × ${Sig(pd,2)} = ${Sig(2*pd,2)}%`,`Largest contribution: ${big}`]],
+     ['B','Resistivity',[`A = π × (${F(d/2,3)} × 10⁻³)² = ${Sci(a,3)} m²`,`ρ = ${F(r,1)} × ${Sci(a,3)} ÷ ${F(L,2)} = ${Sci(rho,3)} Ω m`]],
+     ['C','Minimum ρ',[`Minimum: smallest R and d, LARGEST L: R = ${F(r-dR,1)} Ω, d = ${F(d-dd,3)} mm, L = ${F(L+dl,3)} m`,`ρ(min) = ${F(r-dR,1)} × ${Sci(Amin,3)} ÷ ${F(L+dl,3)} = ${Sci(rmin,3)} Ω m`]]]};
+}},
+{id:'p_ep17p3_x17',subj:'phys',name:"June 2017 P3: forces in pairs (*Q5 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2017 · *Q5 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A children's website says:", "“Forces act in pairs. The lift force on a plane pushing it up into the sky is paired with gravity, which pulls the plane back towards the centre of the Earth. If both forces in the pair are equal, the plane will stay at rest in the same place.”", "*Criticise this extract.  (6)"],
+  p:[['A','Model answer',["A Newton's third law pair must be the same type of force acting on different bodies.", "Lift and weight both act on the plane, so they are not a third-law pair ('gravity' is also a poor name for a force).", "Lift on plane pairs with plane pushing air; Earth's pull on plane pairs with plane's pull on Earth.", "If the vertical forces balance, the vertical resultant is zero: no vertical acceleration.", "So the plane could be at rest OR moving at constant vertical velocity.", "A plane needs horizontal motion to fly, so it cannot stay in the same place."]]]};
+}},
+{id:'p_ep17p3_x18',subj:'phys',name:"June 2017 P3: resonance (*Q11(d) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2017 · *Q11(d) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Two identical magnets hang from identical springs, each with its north pole inside a coil. The two coils are connected together.", "Magnet A is set oscillating vertically with simple harmonic motion. Magnet B, initially at rest, starts to oscillate and its amplitude increases over time.", "*Explain why magnet B starts to oscillate with an increasing amplitude.  (6)"],
+  p:[['A','Model answer',["As magnet A moves, the magnetic flux linkage in its coil changes.", "The changing flux linkage induces an e.m.f. in the coil.", "The induced e.m.f. causes a current in both coils.", "The current in the second coil produces a force on magnet B, driving it to oscillate.", "Both mass–spring systems have the same natural frequency.", "So resonance occurs and magnet B's amplitude increases."]]]};
+}},
+{id:'p_ep17p3_x19',subj:'phys',name:"June 2017 P3: inverse square law (Q10(c)(ii), (d) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2017 · Q10(c)(ii), (d) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Theory: C = K/4πd² for gamma rays from a point source.", "A student plots C^(−½) against d and gets a straight line that crosses the vertical axis above the origin.", "(c)(ii) Discuss the extent to which the data support an inverse square law.  (4)", "(d) Justify the suggestion that the experiment could use a radium-226 source, which emits α, β and γ radiation, with the GM tube side-on.  (2)"],
+  p:[['A','Model answer',["(c)(ii) Rearranging: C^(−½) = √(4π/K) × d.", "So the graph should be a straight line with constant gradient √(4π/K).", "The graph is straight, so the data are consistent with an inverse square law.", "But the line does not pass through the origin: a systematic error in measuring d.", "(d) α particles travel only a few cm in air, so would not reach the tube.", "β particles would not pass through the side of the tube, so only γ is detected."]]]};
+}},
+{id:'p_ep17p3_x20',subj:'phys',name:"June 2017 P3: method and precision (Q2 and Q4(c) (9 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2017 · Q2 and Q4(c) (9 marks). Write your answer in full sentences, then self-assess against the model answer.", "Q2 A student has 20 glass microscope slides, each about 75 mm × 25 mm × 1 mm.", "(a) Describe how to determine an accurate value for the density of the glass, including the instruments.  (4)", "(b) State one precaution to ensure accurate measurements.  (1)", "Q4(c) A light gate and data logger (resolution 0.01 s) is suggested instead of a stopwatch (resolution 0.01 s) to time a pendulum. Comment on the suggestion.  (4)"],
+  p:[['A','Model answer',["Q2(a) Micrometer for the thickness (y), and z if needed.", "Vernier or digital calipers for the length (x) and width (z).", "Top-pan balance for the mass.", "Repeat measurements and average (best: measure all 20 slides together).", "(b) Check/zero the balance and instruments, or measure in several places.", "Q4(c) Stopwatch has reaction time, so its uncertainty is larger than the data logger's.", "But timing many swings reduces the stopwatch's % uncertainty; light gates are hard to use with a pendulum bob."]]]};
+}},
 {id:'p_forces1',subj:'phys',name:'Forces 1',sub:'Rock climber on a rope: free body diagram, tension, energy in the rope',gen(){
   const a1=R(20)+45,a2=R(10)+15,a3=(R(10)+20)/10,r=a2*Math.PI/180,b4=a1*9.81/Math.cos(r),b5=rd(b4,2),b6=Math.floor(b4+0.5),c1=nf(a3/100),c3=rd(0.5*b6*c1,1);
   const L=150,cx=190-L*Math.sin(r),cy=20+L*Math.cos(r);
@@ -4157,7 +4611,9 @@ const PAREAS=[
  ["Photoelectric Effect",[['p_photo1','P']]],
  ["Capacitors",[['p_cap1','P']]],
  ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
-const EXAMS=[['June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']]]; // physics exam papers: [paper, [topic ids in page order]]
+const EXAMS=[['June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
+ ['June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
+ ['June 2017 P3',['p_ep17p3_donow','p_ep17p3_pend','p_ep17p3_unc','p_ep17p3_h5','p_ep17p3_sound','p_ep17p3_led','p_ep17p3_h8','p_ep17p3_log','p_ep17p3_gamma','p_ep17p3_sprs','p_ep17p3_h12','p_ep17p3_dopgr','p_ep17p3_kt','p_ep17p3_mass','p_ep17p3_mix','p_ep17p3_x17','p_ep17p3_x18','p_ep17p3_x19','p_ep17p3_x20','p_ep17p3_exit']]]; // physics exam papers: [paper, [topic ids in page order]]
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10'};
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']]]; // [area,[topic ids]]
 const TAGS={M:'maths classes only',P:'physics classes only','':'maths or physics classes'};

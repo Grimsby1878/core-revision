@@ -1,0 +1,4 @@
+{id:'p_ep17p3_donow',subj:'phys',name:"June 2017 P3: Do Now",sub:'Five warm-up questions',gen(){
+  return{q:["Answer in silence in your book. 5 minutes.", "1. Write the equations for the period of a simple pendulum and of a mass on a spring.", "2. A diameter is 0.27 mm ± 0.01 mm. Find its percentage uncertainty.", "3. If y = axⁿ, what should you plot to get a straight line? What is the gradient?", "4. State Newton's third law.", "5. Convert 34.97 u into kg. (1 u = 1.66 × 10⁻²⁷ kg)"],
+  p:[["A", "Question 1", ["T = 2π√(l/g);  T = 2π√(m/k)"]], ["B", "Question 2", ["0.01 ÷ 0.27 × 100 = 3.7%"]], ["C", "Question 3", ["Plot log y against log x; gradient = n, intercept = log a"]], ["D", "Question 4", ["If A exerts a force on B, B exerts an equal and opposite force of the same type on A"]], ["E", "Question 5", ["34.97 × 1.66 × 10⁻²⁷ = 5.81 × 10⁻²⁶ kg"]]]};
+}}

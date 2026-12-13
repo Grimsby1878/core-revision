@@ -1,0 +1,4 @@
+{id:'p_ep17p2_donow',subj:'phys',name:"June 2017 P2: Do Now",sub:'Five warm-up questions',gen(){
+  return{q:["Answer in silence in your book. 5 minutes.", "1. A 0.50 kg mass moves in a circle of radius 0.80 m at 4.0 m s⁻¹. Find the centripetal force.", "2. A spring extends 5.0 cm under a force of 2.0 N. Find its spring constant in N m⁻¹.", "3. Write Newton's law of gravitation and state what r means.", "4. 200 g of water (c = 4200 J kg⁻¹ K⁻¹) is heated from 20 °C to 70 °C. Find the energy needed.", "5. Convert 1.25 × 10⁹ years into seconds."],
+  p:[["A", "Question 1", ["F = mv²/r = 0.50 × 4.0² ÷ 0.80 = 10 N"]], ["B", "Question 2", ["k = F/Δx = 2.0 ÷ 0.050 = 40 N m⁻¹"]], ["C", "Question 3", ["F = Gm₁m₂/r², where r is the distance between the CENTRES of the masses"]], ["D", "Question 4", ["ΔE = mcΔθ = 0.200 × 4200 × 50 = 42 000 J"]], ["E", "Question 5", ["1.25 × 10⁹ × 365 × 24 × 3600 = 3.94 × 10¹⁶ s"]]]};
+}}
