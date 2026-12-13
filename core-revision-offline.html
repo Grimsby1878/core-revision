@@ -362,6 +362,28 @@ const T=[
    ['C','Second derivative',[`$$\\frac{d^2C}{dr^2} = ${b4}\\pi + \\frac{${b8}}{r^3}$$`,`When $r = ${b7}$, $\\dfrac{d^2C}{dr^2} = ${b11}$`,'As $\\dfrac{d^2C}{dr^2} > 0$, this value of $r$ gives the minimum cost.']],
    ['D','Minimum cost',[`When $r = ${b7}$:`,`$$C = ${b2}\\pi (${b7})^2 + \\frac{${b3}}{${b7}}$$`,`$$C = ${c3}\\text{ pence}$$`]]]};
 }},
+{id:'diff13',name:'Differentiation 13',sub:'Quotient, product and chain rules together',gen(){
+  let a1=0,a2=0,a3=0;while(!(a1!==a2&&a1!==a3&&a2!==a3)){a1=R(7)+2;a2=(R(2)+2)*2+1;a3=R(7)+2}
+  const b1=a1*a2,b2=a2+1,b3=a1*2,b4=b3*a3,b5=b3-b1,F=(n,d)=>`\\frac{${n}}{${d}}`,E=`e^{${a2}x}`,S=`\\sqrt{${E} - ${a3}}`,P=`(${E} - ${a3})^{\\frac{3}{2}}`;
+  const ans=F(`${a1}e^x\\left[${E}(2 - ${a2-2}x) - ${2*a3}(x + 1)\\right]`,`2${P}`);
+  return{q:['A curve has equation $y = f(x)$, where',`$$f(x) = ${F(`${a1}xe^x`,S)}$$`,'Show that',`$$f'(x) = ${ans}$$`,{t:'',m:5}],
+  p:[['A','Show that',['Using the quotient rule:',`$u = ${a1}xe^x$`,`Product rule: $u' = ${a1}xe^x + ${a1}e^x = ${a1}e^x(x + 1)$`,`$v = ${S} = (${E} - ${a3})^{\\frac{1}{2}}$`,
+    `Chain rule: $v' = \\tfrac{1}{2}(${E} - ${a3})^{-\\frac{1}{2}} \\times ${a2}${E} = ${F(`${a2}${E}`,`2${S}`)}$`,
+    `$$f'(x) = ${F(`${a1}e^x(x + 1)${S} - ${F(`${b1}xe^{${b2}x}`,`2${S}`)}`,`${E} - ${a3}`)}$$`,`$$f'(x) = ${F(`${b3}e^x(x + 1)(${E} - ${a3}) - ${b1}xe^{${b2}x}`,`2${P}`)}$$`,
+    'Consider the numerator:',`$$${b3}xe^{${b2}x} + ${b3}e^{${b2}x} - ${b4}xe^x - ${b4}e^x - ${b1}xe^{${b2}x}$$`,`$$= ${poly([[b5,`xe^{${b2}x}`]])} + ${b3}e^{${b2}x} - ${b4}xe^x - ${b4}e^x$$`,
+    `$$= ${a1}e^x\\left[${E}(2 - ${a2-2}x) - ${2*a3}(x + 1)\\right]$$`,`$$f'(x) = ${ans}$$`]]]};
+}},
+{id:'diff14',name:'Differentiation 14',sub:'Implicit differentiation and a normal',gen(){
+  let a1=0,a2=0,x=0,y=0,a3,b1,c1=0,c2=0;
+  while(!(a1!==a2&&x!==y&&gcd(c1,c2)===1&&c1>0&&c2>0)){a1=R(7)+2;a2=R(7)+2;x=-(R(4)+2);y=R(4)+2;a3=x**3+a1*x*y-a2*y*y;b1=a2*2;c1=3*x*x+a1*y;c2=b1*y-a1*x}
+  const c4=y*c1,c5=ab(x)*c2,c6=c5-c4,D='\\frac{dy}{dx}';
+  return{q:['A curve has equation',`$$x^3 + ${a1}xy - ${a2}y^2 = ${a3}$$`,{t:`a) Find $${D}$ in terms of $x$ and $y$.`,m:4},`The point $P(${x}, ${y})$ lies on the curve.`,
+    {t:'b) Find the equation of the normal to the curve at $P$, giving your answer in the form $ax + by + c = 0$.',m:3}],
+  p:[['A','dy/dx',['Differentiate each term:','$x^3 \\to 3x^2$',`$${a1}xy \\to$ product rule: $u = ${a1}x,\\ u' = ${a1},\\ v = y,\\ v' = ${D}$`,`$$${a1}x${D} + ${a1}y$$`,
+    `$-${a2}y^2 \\to -${b1}y${D}$`,`$${a3} \\to 0$`,`$$3x^2 + ${a1}x${D} + ${a1}y - ${b1}y${D} = 0$$`,`$$3x^2 + ${a1}y = (${b1}y - ${a1}x)${D}$$`,`$$${D} = \\frac{3x^2 + ${a1}y}{${b1}y - ${a1}x}$$`]],
+   ['B','Normal',[`Gradient when $x = ${x}$ and $y = ${y}$:`,`$$${D} = \\frac{${c1}}{${c2}}$$`,`Normal gradient $m = -\\dfrac{${c2}}{${c1}}$`,'$$y - y_1 = m(x - x_1)$$',
+    `$$y - ${y} = -\\frac{${c2}}{${c1}}(x + ${ab(x)})$$`,`$$${c1}y - ${c4} = -${c2}x - ${c5}$$`,`$$${poly([[c2,'x'],[c1,'y'],[c6,'']])} = 0$$`]]]};
+}},
 {id:'diff2',name:'Differentiation 2',sub:'Proof from first principles',gen(){
   const a1=R(4)+3,a2=a1*3,dx='\\delta x';
   return{q:[{t:`Prove, from first principles, that the derivative of $${a1}x^3$ is $${a2}x^2$.`,m:4}],
@@ -373,6 +395,110 @@ const T=[
     `$$= \\frac{${dx}\\left[${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2\\right]}{${dx}}$$`,
     `$$= ${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2$$`,
     `$$\\frac{dy}{dx} = \\lim_{${dx} \\to 0}\\left(${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2\\right) = ${a2}x^2$$`]]]};
+}},
+{id:'diff3',name:'Differentiation 3',sub:'Chain rule',gen(){
+  const r1=R(9)+1,F=(n,d)=>`\\frac{${n}}{${d}}`,cr='$$\\frac{dy}{dx} = \\frac{dy}{du} \\times \\frac{du}{dx}$$';
+  let Q,u,y,du,dy,w;
+  if(r1===1){const a1=R(6)+3,a2=R(8)+1,a3=R(6)+3,a4=a3-1,a5=a1*a3;Q=`(${a1}x + ${a2})^{${a3}}`;u=`${a1}x + ${a2}`;y=`u^{${a3}}`;du=a1;dy=`${a3}u^{${a4}}`;
+    w=[`${a1} \\times ${a3}u^{${a4}}`,`${a5}u^{${a4}}`,`${a5}(${a1}x + ${a2})^{${a4}}`]}
+  if(r1===2){const a1=R(6)+3,a2=R(8)+1,a3=R(6)+3,a4=a3-1,a5=a1*a3;Q=F(`(${a2} - ${a1}x)^{${a3}}`,a5);u=`${a2} - ${a1}x`;y=`${F(1,a5)}u^{${a3}}`;du=-a1;dy=`${F(1,a1)}u^{${a4}}`;
+    w=[`-${a1} \\times ${F(1,a1)}u^{${a4}}`,`-u^{${a4}}`,`-(${a2} - ${a1}x)^{${a4}}`]}
+  if(r1===3){const a1=R(6)+2,a2=R(7)+2,a3=R(7)+2,a4=a1*a2;Q=`${a1}\\ln(${a2}x + ${a3})`;u=`${a2}x + ${a3}`;y=`${a1}\\ln u`;du=a2;dy=F(a1,'u');
+    w=[F(a4,'u'),F(a4,`${a2}x + ${a3}`)]}
+  if(r1===4){const a1=R(6)+3,a2=R(5)+4,a3=R(6)+3,a4=a2-1,a5=a1*a2;Q=`${a1}\\ln(x^{${a2}} - ${a3})`;u=`x^{${a2}} - ${a3}`;y=`${a1}\\ln u`;du=`${a2}x^{${a4}}`;dy=F(a1,'u');
+    w=[F(`${a5}x^{${a4}}`,'u'),F(`${a5}x^{${a4}}`,`x^{${a2}} - ${a3}`)]}
+  if(r1===5){const a1=R(6)+2,a2=R(6)+3,a3=R(7)+2,a4=a1*a3,a5=a3+1;Q=F(a1,`(e^x + ${a2})^{${a3}}`);u=`e^x + ${a2}`;y=`${a1}u^{-${a3}}`;du='e^x';dy=`-${a4}u^{-${a5}}`;
+    w=[`e^x \\times -${a4}u^{-${a5}}`,F(`-${a4}e^x`,`(e^x + ${a2})^{${a5}}`)]}
+  if(r1===6){const a1=R(6)+2,a2=R(6)+3,a3=R(7)+2,a4=a3*a1;Q=`${a1}e^{${a2} - ${a3}x}`;u=`${a2} - ${a3}x`;y=`${a1}e^u`;du=-a3;dy=`${a1}e^u`;
+    w=[`-${a3} \\times ${a1}e^u`,`-${a4}e^u`,`-${a4}e^{${a2} - ${a3}x}`]}
+  if(r1===7||r1===8){const a1=R(6)+2,a2=R(6)+3,a3=R(7)+2,a4=a2*a1,s=r1===7;Q=`${a1}\\${s?'sin':'cos'}(${a2}x - ${a3})`;u=`${a2}x - ${a3}`;y=`${a1}\\${s?'sin':'cos'} u`;du=a2;
+    dy=s?`${a1}\\cos u`:`-${a1}\\sin u`;w=s?[`${a2} \\times ${a1}\\cos u`,`${a4}\\cos u`,`${a4}\\cos(${a2}x - ${a3})`]:[`${a2} \\times -${a1}\\sin u`,`-${a4}\\sin u`,`-${a4}\\sin(${a2}x - ${a3})`]}
+  if(r1===9){const a1=R(6)+3,a2=R(8)+1,a3=R(6)+3,a5=a1*a3;Q=F(a3,`${a2} + ${a1}x`);u=`${a2} + ${a1}x`;y=`${a3}u^{-1}`;du=a1;dy=`-${a3}u^{-2}`;
+    w=[`${a1} \\times -${a3}u^{-2}`,`-${a5}u^{-2}`,F(`-${a5}`,`(${a2} + ${a1}x)^2`)]}
+  return{q:['Differentiate with respect to $x$',{t:`$$y = ${Q}$$`,m:2}],
+  p:[['A','Chain rule',[`$$u = ${u}\\qquad \\frac{du}{dx} = ${du}$$`,`$$y = ${y}\\qquad \\frac{dy}{du} = ${dy}$$`,cr,...w.map(s=>`$$\\frac{dy}{dx} = ${s}$$`)]]]};
+}},
+{id:'diff4',name:'Differentiation 4',sub:'Chain rule with three links',gen(){
+  const r1=R(6)+1,F=(n,d)=>`\\frac{${n}}{${d}}`;let Q,L,w;
+  if(r1===6){let a1=0,a2=0,a3=0;while(!(a1!==a2&&a1!==a3&&a2!==a3)){a1=R(7)+3;a2=R(7)+3;a3=R(7)+3}const a4=a3-1,a5=a1*a3;
+    Q=`(e^{${a1}x} - ${a2})^{${a3}}`;L=[[`u = e^{${a1}x} - ${a2}`,`u' = ${a1}e^{${a1}x}`],[`y = u^{${a3}}`,`y' = ${a3}u^{${a4}}`]];
+    w=[`${a1}e^{${a1}x} \\times ${a3}u^{${a4}}`,`${a5}e^{${a1}x}(e^{${a1}x} - ${a2})^{${a4}}`]}
+  if(r1===5||r1===1){const s=r1===5,a1=R(6)+3;let a2=R(6)+3;if(s&&a1===a2)a2--;const a3=a1-1,a4=a1*a2,f=s?'sin':'cos',g=s?'cos':'sin';
+    Q=`\\${f}^{${a1}}(${a2}x)`;L=[[`u = ${a2}x`,`u' = ${a2}`],[`v = \\${f} u`,`v' = ${s?'':'-'}\\${g} u`],[`y = v^{${a1}}`,`y' = ${a1}v^{${a3}}`]];
+    w=[`${a2} \\times ${s?'':'-'}\\${g} u \\times ${a1}v^{${a3}}`,`${s?'':'-'}${a4}\\${g}(${a2}x)\\${f}^{${a3===1?'':a3}}(${a2}x)`]}
+  if(r1===4){const a1=R(6)+3;Q=`\\ln(\\sin ${a1}x)`;L=[[`u = ${a1}x`,`u' = ${a1}`],['v = \\sin u',"v' = \\cos u"],['y = \\ln v',"y' = \\frac{1}{v}"]];
+    w=[`${a1} \\times \\cos u \\times \\frac{1}{v}`,F(`${a1}\\cos ${a1}x`,`\\sin ${a1}x`),`${a1}\\cot ${a1}x`]}
+  if(r1===3){const a1=R(6)+3;let a2=R(6)+3;if(a1===a2)a2++;const a3=a1*a2,a4=a2-1;
+    Q=`\\cos(\\ln ${a1}x^{${a2}})`;L=[[`u = ${a1}x^{${a2}}`,`u' = ${a3}x^{${a4}}`],['v = \\ln u',"v' = \\frac{1}{u}"],['y = \\cos v',"y' = -\\sin v"]];
+    w=[`${a3}x^{${a4}} \\times \\frac{1}{u} \\times -\\sin v`,F(`-${a3}x^{${a4}}\\sin(\\ln ${a1}x^{${a2}})`,`${a1}x^{${a2}}`),F(`-${a2}\\sin(\\ln ${a1}x^{${a2}})`,'x')]}
+  if(r1===2){const a1=R(6)+3;let a2=R(15)+3;if(a1===a2)a2++;
+    Q=`\\sin\\sqrt{${a1}x + ${a2}}`;L=[[`u = ${a1}x + ${a2}`,`u' = ${a1}`],['v = u^{\\frac{1}{2}}',"v' = \\tfrac{1}{2}u^{-\\frac{1}{2}}"],['y = \\sin v',"y' = \\cos v"]];
+    const top=`${a1%2?a1:a1/2===1?'':a1/2}\\cos\\sqrt{${a1}x + ${a2}}`,bot=a1%2?`2\\sqrt{${a1}x + ${a2}}`:`\\sqrt{${a1}x + ${a2}}`;
+    w=[`${a1} \\times \\tfrac{1}{2}u^{-\\frac{1}{2}} \\times \\cos v`,F(top,bot)]}
+  return{q:['Differentiate:',{t:`$$y = ${Q}$$`,m:3}],
+  p:[['A','Chain rule',[gridHtml(L),...w.map(s=>`$$\\frac{dy}{dx} = ${s}$$`)]]]};
+}},
+{id:'diff5',name:'Differentiation 5',sub:'Product rule',gen(){
+  const r1=R(8)+1;let Q,u,v,du,dv,w;
+  if(r1===8){const a1=R(5)+3,a2=R(7)+2,a3=a1-1,a4=a1+1;Q=`x^{${a1}}\\ln(x^2 + ${a2})`;u=`x^{${a1}}`;du=`${a1}x^{${a3===1?'':a3}}`.replace('x^{}','x');v=`\\ln(x^2 + ${a2})`;dv=`\\frac{2x}{x^2 + ${a2}}`;
+    w=[`\\frac{2x^{${a4}}}{x^2 + ${a2}} + ${a1}x^{${a3}}\\ln(x^2 + ${a2})`]}
+  if(r1===7){const a1=R(7)+2,a2=R(7)+2;Q=`(x^2 + ${a1}x - ${a2})\\cos x`;u=`x^2 + ${a1}x - ${a2}`;du=`2x + ${a1}`;v='\\cos x';dv='-\\sin x';
+    w=[`-(x^2 + ${a1}x - ${a2})\\sin x + (2x + ${a1})\\cos x`]}
+  if(r1===6){const a1=R(6)+4;Q=`e^{${a1}x}\\ln x`;u=`e^{${a1}x}`;du=`${a1}e^{${a1}x}`;v='\\ln x';dv='\\frac{1}{x}';
+    w=[`\\frac{e^{${a1}x}}{x} + ${a1}e^{${a1}x}\\ln x`,`e^{${a1}x}\\left(\\frac{1}{x} + ${a1}\\ln x\\right)`]}
+  if(r1===5){Q='\\sin x\\cos x';u='\\sin x';du='\\cos x';v='\\cos x';dv='-\\sin x';w=['-\\sin^2 x + \\cos^2 x']}
+  if(r1===4){const a1=R(7)+2,a2=R(5)+4,a3=a1*a2,a4=a2-1,b1=gcd(a1,a3),b2=a1/b1,b3=a3/b1;Q=`${a1}x^{${a2}}e^x`;u=`${a1}x^{${a2}}`;du=`${a3}x^{${a4}}`;v='e^x';dv='e^x';
+    w=[`${a1}x^{${a2}}e^x + ${a3}x^{${a4}}e^x`,`${b1}x^{${a4}}e^x(${b2===1?'':b2}x + ${b3})`]}
+  if(r1===3){const a1=R(6)+3;Q=`e^x\\cos ${a1}x`;u='e^x';du='e^x';v=`\\cos ${a1}x`;dv=`-${a1}\\sin ${a1}x`;
+    w=[`-${a1}e^x\\sin ${a1}x + e^x\\cos ${a1}x`,`e^x(\\cos ${a1}x - ${a1}\\sin ${a1}x)`]}
+  if(r1===2){const a2=R(3)+2,a1=a2*2;Q=`${a1}\\sqrt{x}\\sin x`;u=`${a1}\\sqrt{x}`;du=`${a2}x^{-\\frac{1}{2}}`;v='\\sin x';dv='\\cos x';
+    w=[`${a1}\\sqrt{x}\\cos x + ${a2}x^{-\\frac{1}{2}}\\sin x`]}
+  if(r1===1){let a1=0,a2=0,a3=0,a4=0;while(new Set([a1,a2,a3,a4]).size<4){a1=R(7)+2;a2=R(7)+2;a3=R(7)+2;a4=R(7)+2}
+    const a5=R(5)+5,b1=a3*a5,b2=a5-1,b3=b1*a1,b4=b1*a2,b5=a2*a3,b6=a2*a4,b7=b3-b6,b8=b4+b5,V=`(${a3}x + ${a4})`;
+    Q=`(${a1} - ${a2}x)${V}^{${a5}}`;u=`${a1} - ${a2}x`;du=`-${a2}`;v=`${V}^{${a5}}`;dv=`${b1}${V}^{${b2}}`;
+    w=[`${b1}${V}^{${b2}}(${a1} - ${a2}x) - ${a2}${V}^{${a5}}`,`${V}^{${b2}}[${b1}(${a1} - ${a2}x) - ${a2}${V}]`,`${V}^{${b2}}[${b3} - ${b4}x - ${b5}x - ${b6}]`,
+      `${V}^{${b2}}(${poly([[b7,''],[-b8,'x']])})`]}
+  return{q:['Differentiate with respect to $x$',{t:`$$y = ${Q}$$`,m:3}],
+  p:[['A','Product rule',[gridHtml([[`u = ${u}`,`u' = ${du}`],[`v = ${v}`,`v' = ${dv}`]]),"$$\\frac{dy}{dx} = uv' + vu'$$",...w.map(s=>`$$\\frac{dy}{dx} = ${s}$$`)]]]};
+}},
+{id:'diff6',name:'Differentiation 6',sub:'Tangent to y = a^x + a^(−x)',gen(){
+  const a1=R(5)+2,a2=R(2)+2,b1=a1**a2,b2=b1*b1-1,b0=b1*b1+1;
+  return{q:['Find the equation of the tangent to the curve',`$$y = ${a1}^x + ${a1}^{-x}$$`,{t:`at the point where $x = ${a2}$.`,m:5}],
+  p:[['A','Tangent',['If $y = a^{kx}$, then $\\dfrac{dy}{dx} = a^{kx}k\\ln a$',`$$\\frac{dy}{dx} = ${a1}^x\\ln ${a1} - ${a1}^{-x}\\ln ${a1}$$`,`When $x = ${a2}$:`,
+    `$$y = ${a1}^{${a2}} + ${a1}^{-${a2}} = ${b1} + \\frac{1}{${b1}} = \\frac{${b0}}{${b1}}$$`,`$$\\frac{dy}{dx} = ${a1}^{${a2}}\\ln ${a1} - ${a1}^{-${a2}}\\ln ${a1} = ${b1}\\ln ${a1} - \\frac{1}{${b1}}\\ln ${a1} = \\frac{${b2}}{${b1}}\\ln ${a1}$$`,
+    '$$y - y_1 = m(x - x_1)$$',`$$y - \\frac{${b0}}{${b1}} = \\frac{${b2}}{${b1}}\\ln ${a1}\\,(x - ${a2})$$`]]]};
+}},
+{id:'diff7',name:'Differentiation 7',sub:'Quotient rule',gen(){
+  const r1=R(3)+1,F=(n,d)=>`\\frac{${n}}{${d}}`;let N,D,u,v,du,dv,w;
+  if(r1===3){const a1=R(6)+3,a2=R(6)+3,a3=a1*a2,a4=a2-1,b1=gcd(a1,a3),b2=a3/b1,b3=a1/b1;N=`${a1}x^{${a2}}`;D='\\cos x';u=N;v=D;du=`${a3}x^{${a4}}`;dv='-\\sin x';
+    w=[F(`${a3}x^{${a4}}\\cos x + ${a1}x^{${a2}}\\sin x`,'\\cos^2 x'),F(`${b1}x^{${a4}}(${b2}\\cos x + ${b3===1?'':b3}x\\sin x)`,'\\cos^2 x')]}
+  if(r1===2){const a1=R(5)+2,a2=R(3)+2,a3=R(7)+1,a4=R(4)+2,b1=a4*2,c1=a2*a4,c2=b1*a3+a2*a1,U=`(${a4}x + ${a1})`,V=`(${a2}x - ${a3})`;
+    N=`${U}^2`;D=`${a2}x - ${a3}`;u=N;v=D;du=`${b1}${U}`;dv=a2;
+    w=[F(`${b1}${U}${V} - ${a2}${U}^2`,`${V}^2`),F(`${U}[${b1}${V} - ${a2}${U}]`,`${V}^2`),F(`${U}(${c1}x - ${c2})`,`${V}^2`)]}
+  if(r1===1){const a1=R(5)+2,a2=a1*2,a3=a1*a1;N='\\ln x';D=`${a1}x^2`;u=N;v=D;du='\\frac{1}{x}';dv=`${a2}x`;
+    w=[F(`${a1}x^2 \\times \\frac{1}{x} - ${a2}x\\ln x`,`${a3}x^4`),F(`${a1}x - ${a2}x\\ln x`,`${a3}x^4`),F('1 - 2\\ln x',`${a1}x^3`)]}
+  return{q:['Differentiate',{t:`$$y = \\frac{${N}}{${D}}$$`,m:3}],
+  p:[['A','Quotient rule',[gridHtml([[`u = ${u}`,`u' = ${du}`],[`v = ${v}`,`v' = ${dv}`]]),"$$\\frac{dy}{dx} = \\frac{vu' - uv'}{v^2}$$",...w.map(s=>`$$\\frac{dy}{dx} = ${s}$$`)]]]};
+}},
+{id:'diff8',name:'Differentiation 8',sub:'Differentiation from first principles: sin and cos',gen(){
+  const s=R(2)===0,f=s?'\\sin':'\\cos',th='\\theta',lim='$$\\frac{\\sin h}{h} \\to 1\\quad\\text{and}\\quad\\frac{\\cos h - 1}{h} \\to 0$$';
+  const exp=s?`${f}${th}\\cos h + \\cos${th}\\sin h - ${f}${th}`:`${f}${th}\\cos h - \\sin${th}\\sin h - ${f}${th}`,
+    grp=s?`${f}${th}(\\cos h - 1) + \\cos${th}\\sin h`:`${f}${th}(\\cos h - 1) - \\sin${th}\\sin h`,
+    spl=s?`${f}${th}\\left(\\frac{\\cos h - 1}{h}\\right) + \\cos${th}\\left(\\frac{\\sin h}{h}\\right)`:`${f}${th}\\left(\\frac{\\cos h - 1}{h}\\right) - \\sin${th}\\left(\\frac{\\sin h}{h}\\right)`,
+    ans=s?`\\cos${th}`:`-\\sin${th}`;
+  return{q:[{t:`Given that $${th}$ is measured in radians, prove from first principles that the derivative of $${f}${th}$ is $${ans}$.`,m:5},'You may assume that, as $h \\to 0$,',lim],
+  p:[['A','Proof',[`Let $P = (${th}, ${f}${th})$ and $Q = (${th} + h, ${f}(${th} + h))$`,`$$\\text{Gradient of }PQ = \\frac{\\delta y}{\\delta${th}} = \\frac{${f}(${th} + h) - ${f}${th}}{${th} + h - ${th}}$$`,
+    `$$\\frac{\\delta y}{\\delta${th}} = \\frac{${exp}}{h}$$`,`$$\\frac{\\delta y}{\\delta${th}} = \\frac{${grp}}{h}$$`,`$$\\frac{\\delta y}{\\delta${th}} = ${spl}$$`,'As $h \\to 0$:',
+    `$$\\frac{\\delta y}{\\delta${th}} \\to ${s?`${f}${th} \\times 0 + \\cos${th} \\times 1`:`${f}${th} \\times 0 - \\sin${th} \\times 1`}$$`,`$$\\frac{dy}{d${th}} = \\lim_{h \\to 0}\\frac{\\delta y}{\\delta${th}} = ${ans}$$`]]]};
+}},
+{id:'diff9',name:'Differentiation 9',sub:'Implicit differentiation',gen(){
+  const r1=R(2)+1,F=(n,d)=>`\\frac{${n}}{${d}}`,D='\\frac{dy}{dx}';let E,pr,L,w;
+  if(r1===2){const a1=R(6)+3,a2=R(7)+2,e=`e^{-${a1}x}`;E=`y${e} - ${a2}x = y^2`;pr=`y${e}`;L=[['u = y',`u' = ${D}`],[`v = ${e}`,`v' = -${a1}${e}`]];
+    w=[`${e}${D} - ${a1}y${e} - ${a2} = 2y${D}`,`(${e} - 2y)${D} = ${a1}y${e} + ${a2}`,`${D} = ${F(`${a1}y${e} + ${a2}`,`${e} - 2y`)}`]}
+  else{const a1=R(5)+2,a2=R(5)+2,a3=R(5)+2,a4=R(10)+2,b1=a2*2,b2=a1*3;E=`${a1}x^3 + ${a2}xy^2 - ${a3}y = ${a4}`;pr=`${a2}xy^2`;L=[[`u = ${a2}x`,`u' = ${a2}`],['v = y^2',`v' = 2y${D}`]];
+    w=[`${b2}x^2 + ${b1}xy${D} + ${a2}y^2 - ${a3}${D} = 0`,`(${a3} - ${b1}xy)${D} = ${b2}x^2 + ${a2}y^2`,`${D} = ${F(`${b2}x^2 + ${a2}y^2`,`${a3} - ${b1}xy`)}`]}
+  return{q:[`Find $${D}$ in terms of $x$ and $y$, where`,{t:`$$${E}$$`,m:4}],
+  p:[['A','Implicit differentiation',[`Consider $${pr}$ using the product rule:`,gridHtml(L),...w.map(s=>`$$${s}$$`)]]]};
 }},
 {id:'eq1',name:'Equations 1',sub:'Line through two points',gen(){
   let a1,a2,a3,a4,b1,b2;
@@ -900,6 +1026,14 @@ const T=[
     `Let $x = -${a1}$`,`$$${d1}B = ${d2}$$`,`$$B = ${a4}$$`,
     `Let $x = ${a2}$`,`$$${d3}C = ${d4}$$`,`$$C = ${a5}$$`,
     'Let $x = 0$',`$$${c3}A - ${a2}B + ${c4}C = ${b3}$$`,`$$${c3}A ${d5<0?'-':'+'} ${ab(d5)} ${d6<0?'-':'+'} ${ab(d6)} = ${b3}$$`,`$$A = ${a3}$$`]]]};
+}},
+{id:'part3',name:'Partial Fractions 3',sub:'Improper fraction: A + B/(x − a) + C/(1 − 2x)',gen(){
+  let a=0,b=0,c=0;while(!(a!==b&&a!==c&&b!==c)){a=R(6)+2;b=R(6)+2;c=R(6)+2}
+  const a1=R(5)+2,b1=2*a,b2=c-2*b+2*a1*a+a,b3=b-a1*a-a1*c,c1=b3+b2*a1-b1*a1*a1,c2=0.5-a1,c3=b3+b2*0.5-b1*0.25,c4=-a1*c,c5=b3-c4-b;
+  const N=poly([[-b1,'x^2'],[b2,'x'],[b3,'']]);
+  return{q:['Given that',`$$\\frac{${N}}{(x - ${a1})(1 - 2x)} \\equiv A + \\frac{B}{x - ${a1}} + \\frac{C}{1 - 2x}$$`,{t:'find the values of $A$, $B$ and $C$.',m:4}],
+  p:[['A','A, B and C',[`$$A(x - ${a1})(1 - 2x) + B(1 - 2x) + C(x - ${a1}) \\equiv ${N}$$`,`Let $x = ${a1}$:`,`$$${1-2*a1}B = ${c1}$$`,`$$B = ${b}$$`,
+    'Let $x = \\tfrac{1}{2}$:',`$$${c2}C = ${c3}$$`,`$$C = ${c}$$`,'Let $x = 0$:',`$$-${a1}A + B - ${a1}C = ${b3}$$`,`$$-${a1}A + ${b} - ${ab(c4)} = ${b3}$$`,`$$-${a1}A = ${c5}$$`,`$$A = ${a}$$`]]]};
 }},
 {id:'proof1',name:'Proof 1',sub:'Counter-example, deduction and exhaustion',gen(){
   const p=[3,5,11,17,41][R(5)],n0=p-1,a=RI(2,9),m=4*a,b=RI(1,6),bb=2*b+1,c=2*RI(0,7)+1,kk=(bb+c)/2;
