@@ -88,6 +88,41 @@ svg.fig text{fill:currentColor;font-family:inherit}
 .nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
 .nav2 a{color:var(--ink);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--soft);font-size:14px}
+/* Year 11 split retrieval */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
+.scol h3{margin:0 0 10px;padding:6px 12px;border-radius:8px;color:#fff;text-align:center;font-size:16px}
+.scol.l h3{background:#1e7b4f}.scol.r h3{background:#990099}
+.sq{background:var(--panel);border-radius:14px;padding:14px 16px 16px;margin-bottom:14px;display:flex;gap:12px}
+.sq .num{flex:none;width:30px;height:30px;border-radius:6px;color:#fff;font-weight:700;display:grid;place-items:center}
+.scol.l .num{background:#1e7b4f}.scol.r .num{background:#990099}
+.sq .tx{white-space:pre-wrap;flex:1}
+.sq .an{white-space:pre-wrap;color:var(--red);margin-top:10px;border-top:2px dashed var(--line);padding-top:10px}
+.sq .an p{margin:0}
+.sq .an .hid{visibility:hidden}
+.sq sup,.sq sub{font-size:.72em;line-height:0}
+.sbtn{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px}
+button.g45{border-color:#1e7b4f}button.g45[aria-pressed=true]{background:#1e7b4f;border-color:#1e7b4f}
+button.g67{border-color:#990099}button.g67[aria-pressed=true]{background:#990099;border-color:#990099}
+.motto{text-align:center;font-weight:700;text-decoration:underline;margin:0 0 14px}
+/* team game */
+.gwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.gwrap{grid-template-columns:1fr}}
+.gmsg{background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:10px 14px;font-weight:700;margin-bottom:12px;min-height:48px}
+.board{position:relative;width:100%;aspect-ratio:546/399}
+.hex{position:absolute;width:23.44%;height:27.82%;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#7a1f7a;border:0;padding:0;border-radius:0;min-height:0}
+.hex span{position:absolute;inset:3px 4px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);display:grid;place-items:center;background:#ffe600;color:#222;font-size:clamp(18px,3.4vw,40px);font-weight:700}
+.hex.used span{background:#c8c8c8;color:#666}
+.hex .cv{background:#fff8e6;font-size:clamp(30px,6vw,64px);transition:opacity .4s}
+.hex.open .cv{opacity:0;pointer-events:none}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{border:2px solid #990099;border-radius:10px;overflow:hidden;background:var(--chip);padding:0;min-height:0;text-align:center;color:var(--ink)}
+.team b{display:block;padding:4px;font-size:15px;color:#7a1f7a}
+.team span{display:block;font-size:28px;font-weight:700;padding:4px 0 8px;border-top:2px solid #990099}
+.team.on{background:#990099}.team.on b,.team.on span{color:#fff}
+.gbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.gkey{font-size:14px;color:var(--soft);margin-top:14px}
+.gkey b{color:var(--ink)}
 kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:0 5px}
 </style>
 </head>
@@ -109,7 +144,18 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;p
 <h2 id="title"></h2>
 <button class="go" id="new">New question</button>
 <button id="all">Show all</button>
+<button id="rq" hidden>Random question</button>
+<button id="gm" hidden>Game</button>
 </div>
+<div class="sbtn" id="sbtn" hidden>
+<button class="g45" id="a45" aria-pressed="false">Answers 4 / 5</button>
+<button class="g67" id="a67" aria-pressed="false">Answers 6 / 7</button>
+<button class="g45" id="s45">Next step 4 / 5</button>
+<button class="g67" id="s67">Next step 6 / 7</button>
+</div>
+<p class="motto" id="motto" hidden>Excellence in your working is as important as your answer</p>
+<section class="sgrid" id="split" hidden aria-label="Questions"></section>
+<section id="game" hidden aria-label="Team game"></section>
 <div class="grid">
 <section class="q" id="q" aria-label="Question"></section>
 <section class="parts" id="parts" aria-label="Answers"></section>
@@ -185,6 +231,10 @@ function quadSvg(a1,a2,c1,b3,roots,a3=1){
 const T=[
 /*TOPICS*/
 ];
+/*Y11_ENGINE*/
+const Y11NAMES=['Indices & surds','Standard form','Rounding & bounds','Fractions & recurring decimals','HCF, LCM & recurring decimals','Percentages 1','Percentages 2','Ratio','Proportion','Compound measures','Expanding & factorising','Equations & quadratics','Formulae & proof','Simultaneous equations','Inequalities','Sequences & functions','Straight-line graphs','Pythagoras & trigonometry','Transformations & similarity','Angles, polygons & scale','Averages & probability','Problem solving 1','Problem solving 2','Problem solving 3','Problem solving 4','Problem solving 5','Problem solving 6','Problem solving 7','Problem solving 8','Problem solving 9'];
+T.push({id:'y11s_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:true,gen(){return{q:[],p:[]}}});
+Y11NAMES.forEach((n,i)=>T.push({id:'y11s_'+String(i+1).padStart(2,'0'),subj:'y11',name:n,sub:i<21?'Grade 4/5 and grade 6/7 questions side by side':'One grade 4/5 and one grade 6/7 problem, worked one step at a time',split:true,ps:i>=21,page:i+1,gen(){return Y11.page(this.page)}}));
 // general graph sketch in pixel space: o={x:[x0,x1],y:[y0,y1],fns:[f..],shade:[lo,hi,xa,xb],pts:[[x,y,label,dx,dy,anchor]],txt:[[x,y,text,anchor]]}
 function graph(o){
   const W=320,H=240,[x0,x1]=o.x,[y0,y1]=o.y,P=X=>+((X-x0)/(x1-x0)*W).toFixed(1),Q=Y=>+((y1-Y)/(y1-y0)*H).toFixed(1);
@@ -273,7 +323,8 @@ const PAREAS=[
 const EXAMS=[['June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
  ['June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
  ['June 2017 P3',['p_ep17p3_donow','p_ep17p3_pend','p_ep17p3_unc','p_ep17p3_h5','p_ep17p3_sound','p_ep17p3_led','p_ep17p3_h8','p_ep17p3_log','p_ep17p3_gamma','p_ep17p3_sprs','p_ep17p3_h12','p_ep17p3_dopgr','p_ep17p3_kt','p_ep17p3_mass','p_ep17p3_mix','p_ep17p3_x17','p_ep17p3_x18','p_ep17p3_x19','p_ep17p3_x20','p_ep17p3_exit']]]; // physics exam papers: [paper, [topic ids in page order]]
-const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10'};
+const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year 11'};
+const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']]]; // [area,[topic ids]]
 const TAGS={M:'maths classes only',P:'physics classes only','':'maths or physics classes'};
 for(const t of T)t.subj=t.subj||'maths';
@@ -282,6 +333,7 @@ const byId=Object.fromEntries(T.map(t=>[t.id,t]));
 // menu areas: {subj, label, group, items:[topics]}
 const MENU=[...AREAS.map(([y,label,p,ns])=>({subj:'maths',label,group:y,items:ns.map(n=>byName[p+' '+n]).filter(Boolean)})),
   ...Y10AREAS.map(([label,ids])=>({subj:'y10',label,items:ids.map(id=>byId[id]).filter(Boolean)})),
+  ...Y11AREAS.map(([label,ids])=>({subj:'y11',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...EXAMS.map(([label,ids])=>({subj:'phys',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t){t.paper=label;t.tag='P'}return t}).filter(Boolean)})),
   ...PAREAS.map(([label,its])=>({subj:'phys',label,items:its.map(([id,tag])=>{const t=byId[id];if(t&&t.tag===undefined)t.tag=tag;return t}).filter(Boolean)}))];
 for(const a of MENU)for(const t of a.items)if(a.group&&!t.year)t.year=a.group;
@@ -303,7 +355,7 @@ const $=id=>document.getElementById(id);
 
 let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:+(localStorage.getItem('cr-year')||12),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
 if(!T.some(t=>t.subj===mSubj))mSubj='maths';
-const GROUPS={maths:[[12,'Year 12'],[13,'Year 13']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[]};
+const GROUPS={maths:[[12,'Year 12'],[13,'Year 13']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[],y11:[]};
 const shows=(a,t)=>a.subj==='maths'?a.group===mGroup.maths:a.subj==='phys'?(mGroup.phys==='exam'?!!a.exam:!a.exam&&(mGroup.phys==='all'||!t.tag||t.tag===mGroup.phys)):true;
 const topicsOf=a=>a.items.filter(t=>shows(a,t));
 function showCard(id){mSel=id;const t=byId[id];const c=$('card');
@@ -320,6 +372,7 @@ function drawMenu(){
   $('yrs').innerHTML=GROUPS[mSubj].map(([g,l])=>`<button type="button" data-y="${g}" aria-pressed="${g===mGroup[mSubj]}">${l}</button>`).join('');
   $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;return n?`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.label}<small>${n}</small></button>`:''}).join('');
   const n=T.filter(t=>t.subj===mSubj).length;
+  if(mSubj==='y11'){$('count').textContent='Grade 5 / 7 Split Retrieval opens on the team game. Use Random question to jump to a page, or the arrows (and the ← and → keys) to move through the 30 pages. Each page has grade 4/5 questions on the left and grade 6/7 on the right, with fresh numbers every time.';return}
   if(mSubj==='phys'&&mGroup.phys==='exam'){const k=MENU.filter(a=>a.exam).length;$('count').textContent=`${k} exam paper${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
   $('count').textContent=`${n} randomised question types in ${SUBJ[mSubj]}${mSubj==='phys'?' (M = maths only, P = physics only)':''}. Hover over a question to see what it covers; on a phone or tablet, tap once to see it and again to open it.`}
 function closeDD(){mArea=null;$('dd').hidden=true;drawMenu()}
@@ -349,13 +402,85 @@ function render(){
   if(!t){document.title="Mr Allen's Revision Pages";closeDD();return}
   document.title=t.name+" · Mr Allen's Revision Pages";
   $('title').innerHTML=`${t.name}<span>${t.sub} · ${label(t)}</span>`;
+  const sp=!!t.split,gm=!!t.game,y11=t.subj==='y11';
+  document.querySelector('#view .grid').hidden=sp||gm;$('split').hidden=!sp;$('game').hidden=!gm;$('sbtn').hidden=!sp;$('motto').hidden=!y11;
+  $('all').hidden=y11;$('foot').innerHTML=y11?FOOTY11:FOOT0;$('new').hidden=gm;$('rq').hidden=!y11;$('gm').hidden=!y11||gm;$('new').textContent=y11?'New questions':'New question';
+  if(sp){drawSplit(t)}else if(gm){drawGame()}else{
   $('q').innerHTML=st.q.q.map(line).join('');
   $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}"><h3>Part ${k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'} ${k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
-  $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';
+  $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';}
   const S=t.paper?paperOf(t).items:T.filter(x=>x.subj===t.subj&&!x.paper),i=S.indexOf(t),pv=S[i-1],nx=S[i+1];
   $('nav2').innerHTML=(pv?`<a class="pv" href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}">${nx.name} →</a>`:'');
 }
-function fresh(){if(!topic())return;st.q=topic().gen();st.open=[];render()}
+const FOOT0=$('foot').innerHTML,FOOTY11='Keys: <kbd>N</kbd> new questions, <kbd>4</kbd> answers 4/5, <kbd>6</kbd> answers 6/7, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
+function fresh(){if(!topic())return;st.q=topic().gen();st.open=[];st.steps={A:0,B:0};render()}
+// ---- Year 11 split pages
+const sfmt=s=>esc(s).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>');
+function drawSplit(t){
+  const o=st.q,L=st.open.includes('L'),R=st.open.includes('R'),stp=st.steps||{A:0,B:0};
+  const box=(qk,ak,num,show,side)=>{const lines=(o[ak]||'').split('\r');
+    let ans='';if(t.ps){const n=show?lines.length:stp[side];if(n>0)ans=`<div class="an">${lines.map((l,i)=>`<p class="${i<n?'':'hid'}">${sfmt(l)||'&nbsp;'}</p>`).join('')}</div>`}
+    else if(show)ans=`<div class="an">${sfmt(o[ak]||'').replace(/\r/g,'\n')}</div>`;
+    return`<div class="sq">${num?`<div class="num">${num}</div>`:''}<div style="flex:1"><div class="tx">${sfmt(o[qk]||'').replace(/\r/g,'\n')}</div>${ans}</div></div>`};
+  $('split').innerHTML=t.ps?`<div class="scol l"><h3>Grade 4 / 5</h3>${box('QA','AnsA',0,L,'A')}</div><div class="scol r"><h3>Grade 6 / 7</h3>${box('QB','AnsB',0,R,'B')}</div>`
+    :`<div class="scol l"><h3>Grade 4 / 5</h3>${box('Q1','Ans1',1,L)}${box('Q3','Ans3',2,L)}</div><div class="scol r"><h3>Grade 6 / 7</h3>${box('Q2','Ans2',3,R)}${box('Q4','Ans4',4,R)}</div>`;
+  $('a45').setAttribute('aria-pressed',L);$('a67').setAttribute('aria-pressed',R);$('s45').hidden=$('s67').hidden=!t.ps;
+}
+function side(k){if(!topic()?.split)return;st.open=st.open.includes(k)?st.open.filter(x=>x!==k):[...st.open,k];if(!st.open.includes(k))st.steps[k==='L'?'A':'B']=0;render()}
+function step(k){const t=topic();if(!t?.ps)return;const n=(st.q['Ans'+k]||'').split('\r').length;st.steps[k]=Math.min(n,(st.steps[k]||0)+1);if(st.steps[k]>=n&&!st.open.includes(k==='A'?'L':'R'))st.open.push(k==='A'?'L':'R');render()}
+function randomQ(){const S=T.filter(x=>x.split);let t;do{t=S[R(S.length)]}while(S.length>1&&t.id===st.topic);location.hash=t.id}
+$('a45').addEventListener('click',()=>side('L'));$('a67').addEventListener('click',()=>side('R'));
+$('s45').addEventListener('click',()=>step('A'));$('s67').addEventListener('click',()=>step('B'));
+$('rq').addEventListener('click',randomQ);$('gm').addEventListener('click',()=>{location.hash='y11s_game'});
+// ---- team game (8 teams, 15 hexagons)
+const GOPTS=['0','10','20','30','40','50','60','70','80','90','100','1k','5k','10k','x2','x5','D','*','K','-','++','St'];
+const COVERS=['🐘','🦊','🐼','🐸','🦁','🐶','🐱','🐨','🐯','🐵','🐰','🐻','🐷','🐙','🦉'];
+const HEXPOS=[[93,87],[198,145],[302,87],[406,145],[511,87],[93,203],[198,260],[302,203],[406,260],[511,203],[93,318],[198,375],[302,318],[406,375],[511,318]];
+let G=null;try{G=JSON.parse(localStorage.getItem('y11-game')||'null')}catch(e){}
+function gSave(){try{localStorage.setItem('y11-game',JSON.stringify(G))}catch(e){}}
+function newBoard(keep){const sc=keep&&G?G.scores:Array(8).fill(0);G={vals:HEXPOS.map(()=>GOPTS[R(GOPTS.length)]),used:Array(15).fill(false),open:Array(15).fill(false),scores:sc,sel:0,mode:'',msg:keep?'Click a team, then they choose a character.':'Scores reset. Click a team to start.'};gSave()}
+if(!G||!G.vals)newBoard(false);
+const put=(n,v)=>{G.scores[n-1]=Math.abs(v)<0.5?0:v};
+function pickTeam(n){
+  if(G.mode&&G.sel&&n!==G.sel){const a=G.scores[G.sel-1],b=G.scores[n-1];
+    if(G.mode==='*'){put(G.sel,b);put(n,a);G.msg=`Team ${G.sel} and Team ${n} have swapped scores!`}
+    else if(G.mode==='K'){put(n,0);G.msg=`Team ${G.sel} sends Team ${n} back to zero!`}
+    else if(G.mode==='St'){put(G.sel,a+b);put(n,0);G.msg=`Team ${G.sel} steals ${b} points from Team ${n}!`}
+    G.mode='';G.sel=0;return}
+  if(G.mode&&n===G.sel){G.msg='Choose a DIFFERENT team.';return}
+  G.mode='';G.sel=n;G.msg=`Team ${n}: choose a character.`}
+function useHex(i){
+  if(!G.open[i]){G.open[i]=true;G.msg=G.sel?`Team ${G.sel}: click the yellow hexagon to use it.`:'Click a team first, then click the hexagon.';return}
+  if(G.used[i]){G.msg='That hexagon has already been used.';return}
+  if(!G.sel){G.msg='Click a team first, then click the hexagon again.';return}
+  if(G.mode){G.msg=`First click the team to use the ${G.mode} on.`;return}
+  const v=G.vals[i],s=G.scores[G.sel-1],n=G.sel;
+  if(v==='x2'){put(n,2*s);G.msg=`Team ${n} doubles their score!`}
+  else if(v==='x5'){put(n,5*s);G.msg=`Team ${n} multiplies their score by 5!`}
+  else if(v==='10k'){put(n,s+10000);G.msg=`Team ${n} scores 10,000!`}
+  else if(v==='5k'){put(n,s+5000);G.msg=`Team ${n} scores 5000!`}
+  else if(v==='1k'){put(n,s+1000);G.msg=`Team ${n} scores 1000!`}
+  else if(v==='D'){put(n,0);G.msg=`Disaster! Team ${n} goes back to zero.`}
+  else if(v==='-'){put(n,-s);G.msg=`Ouch! Team ${n}'s score becomes negative.`}
+  else if(v==='++'){let tot=0;for(let k=1;k<=8;k++)if(k!==n){tot+=G.scores[k-1];put(k,0)}put(n,s+tot);G.msg=`Team ${n} takes everyone's points (${tot})!`}
+  else if(v==='*'){G.mode='*';G.msg=`Swap! Team ${n}: click the team to swap scores with.`}
+  else if(v==='K'){G.mode='K';G.msg=`K! Team ${n}: click the team to send to zero.`}
+  else if(v==='St'){G.mode='St';G.msg=`Steal! Team ${n}: click the team to steal from.`}
+  else{put(n,s+Number(v));G.msg=`Team ${n} scores ${v}.`}
+  G.used[i]=true;if(!G.mode)G.sel=0}
+function drawGame(){
+  $('game').innerHTML=`<div class="gwrap"><div><div class="gmsg" id="gmsg" aria-live="polite">${esc(G.msg)}</div><div class="board">${HEXPOS.map(([x,y],i)=>`<button class="hex${G.used[i]?' used':''}${G.open[i]?' open':''}" data-h="${i}" style="left:${((x-93)/546*100).toFixed(2)}%;top:${((y-87)/399*100).toFixed(2)}%" aria-label="Hexagon ${i+1}${G.open[i]?': '+G.vals[i]:''}"><span>${esc(G.vals[i])}</span><span class="cv" aria-hidden="true">${COVERS[i]}</span></button>`).join('')}</div></div>
+  <div><div class="teams">${G.scores.map((v,i)=>`<button class="team${G.sel===i+1?' on':''}" data-tm="${i+1}"><b>Team ${i+1}</b><span>${v}</span></button>`).join('')}</div>
+  <div class="gbtns"><button class="go" data-g="new">New board</button><button data-g="reveal">Reveal</button><button data-g="up">+10</button><button data-g="down">−10</button><button data-g="reset">Reset scores</button></div>
+  <p class="gkey">+10 / −10 change the selected team. <b>x2</b> double, <b>x5</b> times 5, <b>−</b> score becomes negative, <b>D</b> back to zero, <b>++</b> take everyone's points, <b>*</b> swap scores with a team, <b>K</b> send a team to zero, <b>St</b> steal a team's points.</p></div></div>`}
+$('game').addEventListener('click',e=>{const h=e.target.closest('[data-h]'),tm=e.target.closest('[data-tm]'),b=e.target.closest('[data-g]');
+  if(h)useHex(+h.dataset.h);else if(tm)pickTeam(+tm.dataset.tm);
+  else if(b){const g=b.dataset.g;
+    if(g==='new')newBoard(true);
+    else if(g==='reveal'){G.open=G.open.map(()=>true);G.msg='All hexagons revealed.'}
+    else if(g==='up'||g==='down'){if(!G.sel)G.msg='Click a team first.';else G.scores[G.sel-1]+=g==='up'?10:-10}
+    else if(g==='reset'){G.scores=Array(8).fill(0);G.sel=0;G.mode='';G.msg='Scores reset. Click a team to start.'}}
+  else return;gSave();drawGame()});
 function toggle(k){if(!st.q||!st.q.p.some(p=>p[0]===k))return;st.open=st.open.includes(k)?st.open.filter(x=>x!==k):[...st.open,k];render()}
 function route(){const id=location.hash.slice(1),t=T.find(x=>x.id===id);
   if(!t){st.topic=null;render();return}
@@ -366,6 +491,7 @@ $('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-p]
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!topic()||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toUpperCase();
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('nav2').querySelector(e.key==='ArrowLeft'?'a.pv':'a.nx');if(a)location.hash=a.getAttribute('href').slice(1);return}
+  if(topic().subj==='y11'){if(k==='N'&&topic().split)fresh();else if(k==='4')side('L');else if(k==='6')side('R');else if(k==='R')randomQ();else if(k==='G')location.hash='y11s_game';else if(k==='M')location.hash='menu';return}
   if(k==='N')fresh();else if(/^[A-F]$/.test(k))toggle(k);else if(k==='S')$('all').click();else if(k==='M')location.hash='menu'});
 function start(d){
   if(d&&d.q&&T.some(t=>t.id===d.topic)&&location.hash.slice(1)===d.topic){st=d;render()}else route();
