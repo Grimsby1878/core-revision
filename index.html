@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f4c5c"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Core Revision prototype</title>
+<title>Mr Allen's Revision Pages</title>
 <meta name="claude:search" content="A revision app for A level maths with a menu of topics and randomised exam-style questions. Pick a topic from the menu, press New question for fresh numbers, then reveal the worked answers part by part in red. Covers quadratics, straight lines, circles, differentiation, integration, binomial expansion, logs, trigonometry, vectors and partial fractions. Works offline as a single page, like a randomised question generator or revision workbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -95,7 +95,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;p
 </head>
 <body>
 <header>
-<div class="top"><h1><a href="#menu">Core Revision</a></h1><p>A level Maths and Physics · randomised questions with worked answers</p></div>
+<div class="top"><h1><a href="#menu">Mr Allen's Revision Pages</a></h1><p>Maths and Physics · randomised questions with worked answers</p></div>
 </header>
 <main>
 <section id="menu" aria-label="Menu">
@@ -3798,18 +3798,20 @@ const PAREAS=[
  ["Photoelectric Effect",[['p_photo1','P']]],
  ["Capacitors",[['p_cap1','P']]],
  ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
-const SUBJ={maths:'A level Maths',phys:'A level Physics'};
+const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10'};
+const Y10AREAS=[['Year 10 Test Recap',[]]]; // [area,[topic ids]]
 const TAGS={M:'maths classes only',P:'physics classes only','':'maths or physics classes'};
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
 // menu areas: {subj, label, group, items:[topics]}
 const MENU=[...AREAS.map(([y,label,p,ns])=>({subj:'maths',label,group:y,items:ns.map(n=>byName[p+' '+n]).filter(Boolean)})),
+  ...Y10AREAS.map(([label,ids])=>({subj:'y10',label,items:ids.map(id=>byId[id]).filter(Boolean)})),
   ...PAREAS.map(([label,its])=>({subj:'phys',label,items:its.map(([id,tag])=>{const t=byId[id];if(t&&t.tag===undefined)t.tag=tag;return t}).filter(Boolean)}))];
 for(const a of MENU)for(const t of a.items)if(a.group&&!t.year)t.year=a.group;
 const order=[];for(const a of MENU)for(const t of a.items)if(!order.includes(t))order.push(t);
 T.sort((x,y)=>order.indexOf(x)-order.indexOf(y));
-const label=t=>t.subj==='phys'?`Physics · ${TAGS[t.tag||'']}`:`Year ${t.year}`;
+const label=t=>t.subj==='y10'?'Year 10':t.subj==='phys'?`Physics · ${TAGS[t.tag||'']}`:`Year ${t.year}`;
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function math(s){
@@ -3824,8 +3826,8 @@ const $=id=>document.getElementById(id);
 
 let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:+(localStorage.getItem('cr-year')||12),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
 if(!T.some(t=>t.subj===mSubj))mSubj='maths';
-const GROUPS={maths:[[12,'Year 12'],[13,'Year 13']],phys:[['all','All questions'],['M','For maths classes'],['P','For physics classes']]};
-const shows=(a,t)=>a.subj==='maths'?a.group===mGroup.maths:(mGroup.phys==='all'||!t.tag||t.tag===mGroup.phys);
+const GROUPS={maths:[[12,'Year 12'],[13,'Year 13']],phys:[['all','All questions'],['M','For maths classes'],['P','For physics classes']],y10:[]};
+const shows=(a,t)=>a.subj==='maths'?a.group===mGroup.maths:a.subj==='phys'?(mGroup.phys==='all'||!t.tag||t.tag===mGroup.phys):true;
 const topicsOf=a=>a.items.filter(t=>shows(a,t));
 function showCard(id){mSel=id;const t=byId[id];const c=$('card');
   if(!t){c.hidden=true;return}c.hidden=false;c.href='#'+t.id;
@@ -3866,8 +3868,8 @@ const topic=()=>T.find(t=>t.id===st.topic);
 function render(){
   const t=topic();
   $('menu').hidden=!!t;$('view').hidden=!t;$('foot').hidden=!t;
-  if(!t){document.title='Core Revision';closeDD();return}
-  document.title=t.name+' · Core Revision';
+  if(!t){document.title="Mr Allen's Revision Pages";closeDD();return}
+  document.title=t.name+" · Mr Allen's Revision Pages";
   $('title').innerHTML=`${t.name}<span>${t.sub} · ${label(t)}</span>`;
   $('q').innerHTML=st.q.q.map(line).join('');
   $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}"><h3>Part ${k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'} ${k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
