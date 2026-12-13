@@ -2,7 +2,7 @@
 Joins src/topics/*.js into src/app.html, inlines KaTeX 0.16.11 (fonts as woff2 data URIs),
 writes index.html (GitHub Pages, with manifest + service worker) and core-revision-offline.html
 (a single file that opens with no internet), and bumps the cache name in sw.js."""
-import re, base64, glob, os, subprocess, time, sys
+import re, json, base64, glob, os, subprocess, time, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = os.path.join(root, 'src')
 kdir = os.environ.get('KATEX_DIR', '/tmp/katex/package/dist/')
@@ -20,6 +20,15 @@ topics = ',\n'.join(open(f).read().strip().rstrip(',') for f in sorted(glob.glob
 h = open(os.path.join(src, 'app.html')).read()
 h = h.replace('/*TOPICS*/', topics).replace('/*Y11_ENGINE*/', open(os.path.join(src, 'y11', 'split.js')).read()).replace('/*Y10R_ENGINE*/', open(os.path.join(src, 'y10r', 'recap.js')).read()).replace('/*EP_ENGINE*/', open(os.path.join(src, 'ep', 'engine.js')).read()).replace('/*KATEX_CSS*/', css).replace('/*KATEX_JS*/', js)
 h = h.replace('<style>', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">\n<style>', 1)
+rlroot = os.path.join(root, 'revision-lessons')
+rl = []
+for d, ds, fs in sorted(os.walk(rlroot)):
+    ds.sort()
+    fs = [f for f in sorted(fs) if not f.startswith('.') and not f.lower().endswith('.bas')]
+    rel = os.path.relpath(d, rlroot).replace(os.sep, '/')
+    if fs and rel != '.':
+        rl.append([rel, [[f, os.path.getsize(os.path.join(d, f))] for f in fs]])
+h = h.replace('const RL=[]; /*RL_DATA*/', 'const RL=%s;' % json.dumps(rl, ensure_ascii=False), 1)
 mfiles = sorted(glob.glob(os.path.join(root, 'mcq', 'q*.webp')), key=lambda f: int(os.path.basename(f)[1:-5]))
 mdata = ','.join('%s:"data:image/webp;base64,%s"' % (os.path.basename(f)[1:-5], base64.b64encode(open(f, 'rb').read()).decode()) for f in mfiles)
 rfiles = sorted(glob.glob(os.path.join(root, 'y10recap', '*.webp')))

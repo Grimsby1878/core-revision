@@ -56,6 +56,13 @@ main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 .gcard em{display:block;font-style:normal;font-weight:700;margin-top:10px;color:var(--band)}
 @media(max-width:600px){.dd{flex-direction:column}.dd ul{flex:none;width:100%;max-height:40vh}.gcard{width:100%}}
 .mnote{color:var(--soft);font-size:14px;margin-top:22px}
+.rl h3{margin:22px 0 10px;font-size:20px}.rl h3:first-child{margin-top:4px}
+.rlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.rlc{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+.rlc b{display:block;margin-bottom:6px}
+.rlc a{display:inline-flex;align-items:center;min-height:40px;margin:2px 6px 2px 0;padding:0 12px;border:2px solid var(--edge);border-radius:9px;background:var(--chip);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.rlc a small{font-weight:400;color:var(--soft);margin-left:6px}
+.rlc a:hover{background:var(--band);border-color:var(--band);color:#fff}.rlc a:hover small{color:#fff}
 /* question view */
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
 .bar h2{font-size:22px;margin:0 auto 0 0;line-height:1.2}
@@ -146,6 +153,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;p
 <nav class="subj" id="subj" aria-label="Subject"></nav>
 <div class="mbar"><div class="yrs" id="yrs"></div><input id="find" hidden type="search" placeholder="Search, e.g. logs 6" aria-label="Search questions"></div>
 <div class="alist" id="areas"></div>
+<div class="rl" id="rl" hidden></div>
 <div class="dd" id="dd" hidden><ul id="ddl"></ul><a class="gcard" id="card"></a></div>
 <p class="mnote" id="count"></p>
 </section>
@@ -16167,6 +16175,7 @@ function surdParts(n){let o=1,i=n;for(let k=Math.floor(Math.sqrt(n));k>=2;k--){w
 function surd(n){const [o,i]=surdParts(n);return i===1?`${o}`:o===1?`\\sqrt{${i}}`:`${o}\\sqrt{${i}}`}
 const nf=x=>String(+(+x).toFixed(9)); // tidy float noise for display
 const MCQ={}; /*MCQ_DATA*/
+const RL=[["Year 12/Y12 Algebra and Proof", [["Y12 Algebra and Proof - Student Notes.pdf", 222932], ["Y12 Algebra and Proof Revision.pptm", 56184]]], ["Year 12/Y12 Binomial Expansion", [["Y12 Binomial Expansion - Student Notes.pdf", 243265], ["Y12 Binomial Expansion Revision.pptm", 53121]]], ["Year 12/Y12 Differentiation", [["Y12 Differentiation - Student Notes.pdf", 231591], ["Y12 Differentiation Revision.pptm", 55658]]], ["Year 12/Y12 Graphs", [["Y12 Graphs Notes.pdf", 182628], ["Y12 Graphs.pptm", 43434]]], ["Year 12/Y12 Integration", [["Y12 Integration - Student Notes.pdf", 219792], ["Y12 Integration Revision.pptm", 43865]]], ["Year 12/Y12 Lines and Circles", [["Y12 Lines and Circles - Student Notes.pdf", 210566], ["Y12 Lines and Circles Revision.pptm", 47505]]], ["Year 12/Y12 M Forces", [["Y12 M Forces Notes.pdf", 175404], ["Y12 M Forces.pptm", 45791]]], ["Year 12/Y12 M Suvat", [["Y12 M Suvat Notes.pdf", 194532], ["Y12 M Suvat.pptm", 47310]]], ["Year 12/Y12 M Variable Acc", [["Y12 M Variable Acc Notes.pdf", 212247], ["Y12 M Variable Acc.pptm", 44142]]], ["Year 12/Y12 Quadratics", [["Y12 Quadratics Notes.pdf", 202828], ["Y12 Quadratics.pptm", 46769]]], ["Year 12/Y12 Trigonometry", [["Y12 Trigonometry - Student Notes.pdf", 175596], ["Y12 Trigonometry Revision.pptm", 45600]]], ["Year 12/Y12 Vectors", [["Y12 Vectors - Student Notes.pdf", 170103], ["Y12 Vectors Revision.pptm", 44797]]], ["Year 13/Y13 Binomial Expansion", [["Y13 Binomial Expansion - Student Notes.pdf", 241850], ["Y13 Binomial Expansion Revision.pptm", 50589]]], ["Year 13/Y13 Differentiation", [["Y13 Differentiation - Student Notes.pdf", 190860], ["Y13 Differentiation Revision.pptm", 59329]]], ["Year 13/Y13 Functions and Modulus", [["Y13 Functions and Modulus - Student Notes.pdf", 171257], ["Y13 Functions and Modulus Revision.pptm", 43934]]], ["Year 13/Y13 Integration", [["Y13 Integration - Student Notes.pdf", 199272], ["Y13 Integration Revision.pptm", 54162]]], ["Year 13/Y13 Logs", [["Y13 Logs - Student Notes.pdf", 209793], ["Y13 Logs Revision.pptm", 54285]]], ["Year 13/Y13 M Applications", [["Y13 M Applications Notes.pdf", 191578], ["Y13 M Applications.pptm", 45139]]], ["Year 13/Y13 M Friction", [["Y13 M Friction Notes.pdf", 167419], ["Y13 M Friction.pptm", 45386]]], ["Year 13/Y13 M Projectiles", [["Y13 M Projectiles Notes.pdf", 211397], ["Y13 M Projectiles.pptm", 54926]]], ["Year 13/Y13 Mechanics - Moments", [["Y13 Mechanics - Moments - Student Notes.pdf", 185805], ["Y13 Mechanics - Moments Revision.pptm", 45233]]], ["Year 13/Y13 Numerical Methods", [["Y13 Numerical Methods - Student Notes.pdf", 220622], ["Y13 Numerical Methods Revision.pptm", 44310]]], ["Year 13/Y13 Parametric Equations", [["Y13 Parametric Equations - Student Notes.pdf", 193548], ["Y13 Parametric Equations Revision.pptm", 43778]]], ["Year 13/Y13 Partial Fractions", [["Y13 Partial Fractions Notes.pdf", 212732], ["Y13 Partial Fractions.pptm", 54736]]], ["Year 13/Y13 Sequences and Series", [["Y13 Sequences and Series - Student Notes.pdf", 193515], ["Y13 Sequences and Series Revision.pptm", 45483]]], ["Year 13/Y13 Trigonometry", [["Y13 Trigonometry - Student Notes.pdf", 175857], ["Y13 Trigonometry Revision.pptm", 63863]]], ["Year 13/Y13 Vectors in 3D", [["Y13 Vectors in 3D - Student Notes.pdf", 161435], ["Y13 Vectors in 3D Revision.pptm", 44833]]]]; // revision-lessons/ listing written by build.py: [[path, [[file, bytes]]]]
 const suv=(s,u,v,a,t)=>gridHtml([['s',String(s)],['u',String(u)],['v',String(v)],['a',String(a)],['t',String(t)]]);
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
 const sg=x=>x<0?`- ${nf(-x)}`:`+ ${nf(x)}`; // signed term
@@ -16263,9 +16272,9 @@ function math(s){
 const line=l=>typeof l==='string'?(l.startsWith('<div class="scroll">')?l:`<p class="ln">${math(l)}</p>`):l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
 const $=id=>document.getElementById(id);
 
-let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:+(localStorage.getItem('cr-year')||12),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
+let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:(g=>g==='rl'?g:+g)(localStorage.getItem('cr-year')||'12'),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
 if(!T.some(t=>t.subj===mSubj))mSubj='maths';
-const GROUPS={maths:[[12,'Year 12'],[13,'Year 13']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[],y11:[]};
+const GROUPS={maths:[[12,'Year 12'],[13,'Year 13'],['rl','Revision lessons']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[],y11:[]};
 const shows=(a,t)=>a.subj==='maths'?a.group===mGroup.maths:a.subj==='phys'?(mGroup.phys==='exam'?!!a.exam:!a.exam&&(mGroup.phys==='all'||!t.tag||t.tag===mGroup.phys)):true;
 const topicsOf=a=>a.items.filter(t=>shows(a,t));
 function showCard(id){mSel=id;const t=byId[id];const c=$('card');
@@ -16281,13 +16290,23 @@ function drawMenu(){
   $('subj').innerHTML=Object.entries(SUBJ).map(([k,v])=>{const n=T.filter(t=>t.subj===k).length;return`<button type="button" data-s="${k}" class="${k===mSubj?'on':''}"${n?'':' disabled'}>${v}${n?'':' <small>coming soon</small>'}</button>`}).join('');
   $('yrs').innerHTML=GROUPS[mSubj].map(([g,l])=>`<button type="button" data-y="${g}" aria-pressed="${g===mGroup[mSubj]}">${l}</button>`).join('');
   $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;return n?`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.label}<small>${n}</small></button>`:''}).join('');
+  const rlOn=mSubj==='maths'&&mGroup.maths==='rl';$('rl').hidden=!rlOn;$('areas').hidden=rlOn;
+  if(rlOn){drawRL();$('count').textContent='Download the revision PowerPoints and student notes. The PowerPoints use macros: open one, click Enable Content if PowerPoint asks, then start the slide show to use the question buttons.';return}
   const n=T.filter(t=>t.subj===mSubj).length;
   if(mSubj==='y11'){$('count').textContent='Grade 5 / 7 Split Retrieval opens on the team game. Use Random question to jump to a page, or the arrows (and the ← and → keys) to move through the 30 pages. Each page has grade 4/5 questions on the left and grade 6/7 on the right, with fresh numbers every time.';return}
   if(mSubj==='y10'){$('count').textContent='Year 10 Christmas Test Revision has '+MENU.find(a=>a.subj==='y10'&&!a.exam).items.length+' randomised question types. Year 10 Recap opens on the team game; use Random question to jump to a page, or the arrows (and the ← and → keys) to move through its pages.';return}
   if(mSubj==='phys'&&mGroup.phys==='exam'){const k=MENU.filter(a=>a.exam).length;$('count').textContent=`${k} exam paper${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
   $('count').textContent=`${n} randomised question types in ${SUBJ[mSubj]}${mSubj==='phys'?' (M = maths only, P = physics only)':''}. Hover over a question to see what it covers; on a phone or tablet, tap once to see it and again to open it.`}
+// ---- Revision lessons: files in revision-lessons/<Year>/<topic>/ for students to download
+const RLBASE=location.protocol==='file:'?'https://grimsby1878.github.io/core-revision/':'';
+const rlSize=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const rlKind=f=>{const x=f.split('.').pop().toLowerCase();return{pptm:'PowerPoint',pptx:'PowerPoint',ppt:'PowerPoint',pdf:'PDF notes',xlsm:'Excel',xlsx:'Excel',docx:'Word',doc:'Word'}[x]||x.toUpperCase()};
+const rlName=s=>s.replace(/^Y1[0-9] /,'').replace(/^(M|Mechanics -) /,'Mechanics: ');
+function drawRL(){const yrs={};for(const [p,fs] of RL){const [y,...rest]=p.split('/');(yrs[y]=yrs[y]||[]).push([rest.join(' / '),fs])}
+  $('rl').innerHTML=Object.keys(yrs).sort().map(y=>`<h3>${esc(y)}</h3><div class="rlg">${yrs[y].sort((a,b)=>(a[0]===''?-1:b[0]===''?1:0)||(/^(M |Mechanics)/.test(a[0].replace(/^Y1. /,''))-/^(M |Mechanics)/.test(b[0].replace(/^Y1. /,'')))||a[0].localeCompare(b[0])).map(([t,fs])=>
+    `<div class="rlc"><b>${esc(t?rlName(t):'Other files')}</b>${fs.map(([f,b])=>`<a href="${RLBASE}revision-lessons/${[y,...(t?t.split(' / '):[]),f].map(encodeURIComponent).join('/')}" download title="${esc(f)}">${t?rlKind(f):esc(f)}<small>${rlSize(b)}</small></a>`).join('')}</div>`).join('')}</div>`).join('')}
 function closeDD(){mArea=null;$('dd').hidden=true;drawMenu()}
-$('yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;e.stopPropagation();const g=b.dataset.y;mGroup[mSubj]=mSubj==='maths'?+g:g;localStorage.setItem(mSubj==='maths'?'cr-year':'cr-pf',g);$('find').value='';closeDD()});
+$('yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;e.stopPropagation();const g=b.dataset.y;mGroup[mSubj]=mSubj==='maths'&&g!=='rl'?+g:g;localStorage.setItem(mSubj==='maths'?'cr-year':'cr-pf',g);$('find').value='';closeDD()});
 $('subj').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;e.stopPropagation();mSubj=b.dataset.s;localStorage.setItem('cr-subj',mSubj);$('find').value='';closeDD()});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.stopPropagation();const i=+b.dataset.a;if(MENU[i].exam){location.hash=MENU[i].items[0].id;return}
   if(mArea===i){closeDD();return}mArea=i;$('find').value='';drawMenu();openDD(topicsOf(MENU[i]),$('areas').querySelector(`[data-a="${i}"]`))});
