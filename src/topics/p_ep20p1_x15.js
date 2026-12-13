@@ -1,0 +1,4 @@
+{id:'p_ep20p1_x15',subj:'phys',name:"June 2020 P1: alpha scattering model (Q14 (7 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2020 · Q14 (7 marks). Write your answer in full sentences, then self-assess against the model answer.", "A ball bearing rolls towards a curved metal \"hill\" whose height h is inversely proportional to the distance r from its centre.", "(a) Explain why the hill is suitable as a model for the field around a nucleus.  (3)", "(b) Describe the results of alpha scattering and how they can be shown by moving the track.  (4)"],
+  p:[['A','Model answer',["(a) The surface is like a radial field.", "h ∝ 1/r, so potential energy ∝ 1/r,", "like V ∝ 1/r around a point charge.", "(b) Most alphas pass straight through: aim to miss the hill.", "Some are deflected through small angles: aim close to the centre line.", "A few bounce back: aim straight at the centre."]]]};
+}}

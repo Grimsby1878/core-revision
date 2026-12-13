@@ -1,0 +1,4 @@
+{id:'p_ep18p3_x16',subj:'phys',name:"June 2018 P3: the ring follows the magnet (*Q10(c) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2018 · *Q10(c) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A teacher quickly pulls a bar magnet out of a suspended aluminium ring. The ring moves in the same direction as the magnet.", "*Explain, using the laws of electromagnetic induction, why the ring moves in the direction of the magnet.  (6)"],
+  p:[['A','Model answer',["Removing the magnet changes the magnetic flux linked with the ring.", "This induces an e.m.f. in the ring (Faraday's law).", "The e.m.f. causes a current in the ring.", "The current produces a magnetic field (or is in the magnet's field).", "The fields interact (the current experiences a force).", "By Lenz's law the effect opposes the change: the ring is attracted after the magnet."]]]};
+}}

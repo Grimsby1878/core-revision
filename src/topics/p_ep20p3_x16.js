@@ -1,0 +1,4 @@
+{id:'p_ep20p3_x16',subj:'phys',name:"June 2020 P3: why radium stays warm (*Q4 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2020 · *Q4 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Radium has a half-life of almost two thousand years. A sample can stay warmer than its surroundings for a long time.", "*Explain how a sample of radium is able to release significant amounts of energy over a long period of time.  (6)"],
+  p:[['A','Model answer',["The rate of decay depends on the number of unstable nuclei (A = λN).", "A long half-life means unstable nuclei remain for a long time.", "Each decay involves a small decrease in mass.", "Energy is released: ΔE = c²Δm.", "Δm is small but c² is huge, so the energy is significant.", "It becomes kinetic energy of the atoms, so the sample is warm."]]]};
+}}

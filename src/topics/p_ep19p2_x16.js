@@ -1,0 +1,4 @@
+{id:'p_ep19p2_x16',subj:'phys',name:"June 2019 P2: the singing bowl (*Q13 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2019 · *Q13 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "When its rim is rubbed, a singing bowl produces a loud note of 720 Hz.", "A vibration generator drives the bowl at frequencies from 600 Hz to 800 Hz. The bowl produces a sound at every applied frequency, but it is quiet except at 720 Hz, when it is much louder.", "*Explain these observations.  (6)"],
+  p:[['A','Model answer',["720 Hz is the natural frequency of the bowl.", "The generator (or the hand) causes forced oscillations.", "At other frequencies little energy is transferred, so the sound is quiet.", "The loud sound at 720 Hz is resonance.", "Resonance: the driving frequency equals the natural frequency.", "Maximum energy transfer, so maximum amplitude."]]]};
+}}

@@ -1,0 +1,1 @@
+{id:'p_ep19p2_exit',subj:'phys',name:"June 2019 P2: Exit ticket",sub:"Three quick questions: Q12, Q15, Q14",gen(){return epq(EPV['19p2']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}}

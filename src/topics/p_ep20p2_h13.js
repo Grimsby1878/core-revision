@@ -1,0 +1,1 @@
+{id:'p_ep20p2_h13',subj:'phys',name:"June 2020 P2: Hinge questions: binding energy and counts",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2020 · Q2 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['20p2']('H13'))}}

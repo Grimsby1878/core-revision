@@ -18,7 +18,7 @@ assert 'fonts/' not in css
 js = open(kdir + 'katex.min.js').read()
 topics = ',\n'.join(open(f).read().strip().rstrip(',') for f in sorted(glob.glob(os.path.join(src, 'topics', '*.js'))))
 h = open(os.path.join(src, 'app.html')).read()
-h = h.replace('/*TOPICS*/', topics).replace('/*Y11_ENGINE*/', open(os.path.join(src, 'y11', 'split.js')).read()).replace('/*Y10R_ENGINE*/', open(os.path.join(src, 'y10r', 'recap.js')).read()).replace('/*KATEX_CSS*/', css).replace('/*KATEX_JS*/', js)
+h = h.replace('/*TOPICS*/', topics).replace('/*Y11_ENGINE*/', open(os.path.join(src, 'y11', 'split.js')).read()).replace('/*Y10R_ENGINE*/', open(os.path.join(src, 'y10r', 'recap.js')).read()).replace('/*EP_ENGINE*/', open(os.path.join(src, 'ep', 'engine.js')).read()).replace('/*KATEX_CSS*/', css).replace('/*KATEX_JS*/', js)
 h = h.replace('<style>', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">\n<style>', 1)
 mfiles = sorted(glob.glob(os.path.join(root, 'mcq', 'q*.webp')), key=lambda f: int(os.path.basename(f)[1:-5]))
 mdata = ','.join('%s:"data:image/webp;base64,%s"' % (os.path.basename(f)[1:-5], base64.b64encode(open(f, 'rb').read()).decode()) for f in mfiles)

@@ -1,0 +1,4 @@
+{id:'p_ep20p1_x16',subj:'phys',name:"June 2020 P1: racing cars and friction (Q13(a), (c) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2020 · Q13(a), (c) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a) Explain why a model car slips off a curved track if it exceeds a maximum speed.  (3)", "(c) Identical cars race on an inner and an outer lane, each at its highest speed for that lane. Explain why the outcome is difficult to predict.  (3)"],
+  p:[['A','Model answer',["(a) A resultant force towards the centre is needed for circular motion.", "Friction between the car and the track provides it.", "As v increases, the force needed (mv²/r) exceeds the maximum friction, so it slides off.", "(c) The inner lane is a shorter distance,", "but it has a smaller radius of curvature,", "so (same maximum force) the car on the outer lane can go faster."]]]};
+}}

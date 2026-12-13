@@ -1,0 +1,4 @@
+{id:'p_ep19p2_x18',subj:'phys',name:"June 2019 P2: line spectra (Q17(b)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2019 · Q17(b)(i) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Sodium vapour emits light when a current passes through it. The light gives a line spectrum.", "Explain why only certain wavelengths are observed.  (6)"],
+  p:[['A','Model answer',["Electrons in the atoms can only exist in discrete energy levels.", "They are excited to higher levels.", "They fall to lower levels, emitting photons.", "Each photon's energy equals the difference between two levels.", "E = hf and c = fλ, so the wavelength depends on the energy.", "Only certain transitions are possible, so only certain wavelengths."]]]};
+}}

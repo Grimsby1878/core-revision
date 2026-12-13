@@ -1,0 +1,4 @@
+{id:'p_ep19p3_x17',subj:'phys',name:"June 2019 P3: the curling collision (*Q8(b) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2019 · *Q8(b) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Stone B (mass m) is stationary. Stone A (mass m) hits it head-on at velocity v. The collision is elastic, and afterwards stone B moves off with velocity v.", "*Discuss how the relevant conservation laws apply to this collision.  (6)"],
+  p:[['A','Model answer',["On ice there is minimal friction: external forces are negligible.", "Momentum is conserved.", "A's momentum before equals B's momentum after (mv = mv).", "So stone A must be at rest after the collision.", "All of A's kinetic energy is transferred to B.", "Kinetic energy is conserved because the collision is elastic."]]]};
+}}

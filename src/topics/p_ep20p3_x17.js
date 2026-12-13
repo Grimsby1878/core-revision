@@ -1,0 +1,4 @@
+{id:'p_ep20p3_x17',subj:'phys',name:"June 2020 P3: the loudspeaker (*Q9(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2020 · *Q9(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A loudspeaker in a wooden box: an alternating p.d. makes the cone oscillate at the same frequency as the p.d.; at particular frequencies the box vibrates with a large amplitude.", "*Explain these observations.  (6)"],
+  p:[['A','Model answer',["The current in the coil is in a magnetic field, so there is a force on it.", "The current alternates, so the force reverses at the same frequency.", "So the cone oscillates at the frequency of the p.d.", "The loudspeaker forces the box into oscillation.", "At some frequencies this equals a natural frequency of the box.", "Resonance: maximum energy transfer and a large amplitude."]]]};
+}}
