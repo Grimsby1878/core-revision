@@ -6,5 +6,7 @@
    ['Which is a correct observation and conclusion from alpha scattering?',['Most come straight back → nucleus is charged','Most come straight back → atom is mainly empty space','Most go straight through → atom is mainly empty space','Most go straight through → nucleus is charged'],'C','Most pass straight through, so the atom is mostly empty space.','Q8'],
    ['The Λ⁰ particle (uds, 1116 MeV/c²) decays. Which decay is possible?',['Λ⁰ → p + π⁰','Λ⁰ → e⁺ + e⁻','Λ⁰ → n + π⁰','Λ⁰ → n'],'C','Charge (0 → 0) and baryon number (1 → 1) are conserved, and 1116 > 940 + 135.','Q16(c)']];
   const [s,o,a,w,src]=Q[R(Q.length)];
-  return{q:[`June 2017 Paper 1, ${src}. Write A, B, C or D.`,s,...o.map((x,i)=>'ABCD'[i]+'   '+x)],p:[['A','Answer',[`Answer ${a}: ${o['ABCD'.indexOf(a)]}`,w]]]};
+  const ok=o['ABCD'.indexOf(a)],o2=o.slice();for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o2[i],o2[j]]=[o2[j],o2[i]]}
+  const a2='ABCD'[o2.indexOf(ok)];
+  return{q:[`June 2017 Paper 1, ${src}. Write A, B, C or D.`,s,...o2.map((x,i)=>'ABCD'[i]+'   '+x)],p:[['A','Answer',[`Answer ${a2}: ${ok}`,w]]]};
 }}

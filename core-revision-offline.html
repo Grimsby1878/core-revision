@@ -1819,7 +1819,9 @@ const T=[
    ['Which is a correct observation and conclusion from alpha scattering?',['Most come straight back → nucleus is charged','Most come straight back → atom is mainly empty space','Most go straight through → atom is mainly empty space','Most go straight through → nucleus is charged'],'C','Most pass straight through, so the atom is mostly empty space.','Q8'],
    ['The Λ⁰ particle (uds, 1116 MeV/c²) decays. Which decay is possible?',['Λ⁰ → p + π⁰','Λ⁰ → e⁺ + e⁻','Λ⁰ → n + π⁰','Λ⁰ → n'],'C','Charge (0 → 0) and baryon number (1 → 1) are conserved, and 1116 > 940 + 135.','Q16(c)']];
   const [s,o,a,w,src]=Q[R(Q.length)];
-  return{q:[`June 2017 Paper 1, ${src}. Write A, B, C or D.`,s,...o.map((x,i)=>'ABCD'[i]+'   '+x)],p:[['A','Answer',[`Answer ${a}: ${o['ABCD'.indexOf(a)]}`,w]]]};
+  const ok=o['ABCD'.indexOf(a)],o2=o.slice();for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o2[i],o2[j]]=[o2[j],o2[i]]}
+  const a2='ABCD'[o2.indexOf(ok)];
+  return{q:[`June 2017 Paper 1, ${src}. Write A, B, C or D.`,s,...o2.map((x,i)=>'ABCD'[i]+'   '+x)],p:[['A','Answer',[`Answer ${a2}: ${ok}`,w]]]};
 }},
 {id:'p_ep17_long',subj:'phys',name:'June 2017 P1: 6-mark questions',sub:'The cyclist, the cyclotron, lambda decays (model answers)',gen(){
   const Q=[['Q11: the cyclist',['A cyclist starts from rest on a horizontal lawn. Their velocity–time graph rises steeply from the origin, gets less steep, and then levels off at a constant velocity.','(a) Explain the shape of this graph. Include a consideration of force in your answer. (3)','(b) A student says: "The work done by the cyclist is converted into the kinetic energy of the cyclist and bicycle." Criticise this statement. (3)'],
@@ -1865,8 +1867,22 @@ const T=[
      ['C','New pressure',[`Boyle's law p₁V₁ = p₂V₂: p₂ = 1.01 × 10⁵ × ${F(v,1)} ÷ ${F(Va*1e6,2)} = ${Sci(p2,3)} Pa`]]]};
 }},
 {id:'p_ep17p2_donow',subj:'phys',name:"June 2017 P2: Do Now",sub:'Five warm-up questions',gen(){
-  return{q:["Answer in silence in your book. 5 minutes.", "1. A 0.50 kg mass moves in a circle of radius 0.80 m at 4.0 m s⁻¹. Find the centripetal force.", "2. A spring extends 5.0 cm under a force of 2.0 N. Find its spring constant in N m⁻¹.", "3. Write Newton's law of gravitation and state what r means.", "4. 200 g of water (c = 4200 J kg⁻¹ K⁻¹) is heated from 20 °C to 70 °C. Find the energy needed.", "5. Convert 1.25 × 10⁹ years into seconds."],
-  p:[["A", "Question 1", ["F = mv²/r = 0.50 × 4.0² ÷ 0.80 = 10 N"]], ["B", "Question 2", ["k = F/Δx = 2.0 ÷ 0.050 = 40 N m⁻¹"]], ["C", "Question 3", ["F = Gm₁m₂/r², where r is the distance between the CENTRES of the masses"]], ["D", "Question 4", ["ΔE = mcΔθ = 0.200 × 4200 × 50 = 42 000 J"]], ["E", "Question 5", ["1.25 × 10⁹ × 365 × 24 × 3600 = 3.94 × 10¹⁶ s"]]]};
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const m=RS(0.2,1.5,0.05),r=RS(0.4,1.5,0.05),v=RS(2,8,0.5),Fc=m*v*v/r;
+  const Fs=RS(1,6,0.5),x=RS(2,10,0.5);
+  const law=Pick(['Newton\'s law of gravitation','F = Gm₁m₂/r², where r is the distance between the CENTRES of the masses'],['Coulomb\'s law','F = Q₁Q₂/4πε₀r², where r is the distance between the CENTRES of the charges']);
+  const mw=RS(100,500,50),t1=RI(10,25),t2=t1+RI(3,8)*10,c=Pick([4200,'water'],[900,'aluminium'],[390,'copper']),Eh=mw/1000*c[0]*(t2-t1);
+  const [yr,yl]=Pick([1.25e9,'1.25 × 10⁹'],[4.5e9,'4.5 × 10⁹'],[5730,'5730'],[29,'29'],[1600,'1600']),sec=yr*365*24*3600;
+  return{q:["Answer in silence in your book. 5 minutes.",`1. A ${N(m)} kg mass moves in a circle of radius ${F(r,2)} m at ${F(v,1)} m s⁻¹. Find the centripetal force.`,`2. A spring extends ${F(x,1)} cm under a force of ${F(Fs,1)} N. Find its spring constant in N m⁻¹.`,`3. Write ${law[0]} and state what r means.`,`4. ${mw} g of ${c[1]} (c = ${c[0]} J kg⁻¹ K⁻¹) is heated from ${t1} °C to ${t2} °C. Find the energy needed.`,`5. Convert ${yl} years into seconds.`],
+  p:[["A","Question 1",[`F = mv²/r = ${N(m)} × ${F(v,1)}² ÷ ${F(r,2)} = ${Sig(Fc,3)} N`]],["B","Question 2",[`k = F/Δx = ${F(Fs,1)} ÷ ${F(x/100,3)} = ${Sig(Fs/(x/100),3)} N m⁻¹ (cm → m first)`]],["C","Question 3",[law[1]]],["D","Question 4",[`ΔE = mcΔθ = ${F(mw/1000,3)} × ${c[0]} × ${t2-t1} = ${Sig(Eh,3)} J`]],["E","Question 5",[`${yl} × 365 × 24 × 3600 = ${Sci(sec,3)} s`]]]};
 }},
 {id:'p_ep17p2_dopp',subj:'phys',name:'June 2017 P2: Redshift (Q8 and Q13)',sub:'Doppler shift and Hubble\'s law',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
@@ -1938,16 +1954,73 @@ const T=[
      ['C','The article',[`ΔL ÷ proton diameter = ${Sci(dl,2)} ÷ 8.8 × 10⁻¹⁶ = ${Sig(fp,2)}`,`${Sig(fp,2)} is about ${Sig(rat,2)} times 0.001, so the statement ${ok?'roughly applies':'does NOT apply'}`]]]};
 }},
 {id:'p_ep17p2_h12',subj:'phys',name:"June 2017 P2: Hinge questions: lenses and gratings",sub:'Multiple choice: write A, B, C or D',gen(){
-  return{q:["June 2017 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. An object is 6.5 cm from a lens of focal length 3.9 cm; the image is 9.8 cm from the lens. The magnification is", "A   0.60", "B   0.66", "C   1.5", "D   1.7", "2. Which brings the first-order maxima CLOSER to the central maximum?", "A   laser closer to the grating", "B   screen further from the grating", "C   grating with more lines per metre", "D   light of higher frequency"],
-  p:[["A", "Question 1", ["Answer C: m = v/u = 9.8 ÷ 6.5 = 1.5 (focal length not needed)"]], ["B", "Question 2", ["Answer D: higher f → shorter λ → smaller θ (nλ = d sinθ)"]]]};
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const Shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const MC=(n,stem,opts,ci,why,order)=>{let o=opts.map((t,i)=>[t,i===ci,order?order[i]:0]);o=order?o.sort((x,y)=>x[2]-y[2]):Shuf(o);const k=o.findIndex(x=>x[1]);return{q:[n+'. '+stem,...o.map((x,i)=>'ABCD'[i]+'   '+x[0])],a:'Answer '+'ABCD'[k]+': '+o[k][0]+'. '+why[0].toUpperCase()+why.slice(1)}};
+  let u,f,v,c;
+  do{u=RS(5,9,0.1);f=RDv(u*RS(0.45,0.75,0.01),1);v=RDv(1/(1/f-1/u),1);c=[f/u,u/v,v/u,u/f].map(x=>Sig(x,2))}while(new Set(c).size<4);
+  const q1=MC(1,`An object is ${F(u,1)} cm from a lens of focal length ${F(f,1)} cm; the image is ${F(v,1)} cm from the lens. The magnification is`,c,2,`m = v/u = ${F(v,1)} ÷ ${F(u,1)} = ${c[2]} (the focal length is not needed).`,[f/u,u/v,v/u,u/f]);
+  const q2=Pick(
+    ()=>MC(2,'Which brings the first-order maxima CLOSER to the central maximum?',['laser closer to the grating','screen further from the grating','grating with more lines per metre','light of higher frequency'],3,'Higher f → shorter λ → smaller θ (nλ = d sin θ).'),
+    ()=>MC(2,'Which moves the first-order maxima FURTHER from the central maximum?',['laser closer to the grating','grating with fewer lines per metre','light of lower frequency','screen closer to the grating'],2,'Lower f → longer λ → larger θ (nλ = d sin θ).'),
+    ()=>MC(2,'Which makes the first-order angle θ SMALLER?',['grating with more lines per metre','light of longer wavelength','grating with fewer lines per metre','screen further from the grating'],2,'Fewer lines per metre → larger d → smaller θ (sin θ = λ/d). Moving the screen changes the spacing on the screen, not θ.'))();
+  return{q:["June 2017 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
+  p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
 {id:'p_ep17p2_h6',subj:'phys',name:"June 2017 P2: Hinge questions: waves and fields",sub:'Multiple choice: write A, B, C or D',gen(){
-  return{q:["June 2017 · Q1 and Q4. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. Which property is NOT shown by sound waves?", "A   diffraction", "B   interference", "C   polarisation", "D   refraction", "2. Which is NOT a similarity between gravitational and electric fields?", "A   inverse square law for a point source", "B   radial field for a point source", "C   both act at a distance", "D   both act on all particles"],
-  p:[["A", "Question 1", ["Answer C: sound is longitudinal, so it cannot be polarised"]], ["B", "Question 2", ["Answer D: electric fields act only on charged particles"]]]};
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const Shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const MC=(n,stem,opts,ci,why,order)=>{let o=opts.map((t,i)=>[t,i===ci,order?order[i]:0]);o=order?o.sort((x,y)=>x[2]-y[2]):Shuf(o);const k=o.findIndex(x=>x[1]);return{q:[n+'. '+stem,...o.map((x,i)=>'ABCD'[i]+'   '+x[0])],a:'Answer '+'ABCD'[k]+': '+o[k][0]+'. '+why[0].toUpperCase()+why.slice(1)}};
+  const q1=Pick(
+    ()=>MC(1,'Which property is NOT shown by sound waves?',['diffraction','interference','polarisation','refraction'],2,'Sound is longitudinal, so it cannot be polarised.'),
+    ()=>MC(1,'Which property is shown by light but NOT by sound?',['diffraction','interference','polarisation','reflection'],2,'Only transverse waves can be polarised; sound is longitudinal.'),
+    ()=>MC(1,'Which shows that light is a transverse wave?',['diffraction','interference','polarisation','refraction'],2,'Only transverse waves can be polarised.'))();
+  const q2=Pick(
+    ()=>MC(2,'Which is NOT a similarity between gravitational and electric fields?',['inverse square law for a point source','radial field for a point source','both act at a distance','both act on all particles'],3,'Electric fields act only on charged particles.'),
+    ()=>MC(2,'Which is a DIFFERENCE between gravitational and electric fields?',['only one obeys an inverse square law','only one can be radial','only one can repel','only one acts at a distance'],2,'Gravity always attracts; electric forces can attract or repel.'))();
+  return{q:["June 2017 · Q1 and Q4. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
+  p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
 {id:'p_ep17p2_h9',subj:'phys',name:"June 2017 P2: Hinge questions: latent heat and luminosity",sub:'Multiple choice: write A, B, C or D',gen(){
-  return{q:["June 2017 · Q5 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. 545 J is released when ethanol CONDENSES. L(fusion) = 109 kJ kg⁻¹, L(vaporisation) = 838 kJ kg⁻¹. The mass is", "A   545 ÷ 109 000", "B   545 ÷ 838 000", "C   109 000 ÷ 545", "D   838 000 ÷ 545", "2. A black body has area A, temperature T and luminosity L. With area A/2 and temperature 2T its luminosity is", "A   L/2", "B   L", "C   4L", "D   8L"],
-  p:[["A", "Question 1", ["Answer B: condensing is the reverse of boiling, so use vaporisation; Δm = ΔE/L"]], ["B", "Question 2", ["Answer D: ½ × 2⁴ = 8"]]]};
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const Shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const MC=(n,stem,opts,ci,why,order)=>{let o=opts.map((t,i)=>[t,i===ci,order?order[i]:0]);o=order?o.sort((x,y)=>x[2]-y[2]):Shuf(o);const k=o.findIndex(x=>x[1]);return{q:[n+'. '+stem,...o.map((x,i)=>'ABCD'[i]+'   '+x[0])],a:'Answer '+'ABCD'[k]+': '+o[k][0]+'. '+why[0].toUpperCase()+why.slice(1)}};
+  const [sub,Lf,Lv]=Pick(['ethanol',109,838],['water',334,2260],['mercury',11,295]);
+  const [verb,useV]=Pick(['CONDENSES',true],['BOILS',true],['FREEZES',false],['MELTS',false]);
+  const E=RS(200,900,5),lf=Lf*1000,lv=Lv*1000,rel=verb==='CONDENSES'||verb==='FREEZES'?'released':'needed';
+  const q1=MC(1,`${E} J is ${rel} when ${sub} ${verb}. L(fusion) = ${Lf} kJ kg⁻¹, L(vaporisation) = ${Lv} kJ kg⁻¹. The mass is`,
+    [`${E} ÷ ${lf}`,`${E} ÷ ${lv}`,`${lf} ÷ ${E}`,`${lv} ÷ ${E}`],useV?1:0,
+    `${useV?(verb==='BOILS'?'boiling':'condensing is the reverse of boiling')+', so use vaporisation':(verb==='MELTS'?'melting':'freezing is the reverse of melting')+', so use fusion'}; Δm = ΔE/L.`,[0,1,2,3]);
+  const [a,as]=Pick([0.5,'A/2'],[2,'2A'],[4,'4A'],[0.25,'A/4']),[k,ks]=Pick([2,'2T'],[0.5,'T/2']);
+  const fl=x=>x===1?'L':x>1?x+'L':'L/'+(1/x);
+  const vals=[a*k,a*k**2,a*k**3,a*k**4];
+  const q2=MC(2,`A black body has area A, temperature T and luminosity L. With area ${as} and temperature ${ks} its luminosity is`,vals.map(fl),3,`L = σAT⁴, so the factor is ${N(a)} × ${N(k)}⁴ = ${a*k**4>=1?N(a*k**4):'1/'+N(1/(a*k**4))}.`,vals);
+  return{q:["June 2017 · Q5 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
+  p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
 {id:'p_ep17p2_k40',subj:'phys',name:'June 2017 P2: Potassium-40 (Q19)',sub:'Activity and detector efficiency',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
@@ -2057,8 +2130,23 @@ const T=[
   p:[['A','Model answer',["(ii) Half a wavelength path difference means the waves arrive in antiphase.", "So destructive interference occurs.", "The resultant amplitude is zero: no signal.", "A change in arm length changes the path (phase) difference, so a signal appears.", "(iii) Zero path difference gives a maximum signal to start with.", "A tiny change from a maximum is a very small percentage change; a change from zero is easy to detect, so half a wavelength is more sensitive."]]]};
 }},
 {id:'p_ep17p3_donow',subj:'phys',name:"June 2017 P3: Do Now",sub:'Five warm-up questions',gen(){
-  return{q:["Answer in silence in your book. 5 minutes.", "1. Write the equations for the period of a simple pendulum and of a mass on a spring.", "2. A diameter is 0.27 mm ± 0.01 mm. Find its percentage uncertainty.", "3. If y = axⁿ, what should you plot to get a straight line? What is the gradient?", "4. State Newton's third law.", "5. Convert 34.97 u into kg. (1 u = 1.66 × 10⁻²⁷ kg)"],
-  p:[["A", "Question 1", ["T = 2π√(l/g);  T = 2π√(m/k)"]], ["B", "Question 2", ["0.01 ÷ 0.27 × 100 = 3.7%"]], ["C", "Question 3", ["Plot log y against log x; gradient = n, intercept = log a"]], ["D", "Question 4", ["If A exerts a force on B, B exerts an equal and opposite force of the same type on A"]], ["E", "Question 5", ["34.97 × 1.66 × 10⁻²⁷ = 5.81 × 10⁻²⁶ kg"]]]};
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const L=RS(0.2,2,0.05),m=RS(50,500,50),k=RI(10,60),pend=Pick(true,false);
+  const q1=pend?[`1. Find the period of a simple pendulum of length ${F(L,2)} m.`,`T = 2π√(l/g) = 2π√(${F(L,2)} ÷ 9.81) = ${Sig(2*Math.PI*Math.sqrt(L/G),3)} s`]:[`1. Find the period of a ${N(m)} g mass on a spring with k = ${k} N m⁻¹.`,`T = 2π√(m/k) = 2π√(${F(m/1000,3)} ÷ ${k}) = ${Sig(2*Math.PI*Math.sqrt(m/1000/k),3)} s`];
+  const d=RS(0.15,0.95,0.01),dd=Pick(0.01,0.02);
+  const q3=Pick(['y = axⁿ','Plot log y against log x; gradient = n, intercept = log a'],['y = a eᵏˣ','Plot ln y against x; gradient = k, intercept = ln a'],['L = L₀Mᵖ','Plot log L against log M; gradient = p, intercept = log L₀']);
+  const q4=Pick(["State Newton's first law.",'An object stays at rest or moves at constant velocity unless a resultant force acts on it'],["State Newton's second law.",'The resultant force is proportional to the rate of change of momentum (F = ma for constant mass)'],["State Newton's third law.",'If A exerts a force on B, B exerts an equal and opposite force of the same type on A']);
+  const u=Pick(34.97,36.97,19.99,21.99,23.99,25.98,10.01,11.01,4.00,12.00);
+  return{q:["Answer in silence in your book. 5 minutes.",q1[0],`2. A diameter is ${F(d,2)} mm ± ${N(dd)} mm. Find its percentage uncertainty.`,`3. If ${q3[0]}, what should you plot to get a straight line? What is the gradient?`,'4. '+q4[0],`5. Convert ${F(u,2)} u into kg. (1 u = 1.66 × 10⁻²⁷ kg)`],
+  p:[["A","Question 1",[q1[1]]],["B","Question 2",[`${N(dd)} ÷ ${F(d,2)} × 100 = ${Sig(dd/d*100,2)}%`]],["C","Question 3",[q3[1]]],["D","Question 4",[q4[1]]],["E","Question 5",[`${F(u,2)} × 1.66 × 10⁻²⁷ = ${Sci(u*1.66e-27,3)} kg`]]]};
 }},
 {id:'p_ep17p3_dopgr',subj:'phys',name:'June 2017 P3: Doppler and the grating (Q12)',sub:'Star velocity and grating angles',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
@@ -2113,16 +2201,75 @@ const T=[
      ['C','C^(−½) ∝ d',[`C^(−½): ${Sig(C1**-0.5,3)} at ${F(d1,1)} cm and ${Sig(C2**-0.5,3)} at ${F(d2,1)} cm`,`Ratio ${Sig(C2**-0.5/C1**-0.5,3)} = distance ratio ${N(k)}, so C^(−½) ∝ d (straight line through the origin)`]]]};
 }},
 {id:'p_ep17p3_h12',subj:'phys',name:"June 2017 P3: Hinge questions: springs and ions",sub:'Multiple choice: write A, B, C or D',gen(){
-  return{q:["June 2017 · Q11 and Q13. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. Two identical springs, each of spring constant k, are joined in series. The combined spring constant is", "A   k/2", "B   k", "C   2k", "D   4k", "2. Chlorine-37 ions enter the same magnetic field at the same speed as chlorine-35 ions. Their path radius is", "A   smaller", "B   the same", "C   larger", "D   zero"],
-  p:[["A", "Question 1", ["Answer A: each spring carries the full load, so extension doubles and k halves"]], ["B", "Question 2", ["Answer C: r = mv/BQ, more mass with the same charge gives a larger radius"]]]};
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const Shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const MC=(n,stem,opts,ci,why,order)=>{let o=opts.map((t,i)=>[t,i===ci,order?order[i]:0]);o=order?o.sort((x,y)=>x[2]-y[2]):Shuf(o);const k=o.findIndex(x=>x[1]);return{q:[n+'. '+stem,...o.map((x,i)=>'ABCD'[i]+'   '+x[0])],a:'Answer '+'ABCD'[k]+': '+o[k][0]+'. '+why[0].toUpperCase()+why.slice(1)}};
+  const n=Pick(2,3),ser=Pick(true,false),opts=[`k/${n}`,'k',`${n}k`,`${n*n}k`];
+  const q1=MC(1,`${n===2?'Two':'Three'} identical springs, each of spring constant k, are joined in ${ser?'series':'parallel'}. The combined spring constant is`,opts,ser?0:2,
+    ser?`Each spring carries the full load, so the extension is ${n} times larger and k is divided by ${n}.`:`The load is shared, so the extension is ${n} times smaller and k is multiplied by ${n}.`,[0,1,2,3]);
+  const [A,B]=Shuf(Pick(['chlorine-35','chlorine-37'],['neon-20','neon-22'],['magnesium-24','magnesium-26'],['boron-10','boron-11']));
+  const heavier=+A.split('-')[1]>+B.split('-')[1];
+  const q2=MC(2,`${A[0].toUpperCase()+A.slice(1)} ions enter the same magnetic field at the same speed as ${B} ions. Their path radius is`,['smaller','the same','larger','zero'],heavier?2:0,
+    `r = mv/BQ: ${heavier?'more':'less'} mass with the same charge gives a ${heavier?'larger':'smaller'} radius.`,[0,1,2,3]);
+  return{q:["June 2017 · Q11 and Q13. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
+  p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
 {id:'p_ep17p3_h5',subj:'phys',name:"June 2017 P3: Hinge questions: measurement",sub:'Multiple choice: write A, B, C or D',gen(){
-  return{q:["June 2017 · Q1 and Q2. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. The difference between a measured value and the true value is the", "A   uncertainty", "B   error", "C   resolution", "D   precision", "2. The best instrument to measure the 1 mm thickness of a microscope slide is a", "A   metre rule", "B   30 cm ruler", "C   vernier caliper", "D   micrometer"],
-  p:[["A", "Question 1", ["Answer B: error. Uncertainty is the RANGE the true value lies within"]], ["B", "Question 2", ["Answer D: micrometer (resolution 0.01 mm) — or stack many slides"]]]};
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const Shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const MC=(n,stem,opts,ci,why,order)=>{let o=opts.map((t,i)=>[t,i===ci,order?order[i]:0]);o=order?o.sort((x,y)=>x[2]-y[2]):Shuf(o);const k=o.findIndex(x=>x[1]);return{q:[n+'. '+stem,...o.map((x,i)=>'ABCD'[i]+'   '+x[0])],a:'Answer '+'ABCD'[k]+': '+o[k][0]+'. '+why[0].toUpperCase()+why.slice(1)}};
+  const T=['uncertainty','error','resolution','precision'];
+  const [st,ci,why]=Pick(['The difference between a measured value and the true value is the',1,'Uncertainty is the RANGE the true value lies within.'],
+    ['The interval within which the true value is expected to lie is the',0,'Error is the difference from the true value.'],
+    ['The smallest change in a quantity that an instrument can detect is its',2,'e.g. 1 mm for a metre rule, 0.01 mm for a micrometer.'],
+    ['How closely repeated measurements agree with each other is their',3,'Precision is about spread, not closeness to the true value.']);
+  const q1=MC(1,st,T,ci,why);
+  const I=['metre rule','30 cm ruler','vernier caliper','micrometer'];
+  const [ob,c2,w2]=Pick(['the 1 mm thickness of a microscope slide',3,'resolution 0.01 mm (or measure a stack of slides).'],
+    ['the diameter of a 0.3 mm wire',3,'resolution 0.01 mm; take readings along the wire.'],
+    ['the 25 mm width of a microscope slide',2,'resolution 0.1 mm; too wide for most micrometers.'],
+    ['the 1.5 m length of a pendulum string',0,'the only one long enough to measure it in one go.'],
+    ['the 20 cm length of a pencil',1,'long enough, and resolution 1 mm is fine for 20 cm.']);
+  const q2=MC(2,`The best instrument to measure ${ob} is a`,I,c2,w2,[0,1,2,3]);
+  return{q:["June 2017 · Q1 and Q2. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
+  p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
 {id:'p_ep17p3_h8',subj:'phys',name:"June 2017 P3: Hinge questions: forces and uncertainties",sub:'Multiple choice: write A, B, C or D',gen(){
-  return{q:["June 2017 · Q5 and Q6. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!", "1. Which is a Newton's third law pair for a plane in flight?", "A   lift on plane and weight of plane", "B   lift on plane and push of plane on air", "C   weight of plane and engine thrust", "D   lift on plane and drag on plane", "2. A diameter is 0.27 mm ± 0.01 mm. The percentage uncertainty in the cross-sectional area is about", "A   1.9%", "B   3.7%", "C   7.4%", "D   14.8%"],
-  p:[["A", "Question 1", ["Answer B: same type of force, acting on DIFFERENT bodies"]], ["B", "Question 2", ["Answer C: A ∝ d², so double 3.7%"]]]};
+  const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const N=x=>{const s=String(+Math.abs(x).toFixed(6));return (x<0?mn:'')+s};
+  const SUP={'-':'⁻','+':'⁺','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const RI=(a,b)=>Math.floor((b-a+1)*Math.random())+a,RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const rad=d=>d*Math.PI/180;
+  const Shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const MC=(n,stem,opts,ci,why,order)=>{let o=opts.map((t,i)=>[t,i===ci,order?order[i]:0]);o=order?o.sort((x,y)=>x[2]-y[2]):Shuf(o);const k=o.findIndex(x=>x[1]);return{q:[n+'. '+stem,...o.map((x,i)=>'ABCD'[i]+'   '+x[0])],a:'Answer '+'ABCD'[k]+': '+o[k][0]+'. '+why[0].toUpperCase()+why.slice(1)}};
+  const q1=Pick(
+    ()=>MC(1,"Which is a Newton's third law pair for a plane in flight?",['lift on plane and weight of plane','lift on plane and push of plane on air','weight of plane and engine thrust','lift on plane and drag on plane'],1,'Same type of force, acting on DIFFERENT bodies.'),
+    ()=>MC(1,"Which is a Newton's third law pair for a book resting on a table?",['weight of book and normal reaction on book','pull of Earth on book and pull of book on Earth','weight of book and weight of table','normal reaction on book and weight of table'],1,'Same type of force (gravity), acting on DIFFERENT bodies.'),
+    ()=>MC(1,"Which is a Newton's third law pair for a car accelerating?",['driving force on car and drag on car','push of tyres on road and push of road on tyres','weight of car and normal reaction on car','drag on car and weight of car'],1,'Same type of force, acting on DIFFERENT bodies.'))();
+  const d=RS(0.2,0.9,0.01),dd=Pick(0.01,0.02),p=dd/d*100,vals=[p/2,p,2*p,4*p];
+  const q2=MC(2,`A diameter is ${F(d,2)} mm ± ${N(dd)} mm. The percentage uncertainty in the cross-sectional area is about`,vals.map(x=>Sig(x,2)+'%'),2,`% in d = ${Sig(p,2)}%; A ∝ d², so double it.`,vals);
+  return{q:["June 2017 · Q5 and Q6. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",...q1.q,...q2.q],
+  p:[["A","Question 1",[q1.a]],["B","Question 2",[q2.a]]]};
 }},
 {id:'p_ep17p3_kt',subj:'phys',name:'June 2017 P3: Atoms in a star (Q12c)',sub:'Mean kinetic energy and r.m.s. speed',gen(){
   const G=9.81,RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
