@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Revision prototype</title>
+<meta name="claude:search" content="A revision app for A level maths with a menu of topics and randomised exam-style questions. Pick a topic from the menu, press New question for fresh numbers, then reveal the worked answers part by part in red. Covers quadratics, straight lines, circles, differentiation, integration, binomial expansion, logs, trigonometry, vectors and partial fractions. Works offline as a single page, like a randomised question generator or revision workbook.">
+<style>
+/*KATEX_CSS*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1719);--ink:light-dark(#121619,#e9eef0);--soft:light-dark(#5a666b,#9fb0b5);
+--band:#0f4c5c;--bandink:#ffffff;--panel:light-dark(#eef4f5,#152427);--line:light-dark(#d3dfe2,#294045);
+--red:light-dark(#c8102e,#ff6b6b);--chip:light-dark(#ffffff,#1b2f33);--edge:light-dark(#0f4c5c,#4f8a98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--bandink);padding:20px max(4vw,16px)}
+header .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;font-weight:700}
+h1 a{color:inherit;text-decoration:none}
+header p{margin:0;opacity:.85;font-size:15px}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+[hidden]{display:none!important}
+/* menu */
+.lead{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin:4px 0 18px}
+.lead h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0}
+.lead p{margin:0;color:var(--soft)}
+.ready{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:40px}
+.ready a{display:block;background:var(--panel);border:2px solid transparent;border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none;min-height:96px}
+.ready a:hover{border-color:var(--edge)}
+.ready b{display:block;font-size:18px;line-height:1.25}
+.ready span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.ready i{font-style:normal;font-size:13px;color:var(--red);font-weight:700}
+h3.yr{font-size:20px;margin:0 0 12px;padding-top:16px;border-top:2px solid var(--line)}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px 28px;margin-bottom:32px}
+.area h4{margin:0 0 6px;font-size:16px}
+.area h4 small{font-weight:400;color:var(--soft)}
+.nums{display:flex;flex-wrap:wrap;gap:6px}
+.nums a,.nums span{display:inline-grid;place-items:center;min-width:40px;height:40px;border-radius:8px;font-size:15px;font-weight:700;text-decoration:none}
+.nums a{background:var(--band);color:#fff}
+.nums span{border:1.5px dashed var(--line);color:var(--soft);font-weight:400}
+.key{color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.key .nums a,.key .nums span{min-width:28px;height:28px;font-size:13px}
+/* question view */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.bar h2{font-size:22px;margin:0 auto 0 0;line-height:1.2}
+.bar h2 span{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;text-decoration:none;margin-right:8px}
+button{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--edge);background:var(--chip);color:var(--ink);cursor:pointer}
+button.go{background:var(--band);color:#fff;border-color:var(--band)}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.q{background:var(--panel);border-radius:14px;padding:22px 24px}
+.q .ln{margin:0 0 10px}
+.mk{display:flex;gap:12px;justify-content:space-between;align-items:baseline}
+.mk i{flex:none;font-style:normal;font-size:14px;color:var(--soft);white-space:nowrap;margin-left:auto}
+.parts{display:grid;gap:14px}
+.part{border:2px solid var(--line);border-radius:14px;padding:16px 20px}
+.part h3{margin:0;font-size:16px;display:flex;align-items:center;gap:10px}
+.part h3 span{color:var(--soft);font-weight:400;font-size:14px;margin-right:auto}
+.part .body{color:var(--red);margin-top:10px}
+.part .body p{margin:0 0 6px}
+.part.hid .body{display:none}
+.part.hid{border-style:dashed}
+.katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex{font-size:1.1em}
+table.gm{border-collapse:collapse;margin:8px 0 12px;color:inherit}
+table.gm td{border:1.5px solid currentColor;padding:6px 12px;text-align:center}
+table.gm tr:first-child td,table.gm td:first-child{font-weight:700}
+.scroll{overflow-x:auto}
+.terms{display:flex;flex-wrap:wrap;gap:8px 20px;margin:6px 0 10px}
+svg.fig{display:block;width:100%;max-width:320px;height:auto;margin:6px auto 10px;overflow:visible}
+svg.fig text{fill:currentColor;font-family:inherit}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.nav2 a{color:var(--ink);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--soft);font-size:14px}
+kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><h1><a href="#menu">Core Revision</a></h1><p>A level Pure · randomised questions with worked answers</p></div>
+</header>
+<main>
+<section id="menu" aria-label="Menu">
+<div class="lead"><h2>Ready to use</h2><p id="count"></p></div>
+<div class="ready" id="ready"></div>
+<div class="key"><span>The full workbook, by topic:</span><span class="nums"><a>1</a> ready</span><span class="nums"><span>2</span> not yet in the app</span></div>
+<div id="map"></div>
+</section>
+<section id="view" hidden>
+<div class="bar">
+<a class="back" href="#menu">← All topics</a>
+<h2 id="title"></h2>
+<button class="go" id="new">New question</button>
+<button id="all">Show all</button>
+</div>
+<div class="grid">
+<section class="q" id="q" aria-label="Question"></section>
+<section class="parts" id="parts" aria-label="Answers"></section>
+</div>
+<div class="nav2" id="nav2"></div>
+</section>
+</main>
+<footer id="foot">Keys on a question: <kbd>N</kbd> new question, <kbd>A</kbd> to <kbd>F</kbd> reveal a part, <kbd>S</kbd> show or hide all, <kbd>M</kbd> menu. Each new question picks fresh numbers with the same rules as the spreadsheet.</footer>
+<script>
+/*KATEX_JS*/
+</script>
+<script>
+{
+const R=n=>Math.floor(Math.random()*n);
+const rd=(x,dp)=>{const f=10**dp;return Math.floor(x*f+0.5)/f;}; // VBA Int(x*f+0.5)/f
+const ab=Math.abs;
+const gcd=(a,b)=>{a=ab(a);b=ab(b);while(b){[a,b]=[b,a%b]}return a||1};
+const neg=n=>n<0?`(${n})`:`${n}`;
+// polynomial in LaTeX from [coef, var] pairs; coef may be [num,den]
+function poly(ts){let s='';for(const [c,v] of ts){
+  let n=Array.isArray(c)?c[0]:c,d=Array.isArray(c)?c[1]:1;if(!n)continue;
+  const g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d}
+  const sg=n<0?'-':(s?'+':'');const m=ab(n);
+  let body=d!==1?`\\frac{${m}}{${d}}`:(m===1&&v?'':`${m}`);
+  s+=(s?` ${sg} `:sg)+body+v;}
+  return s||'0';}
+
+function svgWrap(vb,body){return`<svg class="fig" viewBox="${vb.join(' ')}" role="img" aria-label="Sketch">${body}</svg>`}
+function circSvg(cx,cy,r,px,py){ // maths coords, y up
+  const h=r*2.3,s=v=>+v.toFixed(3),X=x=>s(x),Y=y=>s(-y),fs=s(r*0.2),sw=s(r*0.03);
+  const ux=(px-cx)/r,uy=(py-cy)/r,tx=-uy,ty=ux,L=r*1.3;
+  let b=`<g stroke="currentColor" stroke-width="${sw}" fill="none">`;
+  if(cx-h<0&&cx+h>0)b+=`<line x1="0" y1="${Y(cy-h)}" x2="0" y2="${Y(cy+h)}" opacity=".3"/>`;
+  if(cy-h<0&&cy+h>0)b+=`<line x1="${X(cx-h)}" y1="0" x2="${X(cx+h)}" y2="0" opacity=".3"/>`;
+  b+=`<circle cx="${X(cx)}" cy="${Y(cy)}" r="${s(r)}"/><line x1="${X(cx)}" y1="${Y(cy)}" x2="${X(px)}" y2="${Y(py)}" stroke-dasharray="${s(r*.08)}"/>`;
+  b+=`<line x1="${X(px-tx*L)}" y1="${Y(py-ty*L)}" x2="${X(px+tx*L)}" y2="${Y(py+ty*L)}" stroke-width="${s(r*.045)}"/></g>`;
+  b+=`<circle cx="${X(cx)}" cy="${Y(cy)}" r="${s(r*.05)}" fill="currentColor"/><circle cx="${X(px)}" cy="${Y(py)}" r="${s(r*.05)}" fill="currentColor"/>`;
+  b+=`<text x="${X(cx+r*.08)}" y="${Y(cy-r*.18)}" font-size="${fs}">(${cx}, ${cy})</text>`;
+  b+=`<text x="${X(px+ux*r*.12)}" y="${Y(py+uy*r*.12)}" font-size="${fs}" text-anchor="${ux<0?'end':'start'}">(${px}, ${py})</text>`;
+  b+=`<text x="${X(px+tx*L*.95)}" y="${Y(py+ty*L*.95)-fs*.4}" font-size="${fs}" font-style="italic">l</text>`;
+  return svgWrap([X(cx-h),Y(cy+h),s(2*h),s(2*h)],b);
+}
+function boatSvg(ax,ay,bx,by,b1,b2,w){
+  const xs=[0,ax,bx],ys=[0,ay,by],x0=Math.min(...xs)-2,x1=Math.max(...xs)+2,y0=Math.min(...ys)-1.5,y1=Math.max(...ys)+2.5;
+  const Y=y=>-y,fs=0.75,sw=0.09;
+  let b=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+  b+=`<g stroke="currentColor" stroke-width="${sw}" fill="none">`;
+  b+=`<line x1="${ax}" y1="${Y(ay)}" x2="${ax}" y2="${Y(ay+2)}" marker-end="url(#ah)"/>`;
+  b+=`<line x1="${ax}" y1="${Y(ay)}" x2="${ax}" y2="${Y(by)}" stroke-dasharray=".25"/><line x1="${ax}" y1="${Y(by)}" x2="${bx}" y2="${Y(by)}" stroke-dasharray=".25"/>`;
+  b+=`<line x1="${ax}" y1="${Y(ay)}" x2="${bx}" y2="${Y(by)}" stroke-width="${sw*1.6}" marker-end="url(#ah)"/></g>`;
+  b+=[[0,0,'O'],[ax,ay,'10:00'],[bx,by,w,1]].map(([x,y,t,e])=>`<circle cx="${x}" cy="${Y(y)}" r=".18" fill="currentColor"/><text x="${e?x-.3:x+.35}" y="${e?Y(y)+1:Y(y)-.3}"${e?' text-anchor="end"':''} font-size="${fs}">${t}</text>`).join('');
+  b+=`<text x="${ax+.25}" y="${Y(ay+2)+.3}" font-size="${fs}">N</text>`;
+  b+=`<text x="${ax+.3}" y="${Y((ay+by)/2)}" font-size="${fs}">${b1}</text><text x="${(ax+bx)/2}" y="${Y(by)+1}" font-size="${fs}" text-anchor="middle">${b2}</text>`;
+  b+=`<text x="${ax-.75}" y="${Y(ay)+1.3}" font-size="${fs}" font-style="italic">θ</text>`;
+  return svgWrap([x0,Y(y1),x1-x0,y1-y0],b);
+}
+const fr=(n,d)=>{const k=gcd(n,d);n/=k;d/=k;if(d<0){n=-n;d=-d}return d===1?`${n}`:(n<0?'-':'')+`\\frac{${ab(n)}}{${d}}`};
+function quadSvg(a1,a2,c1,b3,roots){
+  const f=x=>x*x+a1*x+a2,xs=[0,c1,...roots],x0=Math.min(...xs)-1.5,x1=Math.max(...xs)+1.5;
+  const lo=Math.min(0,b3),hi=Math.max(0,a2,b3),y0=lo-Math.max(1.5,(hi-lo)*.15),y1=hi+Math.max(3,(hi-lo)*.35);
+  const W=320,H=240,P=X=>+((X-x0)/(x1-x0)*W).toFixed(1),Q=Y=>+((y1-Y)/(y1-y0)*H).toFixed(1);
+  let pts=[];for(let i=0;i<=80;i++){const x=x0+(x1-x0)*i/80;pts.push(P(x)+','+Q(f(x)))}
+  const dot=(x,y,t,dx=6,dy=-6,a='start')=>`<circle cx="${P(x)}" cy="${Q(y)}" r="3.5" fill="currentColor"/><text x="${P(x)+dx}" y="${Q(y)+dy}" font-size="13" text-anchor="${a}">${t}</text>`;
+  let b=`<defs><clipPath id="qc"><rect width="${W}" height="${H}"/></clipPath></defs><g stroke="currentColor" fill="none">`;
+  b+=`<line x1="0" y1="${Q(0)}" x2="${W}" y2="${Q(0)}" opacity=".45"/><line x1="${P(0)}" y1="0" x2="${P(0)}" y2="${H}" opacity=".45"/>`;
+  b+=`<polyline points="${pts.join(' ')}" stroke-width="2.2" clip-path="url(#qc)"/></g>`;
+  b+=`<text x="${W-4}" y="${Q(0)-6}" font-size="13" text-anchor="end" font-style="italic">x</text><text x="${P(0)+6}" y="13" font-size="13" font-style="italic">y</text>`;
+  b+=dot(0,a2,`(0, ${a2})`,c1<0?6:-6,a2>=b3?-6:16,c1<0?'start':'end');
+  if(roots.length!==1)b+=dot(c1,b3,`(${c1}, ${b3})`,0,b3<0?18:-10,'middle');
+  roots.forEach((r,i)=>{b+=dot(r,0,`(${r}, 0)`,0,b3<0||roots.length===1?-8:16,'middle')});
+  return svgWrap([-10,-10,W+20,H+20],b);
+}
+const T=[
+{id:'diff1',name:'Differentiation 1',sub:'Tangent to a cubic',gen(){
+  let a1,a2,a3;do{a1=R(3)+3;a2=R(3)+4;a3=R(4)+5}while(!(a1!==a2&&a1!==a3&&a2!==a3));
+  const a4=R(4)+2,a5=a1*a4**3-a2*a4+a3,b1=a1*3,b2=b1*a4**2-a2,b3=-b2*a4+a5;
+  return{q:['A curve has equation',`$$y = ${poly([[a1,'x^3'],[-a2,'x'],[a3,'']])}$$`,
+    {t:`Find the equation of the tangent to the curve at the point $(${a4},\\,${a5})$.`,m:5}],
+  p:[['A','Tangent',[
+    'To find the gradient of a tangent to the curve, differentiate.',
+    `$$\\frac{dy}{dx} = ${poly([[b1,'x^2'],[-a2,'']])}$$`,
+    `To find the gradient when $x = ${a4}$, substitute into $\\dfrac{dy}{dx}$.`,
+    `$$\\frac{dy}{dx} = ${b1}\\times ${a4}^2 - ${a2} = ${b2}$$`,
+    'To find the equation of a line: $y - y_1 = m(x - x_1)$',
+    `$$y - ${a5} = ${b2}(x - ${a4})$$`,
+    `$$y = ${poly([[b2,'x'],[b3,'']])}$$`]]]};
+}},
+{id:'trig1',name:'Trigonometry 1',sub:'Equation via a quadratic in sin',gen(){
+  let a1,a2,b1,b2,b3;
+  do{do{a1=R(10)+3;a2=R(8)+5;if(a1===a2)a1++;b1=a2**2+4*a1*a1}while(!(b1>0));
+    b1=Math.sqrt(b1);b2=rd((-a2+b1)/(2*a1),3);b3=rd((-a2-b1)/(2*a1),3);
+  }while(!(ab(b2)<1&&ab(b3)>1));
+  const b4=rd(Math.asin(b2)*180/Math.PI,1),b5=rd(180-b4,1);
+  return{q:['Solve, for $0^\\circ \\le \\theta < 360^\\circ$,',`$$${a1}\\cos\\theta = ${a2}\\tan\\theta$$`,{t:'Give your answers to 1 decimal place.',m:5}],
+  p:[['A','Worked solution',[
+    'Convert $\\tan\\theta$ to $\\dfrac{\\sin\\theta}{\\cos\\theta}$',
+    `$$${a1}\\cos\\theta = ${a2}\\left(\\frac{\\sin\\theta}{\\cos\\theta}\\right)$$`,
+    'Multiply both sides by $\\cos\\theta$',
+    `$$${a1}\\cos^2\\theta = ${a2}\\sin\\theta$$`,
+    'Change $\\cos^2\\theta$ to $1 - \\sin^2\\theta$',
+    `$$${a1}(1 - \\sin^2\\theta) = ${a2}\\sin\\theta$$`,
+    `$$${a1} - ${a1}\\sin^2\\theta = ${a2}\\sin\\theta$$`,
+    `$$${a1}\\sin^2\\theta + ${a2}\\sin\\theta - ${a1} = 0$$`,
+    'Let $u = \\sin\\theta$',
+    `$$${a1}u^2 + ${a2}u - ${a1} = 0$$`,
+    `$$u = \\frac{-${a2} \\pm \\sqrt{${a2}^2 - 4\\times ${a1}\\times (-${a1})}}{2\\times ${a1}}$$`,
+    `$$u = ${b2}\\ \\text{ or }\\ u = ${b3}$$`,
+    `$$\\sin\\theta = ${b2},\\quad \\sin\\theta \\ne ${b3}$$`,
+    `$$\\theta = ${b4}^\\circ,\\ \\ \\theta = ${b5}^\\circ$$`]]]};
+}},
+{id:'int1',name:'Integration 1',sub:'Factor theorem and area',gen(){
+  const a1=R(5)+2,a3=-(R(3)+1),a2=-(R(4)+3+0.5);
+  const b1=-a1,b2=-a2*2,b3=-a3,d1=2,d2=b1*2+b2+b3*2,d3=b1*b2+2*b1*b3+b2*b3,d4=b1*b2*b3;
+  const e6=2*b3+b2,e7=b3*b2,e9=e6*b1;
+  const G=x=>0.5*x**4+(d2/3)*x**3+(d3/2)*x**2+d4*x;
+  const g1=rd(G(a1),2),g2=rd(G(a3),2),g3r=G(a1)-G(a3),g3=rd(g3r,2),g4=rd(ab(g3r),2);
+  const gx=poly([[d1,'x^3'],[d2,'x^2'],[d3,'x'],[d4,'']]);
+  const sub=[[d1,`\\times ${a1}^3`],[d2,`\\times ${a1}^2`],[d3,`\\times ${a1}`],[d4,'']].filter(t=>t[0]).map((t,i)=>(i?(t[0]<0?' - ':' + '):(t[0]<0?'-':''))+ab(t[0])+t[1]).join('');
+  const val=[d1*a1**3,d2*a1**2,d3*a1,d4].filter(Boolean).map((v,i)=>(i?(v<0?' - ':' + '):(v<0?'-':''))+ab(v)).join('');
+  const cell=s=>`$${s}$`;
+  const grid=[['\\times','2x^2',poly([[e6,'x']]),poly([[e7,'']])],
+    ['x','2x^3',poly([[e6,'x^2']]),poly([[e7,'x']])],
+    [`-${a1}`,poly([[-2*a1,'x^2']]),poly([[e9,'x']]),poly([[d4,'']])]];
+  return{q:[`$$g(x) = ${gx}$$`,
+    {t:`a) Use the factor theorem to show that $g(x)$ is divisible by $(x - ${a1})$.`,m:2},
+    {t:'b) Hence, showing all your working, write $g(x)$ as a product of three linear factors.',m:4},
+    'The finite region $R$ is bounded by the curve with equation $y = g(x)$ and the $x$-axis, and lies below the $x$-axis.',
+    {t:'c) Find, using algebraic integration, the area of $R$.',m:5}],
+  p:[['A','Factor theorem',[
+    `$$g(${a1}) = ${sub}$$`,`$$g(${a1}) = ${val} = ${d1*a1**3+d2*a1**2+d3*a1+d4}$$`,
+    `$g(${a1}) = 0$, hence $(x - ${a1})$ is a factor of $g(x)$ and $g(x)$ is divisible by $(x - ${a1})$.`]],
+   ['B','Three linear factors',[
+    'Divide by $(x - '+a1+')$ using the grid method:',
+    {html:'<div class="scroll"><table class="gm">'+grid.map(r=>'<tr>'+r.map(c=>'<td>'+math(cell(c))+'</td>').join('')+'</tr>').join('')+'</table></div>'},
+    `$$g(x) = (x - ${a1})(${poly([[2,'x^2'],[e6,'x'],[e7,'']])})$$`,
+    `$$g(x) = (x - ${a1})(2x + ${b2})(x + ${b3})$$`]],
+   ['C','Area of R',[
+    `The area between $g(x)$ and the $x$-axis means we integrate between the two roots we have just found: $x = ${a3}$ and $x = ${a1}$.`,
+    `$$\\int_{${a3}}^{${a1}} \\left(${gx}\\right)dx$$`,
+    `$$= \\left[${poly([[[1,2],'x^4'],[[d2,3],'x^3'],[[d3,2],'x^2'],[d4,'x']])}\\right]_{${a3}}^{${a1}}$$`,
+    `$$= ${g1} - ${neg(g2)}$$`,`$$= ${g3}$$`,`$$\\text{Area} = ${g4}$$`]]]};
+}},
+{id:'logs1',name:'Logs 1',sub:'Exponential model of advert views',gen(){
+  let a1=0,a2=0,a3=0;
+  do{a1=R(9)+1;a2=R(9)+1;a3=R(9)+1}while(!(a1!==a2&&a1!==a3&&a2!==a3));
+  const b1=a1/100+a2/1000+a3/10000,c1=`0.0${a1}${a2}${a3}`;
+  do{a1=R(2)+1;a2=R(9)+1;a3=R(9)+1}while(!(a1!==a2&&a1!==a3&&a2!==a3));
+  const b2=a1+a2/10+a3/100,c2=`${a1}.${a2}${a3}`;
+  const d1=R(6)+14,d2=Math.floor(10**b2+0.5),d3=rd(10**b1,3),d4=rd(d2*d3**d1,4),d5=Math.floor(d4);
+  return{q:['An advertising agency is monitoring the views of an online advert. The equation',
+    `$$\\log_{10} V = ${c1}t + ${c2}$$`,
+    'is used to model the total number of views of the advert, $V$, in the first $t$ days after the advert went live.',
+    {t:'a) Show that $V = ab^t$, where $a$ and $b$ are constants to be found.',m:4},
+    {t:'b) Interpret, with reference to the model, the value of $ab$.',m:1},
+    {t:`c) Using the model, calculate the number of views of the advert in the first ${d1} days after the advert went live.`,m:2}],
+  p:[['A','Find a and b',[
+    'Reminder: $\\log_{10}100 = 2$, therefore $10^2 = 100$',
+    `$$\\log_{10} V = ${c1}t + ${c2}$$`,`$$V = 10^{${c1}t + ${c2}}$$`,`$$V = 10^{${c1}t}\\times 10^{${c2}}$$`,
+    `$$a = 10^{${c2}} \\text{ therefore } a = ${d2}$$`,`$$b = 10^{${c1}} \\text{ therefore } b = ${d3}$$`]],
+   ['B','Interpret ab',['$V = ab^t$, so if $V = ab$, then $t = 1$.','$ab$ is the number of views of the advert 1 day after it went live.']],
+   ['C',`Views after ${d1} days`,[`$$V = ${d2}\\times ${d3}^t$$`,`$$t = ${d1}$$`,`$$V = ${d2}\\times ${d3}^{${d1}}$$`,`$$V = ${d4}$$`,`$$V = ${d5}$$`]]]};
+}},
+{id:'bin1',name:'Binomial 1',sub:'Expansion with unknown k',gen(){
+  const a1=R(6)+10,a2=R(3)+1,a3=R(3)+2;
+  const C=r=>{let x=1;for(let i=1;i<=r;i++)x=x*(a1-(r-i))/i;return x};
+  const g=[0,1,2,3].map(r=>C(r)*a2**(a1-r));
+  const h1=a3*g[1],h2=g[3],h3=rd(h1/h2,3),h4=rd(Math.sqrt(h1/h2),3);
+  return{q:[{t:`a) Find the first four terms, in ascending powers of $x$, in the binomial expansion of $(${a2} + kx)^{${a1}}$, where $k$ is a non-zero constant. Write each coefficient as simply as possible.`,m:3},
+    `Given that in the expansion of $(${a2} + kx)^{${a1}}$ the coefficient of $x^3$ is ${a3} times the coefficient of $x$,`,
+    {t:'b) find the possible values of $k$.',m:3}],
+  p:[['A','First four terms',[
+    {html:'<div class="terms">'+[0,1,2,3].map(r=>math(`$\\dbinom{${a1}}{${r}}${a2}^{${a1-r}}(kx)^{${r}}$`)).join('<span>+</span>')+'</div>'},
+    `$$${g[0]} + ${g[1]}kx + ${g[2]}k^2x^2 + ${g[3]}k^3x^3$$`]],
+   ['B','Values of k',[
+    `Coefficient of $x^3$ is ${a3} times the coefficient of $x$:`,
+    `$$${h1}k = ${h2}k^3$$`,`$$${h2}k^3 - ${h1}k = 0$$`,`$$k(${h2}k^2 - ${h1}) = 0$$`,
+    '$$k \\ne 0$$',`$$k^2 = ${h3}$$`,`$$k = \\pm ${h4}$$`]]]};
+}},
+{id:'quad1',name:'Quadratics 1',sub:'Discriminant with an unknown k',gen(){
+  let a1,a2,a3;do{a1=R(7)+3;a2=R(7)+2;a3=R(4)+2}while(!(a1!==a2&&a1!==a3&&a2!==a3));
+  const b1=a1**2,b2=4*a2,b3=4*a2*a3,c1=b2**2+4*b1*b3,c2=Math.sqrt(c1);
+  const c3=rd((b2-c2)/(2*b1),2),c4=rd((b2+c2)/(2*b1),2);
+  const r1=R(3);
+  const kind=['has distinct real roots','has real roots','has no real roots'][r1];
+  const head=['Distinct real roots: $b^2 - 4ac > 0$','Real roots: $b^2 - 4ac \\ge 0$','No real roots: $b^2 - 4ac < 0$'][r1];
+  const rel=['>','\\ge','<'][r1];
+  const fin=[`k < ${c3}\\ \\text{ or }\\ k > ${c4}`,`k \\le ${c3}\\ \\text{ or }\\ k \\ge ${c4}`,`${c3} < k < ${c4}`][r1];
+  return{q:['The quadratic equation',`$$x^2 + ${a1}kx + ${a2}(k + ${a3}) = 0$$`,`${kind}.`,{t:'Find the possible values of $k$.',m:4}],
+  p:[['A','Values of k',[head,
+    `$$(${a1}k)^2 - 4\\times 1\\times ${a2}(k + ${a3}) ${rel} 0$$`,
+    `$$${b1}k^2 - ${b2}k - ${b3} ${rel} 0$$`,
+    'Find the critical values:',
+    `$$k = \\frac{${b2} \\pm \\sqrt{(-${b2})^2 - 4\\times ${b1}\\times (-${b3})}}{2\\times ${b1}}$$`,
+    `$$k = ${c3},\\quad k = ${c4}$$`,
+    `$$${fin}$$`]]]};
+}},
+{id:'eq1',name:'Equations 1',sub:'Line through two points',gen(){
+  let a1,a2,a3,a4,b1,b2;
+  do{a1=R(6)+2;a2=R(4)+5;a3=R(4)+5;a4=R(6)+2;b1=-a4-a2;b2=a3+a1}while(ab(b1)===ab(b2));
+  const c3=gcd(b1,b2),d1=b1/c3,d2=b2/c3,d3=d2*a2,d4=ab(d1*a1),d5=d4-d3;
+  const m=d2===1?`${d1}`:`-\\frac{${-d1}}{${d2}}`;
+  const ls=[`$$m = \\frac{\\Delta y}{\\Delta x} = \\frac{-${a4} - ${a2}}{${a3} - (-${a1})} = \\frac{${b1}}{${b2}}${c3!==1?' = '+m:''}$$`,
+    '$$y - y_1 = m(x - x_1)$$',`$$y - ${a2} = ${m}(x + ${a1})$$`];
+  if(d2!==1)ls.push(`$$${d2}(y - ${a2}) = ${d1}(x + ${a1})$$`);
+  ls.push(`$$${poly([[d2,'y'],[-d3,'']])} = ${poly([[d1,'x'],[-d4,'']])}$$`,`$$${poly([[-d1,'x'],[d2,'y'],[d5,'']])} = 0$$`);
+  return{q:[`Find the equation of the line $l$ which passes through $P(-${a1},\\,${a2})$ and $Q(${a3},\\,-${a4})$.`,
+    {t:'Give your answer in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers.',m:3}],
+  p:[['A','Equation of l',ls]]};
+}},
+{id:'circ1',name:'Circles 1',sub:'Tangent to a circle',gen(){
+  let a1,a2,a4,a5,b1,b2,d1,d2,g,a3;
+  do{a1=(R(6)+1)*2;a2=(R(6)+1)*2;a4=R(7)+2;a5=R(7)+2;if(a4===a5)a4++;
+    b1=a1/2;b2=a2/2;if(a4-b1===0)a4++;if(b2-a5===0)a5++;
+    d1=b2-a5;d2=a4-b1;g=gcd(d1,d2);
+    a3=(a4-b1)**2+(a5-b2)**2-b1*b1-b2*b2;
+  }while(!(ab(d1/g)>1&&a3>0));
+  const c1=b1*b1,c2=b2*b2,r2=a3+c1+c2;
+  // tangent gradient p/q = -d2/d1, q>0
+  const fr=(n,d)=>{const k=gcd(n,d);n/=k;d/=k;if(d<0){n=-n;d=-d}return d===1?`${n}`:(n<0?'-':'')+`\\frac{${ab(n)}}{${d}}`};
+  const raw=`\\frac{${d1}}{${d2}}`,rad=fr(d1,d2),mt=fr(-d2,d1);
+  let p=-d2/g,q=d1/g;if(q<0){p=-p;q=-q}
+  let A=-p,B=q,C=-q*a5-p*a4;if(A<0){A=-A;B=-B;C=-C}
+  const ls=['Draw a sketch. To find the equation of the line we need its gradient and a point on it.',
+    'The tangent is perpendicular to the radius, so first find the centre of the circle.',
+    {html:circSvg(-b1,b2,Math.sqrt(r2),-a4,a5)},
+    `$$(x + ${b1})^2 - ${c1} + (y - ${b2})^2 - ${c2} - ${a3} = 0$$`,
+    `$$(x + ${b1})^2 + (y - ${b2})^2 = ${r2}$$`,
+    `Centre $= (-${b1},\\,${b2})$`,
+    '$$\\text{Gradient of radius} = \\frac{\\Delta y}{\\Delta x}$$',`$$= \\frac{${b2} - ${a5}}{-${b1} - (-${a4})} = ${raw}${raw!==rad?' = '+rad:''}$$`,
+    `The gradient of the tangent is the negative reciprocal: $m = ${mt}$`,
+    '$$y - y_1 = m(x - x_1)$$',
+    `$$y - ${a5} = ${mt}(x + ${a4})$$`];
+  if(q!==1)ls.push(`$$${q}(y - ${a5}) = ${p===1?'':p===-1?'-':p}(x + ${a4})$$`);
+  ls.push(`$$${poly([[q,'y'],[-q*a5,'']])} = ${poly([[p,'x'],[p*a4,'']])}$$`,`$$${poly([[A,'x'],[B,'y'],[C,'']])} = 0$$`);
+  return{q:[`A circle $C_1$ has equation $$x^2 + y^2 + ${a1}x - ${a2}y - ${a3} = 0$$`,
+    `A line $l$ is a tangent to $C_1$ at the point $(-${a4},\\,${a5})$.`,
+    {t:'Find the equation of the line $l$ in the form $ax + by + c = 0$.',m:5}],
+  p:[['A','Equation of the tangent',ls]]};
+}},
+{id:'vect1',name:'Vectors 1',sub:'Bearing and speed of a boat',gen(){
+  const a1=R(5)+3,a2=R(3)+2,a3=R(5)+3,a4=R(4)+5,r1=R(6);
+  const b2=a1+a3,b1=a4-a2,c1r=Math.sqrt(b2**2+b1**2);
+  const c3=rd(Math.asin(b2/c1r)*180/Math.PI,1),c4=rd(180+c3,1),c1=rd(c1r,1);
+  const [w1,a5]=[['12:15',2.25],['12:30',2.5],['12:45',2.75],['13:15',3.25],['13:30',3.5],['13:45',3.75]][r1];
+  const d1=rd(c1/a5,2);
+  return{q:['[In this question, the unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are due east and due north respectively.]',
+    'A coastguard station $O$ monitors the movements of a small boat.',
+    `At 10:00 the boat is at the point $(${a1}\\mathbf{i} - ${a2}\\mathbf{j})$ km relative to $O$.`,
+    `At ${w1} the boat is at the point $(-${a3}\\mathbf{i} - ${a4}\\mathbf{j})$ km relative to $O$.`,
+    'The motion of the boat is modelled as a particle moving in a straight line at constant speed.',
+    {t:'a) Calculate the bearing on which the boat is moving, giving your answer in degrees.',m:3},
+    {t:'b) Calculate the speed of the boat, giving your answer in $\\text{km h}^{-1}$.',m:3}],
+  p:[['A','Bearing',[{html:boatSvg(a1,-a2,-a3,-a4,b1,b2,w1)},
+    `$$\\theta = \\tan^{-1}\\left(\\frac{${b2}}{${b1}}\\right)$$`,`$$\\theta = ${c3}^\\circ$$`,`$$\\text{Bearing} = 180^\\circ + ${c3}^\\circ = ${c4}^\\circ$$`]],
+   ['B','Speed',[`$$\\text{Distance} = \\sqrt{${b1}^2 + ${b2}^2}$$`,`$$\\text{Distance} = ${c1}\\text{ km}$$`,
+    '$$\\text{Speed} = \\text{distance} \\div \\text{time}$$',`$$\\text{Speed} = ${c1} \\div ${a5}$$`,`$$\\text{Speed} = ${d1}\\text{ km h}^{-1}$$`]]]};
+}},
+{id:'part1',name:'Partial Fractions 1',sub:'Two distinct linear factors',gen(){
+  let a1,a2,a3,a4,b1,b2;
+  do{do{a1=R(5)+3;a2=R(5)+3;a3=R(5)+3;a4=R(5)+3}while(!(a1!==a2&&a3!==a4));
+    if(R(3)===0)a1=-a1;if(R(3)===0)a2=-a2;b1=a3+a4;b2=a3*a2+a1*a4}while(b2===0);
+  const L=a=>poly([[1,'x'],[a,'']]),N=poly([[b1,'x'],[b2,'']]),D=`(${L(a1)})(${L(a2)})`;
+  const c1=-a2*b1+b2,c2=a1-a2,c3=-a1*b1+b2,c4=a2-a1;
+  return{q:['Express as partial fractions',`$$\\frac{${N}}{${D}}$$`,{t:'',m:3}],
+  p:[['A','Partial fractions',[
+    `$$\\frac{${N}}{${D}} \\equiv \\frac{A}{${L(a1)}} + \\frac{B}{${L(a2)}}$$`,
+    `$$\\frac{${N}}{${D}} \\equiv \\frac{A(${L(a2)}) + B(${L(a1)})}{${D}}$$`,
+    'Now the denominators are the same, we can equate numerators.',
+    `$$${N} \\equiv A(${L(a2)}) + B(${L(a1)})$$`,
+    `Let $x = ${-a2}$`,`$$${c2}B = ${c1}$$`,`$$B = ${a4}$$`,
+    `Let $x = ${-a1}$`,`$$${c4}A = ${c3}$$`,`$$A = ${a3}$$`,
+    `$$\\frac{${N}}{${D}} = \\frac{${a3}}{${L(a1)}} + \\frac{${a4}}{${L(a2)}}$$`]]]};
+}},
+{id:'quad2',name:'Quadratics 2',sub:'Completing the square, roots and sketch',gen(){
+  let a1=R(7)+2,a2=R(10)+2;const a3=1;if(R(2)===0)a1=-a1;if(R(2)===0)a2=-a2;
+  const b1=rd(a1/2,1),b2=rd(b1**2,4),b3=rd(a2-b2,4),c1=-b1,b4=a1**2-4*a3*a2;
+  const fx=poly([[1,'x^2'],[a1,'x'],[a2,'']]),sq=`(${poly([[1,'x'],[b1,'']])})^2`;
+  let roots=[],nr,D,E=['1 mark for a U-shaped curve'];
+  const formula=`$$x = \\frac{${-a1} \\pm \\sqrt{(${a1})^2 - 4\\times ${a3}\\times ${neg(a2)}}}{2\\times ${a3}}$$`;
+  if(b4>0){const d1=Math.sqrt(b4),d2=rd((-a1+d1)/2,2),d3=rd((-a1-d1)/2,2);roots=[d2,d3];nr='Discriminant $> 0$, so two roots.';
+    D=['Using the quadratic formula',formula,`$$x = ${d2},\\quad x = ${d3}$$`];
+    E.push(`1 mark for crossing the $x$-axis at $(${d2},\\,0)$ and $(${d3},\\,0)$`);
+  }else if(b4===0){const d2=rd(-a1/2,2);roots=[d2];nr='Discriminant $= 0$, so one (repeated) root.';
+    D=['Using the quadratic formula',formula,`$$x = ${d2}$$`];E.push(`1 mark for touching the $x$-axis at $(${d2},\\,0)$`);
+  }else{nr='Discriminant $< 0$, so no real roots.';D=['There are no real solutions, as there are no roots.'];E.push('1 mark for not crossing the $x$-axis');}
+  E.push(`1 mark for crossing the $y$-axis at $(0,\\,${a2})$`);
+  if(b4!==0)E.push(`1 mark for the minimum point in the ${b3<0?'bottom':'top'} ${c1<0?'left':'right'} quadrant at $(${c1},\\,${b3})$`);
+  return{q:[`$$f(x) = ${fx}$$`,
+    {t:'a) Express $f(x)$ in the form $(x + a)^2 + b$.',m:2},
+    {t:'b) Hence or otherwise determine the number of roots of $f(x)$.',m:2},
+    {t:'c) What is the minimum point of $f(x)$?',m:1},
+    {t:`d) Solve the equation $${fx} = 0$.`,m:2},
+    {t:'e) Sketch the graph of $y = f(x)$, showing clearly where the graph meets the axes.',m:4},
+    {t:'f) Describe the transformation that maps the graph of $y = f(x)$ onto the graph of $y = x^2$.',m:2}],
+  p:[['A','Completed square',[`$$f(x) = ${sq} - ${b2} ${a2<0?'-':'+'} ${ab(a2)}$$`,`$$f(x) = ${poly([[1,sq],[b3,'']]).replace(/^1/,'')}$$`]],
+   ['B','Number of roots',[`$$a = ${a3},\\ b = ${a1},\\ c = ${a2}$$`,`$$b^2 - 4ac = (${a1})^2 - 4\\times ${a3}\\times ${neg(a2)} = ${b4}$$`,nr]],
+   ['C','Minimum point',[`Minimum point $= (${c1},\\,${b3})$`]],
+   ['D','Solve f(x) = 0',D],
+   ['E','Sketch',[{html:quadSvg(a1,a2,c1,b3,roots)},...E]],
+   ['F','Transformation',[`$$\\text{Translation by } \\begin{pmatrix} ${b1} \\\\ ${rd(-b3,4)} \\end{pmatrix}$$`]]]};
+}},
+{id:'eq2',name:'Equations 2',sub:'Linear model for car emissions',gen(){
+  const a1=R(20)+180,a2=R(20)+150,a3=R(5)+4,a5=R(7)+17,a4=1997+a3,a6=1997+a5,a9=1-(R(10)+10)/100;
+  const b1=a1-a2,b3=gcd(b1,a3),b4=b1/b3,b5=a3/b3,valid=R(5)===0;
+  const a8=Math.floor((valid?a1-(b4/b5)*a5:a1-(b4/b5)*a5*a9)+0.5),a10=rd(a1-(b4/b5)*a5,2);
+  const g=b5===1?`${b4}`:`\\frac{${b4}}{${b5}}`;
+  return{q:[`In 1997, the average CO₂ emissions of new cars in the UK was ${a1} g/km.`,
+    `In ${a4}, the average CO₂ emissions of new cars in the UK had fallen to ${a2} g/km.`,
+    'Given that $A$ g/km is the average CO₂ emissions of new cars in the UK $n$ years after 1997, and using a linear model,',
+    {t:'a) form an equation linking $A$ with $n$.',m:3},
+    `In ${a6}, the average CO₂ emissions of new cars in the UK was ${a8} g/km.`,
+    {t:'b) Comment on the suitability of your model in light of this information.',m:3}],
+  p:[['A','Linear model',['Linear model: $A = a + bn$, where $a$ is the initial value and $b$ is the rate of change per year.',
+    `$$\\text{Gradient} = \\frac{\\text{change in CO}_2}{\\text{years}} = \\frac{${a2} - ${a1}}{${a4} - 1997} = -${g}$$`,`$$A = ${a1} - ${g}n$$`]],
+   ['B','Suitability',[`$$n = ${a5}$$`,`$$A = ${a1} - ${g}\\times ${a5}$$`,`$$A = ${a10}$$`,
+    valid?'The model has predicted the CO₂ level well, so it is valid.':`The model has predicted a lower CO₂ level than the actual ${a8} g/km, so it is not valid.`]]]};
+}},
+{id:'circ2',name:'Circles 2',sub:'Equation of a circle and its tangent',gen(){
+  const a1=R(5)+2,a2=R(5)+5,a3=R(4)+2,a4=R(3)+2,a5=R(4)+2;
+  const b1=a1+a3,b2=a2-a4,b3=b1**2+b2**2,g=gcd(b1,b2),b5=b1/g,b6=b2/g,b7=b5*a3-a4*b6;
+  const kn=-b5*a5-b7,b8=rd(kn/b6,2),kf=fr(kn,b6);
+  return{q:[`A circle $C$ has centre $(${a1},\\,${a2})$. Given that the point $P(-${a3},\\,${a4})$ lies on $C$,`,
+    {t:'a) find an equation for $C$.',m:3},
+    `The line $l$ is a tangent to $C$ at $P$. The point $Q(${a5},\\,k)$ lies on $l$.`,
+    {t:'b) Find the value of $k$.',m:5}],
+  p:[['A','Equation of C',[{html:circSvg(a1,a2,Math.sqrt(b3),-a3,a4)},'Use the two points to find the radius of the circle.',
+    `$$r^2 = ${b1}^2 + ${b2}^2$$`,`$$r^2 = ${b3}$$`,`$$(x - ${a1})^2 + (y - ${a2})^2 = ${b3}$$`]],
+   ['B','Value of k',[`$$\\text{Gradient of radius} = ${fr(b2,b1)}$$`,`$$\\text{Gradient of tangent} = ${fr(-b1,b2)}$$`,
+    `$$y - ${a4} = ${fr(-b1,b2)}(x + ${a3})$$`,`$$${poly([[b6,'y'],[b5,'x'],[b7,'']])} = 0$$`,
+    `$Q = (${a5},\\,k)$`,`$$${b6===1?'':b6}k + ${b5}\\times ${a5} ${b7<0?'-':'+'} ${ab(b7)} = 0$$`,
+    `$$k = ${kf}${kn/b6===b8||kf===String(b8)?'':' \\approx '+b8}$$`]]]};
+}},
+{id:'vect2',name:'Vectors 2',sub:'Is the triangle right-angled or isosceles?',gen(){
+  let a1,a2,a3,b1,b2,b3,c1,c2,c3,d1,d2,d3;
+  do{a1=R(10)+2;a2=R(10)+2;a3=-(R(10)+2);b1=R(10)+2;b2=R(10)+2;b3=R(10)+2;
+    c1=a1+b1;c2=a2+b2;c3=a3+b3;d1=a1**2+a2**2+a3**2;d2=b1**2+b2**2+b3**2;d3=c1**2+c2**2+c3**2;
+  }while(!(d3>d1&&d3>d2));
+  const V=(x,y,z)=>poly([[x,'\\mathbf{i}'],[y,'\\mathbf{j}'],[z,'\\mathbf{k}']]);
+  const iso=d1===d2||d1===d3||d2===d3,right=d1+d2===d3;
+  return{q:['Given that',`$$\\overrightarrow{PQ} = ${V(a1,a2,a3)}$$`,`$$\\overrightarrow{QR} = ${V(b1,b2,b3)}$$`,
+    {t:'a) Find $\\overrightarrow{PR}$.',m:2},{t:'b) Hence determine whether the triangle $PQR$ is isosceles or right-angled.',m:4}],
+  p:[['A','Find PR',['$$\\overrightarrow{PR} = \\overrightarrow{PQ} + \\overrightarrow{QR}$$',
+    `$$\\overrightarrow{PR} = (${V(a1,a2,a3)}) + (${V(b1,b2,b3)})$$`,`$$\\overrightarrow{PR} = ${V(c1,c2,c3)}$$`]],
+   ['B','Type of triangle',[`$$|\\overrightarrow{PQ}| = \\sqrt{${a1}^2 + ${a2}^2 + (${a3})^2} = \\sqrt{${d1}}$$`,
+    `$$|\\overrightarrow{QR}| = \\sqrt{${b1}^2 + ${b2}^2 + ${b3}^2} = \\sqrt{${d2}}$$`,
+    `$$|\\overrightarrow{PR}| = \\sqrt{${c1}^2 + ${c2}^2 + ${neg(c3)}^2} = \\sqrt{${d3}}$$`,
+    iso?'Two sides are the same length, so the triangle is isosceles.':'All three sides are different lengths, so the triangle is not isosceles.',
+    '$|PR|$ is the longest side. If the triangle is right-angled, then $|PQ|^2 + |QR|^2 = |PR|^2$.',
+    `$$|PQ|^2 + |QR|^2 = ${d1} + ${d2} = ${d1+d2}$$`,`$$|PR|^2 = ${d3}$$`,
+    right?'These are equal, so the triangle is right-angled (at $Q$).':`$${d1+d2} \\ne ${d3}$, so the triangle is not right-angled.`]]]};
+}},
+{id:'part2',name:'Partial Fractions 2',sub:'Repeated linear factor',gen(){
+  let a1,a2,a3,a4,a5;
+  do{a1=R(5)+1;a2=R(5)+1}while(a1===a2);
+  do{a3=R(8)+1;a4=R(8)+1;a5=R(8)+1}while(!(a3!==a4&&a3!==a5&&a4!==a5));
+  const b1=a3+a5,b2=a3*(a1-a2)+a4+a5*2*a1,b3=-a3*a1*a2-a4*a2+a5*a1*a1;
+  const c3=-(a1*a2),c4=a1**2,d1=-a1-a2,d2=b1*a1**2-b2*a1+b3,d3=(a2+a1)**2,d4=b1*a2**2+b2*a2+b3,d5=-a2*a4,d6=c4*a5;
+  const N=poly([[b1,'x^2'],[b2,'x'],[b3,'']]);
+  return{q:[`$$\\frac{${N}}{(x + ${a1})^2(x - ${a2})} \\equiv \\frac{A}{x + ${a1}} + \\frac{B}{(x + ${a1})^2} + \\frac{C}{x - ${a2}}$$`,
+    {t:'Find the values of the constants $A$, $B$ and $C$.',m:4}],
+  p:[['A','Find A, B and C',[`$$A(x + ${a1})(x - ${a2}) + B(x - ${a2}) + C(x + ${a1})^2 \\equiv ${N}$$`,
+    `Let $x = -${a1}$`,`$$${d1}B = ${d2}$$`,`$$B = ${a4}$$`,
+    `Let $x = ${a2}$`,`$$${d3}C = ${d4}$$`,`$$C = ${a5}$$`,
+    'Let $x = 0$',`$$${c3}A - ${a2}B + ${c4}C = ${b3}$$`,`$$${c3}A ${d5<0?'-':'+'} ${ab(d5)} ${d6<0?'-':'+'} ${ab(d6)} = ${b3}$$`,`$$A = ${a3}$$`]]]};
+}},
+{id:'diff2',name:'Differentiation 2',sub:'Proof from first principles',gen(){
+  const a1=R(4)+3,a2=a1*3,dx='\\delta x';
+  return{q:[{t:`Prove, from first principles, that the derivative of $${a1}x^3$ is $${a2}x^2$.`,m:4}],
+  p:[['A','Proof',[`$P = (x,\\ ${a1}x^3)$ and $Q = (x + ${dx},\\ ${a1}(x + ${dx})^3)$`,
+    `$$\\text{Gradient of } PQ = \\frac{\\delta y}{${dx}} = \\frac{${a1}(x + ${dx})^3 - ${a1}x^3}{(x + ${dx}) - x}$$`,
+    `$$= \\frac{${a1}\\left(x^3 + 3x^2${dx} + 3x(${dx})^2 + (${dx})^3\\right) - ${a1}x^3}{${dx}}$$`,
+    `$$= \\frac{${a1}x^3 + ${a2}x^2${dx} + ${a2}x(${dx})^2 + ${a1}(${dx})^3 - ${a1}x^3}{${dx}}$$`,
+    `$$= \\frac{${a2}x^2${dx} + ${a2}x(${dx})^2 + ${a1}(${dx})^3}{${dx}}$$`,
+    `$$= \\frac{${dx}\\left[${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2\\right]}{${dx}}$$`,
+    `$$= ${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2$$`,
+    `$$\\frac{dy}{dx} = \\lim_{${dx} \\to 0}\\left(${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2\\right) = ${a2}x^2$$`]]]};
+}},
+{id:'int2',name:'Integration 2',sub:'Definite integral with an unknown limit',gen(){
+  let a1,a2,a3;do{a1=R(6)+3;a2=R(6)+3;a3=R(6)+3}while(!(a1!==a2&&a1!==a3&&a2!==a3));
+  const a4=a1+a2,a5=a4+a3,b1=a1**2+4*a2*a5,b2=(-a1+Math.sqrt(b1))/(2*a2),b3=(-a1-Math.sqrt(b1))/(2*a2);
+  const b4=rd(b2,2),b5=rd(b3,2),b6=rd(b2**2,2);
+  return{q:['Given that $k$ is a positive constant and',`$$\\int_1^k \\left(\\frac{${a1}}{2\\sqrt{x}} + ${a2}\\right)dx = ${a3}$$`,
+    {t:`a) show that $${a1}\\sqrt{k} + ${a2}k - ${a5} = 0$`,m:4},{t:'b) Hence, using algebra, find any values of $k$.',m:4}],
+  p:[['A','Show that',[`$$\\int_1^k \\left(\\frac{${a1}}{2}x^{-\\frac{1}{2}} + ${a2}\\right)dx = \\left[${a1}\\sqrt{x} + ${a2}x\\right]_1^k$$`,
+    `$$(${a1}\\sqrt{k} + ${a2}k) - (${a1} + ${a2}) = ${a3}$$`,`$$${a1}\\sqrt{k} + ${a2}k - ${a4} = ${a3}$$`,`$$${a1}\\sqrt{k} + ${a2}k - ${a5} = 0$$`]],
+   ['B','Values of k',['Let $u = \\sqrt{k}$',`$$${a2}u^2 + ${a1}u - ${a5} = 0$$`,
+    `$$u = \\frac{-${a1} \\pm \\sqrt{${a1}^2 - 4\\times ${a2}\\times (-${a5})}}{2\\times ${a2}}$$`,`$$u = ${b4},\\quad u = ${b5}$$`,
+    `$$\\sqrt{k} = ${b4},\\quad \\sqrt{k} \\ne ${b5}$$`,`$$k = ${b6}$$`]]]};
+}},
+{id:'trig2',name:'Trigonometry 2',sub:'Quadratic in cos x',gen(){
+  let a1,a2,a3,a4,b1,b2,b4,b5,b4r;
+  do{a1=R(5)+7;a2=R(6)+9;a3=R(6)+13;a4=R(4)+2;b1=a3-a4;b2=a1-a4;const b3=a2**2+4*b2*b1;
+    b4r=(-a2+Math.sqrt(b3))/(2*b2);b4=rd(b4r,3);b5=rd((-a2-Math.sqrt(b3))/(2*b2),3);
+  }while(!(ab(b4)<1&&ab(b5)>1));
+  const b7=rd(Math.acos(b4r)*180/Math.PI,1);
+  return{q:['Solve, for $-180^\\circ \\le x < 180^\\circ$,',`$$${a1}\\cos^2 x + ${a2}\\cos x = ${a3} - ${a4}\\sin^2 x$$`,{t:'Give your answers to one decimal place.',m:5}],
+  p:[['A','Worked solution',['Replace $\\sin^2 x$ with $1 - \\cos^2 x$',
+    `$$${a1}\\cos^2 x + ${a2}\\cos x = ${a3} - ${a4}(1 - \\cos^2 x)$$`,`$$${a1}\\cos^2 x + ${a2}\\cos x = ${b1} + ${a4}\\cos^2 x$$`,
+    `$$${b2===1?'':b2}\\cos^2 x + ${a2}\\cos x - ${b1} = 0$$`,'Let $u = \\cos x$',`$$${b2===1?'':b2}u^2 + ${a2}u - ${b1} = 0$$`,
+    `$$u = \\frac{-${a2} \\pm \\sqrt{${a2}^2 - 4\\times ${b2}\\times (-${b1})}}{2\\times ${b2}}$$`,`$$u = ${b4},\\quad u = ${b5}$$`,
+    `$$\\cos x = ${b4},\\quad \\cos x \\ne ${b5}$$`,`$$x = -${b7}^\\circ,\\quad x = ${b7}^\\circ$$`]]]};
+}},
+{id:'logs2',name:'Logs 2',sub:'Car value model with e',gen(){
+  const a1=(R(15)+25)*1000,a2=R(8)+11,a3=(R(5)+2)*1000,a4=(R(8)+8)*1000,b1=a1+a3,b3=a1*a2/100,k=`0.${a2}`;
+  const c1=a4-a3,c2=gcd(c1,a1),d1=c1/c2,d2=a1/c2,d5=rd(-Math.log(d1/d2)/(a2/100),1),f=`\\frac{${d1}}{${d2}}`;
+  return{q:['The value $V$, in £, of a car $t$ years after purchase can be modelled by the equation',
+    `$$V = ${a1}e^{-${k}t} + ${a3},\\quad t \\ge 0$$`,
+    {t:'a) State the initial value of the car.',m:1},{t:`b) Interpret the meaning of the ${a3} in the model.`,m:1},
+    {t:'c) Find $\\dfrac{dV}{dt}$ and state how it shows that the value of the car decreases over time.',m:2},
+    {t:`d) Work out how many years it takes until the value of the car is £${a4}.`,m:3}],
+  p:[['A','Initial value',[`$$V = ${a1}e^{0} + ${a3}$$`,`$V = £${b1}$ initially`]],
+   ['B','Meaning of '+a3,[`£${a3} is the minimum value of the car. It won't fall below this value.`]],
+   ['C','dV/dt',[`$$\\frac{dV}{dt} = -${b3}e^{-${k}t}$$`,'$\\dfrac{dV}{dt}$ is always negative (a decreasing function), so the value of the car is always decreasing.']],
+   ['D','Time to reach £'+a4,[`$$${a1}e^{-${k}t} + ${a3} = ${a4}$$`,`$$e^{-${k}t} = ${f}$$`,`$$\\ln e^{-${k}t} = \\ln\\left(${f}\\right)$$`,
+    `$$-${k}t = \\ln\\left(${f}\\right)$$`,`$$t = \\ln\\left(${f}\\right) \\div (-${k})$$`,`$$t = ${d5}\\text{ years}$$`]]]};
+}},
+{id:'bin2',name:'Binomial 2',sub:'Expansion and estimation',gen(){
+  const a1=R(4)+6,a2=R(3)+2,a5=(R(7)+2)/1000,a3=rd(a2-a5,3),a6=rd(a5*2,3);
+  const b1=a2**a1,b2=a2**(a1-1)*0.5*a1,b3=a2**(a1-2)*0.25*(a1*(a1-1)/2),c2=rd(b1-b2*a6+b3*a6**2,3);
+  return{q:[{t:`a) Find the first three terms, in ascending powers of $x$, of the binomial expansion of $\\left(${a2} - \\dfrac{x}{2}\\right)^{${a1}}$, giving each term in its simplest form.`,m:4},
+    {t:`b) Use your answer to part a) to find an estimate for the value of $${a3}^{${a1}}$. Give your answer to 3 decimal places.`,m:3}],
+  p:[['A','First three terms',[{html:'<div class="terms">'+[0,1,2].map(r=>math(`$\\dbinom{${a1}}{${r}}${a2}^{${a1-r}}\\left(-\\dfrac{x}{2}\\right)^{${r}}$`)).join('<span>+</span>')+'</div>'},
+    `$$${b1} - ${b2}x + ${b3}x^2 + \\dots$$`]],
+   ['B','Estimate',[`$$\\left(${a2} - \\frac{x}{2}\\right)^{${a1}} = ${a3}^{${a1}}$$`,`$$${a2} - \\frac{x}{2} = ${a3}$$`,`$$\\frac{x}{2} = ${a5}$$`,`$$x = ${a6}$$`,
+    `$$\\text{Estimate} = ${b1} - ${b2}\\times ${a6} + ${b3}\\times ${a6}^2$$`,`$$\\text{Estimate} = ${c2}$$`]]]};
+}}];
+// workbook menu, from the Home sheet
+const AREAS=[
+ [12,'Quadratics','Quadratics',[1,2,3,4,5,6,7,8,9]],[12,'Factor Theorem','Factor Theorem',[1,2,4]],
+ [12,'Equations','Equations',[1,2,3,4,5,6,7,8,9,10,11,12]],[12,'Circles','Circles',[1,2,3,4,5]],
+ [12,'Differentiation','Differentiation',[1,2,10,11,12]],[12,'Integration','Integration',[1,2,3,4,15,16,17,18,19,21,22]],
+ [12,'Binomial','Binomial',[1,2,3]],[12,'Logs','Logs',[1,2,3,4,5,6,7,8,9,10]],
+ [12,'Trigonometry','Trigonometry',[1,2,3,16,17,18,19]],[12,'Vectors','Vectors',[1,2]],
+ [12,'Surds','Surds',[1]],[12,'SUVAT','SUVAT',[1]],[12,'Indices','Indices',[1,2]],[12,'Inequalities','Inequalities',[1]],
+ [12,'Proof (Year 12 and 13)','Proof',[1,2]],
+ [13,'Partial Fractions','Partial Fractions',[1,2,3]],[13,'Differentiation','Differentiation',[3,4,5,6,7,8,9,13,14,15,16]],
+ [13,'Integration','Integration',[5,6,7,8,9,10,11,12,13,14,20,23,24,25,26,27]],
+ [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20]],[13,'Differential Equations','Differential Equations',[1,2]],
+ [13,'Functions','Functions',[1,2,3,4]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8]],[13,'Numerical Methods','Numerical',[1,2,3]],
+ [13,'Arcs and Sectors','Arcs and Sectors',[1]],[13,'Parametric Equations','Parametric Equations',[1,2,3]],[13,'Binomial','Binomial',[4]]];
+const order=AREAS.flatMap(a=>a[3].map(n=>a[2]+' '+n));T.sort((x,y)=>order.indexOf(x.name)-order.indexOf(y.name));
+const byName=Object.fromEntries(T.map(t=>[t.name,t]));
+for(const [y,,p,ns] of AREAS)for(const n of ns){const t=byName[p+' '+n];if(t){t.year=y}}
+const total=AREAS.reduce((s,a)=>s+a[3].length,0);
+
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function math(s){
+  if(!window.katex)return esc(s);
+  return s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/).map(p=>{
+    if(p.startsWith('$$'))return katex.renderToString(p.slice(2,-2),{displayMode:true,throwOnError:false});
+    if(p.startsWith('$'))return katex.renderToString(p.slice(1,-1),{throwOnError:false});
+    return esc(p);}).join('');
+}
+const line=l=>typeof l==='string'?`<p class="ln">${math(l)}</p>`:l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
+const $=id=>document.getElementById(id);
+
+$('count').textContent=`${T.length} of the workbook's ${total} question sheets are in the app so far.`;
+$('ready').innerHTML=T.map(t=>`<a href="#${t.id}"><i>Year ${t.year}</i><b>${t.name}</b><span>${t.sub}</span></a>`).join('');
+$('map').innerHTML=[12,13].map(y=>`<h3 class="yr">Year ${y}</h3><div class="areas">`+AREAS.filter(a=>a[0]===y).map(([,label,p,ns])=>{
+  const done=ns.filter(n=>byName[p+' '+n]).length;
+  return`<div class="area"><h4>${label} <small>${done} of ${ns.length}</small></h4><div class="nums">`+ns.map(n=>{const t=byName[p+' '+n];
+    return t?`<a href="#${t.id}" title="${t.name}: ${t.sub}">${n}</a>`:`<span title="${p} ${n}: not in the app yet">${n}</span>`}).join('')+'</div></div>'}).join('')+'</div>').join('');
+
+let st={topic:null,q:null,open:[]};
+const topic=()=>T.find(t=>t.id===st.topic);
+function render(){
+  const t=topic();
+  $('menu').hidden=!!t;$('view').hidden=!t;$('foot').hidden=!t;
+  if(!t){document.title='Core Revision prototype';return}
+  document.title=t.name+' · Core Revision';
+  $('title').innerHTML=`${t.name}<span>${t.sub} · Year ${t.year}</span>`;
+  $('q').innerHTML=st.q.q.map(line).join('');
+  $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}"><h3>Part ${k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'} ${k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
+  $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';
+  const i=T.indexOf(t),pv=T[i-1],nx=T[i+1];
+  $('nav2').innerHTML=(pv?`<a href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${nx.name} →</a>`:'');
+}
+function fresh(){if(!topic())return;st.q=topic().gen();st.open=[];render()}
+function toggle(k){if(!st.q||!st.q.p.some(p=>p[0]===k))return;st.open=st.open.includes(k)?st.open.filter(x=>x!==k):[...st.open,k];render()}
+function route(){const id=location.hash.slice(1),t=T.find(x=>x.id===id);
+  if(!t){st.topic=null;render();return}
+  if(id!==st.topic){st.topic=id;fresh();scrollTo(0,0)}}
+$('new').addEventListener('click',fresh);
+$('all').addEventListener('click',()=>{st.open=st.open.length===st.q.p.length?[]:st.q.p.map(p=>p[0]);render()});
+$('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)toggle(b.dataset.p)});
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(!topic()||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toUpperCase();
+  if(k==='N')fresh();else if(/^[A-F]$/.test(k))toggle(k);else if(k==='S')$('all').click();else if(k==='M')location.hash='menu'});
+function start(d){
+  if(d&&d.q&&T.some(t=>t.id===d.topic)&&location.hash.slice(1)===d.topic){st=d;render()}else route();
+}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
