@@ -735,6 +735,11 @@ const T=[
    ['B','Interpret ab',['$V = ab^t$, so if $V = ab$, then $t = 1$.','$ab$ is the number of views of the advert 1 day after it went live.']],
    ['C',`Views after ${d1} days`,[`$$V = ${d2}\\times ${d3}^t$$`,`$$t = ${d1}$$`,`$$V = ${d2}\\times ${d3}^{${d1}}$$`,`$$V = ${d4}$$`,`$$V = ${d5}$$`]]]};
 }},
+{id:'logs10',name:'Logs 10',sub:'Exact value of x/y from a^x = b^y',gen(){
+  let a1=0,a2=0;while(!(a1!==a2&&gcd(a1,a2)===1)){a1=R(6)+2;a2=R(6)+2}
+  return{q:['Given that',`$$${a1}^x = ${a2}^y$$`,{t:'find the exact value of $\\dfrac{x}{y}$',m:2}],
+  p:[['A','Exact value',['Taking logs of both sides:',`$$\\log ${a1}^x = \\log ${a2}^y$$`,`$$x\\log ${a1} = y\\log ${a2}$$`,`$$\\frac{x}{y} = \\frac{\\log ${a2}}{\\log ${a1}}\\;\\left(= \\log_{${a1}}${a2}\\right)$$`]]]};
+}},
 {id:'logs2',name:'Logs 2',sub:'Car value model with e',gen(){
   const a1=(R(15)+25)*1000,a2=R(8)+11,a3=(R(5)+2)*1000,a4=(R(8)+8)*1000,b1=a1+a3,b3=a1*a2/100,k=`0.${a2}`;
   const c1=a4-a3,c2=gcd(c1,a1),d1=c1/c2,d2=a1/c2,d5=rd(-Math.log(d1/d2)/(a2/100),1),f=`\\frac{${d1}}{${d2}}`;
@@ -748,6 +753,91 @@ const T=[
    ['C','dV/dt',[`$$\\frac{dV}{dt} = -${b3}e^{-${k}t}$$`,'$\\dfrac{dV}{dt}$ is always negative (a decreasing function), so the value of the car is always decreasing.']],
    ['D','Time to reach £'+a4,[`$$${a1}e^{-${k}t} + ${a3} = ${a4}$$`,`$$e^{-${k}t} = ${f}$$`,`$$\\ln e^{-${k}t} = \\ln\\left(${f}\\right)$$`,
     `$$-${k}t = \\ln\\left(${f}\\right)$$`,`$$t = \\ln\\left(${f}\\right) \\div (-${k})$$`,`$$t = ${d5}\\text{ years}$$`]]]};
+}},
+{id:'logs3',name:'Logs 3',sub:'Solve a log equation, rejecting invalid roots',gen(){
+  let a1,a2,a3,b1,b2,b3,b4,b5=0,c2,c3,c4=0;
+  while(!(b5>0&&c4>0)){a1=R(5)+3;a2=R(3)+2;a3=R(4)+5;b1=a2*a2;b2=2*a2;b3=a1*a3;b4=b2+a1;b5=b3-b1;
+    const d=b4*b4+4*b5;c2=rd((b4+Math.sqrt(d))/2,2);c3=rd((b4-Math.sqrt(d))/2,2);c4=a3-c3}
+  const L=`\\log_{${a1}}`;
+  return{q:['Find any real values of $x$ such that',`$$2${L}(${a2} - x) - ${L}(x + ${a3}) = 1$$`,{t:'',m:6}],
+  p:[['A','Solution',[`$$${L}(${a2} - x)^2 - ${L}(x + ${a3}) = ${L}${a1}$$`,`$$${L}\\frac{(${a2} - x)^2}{x + ${a3}} = ${L}${a1}$$`,
+    `$$\\frac{(${a2} - x)^2}{x + ${a3}} = ${a1}$$`,`$$(${a2} - x)^2 = ${a1}(x + ${a3})$$`,`$$${b1} - ${b2}x + x^2 = ${a1}x + ${b3}$$`,
+    `$$x^2 - ${b4}x - ${b5} = 0$$`,`$$x = \\frac{${b4} \\pm \\sqrt{(-${b4})^2 - 4 \\times 1 \\times (-${b5})}}{2 \\times 1}$$`,
+    `$$x = ${c2},\\quad x = ${c3}$$`,`$x \\ne ${c2}$ as $${L}(${a2} - ${c2})$ is not valid`,`$$x = ${c3}$$`]]]};
+}},
+{id:'logs4',name:'Logs 4',sub:'Pond weed exponential growth model',gen(){
+  let a1=0,a2=0;while(a1===a2){a1=R(8)+2;a2=R(8)+2}
+  const a3=R(4)+4,a4=(R(6)+60)*10,b2=rd(a1*a2/100,2),b3=rd(b2*Math.exp(a2/10*a3),4),c1=rd(a4/(a1/10),4),c3=rd(Math.log(a4/(a1/10))/(a2/10),2),c4=Math.round(c3*24),k=`0.${a2}`;
+  return{q:['The growth of pond weed on the surface of a pond is being investigated.','The surface area of the pond covered by the weed, $A$ m², can be modelled by the equation',
+    `$$A = 0.${a1}e^{${k}t}$$`,'where $t$ is the number of days after the start of the investigation.',
+    {t:'a) State the surface area of the pond covered by weed at the start of the investigation.',m:1},
+    {t:`b) Find the rate of increase of the surface area of the pond covered by the weed exactly ${a3} days after the start of the investigation.`,m:2},
+    `Given that the pond has a surface area of ${a4} m²,`,
+    {t:'c) find, to the nearest hour, the time taken, according to the model, for the surface of the pond to be fully covered by the weed.',m:4}],
+  p:[['A','Initial area',[`Initial area $= 0.${a1}$ m², since $e^{${k}t} = 1$ when $t = 0$`]],
+   ['B','Rate of increase',['Rate of increase $= \\dfrac{dA}{dt}$',`$$\\frac{dA}{dt} = ${b2}e^{${k}t}$$`,`When $t = ${a3}$:`,`$$\\frac{dA}{dt} = ${b2}e^{${k} \\times ${a3}}$$`,`$$\\frac{dA}{dt} = ${b3}\\text{ m}^2\\text{ per day}$$`]],
+   ['C','Time to cover the pond',[`$$0.${a1}e^{${k}t} = ${a4}$$`,`$$e^{${k}t} = ${c1}$$`,`$$${k}t = \\ln ${c1}$$`,`$$t = \\ln ${c1} \\div ${k}$$`,`$$t = ${c3}\\text{ days}$$`,`$$t = ${c4}\\text{ hours}$$`]]]};
+}},
+{id:'logs5',name:'Logs 5',sub:'Plant height model with a limit',gen(){
+  let a1=10,a2=10,a3;while(a1%10===0||a2%10===0){a1=R(30)+20;a2=R(10)+10;a3=R(4)+2}
+  a1/=10;a2/=10;a3/=10;const a4=R(4)+3,b1=rd(a1-a2,1),b2=rd(a2*a3,2),b3=rd(a3*a4,1),b4=rd(Math.exp(-b3)*b2,4),c1=rd(b4*100,2);
+  return{q:['The height $h$ metres of a plant, $t$ years after it was first measured, is modelled by the equation',
+    `$$h = ${a1} - ${a2}e^{-${a3}t},\\quad t > 0$$`,'Using the model:',
+    {t:'a) Find the height of the plant when it was first measured.',m:2},
+    {t:`b) Show that, exactly ${a4} years after it was measured, the plant was growing at ${c1} cm per year.`,m:4},
+    'According to the model, there is a limit to the height that this plant can grow.',{t:'c) Deduce the value of this limit.',m:1}],
+  p:[['A','Initial height',['When first measured, $t = 0$, therefore $e^0 = 1$',`Initial height $= ${a1} - ${a2} = ${b1}$ m`]],
+   ['B','Rate of growth',['The plant was growing, hence find the rate of change $\\dfrac{dh}{dt}$',`$$\\frac{dh}{dt} = ${b2}e^{-${a3}t}$$`,`$t = ${a4}$`,
+    `$$\\frac{dh}{dt} = ${b2}e^{-${b3}}$$`,`$$\\frac{dh}{dt} = ${b4}\\text{ m} = ${c1}\\text{ cm per year}$$`]],
+   ['C','Limit',[`The second part of the equation will never go below zero, nor will it ever be greater than ${a2}.`,`So the greatest height will be ${a1} m.`]]]};
+}},
+{id:'logs6',name:'Logs 6',sub:'Chimney smoke: log-linear model',gen(){
+  const a1=(R(8)+31)/10,a2=R(4)+5,a3=(R(8)+16)/10,b1=Math.round(10**a1),b2=rd((a3-a1)/a2,3),b3=rd(10**b2,3);
+  const fig=graph({x:[-1,a2+2],y:[-0.5,a1+0.8],fns:[x=>x>=0?a1+(a3-a1)/a2*x:NaN],pts:[[0,a1,`(0, ${a1})`,8,-6],[a2,a3,`(${a2}, ${a3})`,6,-8]],yl:'log₁₀P'});
+  return{q:['A chimney emits smoke particles.','On a particular day, the concentration of smoke particles in the air emitted by this chimney, $P$ parts per million, is measured at various distances $x$ km from the chimney.',
+    'The graph shows a sketch of the linear relationship between $\\log_{10}P$ and $x$ that is used to model this situation.',{html:fig},
+    `The line passes through $(0, ${a1})$ and the point $(${a2}, ${a3})$.`,'Find a complete model for the equation in the form',
+    '$$P = ab^x$$',{t:'where $a$ and $b$ are constants, giving your value of $b$ to 3 decimal places.',m:3}],
+  p:[['A','Model',['$$\\log_{10}P = \\log_{10}ab^x$$','$$\\log_{10}P = \\log_{10}a + x\\log_{10}b$$','Given that this is a linear model:','$\\log_{10}a = y$ intercept',
+    `$$\\log_{10}a = ${a1}$$`,`$$a = 10^{${a1}} = ${b1}$$`,'$\\log_{10}b =$ gradient',`$$\\log_{10}b = \\frac{${a3} - ${a1}}{${a2} - 0} = ${b2}$$`,
+    `$$b = 10^{${b2}} = ${b3}$$`,`$$P = ${b1} \\times ${b3}^x$$`]]]};
+}},
+{id:'logs7',name:'Logs 7',sub:'Write logs in terms of p and q',gen(){
+  let a1=0,a2=0,a3,a4,a5,a6,a7,a8=0.001;
+  while(!(a1<a2&&Math.abs(Math.round(a8*100)-a8*100)<1e-9&&a2!==a3)){a1=R(6)+2;a2=R(6)+3;a3=a1*a1;a4=a2*a2;a5=a3*a3;a6=a1*a4;a7=a3*a2;a8=rd(a3/a4*a2,4)}
+  const L=n=>`\\log_a ${n}`,h='\\tfrac{1}{2}';
+  return{q:[`$$p = ${L(a3)}$$`,`$$q = ${L(a4)}$$`,'where $a$ is a constant.','Find, in terms of $p$ and/or $q:$',
+    {t:`a) $${L(a5)}$`,m:1},{t:`b) $${L(a6)}$`,m:2},{t:`c) $${L(a7)} \\times ${L(a8)}$`,m:2}],
+  p:[['A','Part a',[`$$${L(a5)} = ${L(a3+'^2')} = 2${L(a3)} = 2p$$`]],
+   ['B','Part b',[`$$${L(a6)} = ${L(a4)} + ${L(a1)}$$`,`$$= ${L(a4)} + ${L(a3+'^{1/2}')}$$`,`$$= ${L(a4)} + ${h}${L(a3)}$$`,`$$= q + ${h}p$$`]],
+   ['C','Product',[`$$${L(a7)} = ${L(a3)} + ${L(a2)} = ${L(a3)} + ${h}${L(a4)} = p + ${h}q$$`,
+    `$$${L(a8)} = ${L(a3)} - ${L(a2)} = ${L(a3)} - ${h}${L(a4)} = p - ${h}q$$`,`$$(p + ${h}q)(p - ${h}q) = p^2 - \\tfrac{1}{4}q^2$$`]]]};
+}},
+{id:'logs8',name:'Logs 8',sub:'Two precious metals: equal rates of change',gen(){
+  const a1=(R(5)+10)*10,a2=(R(4)+2)*10;let a3=0,a4=0,a5=99;while(!(a3>a4&&a5<10)){a3=R(4)+3;a4=R(4)+3;a5=a3+a4}
+  const b1=2*(a1+a2),b2=rd(a3/100*a2,3),b3=rd(a4/100*b1,3),b4=rd(b3/b2,3),b7=rd(Math.log(b4)/(a5/100),1),kA=`0.0${a3}`,kB=`0.0${a4}`,kC=`0.0${a5}`;
+  return{q:['The prices of two precious metals are being monitored.','The price per gram of metal A, £$V_A$, is modelled by the equation',
+    `$$V_A = ${a1} + ${a2}e^{${kA}t}$$`,'where $t$ is the number of months after monitoring began.','The price per gram of metal B, £$V_B$, is modelled by the equation',
+    `$$V_B = pe^{-${kB}t}$$`,'where $p$ is a positive constant and $t$ is the number of months after monitoring began.',
+    'Given that $V_B = 2V_A$ when $t = 0$,',{t:'a) find the value of $p$.',m:2},
+    'When $t = T$, the rate of increase in the price per gram of metal A was equal to the rate of decrease in the price per gram of metal B.',
+    {t:'b) Find the value of $T$, giving your answer to one decimal place.',m:4}],
+  p:[['A','Value of p',['$t = 0$',`$$pe^0 = 2(${a1} + ${a2}e^0)$$`,`$$p = ${b1}$$`]],
+   ['B','Value of T',[`For metal A, $\\dfrac{dV}{dt} = ${b2}e^{${kA}t}$`,`For metal B, $\\dfrac{dV}{dt} = -${b3}e^{-${kB}t}$`,'Rate of increase of A = rate of decrease of B',
+    `$$${b2}e^{${kA}T} = ${b3}e^{-${kB}T}$$`,`$$\\frac{e^{${kA}T}}{e^{-${kB}T}} = ${b4}$$`,`$$e^{${kA}T} \\times e^{${kB}T} = ${b4}$$`,`$$e^{${kC}T} = ${b4}$$`,
+    `$$${kC}T = \\ln(${b4})$$`,`$$T = \\ln(${b4}) \\div ${kC}$$`,`$$T = ${b7}\\text{ months}$$`]]]};
+}},
+{id:'logs9',name:'Logs 9',sub:'Car value model V = c + Ae^(-kt)',gen(){
+  const a1=(R(8)+11)*100,a2=(R(4)+20)*1000,a4=R(3)+2,a5=(R(700)+2100)/10000,a6=a2-a1,a3=Math.round(a1+a6*Math.exp(-a5*a4)),b1=a3-a1,b2=rd(b1/a6,6),k=rd(-Math.log(b2)/a4,4),b3=rd(a6*k,2);
+  return{q:['The value of a car, £$V$, is modelled by the equation',`$$V = ${a1} + Ae^{-kt}$$`,'Given that:',
+    `• the initial value of the car was £${a2}`,`• the value of the car was £${a3} when it was ${a4} years old`,
+    {t:'a) find a complete equation for the model.',m:4},{t:`b) Show that the rate of change in the value of the car can be expressed in the form $\\dfrac{dV}{dt} = -k(V - ${a1})$`,m:3},
+    {t:'c) State a limitation of this model.',m:1}],
+  p:[['A','Equation of the model',[`When $t = 0$, $V = ${a1} + A$`,`$$${a2} = ${a1} + A$$`,`$$A = ${a6}$$`,`When $t = ${a4}$:`,`$$${a3} = ${a1} + ${a6}e^{-${a4}k}$$`,
+    `$$${a6}e^{-${a4}k} = ${b1}$$`,`$$e^{-${a4}k} = ${b2}$$`,`$$-${a4}k = \\ln(${b2})$$`,`$$k = ${k}$$`,`$$V = ${a1} + ${a6}e^{-${k}t}$$`]],
+   ['B','Rate of change',['Rate of change $= \\dfrac{dV}{dt}$',`$$\\frac{dV}{dt} = -${k} \\times ${a6}e^{-${k}t} = -${b3}e^{-${k}t}$$`,`$$V - ${a1} = ${a6}e^{-${k}t}$$`,
+    `$$\\frac{dV}{dt} = -${k}(V - ${a1})$$`]],
+   ['C','Limitation',[`The model says the value of the car will never fall below £${a1}, which may not be realistic (for example if the car is damaged or scrapped).`]]]};
 }},
 {id:'part1',name:'Partial Fractions 1',sub:'Two distinct linear factors',gen(){
   let a1,a2,a3,a4,b1,b2;
@@ -953,6 +1043,74 @@ const T=[
     `$$\\sin\\theta = ${b2},\\quad \\sin\\theta \\ne ${b3}$$`,
     `$$\\theta = ${b4}^\\circ,\\ \\ \\theta = ${b5}^\\circ$$`]]]};
 }},
+{id:'trig16',name:'Trigonometry 16',sub:'Phone masts: bearings and the cosine rule',gen(){
+  const D=Math.PI/180,a1=(R(20)+70)/10,a2=(R(20)+150)/10,a3=R(10)+65,a4=R(10)+35,a5=a3-a4;
+  const b1=a1*a1+a2*a2,b2=2*a1*a2*Math.cos(a5*D),b4=rd(Math.sqrt(b1-b2),2);
+  const Ax=a1*Math.sin(a3*D),Ay=a1*Math.cos(a3*D),Bx=a2*Math.sin(a4*D),By=a2*Math.cos(a4*D),m=a2*0.08;
+  const fig=geo({axes:false,x:[-m*2,Math.max(Ax,Bx)+m*3],y:[-m*1.5,By+m*2],segs:[[0,0,0,By+m],[0,0,Ax,Ay],[0,0,Bx,By],[Ax,Ay,Bx,By,1]],
+    pts:[[0,0,'C',-6,14,'end'],[Ax,Ay,'A',8,4],[Bx,By,'B',8,-4]],txt:[[0,By+m*1.5,'N'],[Ax/2+m*0.4,Ay/2-m*0.8,`${a1} km`,'start'],[Bx/2-m*0.6,By/2+m*0.2,`${a2} km`,'end']]});
+  return{q:['The figure is a sketch showing the position of three phone masts A, B and C.','The masts are identical and their bases are assumed to lie in the same horizontal plane.',{html:fig},
+    'From mast C:',`• mast A is ${a1} km away on a bearing of 0${a3}°`,`• mast B is ${a2} km away on a bearing of 0${a4}°`,
+    {t:'Find the distance between masts A and B, giving your answer in km to one decimal place.',m:3}],
+  p:[['A','Distance AB',[`Angle BCA $= ${a3}^\\circ - ${a4}^\\circ = ${a5}^\\circ$`,'Using the cosine rule:',`$$AB^2 = ${a1}^2 + ${a2}^2 - 2 \\times ${a1} \\times ${a2} \\times \\cos ${a5}^\\circ$$`,
+    `$$AB^2 = ${rd(b1,2)} - ${rd(b2,2)}$$`,`$$AB^2 = ${rd(b1-b2,2)}$$`,`$$AB = ${b4} = ${rd(b4,1)}\\text{ km (1 d.p.)}$$`]]]};
+}},
+{id:'trig17',name:'Trigonometry 17',sub:'Triangle with algebraic sides: sine then cosine rule',gen(){
+  const D=Math.PI/180;let a1,a2,a3=0,a4=0,b7=0,x=0;
+  while(!(b7>a4)){a1=R(20)+120;a2=R(10)+25;a3=0;a4=0;while(a3===a4){a3=R(4)+2;a4=R(4)+2}
+    x=Math.sin(a2*D)*a3/(Math.sin(a1*D)-Math.sin(a2*D));b7=rd(x,1)}
+  const b3=rd(Math.sin(a1*D),3),b4=rd(Math.sin(a2*D),3),b5=rd(Math.sin(a2*D)*a3,3),b6=rd(Math.sin(a1*D)-Math.sin(a2*D),3);
+  const c1=180-a2,c2=rd(b7+a3,1),c3=rd(b7-a4,1),c5=rd(c2*c2+c3*c3,3),c6=rd(2*c2*c3*Math.cos(c1*D),3),c8=rd(Math.sqrt(c2*c2+c3*c3-2*c2*c3*Math.cos(c1*D)),1);
+  const DC=x*Math.sin((180-a1-a2)*D)/Math.sin(a2*D),Bx=x*Math.cos((180-a1)*D),By=x*Math.sin((180-a1)*D),Ax=-DC-(x-a4),m=(Bx-Ax)*0.04;
+  const fig=geo({axes:false,x:[Ax-m*2,Bx+m*2],y:[-m*3,By+m*2],segs:[[Ax,0,0,0],[Ax,0,Bx,By],[-DC,0,Bx,By],[0,0,Bx,By]],
+    pts:[[Ax,0,'A',-6,6,'end'],[-DC,0,'D',0,18,'middle'],[0,0,'C',0,18,'middle'],[Bx,By,'B',6,0]],
+    txt:[[(Ax-DC)/2,-m*2.5,`(x − ${a4}) cm`],[-DC+0.45*(Bx+DC)+m*0.4,0.45*By-m*1.3,`(x + ${a3}) cm`,'start'],[Bx/2+m*1.2,By/2-m*0.5,'x cm','start'],[-DC+m*2.5,m*0.6,`${a2}°`,'start'],[-m*0.5,m*1.6,`${a1}°`,'end']]});
+  return{q:['The figure shows triangle ABC. The point D lies on AC.',{html:fig},
+    `BC = $x$ cm, BD = $(x + ${a3})$ cm, AD = $(x - ${a4})$ cm, angle BCD = ${a1}° and angle BDC = ${a2}°.`,
+    {t:`a) Show that the value of $x$ is ${b7}.`,m:3},{t:'b) Find the length of AB.',m:2}],
+  p:[['A','Value of x',['Using the sine rule in triangle BCD:',`$$\\frac{x}{\\sin ${a2}^\\circ} = \\frac{x + ${a3}}{\\sin ${a1}^\\circ}$$`,
+    `$$x\\sin ${a1}^\\circ = (x + ${a3})\\sin ${a2}^\\circ$$`,`$$${b3}x = (x + ${a3}) \\times ${b4}$$`,`$$${b3}x = ${b4}x + ${b5}$$`,`$$${b6}x = ${b5}$$`,`$$x = ${b7}$$`]],
+   ['B','Length of AB',[`Angle ADB $= ${c1}^\\circ$`,`BD $= ${c2}$`,`AD $= ${c3}$`,'Using the cosine rule: $a^2 = b^2 + c^2 - 2bc\\cos A$',
+    `$$AB^2 = ${c2}^2 + ${c3}^2 - 2 \\times ${c2} \\times ${c3} \\times \\cos ${c1}^\\circ$$`,`$$AB^2 = ${c5} - (${c6})$$`,`$$AB^2 = ${rd(c5-c6,3)}$$`,`$$AB = ${c8}\\text{ cm}$$`]]]};
+}},
+{id:'trig18',name:'Trigonometry 18',sub:'Quadratic in tan, then a transformed equation',gen(){
+  let a1=0,a2=0,a3=0;while(!(a1!==a2&&a1>a3+3)){a1=R(5)+7;a2=R(4)+2;a3=R(3)+2}
+  const a4=R(3)+3,a5=a1-a3,b2=Math.sqrt(a2*a2+4*a5*a3),b3=rd((a2+b2)/(2*a5),2),b4=rd((a2-b2)/(2*a5),2);
+  const b6=rd(Math.atan(b3)*180/Math.PI,1),b7=rd(b6+180,1),b9=rd(Math.atan(b4)*180/Math.PI,1),b10=rd(b9+180,1),b11=rd(b9+360,1),b12=rd(b6/a4,1);
+  const th='\\theta',fq=(n,d)=>`\\frac{${n}}{${d}}`;
+  return{q:['a) Show that the equation',`$$\\sin${th}(${a1}\\sin${th} - ${a2}\\cos${th}) = ${a3}$$`,'can be written as',{t:`$$${a5}\\tan^2${th} - ${a2}\\tan${th} - ${a3} = 0$$`,m:4},
+    'b) Hence solve, for $0 < x < 360^\\circ$,',`$$\\sin x(${a1}\\sin x - ${a2}\\cos x) = ${a3}$$`,{t:'giving your answers to one decimal place.',m:4},
+    'c) Hence find the smallest solution of the equation',`$$\\sin ${a4}\\alpha(${a1}\\sin ${a4}\\alpha - ${a2}\\cos ${a4}\\alpha) = ${a3}$$`,{t:'in the range $720^\\circ < \\alpha < 1080^\\circ$, giving your answer to one decimal place.',m:1}],
+  p:[['A','Show that',[`$$\\sin${th}(${a1}\\sin${th} - ${a2}\\cos${th}) = ${a3}$$`,`$$${a1}\\sin^2${th} - ${a2}\\sin${th}\\cos${th} - ${a3} = 0\\quad(\\div\\cos^2${th})$$`,
+    `$$${a1}\\tan^2${th} - ${a2}\\tan${th} - ${fq(a3,'\\cos^2'+th)} = 0$$`,`$$${a5}\\tan^2${th} + ${fq(a3+'\\sin^2'+th,'\\cos^2'+th)} - ${a2}\\tan${th} - ${fq(a3,'\\cos^2'+th)} = 0$$`,
+    `$$${a5}\\tan^2${th} - ${a2}\\tan${th} - ${fq(a3+' - '+a3+'\\sin^2'+th,'\\cos^2'+th)} = 0$$`,`$$${a5}\\tan^2${th} - ${a2}\\tan${th} - ${fq(a3+'(1 - \\sin^2'+th+')','\\cos^2'+th)} = 0$$`,
+    `$$${a5}\\tan^2${th} - ${a2}\\tan${th} - ${fq(a3+'\\cos^2'+th,'\\cos^2'+th)} = 0$$`,`$$${a5}\\tan^2${th} - ${a2}\\tan${th} - ${a3} = 0$$`]],
+   ['B','Solve',[`$$${a5}\\tan^2x - ${a2}\\tan x - ${a3} = 0$$`,'Let $u = \\tan x$',`$$${a5}u^2 - ${a2}u - ${a3} = 0$$`,`$$u = ${b3},\\quad u = ${b4}$$`,
+    `When $\\tan x = ${b3}$: $x = ${b6}^\\circ,\\ x = ${b7}^\\circ$`,`When $\\tan x = ${b4}$: $x \\ne ${b9}^\\circ$ (out of range), $x = ${b10}^\\circ,\\ x = ${b11}^\\circ$`]],
+   ['C','Smallest solution',[`For $${a4}\\alpha$ the graph is stretched by scale factor $\\frac{1}{${a4}}$ parallel to the $x$-axis.`,`So the smallest value transforms from ${b6}° to ${b12}°`,
+    'From the range $720^\\circ < \\alpha < 1080^\\circ$:',`Smallest value $= ${b12} + 720 = ${rd(b12+720,1)}^\\circ$`]]]};
+}},
+{id:'trig19',name:'Trigonometry 19',sub:'Triangle with a 60° angle: cosine rule quadratic',gen(){
+  const D=Math.PI/180;let a1,a2,a3,a4,b1,b2,b3,b4,b5,b6,b7,b10,b11,b12,c2,c3,ok=false;
+  while(!ok){a1=R(8)+2;a2=R(8)+2;a3=R(8)+2;a4=R(8)+2;
+    if(!(a1!==a2&&a1!==a3&&a1!==a4&&a2<a3&&a2!==a4&&a3!==a4))continue;
+    b1=a2*a2;b2=2*a2*a3;b3=a3*a3;b4=2*a1;b5=a1*a1;b6=a4*a4;b7=a4*a1;
+    b10=b1-b6-1+a4;b11=b2-b4+b7;b12=b3-b5;if(b10<0){b10=-b10;b11=-b11;b12=-b12}
+    const c1=b11*b11-4*b10*b12;if(!b10||!b11||!b12||c1<=0)continue;
+    const r1=(-b11+Math.sqrt(c1))/(2*b10),r2=(-b11-Math.sqrt(c1))/(2*b10);c2=rd(Math.max(r1,r2),1);c3=rd(Math.min(r1,r2),1);
+    ok=c2>0&&Math.min(r1,r2)<0&&c2+a1<a2*c2+a3}
+  const d1=rd(c2+a1,1),d2=rd(a2*c2+a3,1),d4=rd(d1*Math.sin(60*D)/d2,2),d6=rd(Math.asin(d4)/D,1),eq=poly([[b10,'x^2'],[b11,'x'],[b12,'']]);
+  const AC=a4*c2,Bx=d1*Math.cos(60*D),By=d1*Math.sin(60*D),m=AC*0.05;
+  const fig=geo({axes:false,x:[-m*3,AC+m*3],y:[-m*3,By+m*2],segs:[[0,0,AC,0],[0,0,Bx,By],[Bx,By,AC,0]],pts:[[0,0,'A',-6,6,'end'],[AC,0,'C',6,6],[Bx,By,'B',0,-10,'middle']],
+    txt:[[AC/2,-m*1.8,`${a4}x cm`],[Bx/2-m,By/2+m,`(x + ${a1}) cm`,'end'],[(Bx+AC)/2+m,By/2+m,`(${a2}x + ${a3}) cm`,'start'],[m*3.2,m*1,'60°','start'],[AC-m*3,m*1,'θ°','end']]});
+  return{q:[`The figure shows a sketch of a triangle ABC with AB = $(x + ${a1})$ cm, BC = $(${a2}x + ${a3})$ cm and AC = $${a4}x$ cm.`,{html:fig},'Angle BAC = 60° and angle ACB = θ°.',
+    {t:`a) Show that $${eq} = 0$`,m:3},{t:'b) Hence find the value of $x$ to 1 d.p.',m:1},{t:'c) Hence find the value of $\\theta$, giving your answer to 1 d.p.',m:2}],
+  p:[['A','Show that',['Using the cosine rule:',`$$(${a2}x + ${a3})^2 = (x + ${a1})^2 + (${a4}x)^2 - 2(x + ${a1})(${a4}x)\\cos 60^\\circ$$`,
+    `$$${b1}x^2 + ${b2}x + ${b3} = x^2 + ${b4}x + ${b5} + ${b6}x^2 - (${a4}x^2 + ${b7}x)$$`,`$$${eq} = 0$$`]],
+   ['B','Value of x',['Solving using the quadratic formula (or a calculator):',`$$x = ${c2},\\quad x \\ne ${c3}\\text{ (a length cannot be negative)}$$`]],
+   ['C','Value of θ',[`Length of AB $= ${c2} + ${a1} = ${d1}$`,`Length of BC $= ${a2} \\times ${c2} + ${a3} = ${d2}$`,'Using the sine rule:',
+    `$$\\frac{\\sin\\theta}{${d1}} = \\frac{\\sin 60^\\circ}{${d2}}$$`,`$$\\sin\\theta = \\frac{${d1}\\sin 60^\\circ}{${d2}} = ${d4}$$`,`$$\\theta = ${d6}^\\circ$$`]]]};
+}},
 {id:'trig2',name:'Trigonometry 2',sub:'Quadratic in cos x',gen(){
   let a1,a2,a3,a4,b1,b2,b4,b5,b4r;
   do{a1=R(5)+7;a2=R(6)+9;a3=R(6)+13;a4=R(4)+2;b1=a3-a4;b2=a1-a4;const b3=a2**2+4*b2*b1;
@@ -965,6 +1123,26 @@ const T=[
     `$$${b2===1?'':b2}\\cos^2 x + ${a2}\\cos x - ${b1} = 0$$`,'Let $u = \\cos x$',`$$${b2===1?'':b2}u^2 + ${a2}u - ${b1} = 0$$`,
     `$$u = \\frac{-${a2} \\pm \\sqrt{${a2}^2 - 4\\times ${b2}\\times (-${b1})}}{2\\times ${b2}}$$`,`$$u = ${b4},\\quad u = ${b5}$$`,
     `$$\\cos x = ${b4},\\quad \\cos x \\ne ${b5}$$`,`$$x = -${b7}^\\circ,\\quad x = ${b7}^\\circ$$`]]]};
+}},
+{id:'trig3',name:'Trigonometry 3',sub:'Roof structure: sine and cosine rules',gen(){
+  const D=Math.PI/180;let a1,a2,a3,b4,b5=0,b6;
+  while(!(b5>100)){a1=R(6)+11;a2=R(4)+5;a3=R(8)+20;const s=a1*Math.sin(a3*D)/a2;if(s>1)continue;b4=rd(Math.asin(s)/D,1);b5=rd(180-b4,1);b6=rd(180-(a3+b5),1)}
+  const c2=a1*a1+a2*a2-2*a1*a2*Math.cos(b6*D),c3=rd(c2,3),c5=rd(Math.sqrt(c2),1),c6=rd(180-2*b4,1),c8=2*a2*a2-2*a2*a2*Math.cos(c6*D),c9=rd(c8,3),c11=rd(Math.sqrt(c8),1);
+  const c12=rd(a1+2*a2+c5+c11,1),c13=Math.ceil(c12-1e-9);
+  const Bx=a1*Math.cos(a3*D),By=a1*Math.sin(a3*D),Dx=c5+c11,m=Dx*0.06;
+  const fig=geo({axes:false,x:[-m*2,Dx+m*2],y:[-m*3,By+m*3],segs:[[0,0,Dx,0],[0,0,Bx,By],[Bx,By,c5,0],[Bx,By,Dx,0]],
+    pts:[[0,0,'A',-6,6,'end'],[Bx,By,'B',0,-10,'middle'],[c5,0,'C',0,18,'middle'],[Dx,0,'D',6,6,'start']],
+    txt:[[Bx/2-m,By/2+m,`${a1} m`,'end'],[(Bx+c5)/2-m*0.5,By/2,`${a2} m`,'end'],[(Bx+Dx)/2+m,By/2,`${a2} m`,'start'],[m*5,m*0.9,`${a3}°`,'start']]});
+  return{q:['The figure shows the design for a structure to support a roof.','The structure consists of four steel beams, AB, BD, BC and AD.',{html:fig},
+    `Given that AB = ${a1} m, BC = BD = ${a2} m and angle BAC = ${a3}°,`,{t:'a) find, to one decimal place, the size of the angle ACB.',m:3},
+    'The steel beams can only be bought in whole metre lengths.',{t:'b) Find the minimum length of steel that needs to be bought to make the complete structure.',m:3}],
+  p:[['A','Angle ACB',['Using the sine rule in triangle ABD, with $\\theta$ = angle ADB:',`$$\\frac{\\sin\\theta}{${a1}} = \\frac{\\sin ${a3}^\\circ}{${a2}}$$`,
+    `$$\\sin\\theta = \\frac{${a1}\\sin ${a3}^\\circ}{${a2}}$$`,`$$\\theta = ${b4}^\\circ$$`,'Angle ACB is obtuse',`$$ACB = 180^\\circ - ${b4}^\\circ = ${b5}^\\circ$$`]],
+   ['B','Length of steel',[`Angle ABC $= 180^\\circ - (${a3}^\\circ + ${b5}^\\circ) = ${b6}^\\circ$`,'Using the cosine rule to find length AC:',
+    `$$AC^2 = ${a1}^2 + ${a2}^2 - 2 \\times ${a1} \\times ${a2} \\times \\cos ${b6}^\\circ$$`,`$$AC^2 = ${c3}$$`,`$$AC = ${c5}\\text{ m}$$`,
+    `Angle DCB = angle CDB = ${b4}°`,`Angle CBD = ${c6}°`,'Using the cosine rule to find length CD:',
+    `$$CD^2 = ${a2}^2 + ${a2}^2 - 2 \\times ${a2} \\times ${a2} \\times \\cos ${c6}^\\circ$$`,`$$CD^2 = ${c9}$$`,`$$CD = ${c11}\\text{ m}$$`,
+    `Total length $= ${a1} + ${a2} + ${a2} + ${c5} + ${c11} = ${c12}$ m`,`Need to buy ${c13} m`]]]};
 }},
 {id:'vect1',name:'Vectors 1',sub:'Bearing and speed of a boat',gen(){
   const a1=R(5)+3,a2=R(3)+2,a3=R(5)+3,a4=R(4)+5,r1=R(6);
@@ -1017,8 +1195,8 @@ function graph(o){
   for(const f of o.fns||[]){const pts=[];for(let i=0;i<=120;i++){const x=x0+(x1-x0)*i/120,y=f(x);if(isFinite(y))pts.push(P(x)+','+Q(Math.max(y0-(y1-y0),Math.min(y1+(y1-y0),y))))}
     b+=`<polyline points="${pts.join(' ')}" stroke-width="2.2" clip-path="url(#${id})"/>`}
   b+='</g>';
-  if(y0<0&&y1>0)b+=`<text x="${W-4}" y="${Q(0)-6}" font-size="13" text-anchor="end" font-style="italic">x</text>`;
-  if(x0<0&&x1>0)b+=`<text x="${P(0)+6}" y="13" font-size="13" font-style="italic">y</text>`;
+  if(y0<0&&y1>0)b+=`<text x="${W-4}" y="${Q(0)-6}" font-size="13" text-anchor="end" font-style="italic">${o.xl||'x'}</text>`;
+  if(x0<0&&x1>0)b+=`<text x="${P(0)+6}" y="13" font-size="13" font-style="italic">${o.yl||'y'}</text>`;
   for(const [x,y,t,dx=6,dy=-6,a='start'] of o.pts||[])b+=`<circle cx="${P(x)}" cy="${Q(y)}" r="3.5" fill="currentColor"/><text x="${P(x)+dx}" y="${Q(y)+dy}" font-size="13" text-anchor="${a}">${t}</text>`;
   for(const [x,y,t,a='middle'] of o.txt||[])b+=`<text x="${P(x)}" y="${Q(y)}" font-size="14" font-style="italic" text-anchor="${a}">${t}</text>`;
   return svgWrap([-10,-10,W+20,H+20],b);
@@ -1039,14 +1217,15 @@ function geo(o){
   const [x0,x1]=o.x,[y0,y1]=o.y,W=320,k=W/(x1-x0),H=Math.min(420,(y1-y0)*k),P=X=>+((X-x0)*k).toFixed(1),Q=Y=>+((y1-Y)*k).toFixed(1);
   const id='q'+Math.random().toString(36).slice(2,8);
   let b=`<defs><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath></defs><g stroke="currentColor" fill="none" clip-path="url(#${id})">`;
-  if(y0<0&&y1>0)b+=`<line x1="0" y1="${Q(0)}" x2="${W}" y2="${Q(0)}" opacity=".4"/>`;
-  if(x0<0&&x1>0)b+=`<line x1="${P(0)}" y1="0" x2="${P(0)}" y2="${H}" opacity=".4"/>`;
+  if(o.axes!==false&&y0<0&&y1>0)b+=`<line x1="0" y1="${Q(0)}" x2="${W}" y2="${Q(0)}" opacity=".4"/>`;
+  if(o.axes!==false&&x0<0&&x1>0)b+=`<line x1="${P(0)}" y1="0" x2="${P(0)}" y2="${H}" opacity=".4"/>`;
   for(const [cx,cy,r] of o.circles||[])b+=`<circle cx="${P(cx)}" cy="${Q(cy)}" r="${+(r*k).toFixed(1)}" stroke-width="2.2"/>`;
   for(const [m,c] of o.lines||[])b+=`<line x1="${P(x0)}" y1="${Q(m*x0+c)}" x2="${P(x1)}" y2="${Q(m*x1+c)}" stroke-width="2.2"/>`;
   for(const [a,c,d,e,dash] of o.segs||[])b+=`<line x1="${P(a)}" y1="${Q(c)}" x2="${P(d)}" y2="${Q(e)}" stroke-width="1.6"${dash?' stroke-dasharray="5 4"':''}/>`;
   b+='</g>';
   for(const [m,c,t] of o.lines||[]){if(!t)continue;const xl=x0+(x1-x0)*0.08;b+=`<text x="${P(xl)}" y="${Q(m*xl+c)-8}" font-size="14" font-style="italic">${t}</text>`}
   for(const [x,y,t,dx=6,dy=-6,a='start'] of o.pts||[])b+=`<circle cx="${P(x)}" cy="${Q(y)}" r="3.5" fill="currentColor"/><text x="${P(x)+dx}" y="${Q(y)+dy}" font-size="13" text-anchor="${a}">${t}</text>`;
+  for(const [x,y,t,a='middle'] of o.txt||[])b+=`<text x="${P(x)}" y="${Q(y)+5}" font-size="13" text-anchor="${a}">${t}</text>`;
   return svgWrap([-10,-10,W+20,H+20],b);
 }
 // workbook menu, from the Home sheet
