@@ -1,0 +1,10 @@
+{id:'p_work10',subj:'phys',name:'Work and Power 10',sub:'Electric fan: efficiency and a floating ball',gen(){
+  const F=(x,d)=>rd(x,d).toFixed(d);
+  const a1=(R(7)+10)/10,a2=(R(21)+60)/10,a3=230,a4=(R(31)+50)/100,a5=(R(5)+25)/10,b1=0.5*a1*a2*a2,b2=a3*a4,b3=b1/b2*100,b4=a5/1000*9.81;
+  const e=Math.floor(Math.log10(b4)),m=rd(b4/10**e,2).toFixed(2);
+  return{q:['A fan contains an electric motor that turns the blades.',`a) On full power, air passes through the blades at a rate of ${a1} kg s⁻¹ and leaves them at ${a2} m s⁻¹. The potential difference across the motor is ${a3} V and the current is ${a4} A. Calculate the efficiency of the fan. (4 marks)`,'b) The fan motor is not 100% efficient. State two reasons why the thermal energy of the motor increases. (2 marks)','c) The fan is turned to point upwards and switched on. A table tennis ball placed in the air flow stays in a fixed position above the fan. Explain why. (3 marks)',`d) The mass of the table tennis ball is ${a5} g. State the size of the upward force that the air exerts on the ball. (1 mark)`],
+  p:[['A','Efficiency',['Useful output = kinetic energy given to the air each second.',`$$\\text{KE per second} = \\tfrac12\\times${a1}\\times${a2}^2 = ${F(b1,1)}\\text{ W}$$`,`$$\\text{power input} = VI = ${a3}\\times${a4} = ${F(b2,1)}\\text{ W}$$`,`$$\\text{efficiency} = \\frac{${F(b1,1)}}{${F(b2,1)}}\\times 100 = ${F(b3,1)}\\%$$`]],
+     ['B','Thermal energy',['The current in the coils (wires) of the motor, which have resistance, transfers electrical energy to thermal energy (I²R heating).','Friction between moving parts (such as the axle and bearings) transfers energy to thermal energy.']],
+     ['C','Ball in a fixed position',["The air exerts an upward force on the ball (the air's momentum changes as it hits the ball).",'This upward force is equal in size to the weight of the ball.',"So the resultant force on the ball is zero; it is in equilibrium and does not accelerate (Newton's first law)."]],
+     ['D','Upward force',['Resultant force = 0, so upward force = weight:',`$$F = mg = ${nf(a5/1000)}\\times 9.81 = ${m}\\times 10^{${e}}\\text{ N}$$`]]]};
+}}

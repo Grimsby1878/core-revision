@@ -1,0 +1,10 @@
+{id:'p_project9',subj:'phys',name:'Projectiles 9',sub:'Model siege engine (trebuchet)',gen(){
+  let aa1=R(15)+37;if(aa1===40)aa1=41;if(aa1===50)aa1=53;aa1/=100;
+  const aa2=(R(15)+65)/10,aa3=(R(30)+140)/10,aa4=R(10)+35,aa5=aa2/100,aa6=(R(20)+10)/10,t=aa4*Math.PI/180;
+  const b2=rd(aa1*9.8*aa5,5),b8=rd(aa3*Math.cos(t),1),b9=rd(aa3*Math.sin(t),1),b11=rd(b8*aa6,1);
+  return{q:["A model of 'Warwolf', a thirteenth-century siege engine, fires missiles from a sling.",'Coins are placed in a basket and a small projectile is placed in the sling. When the basket is released it falls quickly, swinging the lever arm up and shooting the projectile out of the sling.',`On one occasion the mass of coins in the basket is ${aa1} kg. The basket falls through a vertical distance of ${aa2} cm.`,'a) Calculate the maximum energy available to launch the projectile.',`b) An energy calculation predicts a projectile speed of ${aa3} m s⁻¹. The projectile leaves the sling at ${aa4}° to the horizontal. Resolve this velocity into horizontal and vertical components.`,`c) Given that the projectile is in the air for ${aa6} s, calculate its range.`,'d) The measured range is much lower. Air resistance and friction in the machine are possible reasons. Without further calculation, explain another reason why the projectile does not go as far as predicted.'],
+  p:[['A','Energy available',[`$$\\Delta\\text{GPE} = mgh = ${aa1}\\times 9.8\\times${aa5} = ${b2}\\text{ J}$$`,`The maximum energy available is ${b2} J.`]],
+     ['B','Components',[`$$\\text{horizontal} = ${aa3}\\cos ${aa4}^\\circ = ${b8}\\text{ m s}^{-1}$$`,`$$\\text{vertical} = ${aa3}\\sin ${aa4}^\\circ = ${b9}\\text{ m s}^{-1}$$`]],
+     ['C','Range',[`$$\\text{range} = ${aa3}\\cos ${aa4}^\\circ\\times${aa6} = ${b11}\\text{ m}$$`]],
+     ['D','Another reason',['A physical cause: for example other parts of the machine are moving, the sling stretches, a headwind, or it was fired up a slope.','So some energy ends up somewhere other than the projectile (elastic energy in the sling, KE of the moving parts).','Less energy is transferred to the projectile, so it leaves with a lower speed.']]]};
+}}

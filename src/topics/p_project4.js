@@ -1,0 +1,10 @@
+{id:'p_project4',subj:'phys',name:'Projectiles 4',sub:'Stone thrown horizontally from a cliff',gen(){
+  const aa1=(R(40)+220)/10,aa2=(R(70)+140)/10,b3=rd(Math.sqrt(aa1/4.9),2),b5=rd(b3*aa2,1),b7=rd(b3*9.8,1),c3=rd(Math.sqrt(aa2*aa2+b7*b7),1);
+  let d='';for(let i=0;i<=30;i++){const x=i/30;d+=(i?'L':'M')+(70+x*200)+' '+(30+x*x*110)}
+  const pic=svgWrap([0,0,320,160],`<path d="M10 30 L70 30 L70 150 L10 150" fill="currentColor" opacity="0.15"/><line x1="10" y1="30" x2="70" y2="30" stroke="currentColor" stroke-width="2"/><line x1="70" y1="30" x2="70" y2="150" stroke="currentColor" stroke-width="2"/><path d="M70 140 Q140 135 210 140 T310 140" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="250" y="156" font-size="12">sea</text>
+  <path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/><g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="72" y1="30" x2="115" y2="30"/><path d="M110 26 L120 30 L110 34 Z"/></g><text x="96" y="22" font-size="12">${aa2} m s⁻¹</text><line x1="40" y1="30" x2="40" y2="140" stroke="currentColor" stroke-dasharray="3 3"/><text x="36" y="95" text-anchor="end" font-size="12">${aa1} m</text>`);
+  return{q:[{html:pic},'A child throws a stone from the top of a vertical cliff, and the stone lands in the sea.',`The stone is thrown from a height of ${aa1} m above sea level. Its initial velocity is horizontal, with magnitude ${aa2} m s⁻¹.`,'a) Find the time taken for the stone to reach the sea.','b) Find the horizontal distance between the foot of the cliff and the point where the stone reaches the sea.','c) Find the speed of the stone as it reaches the sea.'],
+  p:[['A','Time',[`Vertically, s = −${aa1}, u = 0:`,'$$s = ut + \\tfrac12at^2$$',`$$-${aa1} = 0 - 4.9t^2$$`,`$$t^2 = ${aa1}\\div 4.9$$`,`$$t = ${b3}\\text{ s}$$`]],
+     ['B','Horizontal distance',['Horizontally a = 0:',`$$s = ${aa2}\\times${b3} = ${b5}\\text{ m}$$`]],
+     ['C','Speed',[`Horizontal component: ${aa2} m s⁻¹. Vertically, v = u + at:`,`$$v_{\\downarrow} = 0 + 9.8\\times${b3} = ${b7}\\text{ m s}^{-1}$$`,`$$\\text{speed} = \\sqrt{${aa2}^2 + ${b7}^2} = ${c3}\\text{ m s}^{-1}$$`]]]};
+}}
