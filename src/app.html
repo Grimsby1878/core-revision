@@ -33,6 +33,7 @@ main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 .mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 .yrs{display:flex;gap:8px}
 .yrs button[aria-pressed=true]{background:var(--band);border-color:var(--band)}
+#find[hidden]{display:none}
 #find{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:2px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:360px;margin-left:auto}
 .alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .alist button{display:flex;align-items:center;gap:8px;text-align:left;font-size:16px;padding:8px 14px}
@@ -97,7 +98,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;p
 <main>
 <section id="menu" aria-label="Menu">
 <nav class="subj" id="subj" aria-label="Subject"></nav>
-<div class="mbar"><div class="yrs" id="yrs"></div><input id="find" type="search" placeholder="Search, e.g. logs 6" aria-label="Search questions"></div>
+<div class="mbar"><div class="yrs" id="yrs"></div><input id="find" hidden type="search" placeholder="Search, e.g. logs 6" aria-label="Search questions"></div>
 <div class="alist" id="areas"></div>
 <div class="dd" id="dd" hidden><ul id="ddl"></ul><a class="gcard" id="card"></a></div>
 <p class="mnote" id="count"></p>
@@ -268,7 +269,8 @@ const PAREAS=[
  ["Circuits",[['p_elec1','P'],['p_elec2','P']]],
  ["Photoelectric Effect",[['p_photo1','P']]],
  ["Capacitors",[['p_cap1','P']]],
- ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
+ ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]],
+ ["Exam Papers",[['p_ep17_donow','P'],['p_ep17_mom','P'],['p_ep17_pdiv','P'],['p_ep17_proj','P'],['p_ep17_hinge','P'],['p_ep17_pump','P'],['p_ep17_cape','P'],['p_ep17_rc','P'],['p_ep17_mev','P'],['p_ep17_ramp','P'],['p_ep17_motor','P'],['p_ep17_mix','P'],['p_ep17_long','P'],['p_ep17_exit','P']]]];
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10'};
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']]]; // [area,[topic ids]]
 const TAGS={M:'maths classes only',P:'physics classes only','':'maths or physics classes'};
