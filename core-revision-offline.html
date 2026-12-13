@@ -384,6 +384,41 @@ const T=[
    ['B','Normal',[`Gradient when $x = ${x}$ and $y = ${y}$:`,`$$${D} = \\frac{${c1}}{${c2}}$$`,`Normal gradient $m = -\\dfrac{${c2}}{${c1}}$`,'$$y - y_1 = m(x - x_1)$$',
     `$$y - ${y} = -\\frac{${c2}}{${c1}}(x + ${ab(x)})$$`,`$$${c1}y - ${c4} = -${c2}x - ${c5}$$`,`$$${poly([[c2,'x'],[c1,'y'],[c6,'']])} = 0$$`]]]};
 }},
+{id:'diff15',name:'Differentiation 15',sub:'Connected rates of change',gen(){
+  const sph=Math.random()<0.5,k=RI(2,20)*10,r0=RI(2,12);let r1=r0;while(r1===r0)r1=RI(2,12);
+  const sf=x=>+x.toPrecision(3),red=(n,d)=>{const g=gcd(n,d);return[n/g,d/g]},pf=(n,d)=>{[n,d]=red(n,d);return d===1?`\\frac{${n}}{\\pi}`:`\\frac{${n}}{${d}\\pi}`},F=(n,d)=>fr(n,d),u='\\text{ cm s}^{-1}';
+  if(sph){const ex=pf(k,4*r0*r0),[mN,mD]=red(k,4*r1*r1),mS=pf(k,4*r1*r1);
+    return{q:['A spherical balloon is being inflated.',`The volume of the balloon increases at a constant rate of ${k} cm³ s⁻¹.`,'$$V = \\tfrac{4}{3}\\pi r^3,\\qquad S = 4\\pi r^2$$',
+      {t:`a) Find the rate at which the radius is increasing when the radius is ${r0} cm.`,m:4},{t:'b) Find the rate at which the surface area is increasing at this instant.',m:2},
+      {t:`c) Find the radius at the instant when the radius is increasing at $${mS}$ cm s⁻¹.`,m:3}],
+    p:[['A','dr/dt',['$V = \\tfrac{4}{3}\\pi r^3$, so $\\dfrac{dV}{dr} = 4\\pi r^2$','$$\\frac{dV}{dt} = \\frac{dV}{dr} \\times \\frac{dr}{dt}$$',`$$${k} = 4\\pi r^2 \\times \\frac{dr}{dt}$$`,
+      `$$\\frac{dr}{dt} = \\frac{${k}}{4\\pi r^2}$$`,`$r = ${r0}$: $\\dfrac{dr}{dt} = \\dfrac{${k}}{4\\pi \\times ${r0*r0}}$`,`$$= ${ex} = ${sf(k/(4*Math.PI*r0*r0))}${u}$$`]],
+     ['B','dS/dt',['$S = 4\\pi r^2$, so $\\dfrac{dS}{dr} = 8\\pi r$','$$\\frac{dS}{dt} = \\frac{dS}{dr} \\times \\frac{dr}{dt}$$',`$$= 8\\pi \\times ${r0} \\times ${ex}$$`,
+      `$$= ${F(2*k,r0)}\\text{ cm}^2\\text{ s}^{-1}${(2*k)%r0?`\\ (${sf(2*k/r0)})`:''}$$`]],
+     ['C','Radius',[`$$\\frac{dr}{dt} = \\frac{${k}}{4\\pi r^2} = ${mS}$$`,`Cancel $\\pi$: $\\dfrac{${k}}{4r^2} = ${F(mN,mD)}$`,`$$r^2 = \\frac{${k} \\times ${mD}}{4 \\times ${mN}} = ${r1*r1}$$`,`$$r = ${r1}\\text{ cm}$$`]]]}}
+  const [mN,mD]=red(k,3*r1*r1),mS=F(k,3*r1*r1);
+  return{q:['A metal cube is being heated so that it expands.','The length of each edge is $x$ cm.',`The volume of the cube increases at a constant rate of ${k} cm³ s⁻¹.`,
+    {t:`a) Find the rate at which $x$ is increasing when $x = ${r0}$.`,m:4},{t:'b) Find the rate at which the surface area is increasing at this instant.',m:2},
+    {t:`c) Find the value of $x$ at the instant when $x$ is increasing at $${mS}$ cm s⁻¹.`,m:3}],
+  p:[['A','dx/dt',['$V = x^3$, so $\\dfrac{dV}{dx} = 3x^2$','$$\\frac{dV}{dt} = \\frac{dV}{dx} \\times \\frac{dx}{dt}$$',`$$${k} = 3x^2 \\times \\frac{dx}{dt}$$`,`$$\\frac{dx}{dt} = \\frac{${k}}{3x^2}$$`,
+    `$x = ${r0}$: $\\dfrac{dx}{dt} = \\dfrac{${k}}{3 \\times ${r0*r0}}$`,`$$= ${F(k,3*r0*r0)} = ${sf(k/(3*r0*r0))}${u}$$`]],
+   ['B','dS/dt',['$S = 6x^2$, so $\\dfrac{dS}{dx} = 12x$','$$\\frac{dS}{dt} = \\frac{dS}{dx} \\times \\frac{dx}{dt}$$',`$$= 12 \\times ${r0} \\times ${F(k,3*r0*r0)}$$`,
+    `$$= ${F(4*k,r0)}\\text{ cm}^2\\text{ s}^{-1}${(4*k)%r0?`\\ (${sf(4*k/r0)})`:''}$$`]],
+   ['C','Value of x',[`$$\\frac{dx}{dt} = \\frac{${k}}{3x^2} = ${mS}$$`,`$$x^2 = \\frac{${k} \\times ${mD}}{3 \\times ${mN}} = ${r1*r1}$$`,`$$x = ${r1}\\text{ cm}$$`]]]};
+}},
+{id:'diff16',name:'Differentiation 16',sub:'Concave and convex, points of inflection',gen(){
+  let m=0,n=0;while(m===n){m=RI(-4,4);n=RI(-4,4)}if(m>n)[m,n]=[n,m];
+  const p=-2*(m+n),qC=6*m*n,r=RI(-9,9),s=RI(-9,9),f=x=>x**4+p*x**3+qC*x*x+r*x+s,ym=f(m),yn=f(n);
+  const fS=poly([[1,'x^4'],[p,'x^3'],[qC,'x^2'],[r,'x'],[s,'']]),f1=poly([[4,'x^3'],[3*p,'x^2'],[2*qC,'x'],[r,'']]),f2=poly([[12,'x^2'],[6*p,'x'],[2*qC,'']]);
+  const fac=v=>v===0?'x':`(${poly([[1,'x'],[-v,'']])})`,FF=m===0||n===0?(m===0?`x${fac(n)}`:`x${fac(m)}`):`${fac(m)}${fac(n)}`;
+  return{q:['The curve $C$ has equation $y = f(x)$, where',`$$f(x) = ${fS}$$`,{t:"a) Find $f'(x)$ and $f''(x)$.",m:3},{t:'b) Find the set of values of $x$ for which $C$ is concave.',m:3},
+    {t:'c) Find the coordinates of the points of inflection of $C$, giving a reason for your answer.',m:4}],
+  p:[['A',"f'(x) and f''(x)",[`$$f'(x) = ${f1}$$`,`$$f''(x) = ${f2}$$`]],
+   ['B','Concave',["$C$ is concave when $f''(x) < 0$",`$$${f2} < 0$$`,'Divide by 12:',`$$${poly([[1,'x^2'],[-(m+n),'x'],[m*n,'']])} < 0$$`,`$$${FF} < 0$$`,
+    `Critical values $x = ${m}$, $x = ${n}$`,`$$${m} < x < ${n}$$`,`$$\\{x : ${m} < x < ${n}\\}$$`]],
+   ['C','Points of inflection',[`$$f''(x) = 12${FF}$$`,`$f''(x) = 0$ when $x = ${m}$ and $x = ${n}$`,`$f''(x) > 0$ for $x < ${m}$ (convex)`,`$f''(x) < 0$ for $${m} < x < ${n}$ (concave)`,
+    `$f''(x) > 0$ for $x > ${n}$ (convex)`,"$f''(x)$ changes sign at both values, so both are points of inflection.",`$f(${m}) = ${ym}$, $f(${n}) = ${yn}$`,`$$(${m}, ${ym})\\ \\text{and}\\ (${n}, ${yn})$$`]]]};
+}},
 {id:'diff2',name:'Differentiation 2',sub:'Proof from first principles',gen(){
   const a1=R(4)+3,a2=a1*3,dx='\\delta x';
   return{q:[{t:`Prove, from first principles, that the derivative of $${a1}x^3$ is $${a2}x^2$.`,m:4}],
@@ -759,6 +794,39 @@ const T=[
     `$$= \\left[${poly([[[1,2],'x^4'],[[d2,3],'x^3'],[[d3,2],'x^2'],[d4,'x']])}\\right]_{${a3}}^{${a1}}$$`,
     `$$= ${g1} - ${neg(g2)}$$`,`$$= ${g3}$$`,`$$\\text{Area} = ${g4}$$`]]]};
 }},
+{id:'int10',name:'Integration 10',sub:'Integration by parts: x cos kx',gen(){
+  const a1=R(5)+2,a2=a1*a1;
+  return{q:['Find',{t:`$$\\int x\\cos ${a1}x\\,dx$$`,m:4}],
+  p:[['A','By parts',["$$\\int uv'\\,dx = uv - \\int vu'\\,dx$$",gridHtml([['u = x',`v' = \\cos ${a1}x`],["u' = 1",`v = \\frac{1}{${a1}}\\sin ${a1}x`]]),
+    `$$I = \\frac{1}{${a1}}x\\sin ${a1}x - \\frac{1}{${a1}}\\int \\sin ${a1}x\\,dx$$`,`$$I = \\frac{1}{${a1}}x\\sin ${a1}x + \\frac{1}{${a2}}\\cos ${a1}x + c$$`,`$$I = \\frac{1}{${a2}}(${a1}x\\sin ${a1}x + \\cos ${a1}x) + c$$`]]]};
+}},
+{id:'int11',name:'Integration 11',sub:'Integration by parts: x e^(kx)',gen(){
+  const a1=R(5)+4,a2=a1*a1;
+  return{q:['Find',{t:`$$\\int xe^{${a1}x}\\,dx$$`,m:4}],
+  p:[['A','By parts',["$$\\int uv'\\,dx = uv - \\int vu'\\,dx$$",gridHtml([['u = x',`v' = e^{${a1}x}`],["u' = 1",`v = \\frac{1}{${a1}}e^{${a1}x}`]]),
+    `$$I = \\frac{1}{${a1}}xe^{${a1}x} - \\frac{1}{${a1}}\\int e^{${a1}x}\\,dx$$`,`$$I = \\frac{1}{${a1}}xe^{${a1}x} - \\frac{1}{${a2}}e^{${a1}x} + c$$`,`$$I = \\frac{1}{${a2}}e^{${a1}x}(${a1}x - 1) + c$$`]]]};
+}},
+{id:'int12',name:'Integration 12',sub:'Trapezium rule: √(ax³ + b)',gen(){
+  const h=(R(2)+1)/2,a1=R(5),a2=4*h+a1,b1=R(5)+4,b=R(5)+4,b2=b===b1?b-1:b,xs=[0,1,2,3,4].map(i=>a1+i*h),ys=xs.map(x=>rd(Math.sqrt(b1*x**3+b2),4));
+  const e1=rd(ys[0]+ys[4],4),e2=rd(ys[1]+ys[2]+ys[3],4),e3=rd(0.5*h*(e1+2*e2),3);
+  return{q:['Use the trapezium rule with 5 ordinates (4 strips) to find an approximate value for',{t:`$$\\int_{${a1}}^{${a2}} \\sqrt{${b1}x^3 + ${b2}}\\,dx$$`,m:4}],
+  p:[['A','Trapezium rule',[`$$h = \\frac{${a2} - ${a1}}{4} = ${h}$$`,gridHtml([['x','f(x)'],...xs.map((x,i)=>[x,ys[i]])]),`Ends: $${ys[0]} + ${ys[4]} = ${e1}$`,`Middle: $${ys[1]} + ${ys[2]} + ${ys[3]} = ${e2}$`,
+    `$$I \\approx \\tfrac{1}{2} \\times ${h} \\times (${e1} + 2 \\times ${e2})$$`,`$$I \\approx ${e3}$$`]]]};
+}},
+{id:'int13',name:'Integration 13',sub:'Trapezium rule: √(e^(kx) + b)',gen(){
+  const h=(R(2)+1)/20,a1=R(5)/10,a2=rd(4*h+a1,2),b1=R(5)+4,b=R(5)+4,b2=b===b1?b-1:b,xs=[0,1,2,3,4].map(i=>rd(a1+i*h,2)),ys=xs.map(x=>rd(Math.sqrt(Math.exp(b1*x)+b2),4));
+  const e1=rd(ys[0]+ys[4],4),e2=rd(ys[1]+ys[2]+ys[3],4),e3=rd(0.5*h*(e1+2*e2),3);
+  return{q:['Use the trapezium rule with 5 ordinates (4 strips) to find an approximate value for',{t:`$$\\int_{${a1}}^{${a2}} \\sqrt{e^{${b1}x} + ${b2}}\\,dx$$`,m:4}],
+  p:[['A','Trapezium rule',[`$$h = \\frac{${a2} - ${a1}}{4} = ${h}$$`,gridHtml([['x','f(x)'],...xs.map((x,i)=>[x,ys[i]])]),`Ends: $${ys[0]} + ${ys[4]} = ${e1}$`,`Middle: $${ys[1]} + ${ys[2]} + ${ys[3]} = ${e2}$`,
+    `$$I \\approx \\tfrac{1}{2} \\times ${h} \\times (${e1} + 2 \\times ${e2})$$`,`$$I \\approx ${e3}$$`]]]};
+}},
+{id:'int14',name:'Integration 14',sub:'Integration by parts twice, with limits',gen(){
+  const a1=R(3)+2,a2=a1*2;
+  return{q:['Find the exact value of',{t:`$$\\int_0^1 ${a1}x^2e^x\\,dx$$`,m:5}],
+  p:[['A','By parts twice',["$$\\int uv'\\,dx = uv - \\int vu'\\,dx$$",gridHtml([[`u = ${a1}x^2`,"v' = e^x"],[`u' = ${a2}x`,'v = e^x']]),`$$I = ${a1}x^2e^x - \\int ${a2}xe^x\\,dx$$`,
+    gridHtml([[`u = ${a2}x`,"v' = e^x"],[`u' = ${a2}`,'v = e^x']]),`$$I = ${a1}x^2e^x - ${a2}xe^x + \\int ${a2}e^x\\,dx$$`,`$$I = ${a1}x^2e^x - ${a2}xe^x + ${a2}e^x + c$$`,`$$I = ${a1}e^x(x^2 - 2x + 2) + c$$`,
+    `$$\\Big[${a1}e^x(x^2 - 2x + 2)\\Big]_0^1 = ${a1}e(1 - 2 + 2) - ${a1}(0 - 0 + 2)$$`,`$$= ${a1}e - ${2*a1}$$`]]]};
+}},
 {id:'int15',name:'Integration 15',sub:'Exact area between a curve and a line',gen(){
   let a1,a2,a3,b1,b2,c1;
   do{a1=R(5)+3;a2=R(5)+2;a3=R(15)+20;b1=a3-a2;b2=b1/a1;c1=b2*a1+a2*3}
@@ -830,6 +898,18 @@ const T=[
     `$$u = \\frac{-${a1} \\pm \\sqrt{${a1}^2 - 4\\times ${a2}\\times (-${a5})}}{2\\times ${a2}}$$`,`$$u = ${b4},\\quad u = ${b5}$$`,
     `$$\\sqrt{k} = ${b4},\\quad \\sqrt{k} \\ne ${b5}$$`,`$$k = ${b6}$$`]]]};
 }},
+{id:'int20',name:'Integration 20',sub:'Definite integral by substitution',gen(){
+  let a1=0,a2=0,a3=0,a4=0;while(!(a1>a2&&a3!==a4&&a2*a3+a4>0)){a1=R(5)-1;a2=R(5)-2;a3=R(3)+2;a4=R(5)+1}
+  const a5=R(2)+3,b1=a1*a3+a4,b2=a2*a3+a4,b3=a3*a3,b5=a5-2,b6=a5-1;
+  const add=([p,q],[r,s])=>{const n=p*s+r*q,d=q*s,g=gcd(n,d);return[n/g,d/g]},F=u=>add([-1,b5*u**b5],[a4,b6*u**b6]);
+  let v=add(F(b1),F(b2).map((x,i)=>i?x:-x));v=[v[0],v[1]*b3];const g=gcd(v[0],v[1]);v=[v[0]/g,v[1]/g];
+  const pw=(n)=>n===1?'':`^{${n}}`,T=(u)=>`-\\frac{1}{${b5===1?u:`${b5}(${u})`}} + \\frac{${a4}}{${b6}(${u})${pw(b6)}}`,c1=a4===1?'':a4,h=b5===1?'':`\\frac{1}{${b5}}`;
+  return{q:['Show that',`$$\\int_{${a2}}^{${a1}} \\frac{x}{(${a3}x + ${a4})^{${a5}}}\\,dx = ${fr(v[0],v[1])}$$`,{t:'',m:5}],
+  p:[['A','Substitution',['Solve by substitution (other methods are available).',`$$u = ${a3}x + ${a4}\\qquad \\frac{du}{dx} = ${a3}\\qquad dx = \\frac{1}{${a3}}\\,du$$`,`$$x = \\frac{u - ${a4}}{${a3}}$$`,
+    `When $x = ${a1}$, $u = ${b1}$; when $x = ${a2}$, $u = ${b2}$`,`$$I = \\int_{${b2}}^{${b1}} \\frac{u - ${a4}}{${a3}} \\times u^{-${a5}} \\times \\frac{1}{${a3}}\\,du$$`,
+    `$$I = \\frac{1}{${b3}}\\int_{${b2}}^{${b1}} (u^{-${b6}} - ${c1}u^{-${a5}})\\,du$$`,`$$I = \\frac{1}{${b3}}\\left[-${h}u^{-${b5}} + \\frac{${a4}}{${b6}}u^{-${b6}}\\right]_{${b2}}^{${b1}}$$`,
+    `$$I = \\frac{1}{${b3}}\\left[\\left(${T(b1)}\\right) - \\left(${T(b2)}\\right)\\right]$$`,`$$I = ${fr(v[0],v[1])}$$`]]]};
+}},
 {id:'int21',name:'Integration 21',sub:'Integrating powers including a half',gen(){
   let a1,a2;do{a1=(R(5)+2)*3;a2=R(7)+2}while(a1===a2);const b1=a1*2/3;
   return{q:['Find',`$$\\int \\left(x^4 - ${a1}x^{\\frac{1}{2}} - ${a2}\\right)dx$$`,{t:'giving your answer in its simplest form.',m:4}],
@@ -842,6 +922,88 @@ const T=[
   p:[['A','Integral',[`$$= \\frac{1}{${a3}}\\int \\left(${a1}x^{\\frac{3}{2}} - ${a2}x^{\\frac{1}{2}}\\right)dx$$`,
     `$$= \\frac{1}{${a3}}\\left(\\frac{${a1*2}}{5}x^{\\frac{5}{2}} - \\frac{${a2*2}}{3}x^{\\frac{3}{2}}\\right) + c$$`,
     `$$= ${p}x^{\\frac{5}{2}} - ${q}x^{\\frac{3}{2}} + c$$`]]]};
+}},
+{id:'int23',name:'Integration 23',sub:'Partial fractions, then integrate to ln k',gen(){
+  let p,pq,al,be,L,u,v,nN,dD;
+  for(;;){p=RI(1,6);pq=RI(1,6);al=RI(-3,3);be=RI(-3,3);L=RI(1,4);u=al+be;v=al*pq+be*p;
+    if(!(p<pq&&al&&be&&u&&v))continue;nN=1;dD=1;
+    if(al>0){nN*=(L+p)**al;dD*=p**al}else{nN*=p**-al;dD*=(L+p)**-al}
+    if(be>0){nN*=(L+pq)**be;dD*=pq**be}else{nN*=pq**-be;dD*=(L+pq)**-be}
+    const g=gcd(nN,dD);nN/=g;dD/=g;if(nN!==dD&&nN<1e5&&dD<1e5)break}
+  const N=poly([[u,'x'],[v,'']]),pf=(a,k,s)=>`${a<0?'-':s?'+':''} \\frac{${ab(a)}}{x + ${k}}`,PF=`${pf(al,p,0)} ${pf(be,pq,1)}`;
+  const lnT=(a,arg,s)=>`${a<0?'-':s?'+':''} ${ab(a)===1?'':ab(a)}\\ln ${arg}`,INT=`${lnT(al,`|x + ${p}|`,0)} ${lnT(be,`|x + ${pq}|`,1)}`;
+  const pw=n=>n===1?'':`^{${n}}`,f1=fr(L+p,p),f2=fr(L+pq,pq),K=fr(nN,dD);
+  return{q:[`$$f(x) = \\frac{${N}}{(x + ${p})(x + ${pq})},\\quad x > 0$$`,{t:'a) Express $f(x)$ in partial fractions.',m:3},{t:'b) Hence find $\\displaystyle\\int f(x)\\,dx$',m:2},
+    'c) Find the exact value of',`$$\\int_0^{${L}} f(x)\\,dx$$`,{t:'giving your answer in the form $\\ln k$, where $k$ is a rational number.',m:4}],
+  p:[['A','Partial fractions',[`$$${N} \\equiv A(x + ${pq}) + B(x + ${p})$$`,`Let $x = -${p}$: $${-u*p+v} = ${pq-p}A$, so $A = ${al}$`,`Let $x = -${pq}$: $${-u*pq+v} = ${p-pq}B$, so $B = ${be}$`,`$$f(x) = ${PF}$$`]],
+   ['B','Integral',[`$$\\int \\left(${PF}\\right)dx = ${INT} + c$$`]],
+   ['C','Exact value',[`$$\\Big[${INT}\\Big]_0^{${L}}$$`,`$$= \\left(${lnT(al,L+p,0)} ${lnT(be,L+pq,1)}\\right) - \\left(${lnT(al,p,0)} ${lnT(be,pq,1)}\\right)$$`,
+    `$$= ${lnT(al,`\\left(${f1}\\right)`,0)} ${lnT(be,`\\left(${f2}\\right)`,1)}$$`,`$$= \\ln\\left[\\left(${f1}\\right)${al<0?`^{${al}}`:pw(al)} \\times \\left(${f2}\\right)${be<0?`^{${be}}`:pw(be)}\\right] = \\ln\\left(${K}\\right)$$`,`$$k = ${K}$$`]]]};
+}},
+{id:'int24',name:'Integration 24',sub:'Integration by substitution (three types)',gen(){
+  const cA=RI(2,9),kA=RI(1,9),nA=RI(3,6),pB=RI(1,3),qB=pB+RI(1,3),kB=pB*pB,mB=qB*qB-kB,aC=RI(2,8),nC=RI(2,5),In=`x^2 + ${kA}`;
+  const cf=(n,d)=>{const s=fr(n,d);return s==='1'?'':s},vN=2*(qB**3-pB**3)-6*kB*(qB-pB),tw=2**(nC+1);
+  return{q:[`a) Use the substitution $u = ${In}$ to find`,{t:`$$\\int ${cA}x(${In})^{${nA}}\\,dx$$`,m:3},
+    `b) Use the substitution $u = x + ${kB}$ to find the exact value of`,{t:`$$\\int_0^{${mB}} \\frac{x}{\\sqrt{x + ${kB}}}\\,dx$$`,m:5},
+    'c) Use the substitution $u = \\cos x$ to find the exact value of',{t:`$$\\int_0^{\\frac{\\pi}{3}} ${aC}\\sin x\\cos^{${nC}}x\\,dx$$`,m:5}],
+  p:[['A','Substitution',[`$u = ${In}$, $\\dfrac{du}{dx} = 2x$, so $x\\,dx = \\tfrac{1}{2}\\,du$`,`$$\\int ${cA}x(${In})^{${nA}}\\,dx = \\int ${cf(cA,2)}u^{${nA}}\\,du$$`,
+    `$$= ${cf(cA,2*(nA+1))}u^{${nA+1}} + c = ${cf(cA,2*(nA+1))}(${In})^{${nA+1}} + c$$`]],
+   ['B','Exact value',[`$u = x + ${kB}$, so $dx = du$ and $x = u - ${kB}$`,`$x = 0 \\to u = ${kB}$, $x = ${mB} \\to u = ${qB*qB}$`,`$$I = \\int_{${kB}}^{${qB*qB}} \\frac{u - ${kB}}{\\sqrt{u}}\\,du = \\int_{${kB}}^{${qB*qB}} \\left(u^{\\frac{1}{2}} - ${kB===1?'':kB}u^{-\\frac{1}{2}}\\right)du$$`,
+    `$$= \\left[\\tfrac{2}{3}u^{\\frac{3}{2}} - ${2*kB}u^{\\frac{1}{2}}\\right]_{${kB}}^{${qB*qB}}$$`,`$$= \\left(\\tfrac{2}{3} \\times ${qB**3} - ${2*kB} \\times ${qB}\\right) - \\left(\\tfrac{2}{3} \\times ${pB**3} - ${2*kB} \\times ${pB}\\right)$$`,`$$= ${fr(vN,3)}$$`]],
+   ['C','Exact value',['$u = \\cos x$, so $\\dfrac{du}{dx} = -\\sin x$ and $\\sin x\\,dx = -du$','$x = 0 \\to u = 1$, $x = \\frac{\\pi}{3} \\to u = \\frac{1}{2}$',
+    `$$I = \\int_1^{\\frac{1}{2}} -${aC}u^{${nC}}\\,du$$`,'Swap the limits to remove the minus sign:',`$$I = \\int_{\\frac{1}{2}}^1 ${aC}u^{${nC}}\\,du = \\left[${cf(aC,nC+1)}u^{${nC+1}}\\right]_{\\frac{1}{2}}^1$$`,
+    `$$= ${cf(aC,nC+1)}\\left(1 - \\frac{1}{${tw}}\\right) = ${fr(aC*(tw-1),(nC+1)*tw)}$$`]]]};
+}},
+{id:'int25',name:'Integration 25',sub:'Integration by parts with ln x',gen(){
+  const nA=RI(1,4),aA=RI(1,6),mB=RI(2,9),d1=nA+1,d2=d1*d1,cf=(n,d)=>{const s=fr(n,d);return s==='1'?'':s};
+  const xp=nA===1?'x':`x^{${nA}}`,xq=`x^{${d1}}`,ee=`e^{${d1}}`,c0=aA===1?'':aA,res=`${cf(aA,d1)}${xq}\\ln x - ${cf(aA,d2)}${xq}`;
+  return{q:['a) Use integration by parts to find',{t:`$$\\int ${c0}${xp}\\ln x\\,dx$$`,m:4},'b) Find the exact value of',`$$\\int_1^{${mB}} \\ln x\\,dx$$`,
+    {t:'giving your answer in the form $a\\ln b + c$, where $a$, $b$ and $c$ are integers.',m:4},'c) Hence find the exact value of',`$$\\int_1^e ${c0}${xp}\\ln x\\,dx$$`,
+    {t:`giving your answer in the form $p${ee} + q$, where $p$ and $q$ are rational.`,m:3}],
+  p:[['A','By parts',[`Let $u = \\ln x$, $\\dfrac{dv}{dx} = ${xp}$`,`$\\dfrac{du}{dx} = \\dfrac{1}{x}$, $v = ${cf(1,d1)}${xq}$`,'$$\\int u\\frac{dv}{dx}\\,dx = uv - \\int v\\frac{du}{dx}\\,dx$$',
+    `$$\\int ${xp}\\ln x\\,dx = ${cf(1,d1)}${xq}\\ln x - \\int ${cf(1,d1)}${xp}\\,dx$$`,`$$= ${cf(1,d1)}${xq}\\ln x - ${cf(1,d2)}${xq} + c$$`,...(aA!==1?[`Multiply by ${aA}:`,`$$= ${res} + c$$`]:[])]],
+   ['B','Exact value',['Write $\\ln x$ as $(1)(\\ln x)$:','$u = \\ln x$, $\\dfrac{dv}{dx} = 1$, $\\dfrac{du}{dx} = \\dfrac{1}{x}$, $v = x$','$$\\int \\ln x\\,dx = x\\ln x - \\int x \\times \\frac{1}{x}\\,dx = x\\ln x - x$$',
+    `$$\\Big[x\\ln x - x\\Big]_1^{${mB}} = (${mB}\\ln ${mB} - ${mB}) - (1\\ln 1 - 1)$$`,`$$= (${mB}\\ln ${mB} - ${mB}) - (0 - 1) = ${mB}\\ln ${mB} - ${mB-1}$$`]],
+   ['C','Exact value',['Use the answer to part a) with $\\ln e = 1$ and $\\ln 1 = 0$:',`$$\\Big[${res}\\Big]_1^e$$`,`$$= \\left(${cf(aA,d1)}${ee} - ${cf(aA,d2)}${ee}\\right) - \\left(0 - ${fr(aA,d2)}\\right)$$`,
+    `$$= ${cf(aA*nA,d2)}${ee} + ${fr(aA,d2)}$$`]]]};
+}},
+{id:'int26',name:'Integration 26',sub:'Integration by parts with trig',gen(){
+  const kA=RI(2,6),aA=RI(1,9),kB=RI(2,5),aB=RI(1,6),kC=RI(1,3),useCos=Math.random()<0.5,fC=useCos?'cos':'sin',gC=useCos?'sin':'cos';
+  const cf=(n,d)=>{const s=fr(n,d);return s==='1'?'':s},Tr=(f,k)=>`\\${f} ${k===1?'':k}x`,ci=a=>a===1?'':a,pf=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?`${n===1?'':n}\\pi`:`\\frac{${n===1?'':n}\\pi}{${d}}`};
+  const sgn=(n,d,body,first)=>{const s=n<0?'-':first?'':'+';return `${first?s:` ${s} `}${cf(ab(n),d)}${body}`};
+  let step1,step2,res;
+  if(useCos){step1=`${cf(1,kC)}x^2${Tr('sin',kC)} - \\int ${cf(2,kC)}x${Tr('sin',kC)}\\,dx`;step2=`\\int x${Tr('sin',kC)}\\,dx = -${cf(1,kC)}x${Tr('cos',kC)} + ${cf(1,kC*kC)}${Tr('sin',kC)}`;
+    res=`${cf(1,kC)}x^2${Tr('sin',kC)} + ${cf(2,kC*kC)}x${Tr('cos',kC)} - ${cf(2,kC**3)}${Tr('sin',kC)}`}
+  else{step1=`-${cf(1,kC)}x^2${Tr('cos',kC)} + \\int ${cf(2,kC)}x${Tr('cos',kC)}\\,dx`;step2=`\\int x${Tr('cos',kC)}\\,dx = ${cf(1,kC)}x${Tr('sin',kC)} + ${cf(1,kC*kC)}${Tr('cos',kC)}`;
+    res=`-${cf(1,kC)}x^2${Tr('cos',kC)} + ${cf(2,kC*kC)}x${Tr('sin',kC)} + ${cf(2,kC**3)}${Tr('cos',kC)}`}
+  return{q:['a) Find the exact value of',{t:`$$\\int_0^{\\frac{\\pi}{${2*kA}}} ${ci(aA)}x${Tr('cos',kA)}\\,dx$$`,m:5},
+    `b) The region $R$ is bounded by the curve $y = ${ci(aB)}x${Tr('sin',kB)}$ and the $x$-axis for $0 \\le x \\le \\frac{\\pi}{${kB}}$.`,{t:'Find the exact area of $R$.',m:5},
+    'c) Use integration by parts twice to find',{t:`$$\\int x^2${Tr(fC,kC)}\\,dx$$`,m:5}],
+  p:[['A','Exact value',[`$u = x$, $\\dfrac{dv}{dx} = ${Tr('cos',kA)}$, $\\dfrac{du}{dx} = 1$, $v = ${cf(1,kA)}${Tr('sin',kA)}$`,
+    `$$\\int x${Tr('cos',kA)}\\,dx = ${cf(1,kA)}x${Tr('sin',kA)} - \\int ${cf(1,kA)}${Tr('sin',kA)}\\,dx = ${cf(1,kA)}x${Tr('sin',kA)} + ${cf(1,kA*kA)}${Tr('cos',kA)}$$`,
+    `Between $0$ and $\\frac{\\pi}{${2*kA}}$:`,`$$= \\left(${cf(1,kA)} \\times \\frac{\\pi}{${2*kA}} \\times 1 + 0\\right) - \\left(0 + ${fr(1,kA*kA)}\\right)$$`,
+    `$$= \\frac{\\pi}{${2*kA*kA}} - ${fr(1,kA*kA)} = \\frac{\\pi - 2}{${2*kA*kA}}$$`,...(aA!==1?[`Multiply by ${aA}:`,`$$= ${cf(aA,2*kA*kA)}(\\pi - 2)$$`]:[])]],
+   ['B','Area',[`$$\\text{Area} = \\int_0^{\\frac{\\pi}{${kB}}} ${ci(aB)}x${Tr('sin',kB)}\\,dx$$`,`$u = x$, $\\dfrac{dv}{dx} = ${Tr('sin',kB)}$, $\\dfrac{du}{dx} = 1$, $v = -${cf(1,kB)}${Tr('cos',kB)}$`,
+    `$$\\int x${Tr('sin',kB)}\\,dx = -${cf(1,kB)}x${Tr('cos',kB)} + \\int ${cf(1,kB)}${Tr('cos',kB)}\\,dx = -${cf(1,kB)}x${Tr('cos',kB)} + ${cf(1,kB*kB)}${Tr('sin',kB)}$$`,
+    `At $x = \\frac{\\pi}{${kB}}$: $-${cf(1,kB)} \\times \\frac{\\pi}{${kB}} \\times (-1) + 0 = ${pf(1,kB*kB)}$`,'At $x = 0$: $0$',`$$\\text{Area} = ${aB===1?'':`${aB} \\times ${pf(1,kB*kB)} = `}${pf(aB,kB*kB)}$$`]],
+   ['C','By parts twice',[`First: $u = x^2$, $\\dfrac{dv}{dx} = ${Tr(fC,kC)}$, $\\dfrac{du}{dx} = 2x$, $v = ${useCos?'':'-'}${cf(1,kC)}${Tr(gC,kC)}$`,`$$I = ${step1}$$`,
+    `Second: $u = x$, $\\dfrac{dv}{dx} = ${Tr(gC,kC)}$`,`$$${step2}$$`,'Put it together:',`$$I = ${res} + c$$`]]]};
+}},
+{id:'int27',name:'Integration 27',sub:'Substitution: exponential, root and tan',gen(){
+  const kA=RI(1,5),mA=RI(2,6),pB=RI(1,3),qB=pB+RI(1,4),kB=RI(1,5),cB=RI(1,4),aC=RI(2,6),cC=RI(1,9),third=Math.random()<0.5;
+  const up=third?`${aC}\\sqrt{3}`:`${aC}`,th=third?'\\frac{\\pi}{3}':'\\frac{\\pi}{4}',dn=third?3:4,ci=a=>a===1?'':a,cf=(n,d)=>{const s=fr(n,d);return s==='1'?'':s};
+  const pf=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?`${n===1?'':n}\\pi`:`\\frac{${n===1?'':n}\\pi}{${d}}`},T='\\theta';
+  return{q:[`a) Use the substitution $u = e^x + ${kA}$ to find the exact value of`,`$$\\int_0^{\\ln ${mA}} \\frac{e^{2x}}{e^x + ${kA}}\\,dx$$`,{t:'giving your answer in the form $a - b\\ln c$, where $a$, $b$ and $c$ are rational.',m:6},
+    'b) Use the substitution $u = \\sqrt{x}$ to find the exact value of',{t:`$$\\int_{${pB*pB}}^{${qB*qB}} \\frac{${cB}}{\\sqrt{x}(${kB} + \\sqrt{x})}\\,dx$$`,m:5},
+    `c) Use the substitution $x = ${aC}\\tan${T}$ to find the exact value of`,{t:`$$\\int_0^{${up}} \\frac{${cC}}{${aC*aC} + x^2}\\,dx$$`,m:5}],
+  p:[['A','Exact value',[`$u = e^x + ${kA}$, so $\\dfrac{du}{dx} = e^x$, $dx = \\dfrac{du}{e^x}$`,'$e^{2x} = e^x \\times e^x$, so',`$$\\frac{e^{2x}}{e^x + ${kA}}\\,dx = e^x \\times \\frac{du}{u}$$`,
+    `$e^x = u - ${kA}$, so the integral is`,`$$\\int \\frac{u - ${kA}}{u}\\,du = \\int \\left(1 - \\frac{${kA}}{u}\\right)du$$`,`$x = 0 \\to u = ${1+kA}$, $x = \\ln ${mA} \\to u = ${mA+kA}$`,
+    `$$= \\Big[u - ${ci(kA)}\\ln u\\Big]_{${1+kA}}^{${mA+kA}}$$`,`$$= (${mA+kA} - ${ci(kA)}\\ln ${mA+kA}) - (${1+kA} - ${ci(kA)}\\ln ${1+kA})$$`,`$$= ${mA-1} - ${ci(kA)}\\ln\\left(${fr(mA+kA,1+kA)}\\right)$$`]],
+   ['B','Exact value',['$u = \\sqrt{x}$, so $x = u^2$, $dx = 2u\\,du$',`$x = ${pB*pB} \\to u = ${pB}$, $x = ${qB*qB} \\to u = ${qB}$`,`$$\\frac{${cB}}{u(${kB} + u)} \\times 2u\\,du = \\frac{${2*cB}}{${kB} + u}\\,du$$`,
+    `$$= \\Big[${2*cB}\\ln(${kB} + u)\\Big]_{${pB}}^{${qB}}$$`,`$$= ${2*cB}\\ln ${kB+qB} - ${2*cB}\\ln ${kB+pB} = ${2*cB}\\ln\\left(${fr(kB+qB,kB+pB)}\\right)$$`]],
+   ['C','Exact value',[`$x = ${aC}\\tan${T}$, so $dx = ${aC}\\sec^2${T}\\,d${T}$`,`$$${aC*aC} + x^2 = ${aC*aC} + ${aC*aC}\\tan^2${T} = ${aC*aC}\\sec^2${T}$$`,
+    `$$\\frac{${cC}}{${aC*aC}\\sec^2${T}} \\times ${aC}\\sec^2${T}\\,d${T} = ${fr(cC,aC)}\\,d${T}$$`,`$x = 0 \\to ${T} = 0$, $x = ${up} \\to \\tan${T} = ${third?'\\sqrt{3}':'1'}$, $${T} = ${th}$`,
+    `$$= \\Big[${cf(cC,aC)}${T}\\Big]_0^{${th}} = ${fr(cC,aC)} \\times ${th} = ${pf(cC,aC*dn)}$$`]]]};
 }},
 {id:'int3',name:'Integration 3',sub:'Area between a line and a curve',gen(){
   let a1,a2,a3,b1,b2,b3,b4,c1,c2,c3,c4;
@@ -872,6 +1034,44 @@ const T=[
     `We already know that $C = ${c3}$, so $B = ${c4}$.`]],
    ['B','Area of R',[`$$\\int_{${c4}}^{${c3}} \\left(${cub}\\right)dx = \\left[${poly([[[1,4],'x^4'],[[b1,3],'x^3'],[[b2,2],'x^2'],[b3,'x']])}\\right]_{${c4}}^{${c3}}$$`,
     `$$= (${f3}) - (${f4})$$`,`$$\\text{Area of } R = ${f6}$$`]]]};
+}},
+{id:'int5',name:'Integration 5',sub:'Integrate by reverse chain rule',gen(){
+  const r1=R(7)+1,a1b=R(6)+3,a2=R(6)+3,a1=a1b===a2?a1b+1:a1b,a3=R(4)+5,a4=a3+1,a5=a4*a1;let I,Y,u,du,y,dy,d,k,ans;
+  if(r1===7){I=`\\cos ${a1}x\\sin^{${a3}}${a1}x`;Y=`\\sin^{${a4}}${a1}x`;u=`\\sin ${a1}x`;du=`${a1}\\cos ${a1}x`;y=`u^{${a4}}`;dy=`${a4}u^{${a3}}`;d=`${a5}\\cos ${a1}x\\sin^{${a3}}${a1}x`;k=a5;ans=Y}
+  if(r1===6){const B=`(${a2} + \\sin ${a1}x)`;I=`\\cos ${a1}x${B}^{${a3}}`;Y=`${B}^{${a4}}`;u=`${a2} + \\sin ${a1}x`;du=`${a1}\\cos ${a1}x`;y=`u^{${a4}}`;dy=`${a4}u^{${a3}}`;d=`${a5}\\cos ${a1}x${B}^{${a3}}`;k=a5;ans=Y}
+  if(r1===5){const B=`(${a1}x + ${a2})`;I=`${B}^{${a3}}`;Y=`${B}^{${a4}}`;u=`${a1}x + ${a2}`;du=a1;y=`u^{${a4}}`;dy=`${a4}u^{${a3}}`;d=`${a5}${B}^{${a3}}`;k=a5;ans=Y}
+  if(r1===4){I=`\\sec^2 ${a1}x`;Y=`\\tan ${a1}x`;u=`${a1}x`;du=a1;y='\\tan u';dy='\\sec^2 u';d=`${a1}\\sec^2 ${a1}x`;k=a1;ans=Y}
+  if(r1===3){I=`e^{${a1}x + ${a2}}`;Y=I;u=`${a1}x + ${a2}`;du=a1;y='e^u';dy='e^u';d=`${a1}e^{${a1}x + ${a2}}`;k=a1;ans=Y}
+  if(r1===1){I=`\\cos(${a1}x - ${a2})`;Y=`\\sin(${a1}x - ${a2})`;u=`${a1}x - ${a2}`;du=a1;y='\\sin u';dy='\\cos u';d=`${a1}\\cos(${a1}x - ${a2})`;k=a1;ans=Y}
+  if(r1===2){I=`\\sin(${a1}x - ${a2})`;Y=`-\\cos(${a1}x - ${a2})`;u=`${a1}x - ${a2}`;du=a1;y='-\\cos u';dy='\\sin u';d=`${a1}\\sin(${a1}x - ${a2})`;k=a1;ans=`\\cos(${a1}x - ${a2})`}
+  return{q:['Find',{t:`$$I = \\int ${I}\\,dx$$`,m:3}],
+  p:[['A','Integral',[`Consider $y = ${Y}$ and differentiate:`,gridHtml([[`u = ${u}`,`y = ${y}`],[`u' = ${du}`,`y' = ${dy}`]]),`$$\\frac{dy}{dx} = ${d}$$`,`$$\\text{Therefore }I = ${r1===2?'-':''}\\frac{1}{${k}}${ans} + c$$`]]]};
+}},
+{id:'int6',name:'Integration 6',sub:'Integration by substitution (linear u)',gen(){
+  let a1=0,a2=0,a3=0;while(!(a1!==a2&&a1!==a3&&a2!==a3)){a1=R(5)+2;a2=R(5)+3;a3=R(3)+2}
+  const K=fr(a3,a1*a1),U=`${a1}x + ${a2}`;
+  return{q:[`Use the substitution $u = ${U}$ to find`,{t:`$$\\int \\frac{${a3}x}{(${U})^3}\\,dx$$`,m:5}],
+  p:[['A','Substitution',[`$$\\frac{du}{dx} = ${a1}\\qquad dx = \\frac{1}{${a1}}\\,du$$`,`$$u = ${U}\\qquad x = \\frac{1}{${a1}}(u - ${a2})$$`,`$$${a3}x = ${fr(a3,a1)}(u - ${a2})$$`,
+    `$$\\int ${fr(a3,a1)} \\times \\frac{u - ${a2}}{u^3} \\times \\frac{1}{${a1}}\\,du$$`,`$$= ${K}\\int (u^{-2} - ${a2}u^{-3})\\,du$$`,
+    `$$= ${K}\\left(-\\frac{1}{u} + \\frac{${a2}}{2u^2}\\right) + c$$`,`$$= ${K}\\left(-\\frac{1}{${U}} + \\frac{${a2}}{2(${U})^2}\\right) + c$$`]]]};
+}},
+{id:'int7',name:'Integration 7',sub:'Substitution u = cos x',gen(){
+  return{q:['Use the substitution $u = \\cos x$ to find',{t:'$$\\int \\cos^2 x\\sin^3 x\\,dx$$',m:5}],
+  p:[['A','Substitution',['$$\\frac{du}{dx} = -\\sin x\\qquad du = -\\sin x\\,dx$$','$u^2 = \\cos^2 x$','$\\sin^2 x = 1 - u^2$, so $-\\sin^2 x = u^2 - 1$',
+    '$$\\int \\cos^2 x\\sin^2 x \\times \\sin x\\,dx = \\int u^2(u^2 - 1)\\,du$$','$$= \\int (u^4 - u^2)\\,du$$','$$I = \\frac{u^5}{5} - \\frac{u^3}{3} + c$$','$$I = \\frac{\\cos^5 x}{5} - \\frac{\\cos^3 x}{3} + c$$']]]};
+}},
+{id:'int8',name:'Integration 8',sub:'Substitution x = sin θ',gen(){
+  const t='\\theta';
+  return{q:[`Use the substitution $x = \\sin${t}$ to find`,{t:'$$\\int \\frac{1}{(1 - x^2)^{\\frac{3}{2}}}\\,dx$$',m:5}],
+  p:[['A','Substitution',[`$$\\frac{dx}{d${t}} = \\cos${t}\\qquad dx = \\cos${t}\\,d${t}$$`,`$$\\int \\frac{\\cos${t}}{(1 - \\sin^2${t})^{\\frac{3}{2}}}\\,d${t}$$`,`$$= \\int \\frac{\\cos${t}}{(\\cos^2${t})^{\\frac{3}{2}}}\\,d${t}$$`,
+    `$$= \\int \\frac{\\cos${t}}{\\cos^3${t}}\\,d${t} = \\int \\frac{1}{\\cos^2${t}}\\,d${t}$$`,`$$= \\int \\sec^2${t}\\,d${t}$$`,`$$I = \\tan${t} + c$$`,
+    `Since $\\sin${t} = x$, $\\cos${t} = \\sqrt{1 - x^2}$:`,'$$I = \\frac{x}{\\sqrt{1 - x^2}} + c$$']]]};
+}},
+{id:'int9',name:'Integration 9',sub:'Substitution u = a + b tan x',gen(){
+  const a1=R(5)+2,b=R(5)+2,a2=a1===b?b+1:b,U=`${a2} + ${a1}\\tan x`;
+  return{q:[`Use the substitution $u = ${U}$ to find`,{t:`$$\\int \\frac{1}{\\cos^2 x\\,(${U})^2}\\,dx$$`,m:5}],
+  p:[['A','Substitution',[`$$\\frac{du}{dx} = ${a1}\\sec^2 x\\qquad \\frac{1}{\\cos^2 x} = \\sec^2 x$$`,`$$\\frac{1}{${a1}}\\,du = \\sec^2 x\\,dx$$`,`$$\\frac{1}{${a1}}\\int \\frac{1}{u^2}\\,du = \\frac{1}{${a1}}\\int u^{-2}\\,du$$`,
+    `$$I = -\\frac{1}{${a1}u} + c$$`,`$$I = -\\frac{1}{${a1}(${U})} + c$$`]]]};
 }},
 {id:'logs1',name:'Logs 1',sub:'Exponential model of advert views',gen(){
   let a1=0,a2=0,a3=0;
