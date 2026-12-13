@@ -1,0 +1,11 @@
+{id:'p_connected5',subj:'phys',name:'Connected 5',sub:'Block on a rough table pulled by a hanging ball',gen(){
+  let aa1,aa2,aa3,aa4,b1,b2,b3;
+  do{aa1=(R(5)+3)/10;aa2=(R(5)+5)/10;aa3=(R(5)+3)/10;aa4=(R(3)+3)/10;b1=rd(aa3/(0.5*aa4*aa4),2);b2=rd(aa2*(9.8-b1),2);b3=rd(b2-aa1*b1,2)}while(!(b3>0&&aa2>aa1));
+  const pic=svgWrap([-30,0,320,170],`<rect x="10" y="60" width="190" height="10" fill="none" stroke="currentColor" stroke-width="2"/><line x1="20" y1="70" x2="20" y2="165" stroke="currentColor" stroke-width="2"/><line x1="190" y1="70" x2="190" y2="165" stroke="currentColor" stroke-width="2"/>
+  <rect x="60" y="34" width="44" height="26" fill="none" stroke="currentColor" stroke-width="2"/><text x="82" y="52" text-anchor="middle">A</text><circle cx="212" cy="58" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="212" y="40" text-anchor="middle">P</text>
+  <line x1="104" y1="48" x2="212" y2="48" stroke="currentColor" stroke-width="1.6"/><line x1="222" y1="58" x2="222" y2="110" stroke="currentColor" stroke-width="1.6"/><circle cx="222" cy="120" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="238" y="125">B</text>`);
+  return{q:[{html:pic},`A block of wood A of mass ${aa1} kg rests on a rough horizontal table. It is attached to one end of a light inextensible string, which passes over a smooth pulley P fixed at the edge of the table.`,`The other end of the string is attached to a ball B of mass ${aa2} kg, which hangs freely below the pulley, as shown. The resistance to motion of A from the table has constant magnitude F N.`,`The system is released from rest with the string taut. B descends ${aa3} m in ${aa4} s. Modelling A and B as particles, calculate:`,'a) the acceleration of B (3 marks)','b) the tension in the string (4 marks)','c) the value of F (3 marks)'],
+  p:[['A','Acceleration of B',[suv(aa3,0,'-','?',aa4),'$$s = ut + \\tfrac12at^2$$',`$$${aa3} = 0 + \\tfrac12\\times a\\times${aa4}^2$$`,`$$a = ${b1}\\text{ m s}^{-2}$$`]],
+     ['B','Tension',['Ball B, F = ma:',`$$${aa2}g - T = ${aa2}\\times${b1}$$`,`$$T = ${aa2}(9.8 - ${b1}) = ${b2}\\text{ N}$$`]],
+     ['C','Value of F',['Block A, F = ma:',`$$${b2} - F = ${aa1}\\times${b1}$$`,`$$F = ${b3}\\text{ N}$$`]]]};
+}}

@@ -1,0 +1,10 @@
+{id:'p_connected4',subj:'phys',name:'Connected 4',sub:'Two particles over a smooth pulley',gen(){
+  let aa1,aa2,b1,b2,b3;do{aa1=R(5)+2;aa2=(R(30)+20)/10;b1=rd(aa1*(9.8-aa2),2);b2=rd(9.8+aa2,2);b3=rd(b1/b2,2)}while(b3>=aa1);
+  const pic=svgWrap([-60,0,320,180],`<line x1="60" y1="8" x2="140" y2="8" stroke="currentColor" stroke-width="3"/><line x1="100" y1="8" x2="100" y2="30" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="40" r="16" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="40" r="2" fill="currentColor"/>
+  <line x1="84" y1="40" x2="84" y2="120" stroke="currentColor" stroke-width="1.6"/><line x1="116" y1="40" x2="116" y2="90" stroke="currentColor" stroke-width="1.6"/><rect x="70" y="120" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"/><rect x="104" y="90" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="66" y="140" text-anchor="end" font-size="12">${aa1} kg</text><text x="132" y="106" font-size="12">m kg</text>`);
+  return{q:[{html:pic},`Two particles have masses ${aa1} kg and m kg, where m < ${aa1}. They are attached to the ends of a light inextensible string that passes over a smooth fixed pulley.`,'The particles are held with the string taut and the hanging parts of the string vertical, as shown.',`The particles are released from rest. The initial acceleration of each particle is ${aa2} m s⁻².`,'a) Find the tension in the string immediately after the particles are released. (3 marks)','b) Find the value of m. (3 marks)','c) Show how you have used the facts that the string is inextensible and the pulley is smooth. (2 marks)'],
+  p:[['A','Tension',[`${aa1} kg particle (moves down), F = ma:`,`$$${aa1}g - T = ${aa1}\\times${aa2}$$`,`$$T = ${aa1}(9.8 - ${aa2}) = ${b1}\\text{ N}$$`]],
+     ['B','Value of m',['Particle of mass m (moves up):','$$T - mg = ma \\;\\Rightarrow\\; T = m(g + a)$$',`$$m(9.8 + ${aa2}) = ${b1}$$`,`$$m = ${b1}\\div${b2} = ${b3}\\text{ kg}$$`]],
+     ['C','Modelling',['Inextensible: both particles have the same acceleration.','Smooth pulley: the tension is the same on both sides of the pulley.']]]};
+}}

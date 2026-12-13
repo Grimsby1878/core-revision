@@ -1,0 +1,8 @@
+{id:'p_connected3',subj:'phys',name:'Connected 3',sub:'Car towing a trailer, then braking',gen(){
+  const aa1=(R(5)+8)*100,aa2=(R(3)+2)*100,aa3=(R(4)+1)*50,aa4=(R(3)+1)*50,aa5=(R(5)+10)*100,aa6=(R(3)+2)*50;
+  const b1=aa1+aa2,b2=aa5-aa3-aa4,b3=rd(b2/b1,3),b4=rd(aa2*b3+aa4,1),b5=rd((aa4+aa6)/aa2,3),b6=rd(aa6-aa3+aa1*b5,3);
+  return{q:[`A car of mass ${aa1} kg pulls a trailer of mass ${aa2} kg along a straight horizontal road using a light tow bar parallel to the road.`,`The resistances to motion of the car and the trailer are ${aa3} N and ${aa4} N respectively. The engine produces a constant driving force on the car of ${aa5} N.`,'a) Find the acceleration of the car and trailer. (2 marks)','b) Find the tension in the tow bar. (3 marks)','The driver sees that the traffic lights ahead have turned red. The driver reduces the engine force to zero and applies the brakes, which produce a force of F newtons on the car. The car and trailer decelerate.',`c) Given that the resistances are unchanged and the thrust in the tow bar is ${aa6} N, find F. (7 marks)`],
+  p:[['A','Acceleration',['Whole system, F = ma:',`$$${aa5} - ${aa3} - ${aa4} - T + T = (${aa1} + ${aa2})a$$`,`$$${b1}a = ${b2}$$`,`$$a = ${b3}\\text{ m s}^{-2}$$`]],
+     ['B','Tension',['Trailer, F = ma:',`$$T - ${aa4} = ${aa2}\\times${b3}$$`,`$$T = ${b4}\\text{ N}$$`]],
+     ['C','Braking force',['Trailer: the resistance and the thrust from the tow bar both act backwards.',`$$-${aa4} - ${aa6} = ${aa2}a$$`,`$$a = -${b5}\\text{ m s}^{-2}$$`,'Car: the thrust pushes the car forwards; the resistance and the brakes act backwards.',`$$${aa6} - ${aa3} - F = ${aa1}\\times(-${b5})$$`,`$$F = ${b6}\\text{ N}$$`]]]};
+}}
