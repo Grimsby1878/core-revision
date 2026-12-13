@@ -158,8 +158,8 @@ function boatSvg(ax,ay,bx,by,b1,b2,w){
   return svgWrap([x0,Y(y1),x1-x0,y1-y0],b);
 }
 const fr=(n,d)=>{const k=gcd(n,d);n/=k;d/=k;if(d<0){n=-n;d=-d}return d===1?`${n}`:(n<0?'-':'')+`\\frac{${ab(n)}}{${d}}`};
-function quadSvg(a1,a2,c1,b3,roots){
-  const f=x=>x*x+a1*x+a2,xs=[0,c1,...roots],x0=Math.min(...xs)-1.5,x1=Math.max(...xs)+1.5;
+function quadSvg(a1,a2,c1,b3,roots,a3=1){
+  const f=x=>a3*x*x+a1*x+a2,xs=[0,c1,...roots],x0=Math.min(...xs)-1.5,x1=Math.max(...xs)+1.5;
   const lo=Math.min(0,b3),hi=Math.max(0,a2,b3),y0=lo-Math.max(1.5,(hi-lo)*.15),y1=hi+Math.max(3,(hi-lo)*.35);
   const W=320,H=240,P=X=>+((X-x0)/(x1-x0)*W).toFixed(1),Q=Y=>+((y1-Y)/(y1-y0)*H).toFixed(1);
   let pts=[];for(let i=0;i<=80;i++){const x=x0+(x1-x0)*i/80;pts.push(P(x)+','+Q(f(x)))}
@@ -174,6 +174,77 @@ function quadSvg(a1,a2,c1,b3,roots){
   return svgWrap([-10,-10,W+20,H+20],b);
 }
 const T=[
+{id:'bin1',name:'Binomial 1',sub:'Expansion with unknown k',gen(){
+  const a1=R(6)+10,a2=R(3)+1,a3=R(3)+2;
+  const C=r=>{let x=1;for(let i=1;i<=r;i++)x=x*(a1-(r-i))/i;return x};
+  const g=[0,1,2,3].map(r=>C(r)*a2**(a1-r));
+  const h1=a3*g[1],h2=g[3],h3=rd(h1/h2,3),h4=rd(Math.sqrt(h1/h2),3);
+  return{q:[{t:`a) Find the first four terms, in ascending powers of $x$, in the binomial expansion of $(${a2} + kx)^{${a1}}$, where $k$ is a non-zero constant. Write each coefficient as simply as possible.`,m:3},
+    `Given that in the expansion of $(${a2} + kx)^{${a1}}$ the coefficient of $x^3$ is ${a3} times the coefficient of $x$,`,
+    {t:'b) find the possible values of $k$.',m:3}],
+  p:[['A','First four terms',[
+    {html:'<div class="terms">'+[0,1,2,3].map(r=>math(`$\\dbinom{${a1}}{${r}}${a2}^{${a1-r}}(kx)^{${r}}$`)).join('<span>+</span>')+'</div>'},
+    `$$${g[0]} + ${g[1]}kx + ${g[2]}k^2x^2 + ${g[3]}k^3x^3$$`]],
+   ['B','Values of k',[
+    `Coefficient of $x^3$ is ${a3} times the coefficient of $x$:`,
+    `$$${h1}k = ${h2}k^3$$`,`$$${h2}k^3 - ${h1}k = 0$$`,`$$k(${h2}k^2 - ${h1}) = 0$$`,
+    '$$k \\ne 0$$',`$$k^2 = ${h3}$$`,`$$k = \\pm ${h4}$$`]]]};
+}},
+{id:'bin2',name:'Binomial 2',sub:'Expansion and estimation',gen(){
+  const a1=R(4)+6,a2=R(3)+2,a5=(R(7)+2)/1000,a3=rd(a2-a5,3),a6=rd(a5*2,3);
+  const b1=a2**a1,b2=a2**(a1-1)*0.5*a1,b3=a2**(a1-2)*0.25*(a1*(a1-1)/2),c2=rd(b1-b2*a6+b3*a6**2,3);
+  return{q:[{t:`a) Find the first three terms, in ascending powers of $x$, of the binomial expansion of $\\left(${a2} - \\dfrac{x}{2}\\right)^{${a1}}$, giving each term in its simplest form.`,m:4},
+    {t:`b) Use your answer to part a) to find an estimate for the value of $${a3}^{${a1}}$. Give your answer to 3 decimal places.`,m:3}],
+  p:[['A','First three terms',[{html:'<div class="terms">'+[0,1,2].map(r=>math(`$\\dbinom{${a1}}{${r}}${a2}^{${a1-r}}\\left(-\\dfrac{x}{2}\\right)^{${r}}$`)).join('<span>+</span>')+'</div>'},
+    `$$${b1} - ${b2}x + ${b3}x^2 + \\dots$$`]],
+   ['B','Estimate',[`$$\\left(${a2} - \\frac{x}{2}\\right)^{${a1}} = ${a3}^{${a1}}$$`,`$$${a2} - \\frac{x}{2} = ${a3}$$`,`$$\\frac{x}{2} = ${a5}$$`,`$$x = ${a6}$$`,
+    `$$\\text{Estimate} = ${b1} - ${b2}\\times ${a6} + ${b3}\\times ${a6}^2$$`,`$$\\text{Estimate} = ${c2}$$`]]]};
+}},
+{id:'circ1',name:'Circles 1',sub:'Tangent to a circle',gen(){
+  let a1,a2,a4,a5,b1,b2,d1,d2,g,a3;
+  do{a1=(R(6)+1)*2;a2=(R(6)+1)*2;a4=R(7)+2;a5=R(7)+2;if(a4===a5)a4++;
+    b1=a1/2;b2=a2/2;if(a4-b1===0)a4++;if(b2-a5===0)a5++;
+    d1=b2-a5;d2=a4-b1;g=gcd(d1,d2);
+    a3=(a4-b1)**2+(a5-b2)**2-b1*b1-b2*b2;
+  }while(!(ab(d1/g)>1&&a3>0));
+  const c1=b1*b1,c2=b2*b2,r2=a3+c1+c2;
+  // tangent gradient p/q = -d2/d1, q>0
+  const fr=(n,d)=>{const k=gcd(n,d);n/=k;d/=k;if(d<0){n=-n;d=-d}return d===1?`${n}`:(n<0?'-':'')+`\\frac{${ab(n)}}{${d}}`};
+  const raw=`\\frac{${d1}}{${d2}}`,rad=fr(d1,d2),mt=fr(-d2,d1);
+  let p=-d2/g,q=d1/g;if(q<0){p=-p;q=-q}
+  let A=-p,B=q,C=-q*a5-p*a4;if(A<0){A=-A;B=-B;C=-C}
+  const ls=['Draw a sketch. To find the equation of the line we need its gradient and a point on it.',
+    'The tangent is perpendicular to the radius, so first find the centre of the circle.',
+    {html:circSvg(-b1,b2,Math.sqrt(r2),-a4,a5)},
+    `$$(x + ${b1})^2 - ${c1} + (y - ${b2})^2 - ${c2} - ${a3} = 0$$`,
+    `$$(x + ${b1})^2 + (y - ${b2})^2 = ${r2}$$`,
+    `Centre $= (-${b1},\\,${b2})$`,
+    '$$\\text{Gradient of radius} = \\frac{\\Delta y}{\\Delta x}$$',`$$= \\frac{${b2} - ${a5}}{-${b1} - (-${a4})} = ${raw}${raw!==rad?' = '+rad:''}$$`,
+    `The gradient of the tangent is the negative reciprocal: $m = ${mt}$`,
+    '$$y - y_1 = m(x - x_1)$$',
+    `$$y - ${a5} = ${mt}(x + ${a4})$$`];
+  if(q!==1)ls.push(`$$${q}(y - ${a5}) = ${p===1?'':p===-1?'-':p}(x + ${a4})$$`);
+  ls.push(`$$${poly([[q,'y'],[-q*a5,'']])} = ${poly([[p,'x'],[p*a4,'']])}$$`,`$$${poly([[A,'x'],[B,'y'],[C,'']])} = 0$$`);
+  return{q:[`A circle $C_1$ has equation $$x^2 + y^2 + ${a1}x - ${a2}y - ${a3} = 0$$`,
+    `A line $l$ is a tangent to $C_1$ at the point $(-${a4},\\,${a5})$.`,
+    {t:'Find the equation of the line $l$ in the form $ax + by + c = 0$.',m:5}],
+  p:[['A','Equation of the tangent',ls]]};
+}},
+{id:'circ2',name:'Circles 2',sub:'Equation of a circle and its tangent',gen(){
+  const a1=R(5)+2,a2=R(5)+5,a3=R(4)+2,a4=R(3)+2,a5=R(4)+2;
+  const b1=a1+a3,b2=a2-a4,b3=b1**2+b2**2,g=gcd(b1,b2),b5=b1/g,b6=b2/g,b7=b5*a3-a4*b6;
+  const kn=-b5*a5-b7,b8=rd(kn/b6,2),kf=fr(kn,b6);
+  return{q:[`A circle $C$ has centre $(${a1},\\,${a2})$. Given that the point $P(-${a3},\\,${a4})$ lies on $C$,`,
+    {t:'a) find an equation for $C$.',m:3},
+    `The line $l$ is a tangent to $C$ at $P$. The point $Q(${a5},\\,k)$ lies on $l$.`,
+    {t:'b) Find the value of $k$.',m:5}],
+  p:[['A','Equation of C',[{html:circSvg(a1,a2,Math.sqrt(b3),-a3,a4)},'Use the two points to find the radius of the circle.',
+    `$$r^2 = ${b1}^2 + ${b2}^2$$`,`$$r^2 = ${b3}$$`,`$$(x - ${a1})^2 + (y - ${a2})^2 = ${b3}$$`]],
+   ['B','Value of k',[`$$\\text{Gradient of radius} = ${fr(b2,b1)}$$`,`$$\\text{Gradient of tangent} = ${fr(-b1,b2)}$$`,
+    `$$y - ${a4} = ${fr(-b1,b2)}(x + ${a3})$$`,`$$${poly([[b6,'y'],[b5,'x'],[b7,'']])} = 0$$`,
+    `$Q = (${a5},\\,k)$`,`$$${b6===1?'':b6}k + ${b5}\\times ${a5} ${b7<0?'-':'+'} ${ab(b7)} = 0$$`,
+    `$$k = ${kf}${kn/b6===b8||kf===String(b8)?'':' \\approx '+b8}$$`]]]};
+}},
 {id:'diff1',name:'Differentiation 1',sub:'Tangent to a cubic',gen(){
   let a1,a2,a3;do{a1=R(3)+3;a2=R(3)+4;a3=R(4)+5}while(!(a1!==a2&&a1!==a3&&a2!==a3));
   const a4=R(4)+2,a5=a1*a4**3-a2*a4+a3,b1=a1*3,b2=b1*a4**2-a2,b3=-b2*a4+a5;
@@ -188,28 +259,86 @@ const T=[
     `$$y - ${a5} = ${b2}(x - ${a4})$$`,
     `$$y = ${poly([[b2,'x'],[b3,'']])}$$`]]]};
 }},
-{id:'trig1',name:'Trigonometry 1',sub:'Equation via a quadratic in sin',gen(){
-  let a1,a2,b1,b2,b3;
-  do{do{a1=R(10)+3;a2=R(8)+5;if(a1===a2)a1++;b1=a2**2+4*a1*a1}while(!(b1>0));
-    b1=Math.sqrt(b1);b2=rd((-a2+b1)/(2*a1),3);b3=rd((-a2-b1)/(2*a1),3);
-  }while(!(ab(b2)<1&&ab(b3)>1));
-  const b4=rd(Math.asin(b2)*180/Math.PI,1),b5=rd(180-b4,1);
-  return{q:['Solve, for $0^\\circ \\le \\theta < 360^\\circ$,',`$$${a1}\\cos\\theta = ${a2}\\tan\\theta$$`,{t:'Give your answers to 1 decimal place.',m:5}],
-  p:[['A','Worked solution',[
-    'Convert $\\tan\\theta$ to $\\dfrac{\\sin\\theta}{\\cos\\theta}$',
-    `$$${a1}\\cos\\theta = ${a2}\\left(\\frac{\\sin\\theta}{\\cos\\theta}\\right)$$`,
-    'Multiply both sides by $\\cos\\theta$',
-    `$$${a1}\\cos^2\\theta = ${a2}\\sin\\theta$$`,
-    'Change $\\cos^2\\theta$ to $1 - \\sin^2\\theta$',
-    `$$${a1}(1 - \\sin^2\\theta) = ${a2}\\sin\\theta$$`,
-    `$$${a1} - ${a1}\\sin^2\\theta = ${a2}\\sin\\theta$$`,
-    `$$${a1}\\sin^2\\theta + ${a2}\\sin\\theta - ${a1} = 0$$`,
-    'Let $u = \\sin\\theta$',
-    `$$${a1}u^2 + ${a2}u - ${a1} = 0$$`,
-    `$$u = \\frac{-${a2} \\pm \\sqrt{${a2}^2 - 4\\times ${a1}\\times (-${a1})}}{2\\times ${a1}}$$`,
-    `$$u = ${b2}\\ \\text{ or }\\ u = ${b3}$$`,
-    `$$\\sin\\theta = ${b2},\\quad \\sin\\theta \\ne ${b3}$$`,
-    `$$\\theta = ${b4}^\\circ,\\ \\ \\theta = ${b5}^\\circ$$`]]]};
+{id:'diff2',name:'Differentiation 2',sub:'Proof from first principles',gen(){
+  const a1=R(4)+3,a2=a1*3,dx='\\delta x';
+  return{q:[{t:`Prove, from first principles, that the derivative of $${a1}x^3$ is $${a2}x^2$.`,m:4}],
+  p:[['A','Proof',[`$P = (x,\\ ${a1}x^3)$ and $Q = (x + ${dx},\\ ${a1}(x + ${dx})^3)$`,
+    `$$\\text{Gradient of } PQ = \\frac{\\delta y}{${dx}} = \\frac{${a1}(x + ${dx})^3 - ${a1}x^3}{(x + ${dx}) - x}$$`,
+    `$$= \\frac{${a1}\\left(x^3 + 3x^2${dx} + 3x(${dx})^2 + (${dx})^3\\right) - ${a1}x^3}{${dx}}$$`,
+    `$$= \\frac{${a1}x^3 + ${a2}x^2${dx} + ${a2}x(${dx})^2 + ${a1}(${dx})^3 - ${a1}x^3}{${dx}}$$`,
+    `$$= \\frac{${a2}x^2${dx} + ${a2}x(${dx})^2 + ${a1}(${dx})^3}{${dx}}$$`,
+    `$$= \\frac{${dx}\\left[${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2\\right]}{${dx}}$$`,
+    `$$= ${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2$$`,
+    `$$\\frac{dy}{dx} = \\lim_{${dx} \\to 0}\\left(${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2\\right) = ${a2}x^2$$`]]]};
+}},
+{id:'eq1',name:'Equations 1',sub:'Line through two points',gen(){
+  let a1,a2,a3,a4,b1,b2;
+  do{a1=R(6)+2;a2=R(4)+5;a3=R(4)+5;a4=R(6)+2;b1=-a4-a2;b2=a3+a1}while(ab(b1)===ab(b2));
+  const c3=gcd(b1,b2),d1=b1/c3,d2=b2/c3,d3=d2*a2,d4=ab(d1*a1),d5=d4-d3;
+  const m=d2===1?`${d1}`:`-\\frac{${-d1}}{${d2}}`;
+  const ls=[`$$m = \\frac{\\Delta y}{\\Delta x} = \\frac{-${a4} - ${a2}}{${a3} - (-${a1})} = \\frac{${b1}}{${b2}}${c3!==1?' = '+m:''}$$`,
+    '$$y - y_1 = m(x - x_1)$$',`$$y - ${a2} = ${m}(x + ${a1})$$`];
+  if(d2!==1)ls.push(`$$${d2}(y - ${a2}) = ${d1}(x + ${a1})$$`);
+  ls.push(`$$${poly([[d2,'y'],[-d3,'']])} = ${poly([[d1,'x'],[-d4,'']])}$$`,`$$${poly([[-d1,'x'],[d2,'y'],[d5,'']])} = 0$$`);
+  return{q:[`Find the equation of the line $l$ which passes through $P(-${a1},\\,${a2})$ and $Q(${a3},\\,-${a4})$.`,
+    {t:'Give your answer in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers.',m:3}],
+  p:[['A','Equation of l',ls]]};
+}},
+{id:'eq2',name:'Equations 2',sub:'Linear model for car emissions',gen(){
+  const a1=R(20)+180,a2=R(20)+150,a3=R(5)+4,a5=R(7)+17,a4=1997+a3,a6=1997+a5,a9=1-(R(10)+10)/100;
+  const b1=a1-a2,b3=gcd(b1,a3),b4=b1/b3,b5=a3/b3,valid=R(5)===0;
+  const a8=Math.floor((valid?a1-(b4/b5)*a5:a1-(b4/b5)*a5*a9)+0.5),a10=rd(a1-(b4/b5)*a5,2);
+  const g=b5===1?`${b4}`:`\\frac{${b4}}{${b5}}`;
+  return{q:[`In 1997, the average CO₂ emissions of new cars in the UK was ${a1} g/km.`,
+    `In ${a4}, the average CO₂ emissions of new cars in the UK had fallen to ${a2} g/km.`,
+    'Given that $A$ g/km is the average CO₂ emissions of new cars in the UK $n$ years after 1997, and using a linear model,',
+    {t:'a) form an equation linking $A$ with $n$.',m:3},
+    `In ${a6}, the average CO₂ emissions of new cars in the UK was ${a8} g/km.`,
+    {t:'b) Comment on the suitability of your model in light of this information.',m:3}],
+  p:[['A','Linear model',['Linear model: $A = a + bn$, where $a$ is the initial value and $b$ is the rate of change per year.',
+    `$$\\text{Gradient} = \\frac{\\text{change in CO}_2}{\\text{years}} = \\frac{${a2} - ${a1}}{${a4} - 1997} = -${g}$$`,`$$A = ${a1} - ${g}n$$`]],
+   ['B','Suitability',[`$$n = ${a5}$$`,`$$A = ${a1} - ${g}\\times ${a5}$$`,`$$A = ${a10}$$`,
+    valid?'The model has predicted the CO₂ level well, so it is valid.':`The model has predicted a lower CO₂ level than the actual ${a8} g/km, so it is not valid.`]]]};
+}},
+{id:'fact1',name:'Factor Theorem 1',sub:'Show the only real root',gen(){
+  let a1,a2,a3,a4;do{a1=R(7)+2;a2=R(3)+3;a3=R(4)+2;a4=R(6)+4}while(!(a3**2-4*a2*a4<0));
+  const b2=a3-a1*a2,b3=a4-a1*a3,b4=-a1*a4,c=[a2*a1**3,b2*a1**2,b3*a1,b4],d4=a3**2-4*a2*a4;
+  const fx=poly([[a2,'x^3'],[b2,'x^2'],[b3,'x'],[b4,'']]);
+  const sub=[[a2,`\\times ${a1}^3`],[b2,`\\times ${a1}^2`],[b3,`\\times ${a1}`],[b4,'']].filter(t=>t[0]).map((t,i)=>(i?(t[0]<0?' - ':' + '):(t[0]<0?'-':''))+ab(t[0])+t[1]).join('');
+  const val=c.filter(Boolean).map((v,i)=>(i?(v<0?' - ':' + '):(v<0?'-':''))+ab(v)).join('');
+  const qd=poly([[a2,'x^2'],[a3,'x'],[a4,'']]);
+  return{q:[`$$f(x) = ${fx}$$`,{t:`a) Use the factor theorem to show that $(x - ${a1})$ is a factor of $f(x)$.`,m:2},
+    {t:`b) Hence show that ${a1} is the only real root of $f(x) = 0$.`,m:4}],
+  p:[['A','Factor theorem',[`$$f(${a1}) = ${sub}$$`,`$$f(${a1}) = ${val} = 0$$`,`$f(${a1}) = 0$, hence $(x - ${a1})$ is a factor of $f(x)$.`]],
+   ['B','Only real root',['Divide using the grid method:',{html:gridHtml([['\\times',`${a2}x^2`,`+${a3}x`,`+${a4}`],['x',`${a2}x^3`,`+${a3}x^2`,`+${a4}x`],[`-${a1}`,`-${a1*a2}x^2`,`-${a1*a3}x`,`-${a1*a4}`]])},
+    `$$f(x) = (x - ${a1})(${qd})$$`,`Consider the discriminant of $${qd}$:`,`$$b^2 - 4ac = ${a3}^2 - 4\\times ${a2}\\times ${a4} = ${d4}$$`,
+    'As the discriminant $< 0$, the quadratic factor has no real roots.',`Hence ${a1} is the only real root of $f(x) = 0$.`]]]};
+}},
+{id:'fact2',name:'Factor Theorem 2',sub:'Write as (x + a)Q(x) and prove one root',gen(){
+  let a1,a2,a3,a4;do{a1=R(7)+2;a2=R(3)+3;a3=R(4)+2;a4=R(6)+4}while(!(a3**2-4*a2*a4<0));
+  const b2=a3-a1*a2,b3=a4-a1*a3,b4=-a1*a4,d4=a3**2-4*a2*a4,c5=a2*a1**3+b2*a1**2+b3*a1+b4;
+  const fx=poly([[a2,'x^3'],[b2,'x^2'],[b3,'x'],[b4,'']]),qd=poly([[a2,'x^2'],[a3,'x'],[a4,'']]);
+  return{q:[`$$f(x) = ${fx}$$`,`$$f(${a1}) = 0$$`,{t:'a) Write $f(x)$ in the form $(x + a)Q(x)$, where $a$ is a constant and $Q(x)$ is a quadratic expression.',m:3},
+    {t:`b) Hence prove that ${a1} is the only root of the equation $f(x) = 0$.`,m:2}],
+  p:[['A','(x + a)Q(x)',[`$f(${a1}) = ${c5}$, hence $(x - ${a1})$ is a factor of $f(x)$.`,
+    {html:gridHtml([['\\times',`${a2}x^2`,`+${a3}x`,`+${a4}`],['x',`${a2}x^3`,`+${a3}x^2`,`+${a4}x`],[`-${a1}`,`-${a1*a2}x^2`,`-${a1*a3}x`,`-${a1*a4}`]])},
+    `$$f(x) = (x - ${a1})(${qd})$$`]],
+   ['B','Only root',[`Consider the discriminant of $${qd}$:`,`$$b^2 - 4ac = ${a3}^2 - 4\\times ${a2}\\times ${a4} = ${d4}$$`,
+    'As the discriminant $< 0$, the quadratic factor has no real roots.',`Hence ${a1} is the only real root of $f(x) = 0$.`]]]};
+}},
+{id:'fact4',name:'Factor Theorem 4',sub:'Unknown constant in a factor',gen(){
+  let a1,a2,a3,a4,b1;
+  do{a1=R(7)+2;a2=R(7)+2;a3=R(7)+2;a4=R(7)+2;b1=a3-a4}while(!(a1!==a2&&a1!==a3&&a1!==a4&&a2!==a3&&a2!==a4&&a3>a4+1));
+  const b3=Math.sqrt(a2**2+4*a1*b1),b4=rd((-a2+b3)/(2*a1),2),b5=rd((-a2-b3)/(2*a1),2),b6=rd(a4*b4,4);
+  const c1=a2**2+4*a1*a3,c2=2*a1,r1=rd((-a2+Math.sqrt(c1))/c2,2),r2=rd((-a2-Math.sqrt(c1))/c2,2);
+  return{q:[`$$f(x) = ${a1}x^3 + ${a2}x^2 - ${a3}x + ${a4}a$$`,'where $a$ is a positive constant.','Given that $(x - a)$ is a factor of $f(x)$,',
+    {t:`a) show that $${a1}a^2 + ${a2}a - ${b1} = 0$`,m:2},{t:'b) Find the value of $a$.',m:2},
+    {t:`c) Use algebra to find the solutions of the equation $f(x) = ${b6}$.`,m:2}],
+  p:[['A','Show that',['$f(a) = 0$:',`$$${a1}a^3 + ${a2}a^2 - ${a3}a + ${a4}a = 0$$`,`$$${a1}a^3 + ${a2}a^2 - ${b1}a = 0$$`,`$$a(${a1}a^2 + ${a2}a - ${b1}) = 0$$`,
+    '$$a \\ne 0$$',`$$${a1}a^2 + ${a2}a - ${b1} = 0$$`]],
+   ['B','Value of a',[`$$${a1}a^2 + ${a2}a - ${b1} = 0$$`,`$$a = ${b4},\\quad a \\ne ${b5}$$`,'(since $a$ is positive)']],
+   ['C','Solve',[`$$f(x) = ${a1}x^3 + ${a2}x^2 - ${a3}x + ${b6}$$`,`$$${a1}x^3 + ${a2}x^2 - ${a3}x + ${b6} = ${b6}$$`,`$$${a1}x^3 + ${a2}x^2 - ${a3}x = 0$$`,
+    `$$x(${a1}x^2 + ${a2}x - ${a3}) = 0$$`,`$$x = 0 \\text{ or } ${a1}x^2 + ${a2}x - ${a3} = 0$$`,`$$x = \\frac{-${a2} \\pm \\sqrt{${c1}}}{${c2}}$$`,`$$x = 0,\\quad x = ${r1},\\quad x = ${r2}$$`]]]};
 }},
 {id:'int1',name:'Integration 1',sub:'Factor theorem and area',gen(){
   const a1=R(5)+2,a3=-(R(3)+1),a2=-(R(4)+3+0.5);
@@ -243,6 +372,18 @@ const T=[
     `$$= \\left[${poly([[[1,2],'x^4'],[[d2,3],'x^3'],[[d3,2],'x^2'],[d4,'x']])}\\right]_{${a3}}^{${a1}}$$`,
     `$$= ${g1} - ${neg(g2)}$$`,`$$= ${g3}$$`,`$$\\text{Area} = ${g4}$$`]]]};
 }},
+{id:'int2',name:'Integration 2',sub:'Definite integral with an unknown limit',gen(){
+  let a1,a2,a3;do{a1=R(6)+3;a2=R(6)+3;a3=R(6)+3}while(!(a1!==a2&&a1!==a3&&a2!==a3));
+  const a4=a1+a2,a5=a4+a3,b1=a1**2+4*a2*a5,b2=(-a1+Math.sqrt(b1))/(2*a2),b3=(-a1-Math.sqrt(b1))/(2*a2);
+  const b4=rd(b2,2),b5=rd(b3,2),b6=rd(b2**2,2);
+  return{q:['Given that $k$ is a positive constant and',`$$\\int_1^k \\left(\\frac{${a1}}{2\\sqrt{x}} + ${a2}\\right)dx = ${a3}$$`,
+    {t:`a) show that $${a1}\\sqrt{k} + ${a2}k - ${a5} = 0$`,m:4},{t:'b) Hence, using algebra, find any values of $k$.',m:4}],
+  p:[['A','Show that',[`$$\\int_1^k \\left(\\frac{${a1}}{2}x^{-\\frac{1}{2}} + ${a2}\\right)dx = \\left[${a1}\\sqrt{x} + ${a2}x\\right]_1^k$$`,
+    `$$(${a1}\\sqrt{k} + ${a2}k) - (${a1} + ${a2}) = ${a3}$$`,`$$${a1}\\sqrt{k} + ${a2}k - ${a4} = ${a3}$$`,`$$${a1}\\sqrt{k} + ${a2}k - ${a5} = 0$$`]],
+   ['B','Values of k',['Let $u = \\sqrt{k}$',`$$${a2}u^2 + ${a1}u - ${a5} = 0$$`,
+    `$$u = \\frac{-${a1} \\pm \\sqrt{${a1}^2 - 4\\times ${a2}\\times (-${a5})}}{2\\times ${a2}}$$`,`$$u = ${b4},\\quad u = ${b5}$$`,
+    `$$\\sqrt{k} = ${b4},\\quad \\sqrt{k} \\ne ${b5}$$`,`$$k = ${b6}$$`]]]};
+}},
 {id:'logs1',name:'Logs 1',sub:'Exponential model of advert views',gen(){
   let a1=0,a2=0,a3=0;
   do{a1=R(9)+1;a2=R(9)+1;a3=R(9)+1}while(!(a1!==a2&&a1!==a3&&a2!==a3));
@@ -263,21 +404,49 @@ const T=[
    ['B','Interpret ab',['$V = ab^t$, so if $V = ab$, then $t = 1$.','$ab$ is the number of views of the advert 1 day after it went live.']],
    ['C',`Views after ${d1} days`,[`$$V = ${d2}\\times ${d3}^t$$`,`$$t = ${d1}$$`,`$$V = ${d2}\\times ${d3}^{${d1}}$$`,`$$V = ${d4}$$`,`$$V = ${d5}$$`]]]};
 }},
-{id:'bin1',name:'Binomial 1',sub:'Expansion with unknown k',gen(){
-  const a1=R(6)+10,a2=R(3)+1,a3=R(3)+2;
-  const C=r=>{let x=1;for(let i=1;i<=r;i++)x=x*(a1-(r-i))/i;return x};
-  const g=[0,1,2,3].map(r=>C(r)*a2**(a1-r));
-  const h1=a3*g[1],h2=g[3],h3=rd(h1/h2,3),h4=rd(Math.sqrt(h1/h2),3);
-  return{q:[{t:`a) Find the first four terms, in ascending powers of $x$, in the binomial expansion of $(${a2} + kx)^{${a1}}$, where $k$ is a non-zero constant. Write each coefficient as simply as possible.`,m:3},
-    `Given that in the expansion of $(${a2} + kx)^{${a1}}$ the coefficient of $x^3$ is ${a3} times the coefficient of $x$,`,
-    {t:'b) find the possible values of $k$.',m:3}],
-  p:[['A','First four terms',[
-    {html:'<div class="terms">'+[0,1,2,3].map(r=>math(`$\\dbinom{${a1}}{${r}}${a2}^{${a1-r}}(kx)^{${r}}$`)).join('<span>+</span>')+'</div>'},
-    `$$${g[0]} + ${g[1]}kx + ${g[2]}k^2x^2 + ${g[3]}k^3x^3$$`]],
-   ['B','Values of k',[
-    `Coefficient of $x^3$ is ${a3} times the coefficient of $x$:`,
-    `$$${h1}k = ${h2}k^3$$`,`$$${h2}k^3 - ${h1}k = 0$$`,`$$k(${h2}k^2 - ${h1}) = 0$$`,
-    '$$k \\ne 0$$',`$$k^2 = ${h3}$$`,`$$k = \\pm ${h4}$$`]]]};
+{id:'logs2',name:'Logs 2',sub:'Car value model with e',gen(){
+  const a1=(R(15)+25)*1000,a2=R(8)+11,a3=(R(5)+2)*1000,a4=(R(8)+8)*1000,b1=a1+a3,b3=a1*a2/100,k=`0.${a2}`;
+  const c1=a4-a3,c2=gcd(c1,a1),d1=c1/c2,d2=a1/c2,d5=rd(-Math.log(d1/d2)/(a2/100),1),f=`\\frac{${d1}}{${d2}}`;
+  return{q:['The value $V$, in £, of a car $t$ years after purchase can be modelled by the equation',
+    `$$V = ${a1}e^{-${k}t} + ${a3},\\quad t \\ge 0$$`,
+    {t:'a) State the initial value of the car.',m:1},{t:`b) Interpret the meaning of the ${a3} in the model.`,m:1},
+    {t:'c) Find $\\dfrac{dV}{dt}$ and state how it shows that the value of the car decreases over time.',m:2},
+    {t:`d) Work out how many years it takes until the value of the car is £${a4}.`,m:3}],
+  p:[['A','Initial value',[`$$V = ${a1}e^{0} + ${a3}$$`,`$V = £${b1}$ initially`]],
+   ['B','Meaning of '+a3,[`£${a3} is the minimum value of the car. It won't fall below this value.`]],
+   ['C','dV/dt',[`$$\\frac{dV}{dt} = -${b3}e^{-${k}t}$$`,'$\\dfrac{dV}{dt}$ is always negative (a decreasing function), so the value of the car is always decreasing.']],
+   ['D','Time to reach £'+a4,[`$$${a1}e^{-${k}t} + ${a3} = ${a4}$$`,`$$e^{-${k}t} = ${f}$$`,`$$\\ln e^{-${k}t} = \\ln\\left(${f}\\right)$$`,
+    `$$-${k}t = \\ln\\left(${f}\\right)$$`,`$$t = \\ln\\left(${f}\\right) \\div (-${k})$$`,`$$t = ${d5}\\text{ years}$$`]]]};
+}},
+{id:'part1',name:'Partial Fractions 1',sub:'Two distinct linear factors',gen(){
+  let a1,a2,a3,a4,b1,b2;
+  do{do{a1=R(5)+3;a2=R(5)+3;a3=R(5)+3;a4=R(5)+3}while(!(a1!==a2&&a3!==a4));
+    if(R(3)===0)a1=-a1;if(R(3)===0)a2=-a2;b1=a3+a4;b2=a3*a2+a1*a4}while(b2===0);
+  const L=a=>poly([[1,'x'],[a,'']]),N=poly([[b1,'x'],[b2,'']]),D=`(${L(a1)})(${L(a2)})`;
+  const c1=-a2*b1+b2,c2=a1-a2,c3=-a1*b1+b2,c4=a2-a1;
+  return{q:['Express as partial fractions',`$$\\frac{${N}}{${D}}$$`,{t:'',m:3}],
+  p:[['A','Partial fractions',[
+    `$$\\frac{${N}}{${D}} \\equiv \\frac{A}{${L(a1)}} + \\frac{B}{${L(a2)}}$$`,
+    `$$\\frac{${N}}{${D}} \\equiv \\frac{A(${L(a2)}) + B(${L(a1)})}{${D}}$$`,
+    'Now the denominators are the same, we can equate numerators.',
+    `$$${N} \\equiv A(${L(a2)}) + B(${L(a1)})$$`,
+    `Let $x = ${-a2}$`,`$$${c2}B = ${c1}$$`,`$$B = ${a4}$$`,
+    `Let $x = ${-a1}$`,`$$${c4}A = ${c3}$$`,`$$A = ${a3}$$`,
+    `$$\\frac{${N}}{${D}} = \\frac{${a3}}{${L(a1)}} + \\frac{${a4}}{${L(a2)}}$$`]]]};
+}},
+{id:'part2',name:'Partial Fractions 2',sub:'Repeated linear factor',gen(){
+  let a1,a2,a3,a4,a5;
+  do{a1=R(5)+1;a2=R(5)+1}while(a1===a2);
+  do{a3=R(8)+1;a4=R(8)+1;a5=R(8)+1}while(!(a3!==a4&&a3!==a5&&a4!==a5));
+  const b1=a3+a5,b2=a3*(a1-a2)+a4+a5*2*a1,b3=-a3*a1*a2-a4*a2+a5*a1*a1;
+  const c3=-(a1*a2),c4=a1**2,d1=-a1-a2,d2=b1*a1**2-b2*a1+b3,d3=(a2+a1)**2,d4=b1*a2**2+b2*a2+b3,d5=-a2*a4,d6=c4*a5;
+  const N=poly([[b1,'x^2'],[b2,'x'],[b3,'']]);
+  return{q:[`$$\\frac{${N}}{(x + ${a1})^2(x - ${a2})} \\equiv \\frac{A}{x + ${a1}} + \\frac{B}{(x + ${a1})^2} + \\frac{C}{x - ${a2}}$$`,
+    {t:'Find the values of the constants $A$, $B$ and $C$.',m:4}],
+  p:[['A','Find A, B and C',[`$$A(x + ${a1})(x - ${a2}) + B(x - ${a2}) + C(x + ${a1})^2 \\equiv ${N}$$`,
+    `Let $x = -${a1}$`,`$$${d1}B = ${d2}$$`,`$$B = ${a4}$$`,
+    `Let $x = ${a2}$`,`$$${d3}C = ${d4}$$`,`$$C = ${a5}$$`,
+    'Let $x = 0$',`$$${c3}A - ${a2}B + ${c4}C = ${b3}$$`,`$$${c3}A ${d5<0?'-':'+'} ${ab(d5)} ${d6<0?'-':'+'} ${ab(d6)} = ${b3}$$`,`$$A = ${a3}$$`]]]};
 }},
 {id:'quad1',name:'Quadratics 1',sub:'Discriminant with an unknown k',gen(){
   let a1,a2,a3;do{a1=R(7)+3;a2=R(7)+2;a3=R(4)+2}while(!(a1!==a2&&a1!==a3&&a2!==a3));
@@ -296,83 +465,6 @@ const T=[
     `$$k = \\frac{${b2} \\pm \\sqrt{(-${b2})^2 - 4\\times ${b1}\\times (-${b3})}}{2\\times ${b1}}$$`,
     `$$k = ${c3},\\quad k = ${c4}$$`,
     `$$${fin}$$`]]]};
-}},
-{id:'eq1',name:'Equations 1',sub:'Line through two points',gen(){
-  let a1,a2,a3,a4,b1,b2;
-  do{a1=R(6)+2;a2=R(4)+5;a3=R(4)+5;a4=R(6)+2;b1=-a4-a2;b2=a3+a1}while(ab(b1)===ab(b2));
-  const c3=gcd(b1,b2),d1=b1/c3,d2=b2/c3,d3=d2*a2,d4=ab(d1*a1),d5=d4-d3;
-  const m=d2===1?`${d1}`:`-\\frac{${-d1}}{${d2}}`;
-  const ls=[`$$m = \\frac{\\Delta y}{\\Delta x} = \\frac{-${a4} - ${a2}}{${a3} - (-${a1})} = \\frac{${b1}}{${b2}}${c3!==1?' = '+m:''}$$`,
-    '$$y - y_1 = m(x - x_1)$$',`$$y - ${a2} = ${m}(x + ${a1})$$`];
-  if(d2!==1)ls.push(`$$${d2}(y - ${a2}) = ${d1}(x + ${a1})$$`);
-  ls.push(`$$${poly([[d2,'y'],[-d3,'']])} = ${poly([[d1,'x'],[-d4,'']])}$$`,`$$${poly([[-d1,'x'],[d2,'y'],[d5,'']])} = 0$$`);
-  return{q:[`Find the equation of the line $l$ which passes through $P(-${a1},\\,${a2})$ and $Q(${a3},\\,-${a4})$.`,
-    {t:'Give your answer in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers.',m:3}],
-  p:[['A','Equation of l',ls]]};
-}},
-{id:'circ1',name:'Circles 1',sub:'Tangent to a circle',gen(){
-  let a1,a2,a4,a5,b1,b2,d1,d2,g,a3;
-  do{a1=(R(6)+1)*2;a2=(R(6)+1)*2;a4=R(7)+2;a5=R(7)+2;if(a4===a5)a4++;
-    b1=a1/2;b2=a2/2;if(a4-b1===0)a4++;if(b2-a5===0)a5++;
-    d1=b2-a5;d2=a4-b1;g=gcd(d1,d2);
-    a3=(a4-b1)**2+(a5-b2)**2-b1*b1-b2*b2;
-  }while(!(ab(d1/g)>1&&a3>0));
-  const c1=b1*b1,c2=b2*b2,r2=a3+c1+c2;
-  // tangent gradient p/q = -d2/d1, q>0
-  const fr=(n,d)=>{const k=gcd(n,d);n/=k;d/=k;if(d<0){n=-n;d=-d}return d===1?`${n}`:(n<0?'-':'')+`\\frac{${ab(n)}}{${d}}`};
-  const raw=`\\frac{${d1}}{${d2}}`,rad=fr(d1,d2),mt=fr(-d2,d1);
-  let p=-d2/g,q=d1/g;if(q<0){p=-p;q=-q}
-  let A=-p,B=q,C=-q*a5-p*a4;if(A<0){A=-A;B=-B;C=-C}
-  const ls=['Draw a sketch. To find the equation of the line we need its gradient and a point on it.',
-    'The tangent is perpendicular to the radius, so first find the centre of the circle.',
-    {html:circSvg(-b1,b2,Math.sqrt(r2),-a4,a5)},
-    `$$(x + ${b1})^2 - ${c1} + (y - ${b2})^2 - ${c2} - ${a3} = 0$$`,
-    `$$(x + ${b1})^2 + (y - ${b2})^2 = ${r2}$$`,
-    `Centre $= (-${b1},\\,${b2})$`,
-    '$$\\text{Gradient of radius} = \\frac{\\Delta y}{\\Delta x}$$',`$$= \\frac{${b2} - ${a5}}{-${b1} - (-${a4})} = ${raw}${raw!==rad?' = '+rad:''}$$`,
-    `The gradient of the tangent is the negative reciprocal: $m = ${mt}$`,
-    '$$y - y_1 = m(x - x_1)$$',
-    `$$y - ${a5} = ${mt}(x + ${a4})$$`];
-  if(q!==1)ls.push(`$$${q}(y - ${a5}) = ${p===1?'':p===-1?'-':p}(x + ${a4})$$`);
-  ls.push(`$$${poly([[q,'y'],[-q*a5,'']])} = ${poly([[p,'x'],[p*a4,'']])}$$`,`$$${poly([[A,'x'],[B,'y'],[C,'']])} = 0$$`);
-  return{q:[`A circle $C_1$ has equation $$x^2 + y^2 + ${a1}x - ${a2}y - ${a3} = 0$$`,
-    `A line $l$ is a tangent to $C_1$ at the point $(-${a4},\\,${a5})$.`,
-    {t:'Find the equation of the line $l$ in the form $ax + by + c = 0$.',m:5}],
-  p:[['A','Equation of the tangent',ls]]};
-}},
-{id:'vect1',name:'Vectors 1',sub:'Bearing and speed of a boat',gen(){
-  const a1=R(5)+3,a2=R(3)+2,a3=R(5)+3,a4=R(4)+5,r1=R(6);
-  const b2=a1+a3,b1=a4-a2,c1r=Math.sqrt(b2**2+b1**2);
-  const c3=rd(Math.asin(b2/c1r)*180/Math.PI,1),c4=rd(180+c3,1),c1=rd(c1r,1);
-  const [w1,a5]=[['12:15',2.25],['12:30',2.5],['12:45',2.75],['13:15',3.25],['13:30',3.5],['13:45',3.75]][r1];
-  const d1=rd(c1/a5,2);
-  return{q:['[In this question, the unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are due east and due north respectively.]',
-    'A coastguard station $O$ monitors the movements of a small boat.',
-    `At 10:00 the boat is at the point $(${a1}\\mathbf{i} - ${a2}\\mathbf{j})$ km relative to $O$.`,
-    `At ${w1} the boat is at the point $(-${a3}\\mathbf{i} - ${a4}\\mathbf{j})$ km relative to $O$.`,
-    'The motion of the boat is modelled as a particle moving in a straight line at constant speed.',
-    {t:'a) Calculate the bearing on which the boat is moving, giving your answer in degrees.',m:3},
-    {t:'b) Calculate the speed of the boat, giving your answer in $\\text{km h}^{-1}$.',m:3}],
-  p:[['A','Bearing',[{html:boatSvg(a1,-a2,-a3,-a4,b1,b2,w1)},
-    `$$\\theta = \\tan^{-1}\\left(\\frac{${b2}}{${b1}}\\right)$$`,`$$\\theta = ${c3}^\\circ$$`,`$$\\text{Bearing} = 180^\\circ + ${c3}^\\circ = ${c4}^\\circ$$`]],
-   ['B','Speed',[`$$\\text{Distance} = \\sqrt{${b1}^2 + ${b2}^2}$$`,`$$\\text{Distance} = ${c1}\\text{ km}$$`,
-    '$$\\text{Speed} = \\text{distance} \\div \\text{time}$$',`$$\\text{Speed} = ${c1} \\div ${a5}$$`,`$$\\text{Speed} = ${d1}\\text{ km h}^{-1}$$`]]]};
-}},
-{id:'part1',name:'Partial Fractions 1',sub:'Two distinct linear factors',gen(){
-  let a1,a2,a3,a4,b1,b2;
-  do{do{a1=R(5)+3;a2=R(5)+3;a3=R(5)+3;a4=R(5)+3}while(!(a1!==a2&&a3!==a4));
-    if(R(3)===0)a1=-a1;if(R(3)===0)a2=-a2;b1=a3+a4;b2=a3*a2+a1*a4}while(b2===0);
-  const L=a=>poly([[1,'x'],[a,'']]),N=poly([[b1,'x'],[b2,'']]),D=`(${L(a1)})(${L(a2)})`;
-  const c1=-a2*b1+b2,c2=a1-a2,c3=-a1*b1+b2,c4=a2-a1;
-  return{q:['Express as partial fractions',`$$\\frac{${N}}{${D}}$$`,{t:'',m:3}],
-  p:[['A','Partial fractions',[
-    `$$\\frac{${N}}{${D}} \\equiv \\frac{A}{${L(a1)}} + \\frac{B}{${L(a2)}}$$`,
-    `$$\\frac{${N}}{${D}} \\equiv \\frac{A(${L(a2)}) + B(${L(a1)})}{${D}}$$`,
-    'Now the denominators are the same, we can equate numerators.',
-    `$$${N} \\equiv A(${L(a2)}) + B(${L(a1)})$$`,
-    `Let $x = ${-a2}$`,`$$${c2}B = ${c1}$$`,`$$B = ${a4}$$`,
-    `Let $x = ${-a1}$`,`$$${c4}A = ${c3}$$`,`$$A = ${a3}$$`,
-    `$$\\frac{${N}}{${D}} = \\frac{${a3}}{${L(a1)}} + \\frac{${a4}}{${L(a2)}}$$`]]]};
 }},
 {id:'quad2',name:'Quadratics 2',sub:'Completing the square, roots and sketch',gen(){
   let a1=R(7)+2,a2=R(10)+2;const a3=1;if(R(2)===0)a1=-a1;if(R(2)===0)a2=-a2;
@@ -402,36 +494,164 @@ const T=[
    ['E','Sketch',[{html:quadSvg(a1,a2,c1,b3,roots)},...E]],
    ['F','Transformation',[`$$\\text{Translation by } \\begin{pmatrix} ${b1} \\\\ ${rd(-b3,4)} \\end{pmatrix}$$`]]]};
 }},
-{id:'eq2',name:'Equations 2',sub:'Linear model for car emissions',gen(){
-  const a1=R(20)+180,a2=R(20)+150,a3=R(5)+4,a5=R(7)+17,a4=1997+a3,a6=1997+a5,a9=1-(R(10)+10)/100;
-  const b1=a1-a2,b3=gcd(b1,a3),b4=b1/b3,b5=a3/b3,valid=R(5)===0;
-  const a8=Math.floor((valid?a1-(b4/b5)*a5:a1-(b4/b5)*a5*a9)+0.5),a10=rd(a1-(b4/b5)*a5,2);
-  const g=b5===1?`${b4}`:`\\frac{${b4}}{${b5}}`;
-  return{q:[`In 1997, the average CO₂ emissions of new cars in the UK was ${a1} g/km.`,
-    `In ${a4}, the average CO₂ emissions of new cars in the UK had fallen to ${a2} g/km.`,
-    'Given that $A$ g/km is the average CO₂ emissions of new cars in the UK $n$ years after 1997, and using a linear model,',
-    {t:'a) form an equation linking $A$ with $n$.',m:3},
-    `In ${a6}, the average CO₂ emissions of new cars in the UK was ${a8} g/km.`,
-    {t:'b) Comment on the suitability of your model in light of this information.',m:3}],
-  p:[['A','Linear model',['Linear model: $A = a + bn$, where $a$ is the initial value and $b$ is the rate of change per year.',
-    `$$\\text{Gradient} = \\frac{\\text{change in CO}_2}{\\text{years}} = \\frac{${a2} - ${a1}}{${a4} - 1997} = -${g}$$`,`$$A = ${a1} - ${g}n$$`]],
-   ['B','Suitability',[`$$n = ${a5}$$`,`$$A = ${a1} - ${g}\\times ${a5}$$`,`$$A = ${a10}$$`,
-    valid?'The model has predicted the CO₂ level well, so it is valid.':`The model has predicted a lower CO₂ level than the actual ${a8} g/km, so it is not valid.`]]]};
+{id:'quad3',name:'Quadratics 3',sub:'Completing the square with a > 1',gen(){
+  const a3=R(2)+2;let a1=(R(3)+2)*a3,a2=R(10)+2;if(R(2)===0)a1=-a1;if(R(2)===0)a2=-a2;
+  const b1=rd(a1/2/a3,1),b2=rd(b1**2,4),b3=rd(a2-a3*b2,4),c1=-b1,b4=a1**2-4*a3*a2;
+  const fx=poly([[a3,'x^2'],[a1,'x'],[a2,'']]),sq=`(${poly([[1,'x'],[b1,'']])})^2`;
+  let roots=[],nr,D,E=['1 mark for a U-shaped curve'];
+  const formula=`$$x = \\frac{${-a1} \\pm \\sqrt{(${a1})^2 - 4\\times ${a3}\\times ${neg(a2)}}}{2\\times ${a3}}$$`;
+  if(b4>0){const d1=Math.sqrt(b4),d2=rd((-a1+d1)/(2*a3),2),d3=rd((-a1-d1)/(2*a3),2);roots=[d2,d3];nr='Discriminant $> 0$, so two roots.';
+    D=['Using the quadratic formula',formula,`$$x = ${d2},\\quad x = ${d3}$$`];E.push(`1 mark for crossing the $x$-axis at $(${d2},\\,0)$ and $(${d3},\\,0)$`);
+  }else if(b4===0){const d2=rd(-a1/(2*a3),2);roots=[d2];nr='Discriminant $= 0$, so one (repeated) root.';
+    D=['Using the quadratic formula',formula,`$$x = ${d2}$$`];E.push(`1 mark for touching the $x$-axis at $(${d2},\\,0)$`);
+  }else{nr='Discriminant $< 0$, so no real roots.';D=['There are no real solutions, as there are no roots.'];E.push('1 mark for not crossing the $x$-axis');}
+  E.push(`1 mark for crossing the $y$-axis at $(0,\\,${a2})$`);
+  if(b4!==0)E.push(`1 mark for the minimum point in the ${b3<0?'bottom':'top'} ${c1<0?'left':'right'} quadrant at $(${c1},\\,${b3})$`);
+  return{q:[`$$f(x) = ${fx}$$`,
+    {t:'a) Express $f(x)$ in the form $a(x + b)^2 + c$.',m:3},
+    {t:'b) Hence or otherwise determine the number of roots of $f(x)$.',m:2},
+    {t:'c) What is the minimum point of $f(x)$?',m:1},
+    {t:`d) Solve the equation $${fx} = 0$.`,m:2},
+    {t:'e) Sketch the graph of $y = f(x)$, showing clearly where the graph meets the axes.',m:4},
+    {t:'f) Describe the transformations that map the graph of $y = f(x)$ onto the graph of $y = x^2$.',m:2}],
+  p:[['A','Completed square',[`$$f(x) = ${a3}\\left[${poly([[1,'x^2'],[a1/a3,'x']])}\\right] ${a2<0?'-':'+'} ${ab(a2)}$$`,
+    `$$f(x) = ${a3}\\left[${sq} - ${b2}\\right] ${a2<0?'-':'+'} ${ab(a2)}$$`,`$$f(x) = ${a3}${sq} ${b3<0?'-':'+'} ${ab(b3)}$$`]],
+   ['B','Number of roots',[`$$a = ${a3},\\ b = ${a1},\\ c = ${a2}$$`,`$$b^2 - 4ac = (${a1})^2 - 4\\times ${a3}\\times ${neg(a2)} = ${b4}$$`,nr]],
+   ['C','Minimum point',[`Minimum point $= (${c1},\\,${b3})$`]],
+   ['D','Solve f(x) = 0',D],
+   ['E','Sketch',[{html:quadSvg(a1,a2,c1,b3,roots,a3)},...E]],
+   ['F','Transformations',[`$$\\text{Translation by } \\begin{pmatrix} ${b1} \\\\ ${rd(-b3,4)} \\end{pmatrix}$$`,
+    `then a stretch parallel to the $y$-axis, scale factor $\\tfrac{1}{${a3}}$.`,
+    `(Going the other way, $y = x^2$ maps onto $y = f(x)$ by a stretch, scale factor ${a3}, parallel to the $y$-axis, then the opposite translation.)`]]]};
 }},
-{id:'circ2',name:'Circles 2',sub:'Equation of a circle and its tangent',gen(){
-  const a1=R(5)+2,a2=R(5)+5,a3=R(4)+2,a4=R(3)+2,a5=R(4)+2;
-  const b1=a1+a3,b2=a2-a4,b3=b1**2+b2**2,g=gcd(b1,b2),b5=b1/g,b6=b2/g,b7=b5*a3-a4*b6;
-  const kn=-b5*a5-b7,b8=rd(kn/b6,2),kf=fr(kn,b6);
-  return{q:[`A circle $C$ has centre $(${a1},\\,${a2})$. Given that the point $P(-${a3},\\,${a4})$ lies on $C$,`,
-    {t:'a) find an equation for $C$.',m:3},
-    `The line $l$ is a tangent to $C$ at $P$. The point $Q(${a5},\\,k)$ lies on $l$.`,
-    {t:'b) Find the value of $k$.',m:5}],
-  p:[['A','Equation of C',[{html:circSvg(a1,a2,Math.sqrt(b3),-a3,a4)},'Use the two points to find the radius of the circle.',
-    `$$r^2 = ${b1}^2 + ${b2}^2$$`,`$$r^2 = ${b3}$$`,`$$(x - ${a1})^2 + (y - ${a2})^2 = ${b3}$$`]],
-   ['B','Value of k',[`$$\\text{Gradient of radius} = ${fr(b2,b1)}$$`,`$$\\text{Gradient of tangent} = ${fr(-b1,b2)}$$`,
-    `$$y - ${a4} = ${fr(-b1,b2)}(x + ${a3})$$`,`$$${poly([[b6,'y'],[b5,'x'],[b7,'']])} = 0$$`,
-    `$Q = (${a5},\\,k)$`,`$$${b6===1?'':b6}k + ${b5}\\times ${a5} ${b7<0?'-':'+'} ${ab(b7)} = 0$$`,
-    `$$k = ${kf}${kn/b6===b8||kf===String(b8)?'':' \\approx '+b8}$$`]]]};
+{id:'quad4',name:'Quadratics 4',sub:'Modelling a thrown spear',gen(){
+  let a1,a2,a3,a4,b1,b2,b3,b4;
+  do{a1=(R(20)+40)/10;a2=R(3)+3;a3=(R(400)+100)/10;a4=rd(a1*a2,2);b1=rd(a4**2+4*a1*a3,3);b2=Math.sqrt(a4**2+4*a1*a3);
+    b3=rd((a4-b2)/(2*a1),2);b4=rd((a4+b2)/(2*a1),2)}while(!(b3<0&&b4>0));
+  const c1=rd(a2/2,1),c2=rd(c1**2,4),c3=rd(a1*c2,4),c4=rd(c3+a3,4);
+  return{q:['A spear is thrown over level ground from the top of a tower.','The height, in metres, of the spear above the ground after $t$ seconds is modelled by the function',
+    `$$h(t) = ${a3} + ${a4}t - ${a1}t^2,\\quad t \\ge 0$$`,
+    {t:`a) Interpret the meaning of the constant term ${a3} in the model.`,m:1},
+    {t:'b) After how many seconds does the spear hit the ground?',m:3},
+    {t:'c) Write $h(t)$ in the form $A - B(t - C)^2$, where $A$, $B$ and $C$ are constants to be found.',m:3},
+    {t:'d) Hence, or otherwise, find the maximum height of the spear above the ground and the time at which this maximum height is reached.',m:2}],
+  p:[['A','Constant term',[`The tower is ${a3} metres tall, as this is the height when $t = 0$.`]],
+   ['B','Hits the ground',['Solve $h(t) = 0$',`$$${a3} + ${a4}t - ${a1}t^2 = 0$$`,
+    `$$t = \\frac{-${a4} \\pm \\sqrt{${a4}^2 - 4\\times (-${a1})\\times ${a3}}}{2\\times (-${a1})}$$`,`$$t = \\frac{-${a4} \\pm \\sqrt{${b1}}}{-${rd(2*a1,1)}}$$`,
+    `$$t \\ne ${b3},\\quad t = ${b4}\\text{ s}$$`]],
+   ['C','Completed square',[`$$h(t) = -${a1}\\left[t^2 - ${a2}t\\right] + ${a3}$$`,`$$h(t) = -${a1}\\left[(t - ${c1})^2 - ${c2}\\right] + ${a3}$$`,
+    `$$h(t) = -${a1}(t - ${c1})^2 + ${c3} + ${a3}$$`,`$$h(t) = -${a1}(t - ${c1})^2 + ${c4}$$`,`$$h(t) = ${c4} - ${a1}(t - ${c1})^2$$`]],
+   ['D','Maximum height',[`Maximum height $= ${c4}$ m`,`reached at $t = ${c1}$ s`]]]};
+}},
+{id:'quad5',name:'Quadratics 5',sub:'Hidden quadratic in root x',gen(){
+  let a1,a2,a3,c1,c3,c4;
+  do{a1=R(7)+3;a2=R(7)+2;a3=R(4)+2;c1=a2**2+4*a1*a3;const c2=Math.sqrt(c1);c3=rd((a2-c2)/(2*a1),2);c4=rd((a2+c2)/(2*a1),2)}
+  while(!(a1!==a2&&a1!==a3&&a2!==a3&&c3<0&&c4>0));
+  const c5=rd(c4**2,2);
+  return{q:['Using the substitution $u = \\sqrt{x}$, or otherwise, solve',{t:`$$${a1}x - ${a2}\\sqrt{x} - ${a3} = 0$$`,m:4}],
+  p:[['A','Solution',['Let $u = \\sqrt{x}$',`$$${a1}u^2 - ${a2}u - ${a3} = 0$$`,`$$a = ${a1},\\ b = -${a2},\\ c = -${a3}$$`,
+    `$$u = \\frac{${a2} \\pm \\sqrt{(-${a2})^2 - 4\\times ${a1}\\times (-${a3})}}{2\\times ${a1}}$$`,`$$u = ${c3},\\quad u = ${c4}$$`,
+    `$$\\sqrt{x} \\ne ${c3}$$`,`$$\\sqrt{x} = ${c4} \\text{ therefore } x = ${c5}$$`]]]};
+}},
+{id:'quad6',name:'Quadratics 6',sub:'Inequalities for a shaded region',gen(){
+  const a1=R(3)+2,a2=R(4)+4,a3=R(4)+10,a4=R(5)+2,b1=a1*a3*(a3-a2),b2=b1-a4*a3;
+  return{q:['The figure shows a sketch of a curve $C$ and a straight line $L$.',{html:regionSvg(a1,a2,a3,a4,b2,b1)},'Given that',
+    '• $C$ has equation $y = f(x)$, where $f(x)$ is a quadratic expression in $x$',
+    `• $C$ crosses the $x$-axis at $0$ and ${a2}`,
+    `• $L$ cuts the $y$-axis at ${b2} and intersects $C$ at the point $(${a3},\\,${b1})$`,
+    {t:'use inequalities to define the region $R$ shown shaded in the figure.',m:5}],
+  p:[['A','Inequalities',[`$$C:\\ y = ax(x - ${a2})$$`,`$y = ${b1}$ when $x = ${a3}$`,`$$${b1} = ${a3}a(${a3} - ${a2})$$`,`$$a = ${a1}$$`,
+    `$$C:\\ y = ${a1}x(x - ${a2})$$`,`$$L:\\ y = mx ${b2<0?'-':'+'} ${ab(b2)}$$`,
+    `$$\\text{Gradient of } L = \\frac{${b1} - ${neg(b2)}}{${a3} - 0} = ${a4}$$`,`$$L:\\ y = ${poly([[a4,'x'],[b2,'']])}$$`,
+    '$R$ lies below the line but above the curve, so',`$$${a1}x(x - ${a2}) \\le y \\le ${poly([[a4,'x'],[b2,'']])}$$`]]]};
+}},
+{id:'quad7',name:'Quadratics 7',sub:'Discriminant in terms of k',gen(){
+  let a1,a2,a3,a4,b1,b2,b3,b4,b5,b6,b7,b11,b12,b13,b14;
+  do{a1=(R(5)+2)*2;a2=(R(5)+5)*2;a3=R(7)+1;a4=(R(4)+3)*2;b1=a1*2;b2=a1**2;b3=4*a2;b4=4*a3;b5=b1-b3;b6=b2-b4;b7=b5**2-4*b6;
+    b11=a4+a1;b12=a2*a4+a3;b13=b11/2;b14=b12-b13**2}while(!(b7>0&&b14>0));
+  const b8=Math.sqrt(b7),b9=rd((-b5+b8)/2,2),b10=rd((-b5-b8)/2,2),dk=poly([[1,'k^2'],[b5,'k'],[b6,'']]);
+  return{q:[`$$f(x) = x^2 - (k + ${a1})x + (${a2}k + ${a3})$$`,
+    {t:'a) Find the discriminant of $f(x)$ in terms of $k$, giving your answer as a simplified quadratic.',m:3},
+    {t:'b) If the equation $f(x) = 0$ has two equal roots, find the possible values of $k$.',m:2},
+    {t:`c) Show that when $k = ${a4}$, $f(x) > 0$ for all values of $x$.`,m:3}],
+  p:[['A','Discriminant',['Discriminant $= b^2 - 4ac$',`$$a = 1,\\ b = -(k + ${a1}),\\ c = ${a2}k + ${a3}$$`,
+    `$$b^2 - 4ac = \\left[-(k + ${a1})\\right]^2 - 4\\times 1\\times (${a2}k + ${a3})$$`,`$$b^2 - 4ac = k^2 + ${b1}k + ${b2} - ${b3}k - ${b4}$$`,`$$b^2 - 4ac = ${dk}$$`]],
+   ['B','Equal roots',['$$b^2 - 4ac = 0$$',`$$${dk} = 0$$`,`$$k = ${b9},\\quad k = ${b10}$$`]],
+   ['C',`k = ${a4}`,[`When $k = ${a4}$`,`$$f(x) = x^2 - ${b11}x + ${b12}$$`,`$$f(x) = (x - ${b13})^2 + ${b14}$$`,
+    `Minimum point $= (${b13},\\,${b14})$`,'The minimum point is above the $x$-axis, so $f(x) > 0$ for all values of $x$.']]]};
+}},
+{id:'quad8',name:'Quadratics 8',sub:'Equal roots with unknown p',gen(){
+  let a1,a2;do{a1=R(4)+2;a2=R(6)+2}while(a1===a2);const b1=4*a1*a2;
+  return{q:[`The equation $$${a1}x^2 + px + ${a2}p = 0,$$ where $p$ is a non-zero constant, has equal roots.`,{t:'Find the value of $p$.',m:3}],
+  p:[['A','Value of p',['$$b^2 - 4ac = 0$$',`$$p^2 - 4\\times ${a1}\\times ${a2}p = 0$$`,`$$p^2 - ${b1}p = 0$$`,`$$p(p - ${b1}) = 0$$`,`$$p \\ne 0,\\quad p = ${b1}$$`]]]};
+}},
+{id:'quad9',name:'Quadratics 9',sub:'Modelling a stone thrown from a cliff',gen(){
+  const a1=R(20)+120,a5=R(3)+1,a4=a5*2;let a2=R(18)+41;if(a2===50)a2=39;a2/=10;
+  const a3=rd(a2*a4,2),a6=a5**2,a7=rd(a6*a2,4),a8=rd(a1+a7,4);
+  const b2=Math.sqrt(a3**2+4*a2*a1),b3=ab(rd((-a3+b2)/(2*a2),1)),b4=ab(rd((-a3-b2)/(2*a2),1)),c1=rd(b4**2+a1**2,4),c2=rd(Math.sqrt(c1),1);
+  return{q:['A stone is thrown from the top of a cliff.',`The path of the stone can be modelled by the function $$h(x) = ${a1} + ${a3}x - ${a2}x^2,$$ where $x$ metres is the horizontal distance the stone travels and $h$ metres is the vertical height of the stone above ground level.`,
+    {t:`a) Give a physical interpretation of the meaning of the constant term ${a1} in the model.`,m:1},
+    {t:'b) Find, showing appropriate working, the maximum height of the stone above the ground.',m:3},
+    {t:'c) Measured in a straight line, what is the distance from the point where the stone is thrown to the point where it lands on the ground?',m:2}],
+  p:[['A','Constant term',[`The stone was thrown from a height of ${a1} metres.`]],
+   ['B','Maximum height',[`$$h(x) = -${a2}(x^2 - ${a4}x) + ${a1}$$`,`$$h(x) = -${a2}\\left[(x - ${a5})^2 - ${a6}\\right] + ${a1}$$`,
+    `$$h(x) = -${a2}(x - ${a5})^2 + ${a7} + ${a1}$$`,`$$h(x) = ${a8} - ${a2}(x - ${a5})^2$$`,`Maximum height $= ${a8}$ metres`]],
+   ['C','Straight-line distance',['The stone hits the ground when $h(x) = 0$',`$$${a1} + ${a3}x - ${a2}x^2 = 0$$`,`$$x = ${b4},\\quad x \\ne -${b3}$$`,
+    'Use Pythagoras to find the distance $d$ between where the stone is thrown and where it lands.',`$$d^2 = ${a1}^2 + ${b4}^2$$`,`$$d^2 = ${c1}$$`,`$$d = ${c2}\\text{ m}$$`]]]};
+}},
+{id:'trig1',name:'Trigonometry 1',sub:'Equation via a quadratic in sin',gen(){
+  let a1,a2,b1,b2,b3;
+  do{do{a1=R(10)+3;a2=R(8)+5;if(a1===a2)a1++;b1=a2**2+4*a1*a1}while(!(b1>0));
+    b1=Math.sqrt(b1);b2=rd((-a2+b1)/(2*a1),3);b3=rd((-a2-b1)/(2*a1),3);
+  }while(!(ab(b2)<1&&ab(b3)>1));
+  const b4=rd(Math.asin(b2)*180/Math.PI,1),b5=rd(180-b4,1);
+  return{q:['Solve, for $0^\\circ \\le \\theta < 360^\\circ$,',`$$${a1}\\cos\\theta = ${a2}\\tan\\theta$$`,{t:'Give your answers to 1 decimal place.',m:5}],
+  p:[['A','Worked solution',[
+    'Convert $\\tan\\theta$ to $\\dfrac{\\sin\\theta}{\\cos\\theta}$',
+    `$$${a1}\\cos\\theta = ${a2}\\left(\\frac{\\sin\\theta}{\\cos\\theta}\\right)$$`,
+    'Multiply both sides by $\\cos\\theta$',
+    `$$${a1}\\cos^2\\theta = ${a2}\\sin\\theta$$`,
+    'Change $\\cos^2\\theta$ to $1 - \\sin^2\\theta$',
+    `$$${a1}(1 - \\sin^2\\theta) = ${a2}\\sin\\theta$$`,
+    `$$${a1} - ${a1}\\sin^2\\theta = ${a2}\\sin\\theta$$`,
+    `$$${a1}\\sin^2\\theta + ${a2}\\sin\\theta - ${a1} = 0$$`,
+    'Let $u = \\sin\\theta$',
+    `$$${a1}u^2 + ${a2}u - ${a1} = 0$$`,
+    `$$u = \\frac{-${a2} \\pm \\sqrt{${a2}^2 - 4\\times ${a1}\\times (-${a1})}}{2\\times ${a1}}$$`,
+    `$$u = ${b2}\\ \\text{ or }\\ u = ${b3}$$`,
+    `$$\\sin\\theta = ${b2},\\quad \\sin\\theta \\ne ${b3}$$`,
+    `$$\\theta = ${b4}^\\circ,\\ \\ \\theta = ${b5}^\\circ$$`]]]};
+}},
+{id:'trig2',name:'Trigonometry 2',sub:'Quadratic in cos x',gen(){
+  let a1,a2,a3,a4,b1,b2,b4,b5,b4r;
+  do{a1=R(5)+7;a2=R(6)+9;a3=R(6)+13;a4=R(4)+2;b1=a3-a4;b2=a1-a4;const b3=a2**2+4*b2*b1;
+    b4r=(-a2+Math.sqrt(b3))/(2*b2);b4=rd(b4r,3);b5=rd((-a2-Math.sqrt(b3))/(2*b2),3);
+  }while(!(ab(b4)<1&&ab(b5)>1));
+  const b7=rd(Math.acos(b4r)*180/Math.PI,1);
+  return{q:['Solve, for $-180^\\circ \\le x < 180^\\circ$,',`$$${a1}\\cos^2 x + ${a2}\\cos x = ${a3} - ${a4}\\sin^2 x$$`,{t:'Give your answers to one decimal place.',m:5}],
+  p:[['A','Worked solution',['Replace $\\sin^2 x$ with $1 - \\cos^2 x$',
+    `$$${a1}\\cos^2 x + ${a2}\\cos x = ${a3} - ${a4}(1 - \\cos^2 x)$$`,`$$${a1}\\cos^2 x + ${a2}\\cos x = ${b1} + ${a4}\\cos^2 x$$`,
+    `$$${b2===1?'':b2}\\cos^2 x + ${a2}\\cos x - ${b1} = 0$$`,'Let $u = \\cos x$',`$$${b2===1?'':b2}u^2 + ${a2}u - ${b1} = 0$$`,
+    `$$u = \\frac{-${a2} \\pm \\sqrt{${a2}^2 - 4\\times ${b2}\\times (-${b1})}}{2\\times ${b2}}$$`,`$$u = ${b4},\\quad u = ${b5}$$`,
+    `$$\\cos x = ${b4},\\quad \\cos x \\ne ${b5}$$`,`$$x = -${b7}^\\circ,\\quad x = ${b7}^\\circ$$`]]]};
+}},
+{id:'vect1',name:'Vectors 1',sub:'Bearing and speed of a boat',gen(){
+  const a1=R(5)+3,a2=R(3)+2,a3=R(5)+3,a4=R(4)+5,r1=R(6);
+  const b2=a1+a3,b1=a4-a2,c1r=Math.sqrt(b2**2+b1**2);
+  const c3=rd(Math.asin(b2/c1r)*180/Math.PI,1),c4=rd(180+c3,1),c1=rd(c1r,1);
+  const [w1,a5]=[['12:15',2.25],['12:30',2.5],['12:45',2.75],['13:15',3.25],['13:30',3.5],['13:45',3.75]][r1];
+  const d1=rd(c1/a5,2);
+  return{q:['[In this question, the unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are due east and due north respectively.]',
+    'A coastguard station $O$ monitors the movements of a small boat.',
+    `At 10:00 the boat is at the point $(${a1}\\mathbf{i} - ${a2}\\mathbf{j})$ km relative to $O$.`,
+    `At ${w1} the boat is at the point $(-${a3}\\mathbf{i} - ${a4}\\mathbf{j})$ km relative to $O$.`,
+    'The motion of the boat is modelled as a particle moving in a straight line at constant speed.',
+    {t:'a) Calculate the bearing on which the boat is moving, giving your answer in degrees.',m:3},
+    {t:'b) Calculate the speed of the boat, giving your answer in $\\text{km h}^{-1}$.',m:3}],
+  p:[['A','Bearing',[{html:boatSvg(a1,-a2,-a3,-a4,b1,b2,w1)},
+    `$$\\theta = \\tan^{-1}\\left(\\frac{${b2}}{${b1}}\\right)$$`,`$$\\theta = ${c3}^\\circ$$`,`$$\\text{Bearing} = 180^\\circ + ${c3}^\\circ = ${c4}^\\circ$$`]],
+   ['B','Speed',[`$$\\text{Distance} = \\sqrt{${b1}^2 + ${b2}^2}$$`,`$$\\text{Distance} = ${c1}\\text{ km}$$`,
+    '$$\\text{Speed} = \\text{distance} \\div \\text{time}$$',`$$\\text{Speed} = ${c1} \\div ${a5}$$`,`$$\\text{Speed} = ${d1}\\text{ km h}^{-1}$$`]]]};
 }},
 {id:'vect2',name:'Vectors 2',sub:'Is the triangle right-angled or isosceles?',gen(){
   let a1,a2,a3,b1,b2,b3,c1,c2,c3,d1,d2,d3;
@@ -451,82 +671,34 @@ const T=[
     '$|PR|$ is the longest side. If the triangle is right-angled, then $|PQ|^2 + |QR|^2 = |PR|^2$.',
     `$$|PQ|^2 + |QR|^2 = ${d1} + ${d2} = ${d1+d2}$$`,`$$|PR|^2 = ${d3}$$`,
     right?'These are equal, so the triangle is right-angled (at $Q$).':`$${d1+d2} \\ne ${d3}$, so the triangle is not right-angled.`]]]};
-}},
-{id:'part2',name:'Partial Fractions 2',sub:'Repeated linear factor',gen(){
-  let a1,a2,a3,a4,a5;
-  do{a1=R(5)+1;a2=R(5)+1}while(a1===a2);
-  do{a3=R(8)+1;a4=R(8)+1;a5=R(8)+1}while(!(a3!==a4&&a3!==a5&&a4!==a5));
-  const b1=a3+a5,b2=a3*(a1-a2)+a4+a5*2*a1,b3=-a3*a1*a2-a4*a2+a5*a1*a1;
-  const c3=-(a1*a2),c4=a1**2,d1=-a1-a2,d2=b1*a1**2-b2*a1+b3,d3=(a2+a1)**2,d4=b1*a2**2+b2*a2+b3,d5=-a2*a4,d6=c4*a5;
-  const N=poly([[b1,'x^2'],[b2,'x'],[b3,'']]);
-  return{q:[`$$\\frac{${N}}{(x + ${a1})^2(x - ${a2})} \\equiv \\frac{A}{x + ${a1}} + \\frac{B}{(x + ${a1})^2} + \\frac{C}{x - ${a2}}$$`,
-    {t:'Find the values of the constants $A$, $B$ and $C$.',m:4}],
-  p:[['A','Find A, B and C',[`$$A(x + ${a1})(x - ${a2}) + B(x - ${a2}) + C(x + ${a1})^2 \\equiv ${N}$$`,
-    `Let $x = -${a1}$`,`$$${d1}B = ${d2}$$`,`$$B = ${a4}$$`,
-    `Let $x = ${a2}$`,`$$${d3}C = ${d4}$$`,`$$C = ${a5}$$`,
-    'Let $x = 0$',`$$${c3}A - ${a2}B + ${c4}C = ${b3}$$`,`$$${c3}A ${d5<0?'-':'+'} ${ab(d5)} ${d6<0?'-':'+'} ${ab(d6)} = ${b3}$$`,`$$A = ${a3}$$`]]]};
-}},
-{id:'diff2',name:'Differentiation 2',sub:'Proof from first principles',gen(){
-  const a1=R(4)+3,a2=a1*3,dx='\\delta x';
-  return{q:[{t:`Prove, from first principles, that the derivative of $${a1}x^3$ is $${a2}x^2$.`,m:4}],
-  p:[['A','Proof',[`$P = (x,\\ ${a1}x^3)$ and $Q = (x + ${dx},\\ ${a1}(x + ${dx})^3)$`,
-    `$$\\text{Gradient of } PQ = \\frac{\\delta y}{${dx}} = \\frac{${a1}(x + ${dx})^3 - ${a1}x^3}{(x + ${dx}) - x}$$`,
-    `$$= \\frac{${a1}\\left(x^3 + 3x^2${dx} + 3x(${dx})^2 + (${dx})^3\\right) - ${a1}x^3}{${dx}}$$`,
-    `$$= \\frac{${a1}x^3 + ${a2}x^2${dx} + ${a2}x(${dx})^2 + ${a1}(${dx})^3 - ${a1}x^3}{${dx}}$$`,
-    `$$= \\frac{${a2}x^2${dx} + ${a2}x(${dx})^2 + ${a1}(${dx})^3}{${dx}}$$`,
-    `$$= \\frac{${dx}\\left[${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2\\right]}{${dx}}$$`,
-    `$$= ${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2$$`,
-    `$$\\frac{dy}{dx} = \\lim_{${dx} \\to 0}\\left(${a2}x^2 + ${a2}x${dx} + ${a1}(${dx})^2\\right) = ${a2}x^2$$`]]]};
-}},
-{id:'int2',name:'Integration 2',sub:'Definite integral with an unknown limit',gen(){
-  let a1,a2,a3;do{a1=R(6)+3;a2=R(6)+3;a3=R(6)+3}while(!(a1!==a2&&a1!==a3&&a2!==a3));
-  const a4=a1+a2,a5=a4+a3,b1=a1**2+4*a2*a5,b2=(-a1+Math.sqrt(b1))/(2*a2),b3=(-a1-Math.sqrt(b1))/(2*a2);
-  const b4=rd(b2,2),b5=rd(b3,2),b6=rd(b2**2,2);
-  return{q:['Given that $k$ is a positive constant and',`$$\\int_1^k \\left(\\frac{${a1}}{2\\sqrt{x}} + ${a2}\\right)dx = ${a3}$$`,
-    {t:`a) show that $${a1}\\sqrt{k} + ${a2}k - ${a5} = 0$`,m:4},{t:'b) Hence, using algebra, find any values of $k$.',m:4}],
-  p:[['A','Show that',[`$$\\int_1^k \\left(\\frac{${a1}}{2}x^{-\\frac{1}{2}} + ${a2}\\right)dx = \\left[${a1}\\sqrt{x} + ${a2}x\\right]_1^k$$`,
-    `$$(${a1}\\sqrt{k} + ${a2}k) - (${a1} + ${a2}) = ${a3}$$`,`$$${a1}\\sqrt{k} + ${a2}k - ${a4} = ${a3}$$`,`$$${a1}\\sqrt{k} + ${a2}k - ${a5} = 0$$`]],
-   ['B','Values of k',['Let $u = \\sqrt{k}$',`$$${a2}u^2 + ${a1}u - ${a5} = 0$$`,
-    `$$u = \\frac{-${a1} \\pm \\sqrt{${a1}^2 - 4\\times ${a2}\\times (-${a5})}}{2\\times ${a2}}$$`,`$$u = ${b4},\\quad u = ${b5}$$`,
-    `$$\\sqrt{k} = ${b4},\\quad \\sqrt{k} \\ne ${b5}$$`,`$$k = ${b6}$$`]]]};
-}},
-{id:'trig2',name:'Trigonometry 2',sub:'Quadratic in cos x',gen(){
-  let a1,a2,a3,a4,b1,b2,b4,b5,b4r;
-  do{a1=R(5)+7;a2=R(6)+9;a3=R(6)+13;a4=R(4)+2;b1=a3-a4;b2=a1-a4;const b3=a2**2+4*b2*b1;
-    b4r=(-a2+Math.sqrt(b3))/(2*b2);b4=rd(b4r,3);b5=rd((-a2-Math.sqrt(b3))/(2*b2),3);
-  }while(!(ab(b4)<1&&ab(b5)>1));
-  const b7=rd(Math.acos(b4r)*180/Math.PI,1);
-  return{q:['Solve, for $-180^\\circ \\le x < 180^\\circ$,',`$$${a1}\\cos^2 x + ${a2}\\cos x = ${a3} - ${a4}\\sin^2 x$$`,{t:'Give your answers to one decimal place.',m:5}],
-  p:[['A','Worked solution',['Replace $\\sin^2 x$ with $1 - \\cos^2 x$',
-    `$$${a1}\\cos^2 x + ${a2}\\cos x = ${a3} - ${a4}(1 - \\cos^2 x)$$`,`$$${a1}\\cos^2 x + ${a2}\\cos x = ${b1} + ${a4}\\cos^2 x$$`,
-    `$$${b2===1?'':b2}\\cos^2 x + ${a2}\\cos x - ${b1} = 0$$`,'Let $u = \\cos x$',`$$${b2===1?'':b2}u^2 + ${a2}u - ${b1} = 0$$`,
-    `$$u = \\frac{-${a2} \\pm \\sqrt{${a2}^2 - 4\\times ${b2}\\times (-${b1})}}{2\\times ${b2}}$$`,`$$u = ${b4},\\quad u = ${b5}$$`,
-    `$$\\cos x = ${b4},\\quad \\cos x \\ne ${b5}$$`,`$$x = -${b7}^\\circ,\\quad x = ${b7}^\\circ$$`]]]};
-}},
-{id:'logs2',name:'Logs 2',sub:'Car value model with e',gen(){
-  const a1=(R(15)+25)*1000,a2=R(8)+11,a3=(R(5)+2)*1000,a4=(R(8)+8)*1000,b1=a1+a3,b3=a1*a2/100,k=`0.${a2}`;
-  const c1=a4-a3,c2=gcd(c1,a1),d1=c1/c2,d2=a1/c2,d5=rd(-Math.log(d1/d2)/(a2/100),1),f=`\\frac{${d1}}{${d2}}`;
-  return{q:['The value $V$, in £, of a car $t$ years after purchase can be modelled by the equation',
-    `$$V = ${a1}e^{-${k}t} + ${a3},\\quad t \\ge 0$$`,
-    {t:'a) State the initial value of the car.',m:1},{t:`b) Interpret the meaning of the ${a3} in the model.`,m:1},
-    {t:'c) Find $\\dfrac{dV}{dt}$ and state how it shows that the value of the car decreases over time.',m:2},
-    {t:`d) Work out how many years it takes until the value of the car is £${a4}.`,m:3}],
-  p:[['A','Initial value',[`$$V = ${a1}e^{0} + ${a3}$$`,`$V = £${b1}$ initially`]],
-   ['B','Meaning of '+a3,[`£${a3} is the minimum value of the car. It won't fall below this value.`]],
-   ['C','dV/dt',[`$$\\frac{dV}{dt} = -${b3}e^{-${k}t}$$`,'$\\dfrac{dV}{dt}$ is always negative (a decreasing function), so the value of the car is always decreasing.']],
-   ['D','Time to reach £'+a4,[`$$${a1}e^{-${k}t} + ${a3} = ${a4}$$`,`$$e^{-${k}t} = ${f}$$`,`$$\\ln e^{-${k}t} = \\ln\\left(${f}\\right)$$`,
-    `$$-${k}t = \\ln\\left(${f}\\right)$$`,`$$t = \\ln\\left(${f}\\right) \\div (-${k})$$`,`$$t = ${d5}\\text{ years}$$`]]]};
-}},
-{id:'bin2',name:'Binomial 2',sub:'Expansion and estimation',gen(){
-  const a1=R(4)+6,a2=R(3)+2,a5=(R(7)+2)/1000,a3=rd(a2-a5,3),a6=rd(a5*2,3);
-  const b1=a2**a1,b2=a2**(a1-1)*0.5*a1,b3=a2**(a1-2)*0.25*(a1*(a1-1)/2),c2=rd(b1-b2*a6+b3*a6**2,3);
-  return{q:[{t:`a) Find the first three terms, in ascending powers of $x$, of the binomial expansion of $\\left(${a2} - \\dfrac{x}{2}\\right)^{${a1}}$, giving each term in its simplest form.`,m:4},
-    {t:`b) Use your answer to part a) to find an estimate for the value of $${a3}^{${a1}}$. Give your answer to 3 decimal places.`,m:3}],
-  p:[['A','First three terms',[{html:'<div class="terms">'+[0,1,2].map(r=>math(`$\\dbinom{${a1}}{${r}}${a2}^{${a1-r}}\\left(-\\dfrac{x}{2}\\right)^{${r}}$`)).join('<span>+</span>')+'</div>'},
-    `$$${b1} - ${b2}x + ${b3}x^2 + \\dots$$`]],
-   ['B','Estimate',[`$$\\left(${a2} - \\frac{x}{2}\\right)^{${a1}} = ${a3}^{${a1}}$$`,`$$${a2} - \\frac{x}{2} = ${a3}$$`,`$$\\frac{x}{2} = ${a5}$$`,`$$x = ${a6}$$`,
-    `$$\\text{Estimate} = ${b1} - ${b2}\\times ${a6} + ${b3}\\times ${a6}^2$$`,`$$\\text{Estimate} = ${c2}$$`]]]};
-}}];
+}}
+];
+// general graph sketch in pixel space: o={x:[x0,x1],y:[y0,y1],fns:[f..],shade:[lo,hi,xa,xb],pts:[[x,y,label,dx,dy,anchor]],txt:[[x,y,text,anchor]]}
+function graph(o){
+  const W=320,H=240,[x0,x1]=o.x,[y0,y1]=o.y,P=X=>+((X-x0)/(x1-x0)*W).toFixed(1),Q=Y=>+((y1-Y)/(y1-y0)*H).toFixed(1);
+  const id='g'+Math.random().toString(36).slice(2,8);
+  let b=`<defs><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath></defs>`;
+  if(o.shade){const [lo,hi,xa,xb]=o.shade,u=[],d=[];for(let i=0;i<=60;i++){const x=xa+(xb-xa)*i/60;u.push(P(x)+','+Q(hi(x)));d.unshift(P(x)+','+Q(lo(x)))}
+    b+=`<polygon points="${u.concat(d).join(' ')}" fill="currentColor" opacity=".18" clip-path="url(#${id})"/>`}
+  b+=`<g stroke="currentColor" fill="none">`;
+  if(y0<0&&y1>0)b+=`<line x1="0" y1="${Q(0)}" x2="${W}" y2="${Q(0)}" opacity=".45"/>`;
+  if(x0<0&&x1>0)b+=`<line x1="${P(0)}" y1="0" x2="${P(0)}" y2="${H}" opacity=".45"/>`;
+  for(const f of o.fns||[]){const pts=[];for(let i=0;i<=120;i++){const x=x0+(x1-x0)*i/120,y=f(x);if(isFinite(y))pts.push(P(x)+','+Q(Math.max(y0-(y1-y0),Math.min(y1+(y1-y0),y))))}
+    b+=`<polyline points="${pts.join(' ')}" stroke-width="2.2" clip-path="url(#${id})"/>`}
+  b+='</g>';
+  if(y0<0&&y1>0)b+=`<text x="${W-4}" y="${Q(0)-6}" font-size="13" text-anchor="end" font-style="italic">x</text>`;
+  if(x0<0&&x1>0)b+=`<text x="${P(0)+6}" y="13" font-size="13" font-style="italic">y</text>`;
+  for(const [x,y,t,dx=6,dy=-6,a='start'] of o.pts||[])b+=`<circle cx="${P(x)}" cy="${Q(y)}" r="3.5" fill="currentColor"/><text x="${P(x)+dx}" y="${Q(y)+dy}" font-size="13" text-anchor="${a}">${t}</text>`;
+  for(const [x,y,t,a='middle'] of o.txt||[])b+=`<text x="${P(x)}" y="${Q(y)}" font-size="14" font-style="italic" text-anchor="${a}">${t}</text>`;
+  return svgWrap([-10,-10,W+20,H+20],b);
+}
+function regionSvg(a1,a2,a3,a4,b2,b1){
+  const C=x=>a1*x*(x-a2),L=x=>a4*x+b2,xl=-b2/(a1*a3),x0=Math.min(-1.5,xl-1),x1=a3+2;
+  const ys=[C(a2/2),b2,b1,0],y0=Math.min(...ys)-15,y1=b1*1.15;
+  return graph({x:[x0,x1],y:[y0,y1],fns:[C,L],shade:[C,L,xl,a3],pts:[[a3,b1,`(${a3}, ${b1})`,-8,-8,'end'],[a2,0,`${a2}`,6,14],[0,b2,`${b2}`,-6,-6,'end']],
+    txt:[[(xl+a3)/2,(C((xl+a3)/2)+L((xl+a3)/2))/2,'R'],[(a2+Math.sqrt(a2*a2+4*0.9*y1/a1))/2+.4,0.9*y1,'C','start'],[x0+.4,L(x0+.4)+(y1-y0)*0.05,'L','start']]});
+}
+function gridHtml(rows){return '<div class="scroll"><table class="gm">'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+math('$'+c+'$')+'</td>').join('')+'</tr>').join('')+'</table></div>'}
 // workbook menu, from the Home sheet
 const AREAS=[
  [12,'Quadratics','Quadratics',[1,2,3,4,5,6,7,8,9]],[12,'Factor Theorem','Factor Theorem',[1,2,4]],

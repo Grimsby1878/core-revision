@@ -1,16 +1,31 @@
-import re,base64,sys
-k='/tmp/katex/package/dist/'
-css=open(k+'katex.min.css').read()
-def rep(m):
-    f=m.group(1)
-    b=base64.b64encode(open(k+'fonts/'+f+'.woff2','rb').read()).decode()
-    return f'src:url(data:font/woff2;base64,{b}) format("woff2")'
-css=re.sub(r'src:url\(fonts/([^)]+)\.woff2\)[^}]*?truetype"\)',rep,css)
+"""Build the site: python3 src/build.py  (from the repo root or src/)
+Joins src/topics/*.js into src/app.html, inlines KaTeX 0.16.11 (fonts as woff2 data URIs),
+writes index.html (GitHub Pages, with manifest + service worker) and core-revision-offline.html
+(a single file that opens with no internet), and bumps the cache name in sw.js."""
+import re, base64, glob, os, subprocess, time, sys
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src = os.path.join(root, 'src')
+kdir = os.environ.get('KATEX_DIR', '/tmp/katex/package/dist/')
+if not os.path.exists(kdir + 'katex.min.js'):
+    os.makedirs('/tmp/katex', exist_ok=True)
+    subprocess.run(['npm', 'pack', 'katex@0.16.11'], cwd='/tmp/katex', check=True, capture_output=True)
+    subprocess.run(['tar', 'xzf', 'katex-0.16.11.tgz'], cwd='/tmp/katex', check=True)
+    kdir = '/tmp/katex/package/dist/'
+css = open(kdir + 'katex.min.css').read()
+css = re.sub(r'src:url\(fonts/([^)]+)\.woff2\)[^}]*?truetype"\)',
+             lambda m: 'src:url(data:font/woff2;base64,%s) format("woff2")' % base64.b64encode(open(kdir + 'fonts/' + m.group(1) + '.woff2', 'rb').read()).decode(), css)
 assert 'fonts/' not in css
-js=open(k+'katex.min.js').read()
-h=open('/tmp/build/app.html').read()
-h=h.replace('/*KATEX_CSS*/',css).replace('/*KATEX_JS*/',js)
-h=h.replace('</title>','</title>',1)
-h=h.replace('<style>','<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">\n<style>',1)
-open(sys.argv[1],'w').write(h)
-print(len(h))
+js = open(kdir + 'katex.min.js').read()
+topics = ',\n'.join(open(f).read().strip().rstrip(',') for f in sorted(glob.glob(os.path.join(src, 'topics', '*.js'))))
+h = open(os.path.join(src, 'app.html')).read()
+h = h.replace('/*TOPICS*/', topics).replace('/*KATEX_CSS*/', css).replace('/*KATEX_JS*/', js)
+h = h.replace('<style>', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">\n<style>', 1)
+open(os.path.join(root, 'core-revision-offline.html'), 'w').write(h)
+p = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f4c5c"><link rel="apple-touch-icon" href="icon-192.png">', 1)
+p = p.replace('</body>', "<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>\n</body>")
+open(os.path.join(root, 'index.html'), 'w').write(p)
+sw = os.path.join(root, 'sw.js')
+s = open(sw).read()
+s = re.sub(r"const C='core-revision-[^']*'", "const C='core-revision-%d'" % int(time.time()), s)
+open(sw, 'w').write(s)
+print('topics:', len(glob.glob(os.path.join(src, 'topics', '*.js'))), 'bytes:', len(p))
