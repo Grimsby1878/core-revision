@@ -199,6 +199,17 @@ const T=[
    ['B','Estimate',[`$$\\left(${a2} - \\frac{x}{2}\\right)^{${a1}} = ${a3}^{${a1}}$$`,`$$${a2} - \\frac{x}{2} = ${a3}$$`,`$$\\frac{x}{2} = ${a5}$$`,`$$x = ${a6}$$`,
     `$$\\text{Estimate} = ${b1} - ${b2}\\times ${a6} + ${b3}\\times ${a6}^2$$`,`$$\\text{Estimate} = ${c2}$$`]]]};
 }},
+{id:'bin3',name:'Binomial 3',sub:'Coefficients and a product of expansions',gen(){
+  const a1=R(3)+2,a2=R(3)+2,C5=[1,5,10,10,5,1],f=C5.map((c,r)=>c*a1**r);
+  const g1=f[3],g2=f[4]*7*a2,g3=f[5]*21*a2**2,g4=g2-g1-g3;
+  return{q:[{t:`a) The expression $(1 - ${a1}x)^5$ can be written in the form $$1 + px + qx^2 + rx^3 + ${f[4]}x^4 - ${f[5]}x^5$$ Using the binomial expansion, find the values of the coefficients $p$, $q$ and $r$.`,m:3},
+    {t:`b) Find the coefficient of $x^{10}$ in the expansion of $(1 - ${a1}x)^5(${a2} + x)^7$.`,m:3}],
+  p:[['A','p, q and r',[{html:'<div class="terms">'+[0,1,2,3].map(r=>math(`$\\dbinom{5}{${r}}1^{${5-r}}(-${a1}x)^{${r}}$`)).join('<span>+</span>')+'</div>'},
+    `$$1 - ${f[1]}x + ${f[2]}x^2 - ${f[3]}x^3 + \\dots$$`,`$$p = -${f[1]},\\quad q = ${f[2]},\\quad r = -${f[3]}$$`]],
+   ['B','Coefficient of x¹⁰',[`In $(${a2} + x)^7$ the terms needed are $x^7$ (coefficient 1), $\\binom{7}{6}${a2}x^6 = ${7*a2}x^6$ and $\\binom{7}{5}${a2}^2x^5 = ${21*a2**2}x^5$.`,
+    `$x^3 \\times x^7$: $-${f[3]}\\times 1 = -${g1}$`,`$x^4 \\times x^6$: $${f[4]}\\times 7\\times ${a2} = ${g2}$`,`$x^5 \\times x^5$: $-${f[5]}\\times 21\\times ${a2}^2 = -${g3}$`,
+    `$$\\text{Coefficient} = -${g1} + ${g2} - ${g3} = ${g4}$$`]]]};
+}},
 {id:'circ1',name:'Circles 1',sub:'Tangent to a circle',gen(){
   let a1,a2,a4,a5,b1,b2,d1,d2,g,a3;
   do{a1=(R(6)+1)*2;a2=(R(6)+1)*2;a4=R(7)+2;a5=R(7)+2;if(a4===a5)a4++;
@@ -305,6 +316,51 @@ const T=[
     'To find the equation of a line: $y - y_1 = m(x - x_1)$',
     `$$y - ${a5} = ${b2}(x - ${a4})$$`,
     `$$y = ${poly([[b2,'x'],[b3,'']])}$$`]]]};
+}},
+{id:'diff10',name:'Differentiation 10',sub:'Where is the curve decreasing?',gen(){
+  let a1,a2,a3;do{a1=R(4)+2;a2=R(7)+2;a3=R(4)+1}while(!(a1!==a2&&a1!==a3&&a2!==a3));a1=a1*2+1;
+  const b1=a1**2+8*a2,b2=Math.sqrt(b1),b3=rd((a1+b2)/4,3),b4=rd((a1-b2)/4,3);
+  return{q:['A curve has equation',`$$y = \\frac{2}{3}x^3 - \\frac{${a1}}{2}x^2 - ${a2}x + ${a3}$$`,{t:'a) Find $\\dfrac{dy}{dx}$, writing your answer in its simplest form.',m:2},
+    {t:'b) Hence find the range of values of $x$ for which $y$ is decreasing.',m:4}],
+  p:[['A','dy/dx',[`$$\\frac{dy}{dx} = 2x^2 - ${a1}x - ${a2}$$`]],
+   ['B','Decreasing',['Decreasing when $\\dfrac{dy}{dx} < 0$',`$$2x^2 - ${a1}x - ${a2} < 0$$`,'Solve using the quadratic formula:',`$$a = 2,\\quad b = -${a1},\\quad c = -${a2}$$`,
+    `$$x = \\frac{${a1} \\pm \\sqrt{${b1}}}{4}$$`,`$$x = ${b4},\\quad x = ${b3}$$`,`$$${b4} < x < ${b3}$$`]]]};
+}},
+{id:'diff11',name:'Differentiation 11',sub:'Minimising the perimeter of a pool',gen(){
+  const n=R(12)+6,a2=n*5,a1=n*10,a3=4*a2,a4=a3/2,a5=rd(Math.sqrt(a4),2),a6=a3*2,a7=rd(a6/a5**3,2);
+  const b3=rd(a2/a5-Math.PI*a5/8,3),ok=b3>=1;
+  const fig=`<svg class="fig" viewBox="-60 -60 270 270" role="img" aria-label="Pool plan"><g stroke="currentColor" fill="none" stroke-width="2">
+<path d="M0 0 L150 0 A150 150 0 0 1 0 150 Z" transform="translate(0 0)" opacity=".9"/><rect x="0" y="-45" width="150" height="45"/><rect x="-45" y="0" width="45" height="150"/></g>
+<g font-size="15" fill="currentColor" font-style="italic"><text x="70" y="-52">x</text><text x="158" y="-18">y</text><text x="-62" y="80">x</text><text x="-30" y="168">y</text><text x="60" y="60">x</text>
+<text x="-55" y="-8" font-style="normal">A</text><text x="-58" y="10" font-style="normal"></text><text x="-8" y="-50" font-style="normal">B</text></g>
+<line x1="0" y1="0" x2="106" y2="106" stroke="currentColor" stroke-dasharray="5 4"/></svg>`;
+  return{q:['The figure shows the plan view for the design of a swimming pool.','The pool is modelled as a quarter of a circle joined to two equal-sized rectangles, as shown.',{html:fig},'Given that',
+    '• the quarter circle has radius $x$ m','• the rectangles have length $x$ m and width $y$ m',`• the total surface area of the swimming pool is ${a1} m²`,
+    {t:`a) show that, according to the model, the perimeter of the swimming pool is given by $$P = 2x + \\frac{${a3}}{x}$$`,m:5},
+    {t:'b) Use calculus to find the value of $x$ for which $P$ has a stationary value.',m:4},{t:'c) Prove, by further calculus, that this value of $x$ gives a minimum value of $P$.',m:2},
+    'Access to the pool is by the side $AB$ shown in the figure. Given that $AB$ must be at least 1 metre,',
+    {t:'d) determine whether, according to the model, the swimming pool with the minimum perimeter would be suitable.',m:2}],
+  p:[['A','Perimeter',['$$\\text{Surface area} = \\tfrac{1}{4}\\pi x^2 + 2xy$$',`$$\\tfrac{1}{4}\\pi x^2 + 2xy = ${a1}$$`,`$$2xy = ${a1} - \\tfrac{1}{4}\\pi x^2$$`,`$$y = \\frac{${a2}}{x} - \\tfrac{1}{8}\\pi x$$`,
+    '$$P = 2x + 4y + \\tfrac{1}{2}\\pi x$$',`$$P = 2x + 4\\left(\\frac{${a2}}{x} - \\tfrac{1}{8}\\pi x\\right) + \\tfrac{1}{2}\\pi x$$`,`$$P = 2x + \\frac{${a3}}{x} - \\tfrac{1}{2}\\pi x + \\tfrac{1}{2}\\pi x$$`,`$$P = 2x + \\frac{${a3}}{x}$$`]],
+   ['B','Stationary value',['$$\\frac{dP}{dx} = 0$$',`$$2 - \\frac{${a3}}{x^2} = 0$$`,`$$2x^2 = ${a3}$$`,`$$x^2 = ${a4}$$`,`$$x = ${a5}$$`]],
+   ['C','Minimum',[`$$\\frac{d^2P}{dx^2} = \\frac{${a6}}{x^3}$$`,`When $x = ${a5}$:`,`$$\\frac{d^2P}{dx^2} = \\frac{${a6}}{${a5}^3} = ${a7}$$`,'As $\\dfrac{d^2P}{dx^2} > 0$, $P$ is a minimum.']],
+   ['D','Suitable?',[`$$y = \\frac{${a2}}{x} - \\tfrac{1}{8}\\pi x$$`,`$x = ${a5}$`,`$$y = \\frac{${a2}}{${a5}} - \\tfrac{1}{8}\\pi\\times ${a5} = ${b3}$$`,
+    `$AB = ${b3}$ m. ${ok?'As $AB \\ge 1$ m, the pool with the minimum perimeter is suitable.':'As $AB < 1$ m, the pool with the minimum perimeter is not suitable.'}`]]]};
+}},
+{id:'diff12',name:'Differentiation 12',sub:'Minimising the cost of a drinks can',gen(){
+  const a1=R(10)+350,a2=R(3)+3,a3=R(3)+7,b1=a1*2,b2=rd((a2+a3)/100,2),b3=rd(b1*(a2/100),2),b4=rd(b2*2,2);
+  const b7=rd((b3/(b4*Math.PI))**(1/3),2),b8=rd(b3*2,2),b11=rd(b4*Math.PI+b8/b7**3,2),c3=rd(b2*Math.PI*b7**2+b3/b7,2);
+  return{q:['A company makes drinks containers out of metal.',`The containers are modelled as closed cylinders with base radius $r$ cm and height $h$ cm, and the capacity of each container is ${a1} cm³.`,
+    'The metal used',`• for the circular base and curved side costs 0.0${a2} pence per cm²`,`• for the circular top costs 0.0${a3} pence per cm²`,'Both metals are of negligible thickness.',
+    {t:`a) Show that the total cost, $C$ pence, of the metal for one container is given by $$C = ${b2}\\pi r^2 + \\frac{${b3}}{r}$$`,m:4},
+    {t:'b) Use calculus to find the value of $r$ for which $C$ is a minimum.',m:4},{t:'c) Using the second derivative, prove that the cost is minimised for the value of $r$ found in part b).',m:2},
+    {t:'d) Hence find the minimum value of $C$.',m:2}],
+  p:[['A','Cost',['$$V = \\pi r^2h$$',`$$\\pi r^2h = ${a1}$$`,`$$h = \\frac{${a1}}{\\pi r^2}$$`,'$$\\text{Surface area} = \\pi r^2 + 2\\pi rh + \\pi r^2$$',
+    `$$= \\pi r^2 + 2\\pi r\\times \\frac{${a1}}{\\pi r^2} + \\pi r^2 = \\pi r^2 + \\frac{${b1}}{r} + \\pi r^2$$`,
+    `$$C = \\pi r^2\\times 0.0${a3} + \\frac{${b1}}{r}\\times 0.0${a2} + \\pi r^2\\times 0.0${a2}$$`,`$$C = ${b2}\\pi r^2 + \\frac{${b3}}{r}$$`]],
+   ['B','Minimum',[`$$\\frac{dC}{dr} = ${b4}\\pi r - \\frac{${b3}}{r^2}$$`,`$$${b4}\\pi r - \\frac{${b3}}{r^2} = 0$$`,`$$${b4}\\pi r^3 - ${b3} = 0$$`,`$$r^3 = \\frac{${b3}}{${b4}\\pi}$$`,`$$r = ${b7}$$`]],
+   ['C','Second derivative',[`$$\\frac{d^2C}{dr^2} = ${b4}\\pi + \\frac{${b8}}{r^3}$$`,`When $r = ${b7}$, $\\dfrac{d^2C}{dr^2} = ${b11}$`,'As $\\dfrac{d^2C}{dr^2} > 0$, this value of $r$ gives the minimum cost.']],
+   ['D','Minimum cost',[`When $r = ${b7}$:`,`$$C = ${b2}\\pi (${b7})^2 + \\frac{${b3}}{${b7}}$$`,`$$C = ${c3}\\text{ pence}$$`]]]};
 }},
 {id:'diff2',name:'Differentiation 2',sub:'Proof from first principles',gen(){
   const a1=R(4)+3,a2=a1*3,dx='\\delta x';
@@ -545,6 +601,65 @@ const T=[
     `$$= \\left[${poly([[[1,2],'x^4'],[[d2,3],'x^3'],[[d3,2],'x^2'],[d4,'x']])}\\right]_{${a3}}^{${a1}}$$`,
     `$$= ${g1} - ${neg(g2)}$$`,`$$= ${g3}$$`,`$$\\text{Area} = ${g4}$$`]]]};
 }},
+{id:'int15',name:'Integration 15',sub:'Exact area between a curve and a line',gen(){
+  let a1,a2,a3,b1,b2,c1;
+  do{a1=R(5)+3;a2=R(5)+2;a3=R(15)+20;b1=a3-a2;b2=b1/a1;c1=b2*a1+a2*3}
+  while(!(a1!==a2&&a1%3!==0&&Number.isInteger(b2)&&![4,9,16,25,36,49].includes(b2)&&c1%3!==0));
+  const c2=a3*3-c1,r=Math.sqrt(b2),C=x=>a1*x*x+a2;
+  const fig=graph({x:[-1.2,r*1.6],y:[-3,a3*1.25],fns:[C,()=>a3],shade:[C,()=>a3,0,r],pts:[[0,a3,`${a3}`,-6,-6,'end']],txt:[[r*0.35,a3*0.8,'R'],[r*1.45,C(r*1.25),`y = ${a1}x² + ${a2}`,'end']]});
+  return{q:[`The finite region $R$, shown shaded, is bounded by the curve with equation $y = ${a1}x^2 + ${a2}$, the $y$-axis and the line with equation $y = ${a3}$.`,{html:fig},
+    {t:`Show that the exact area of $R$ is $k\\sqrt{${b2}}$, where $k$ is a rational constant to be found.`,m:5}],
+  p:[['A','Exact area',[`Point of intersection: $${a1}x^2 + ${a2} = ${a3}$`,`$$${a1}x^2 = ${b1}$$`,`$$x^2 = ${b2}$$`,`$$x = \\pm\\sqrt{${b2}}$$`,`Positive point of intersection: $x = \\sqrt{${b2}}$`,
+    `$$\\int_0^{\\sqrt{${b2}}} (${a1}x^2 + ${a2})\\,dx = \\left[\\frac{${a1}}{3}x^3 + ${a2}x\\right]_0^{\\sqrt{${b2}}} = \\frac{${c1}}{3}\\sqrt{${b2}}$$`,'This is the area under the curve.',
+    `$$\\text{Area of rectangle} = ${a3}\\times \\sqrt{${b2}} = ${a3}\\sqrt{${b2}}$$`,`$$\\text{Area of } R = ${a3}\\sqrt{${b2}} - \\frac{${c1}}{3}\\sqrt{${b2}} = \\frac{${c2}}{3}\\sqrt{${b2}}$$`,`$$k = \\frac{${c2}}{3}$$`]]]};
+}},
+{id:'int16',name:'Integration 16',sub:'Integrating with fractional powers',gen(){
+  let a1,a2;do{a1=R(8)+2;a2=R(8)+2}while(a1===a2);const c1=a1*2;
+  return{q:['Find',`$$\\int \\frac{${a1}\\sqrt{x} - ${a2}}{x^2}\\,dx$$`,{t:'giving your answer in its simplest form.',m:4}],
+  p:[['A','Integral',[`$$${a1}\\sqrt{x} \\div x^2 = ${a1}x^{-\\frac{3}{2}}$$`,`$$${a2} \\div x^2 = ${a2}x^{-2}$$`,`$$\\int \\left(${a1}x^{-\\frac{3}{2}} - ${a2}x^{-2}\\right)dx$$`,
+    `$$= -${c1}x^{-\\frac{1}{2}} + ${a2}x^{-1} + c$$`,`$$= -\\frac{${c1}}{\\sqrt{x}} + \\frac{${a2}}{x} + c$$`]]]};
+}},
+{id:'int17',name:'Integration 17',sub:'Tangent to a cubic and the area enclosed',gen(){
+  let a1,a2,a3,a4;do{a1=R(3)+1;a2=R(6)+2;a3=R(2)+2;a4=R(8)+2}while(!(a1!==a2&&a1!==a3&&a1!==a4&&a2!==a3&&a2!==a4&&a3!==a4));
+  const b1=a2-a1*2,b2=a1**2-a2*a1*2,b3=a1**2*a2,b4=b2-a3,b5=b3+a4,b6=2*b1;
+  const F=x=>x**4/4+b1/3*x**3+b2/2*x**2+b3*x,c1=rd(F(a1),4),c2=rd(F(-a2),4),c3=rd(F(a1)-F(-a2),2);
+  const cv=poly([[1,'x^3'],[b1,'x^2'],[b4,'x'],[b5,'']]),df=poly([[1,'x^3'],[b1,'x^2'],[b2,'x'],[b3,'']]);
+  const C=x=>x**3+b1*x*x+b4*x+b5,L=x=>-a3*x+a4,ys=[C(-a2),C(a1),C(0)];
+  const fig=graph({x:[-a2-1.5,a1+1.8],y:[Math.min(...ys,C(-a2-1.5))-3,Math.max(...ys,C((b1>0?-1:1)*1))+Math.max(...ys.map(Math.abs))*0.6+5],fns:[C,L],shade:[L,C,-a2,a1],
+    pts:[[a1,L(a1),'A',4,-8],[-a2,L(-a2),'B',-6,-6,'end']]});
+  return{q:['The figure shows a sketch of the curve $C$ with equation',`$$y = ${cv}$$`,{html:fig},`The line $l$ is a tangent to $C$ at the point $A$, and $l$ has equation $y = -${a3}x + ${a4}$.`,
+    {t:`a) Show, using calculus, that the $x$-coordinate of $A$ is ${a1}.`,m:3},'The line $l$ cuts $C$ again at the point $B$.',{t:`b) Verify that the $x$-coordinate of $B$ is $-${a2}$.`,m:2},
+    'The finite region $R$, shown shaded, is bounded by $C$ and $l$.',{t:'c) Use algebraic integration to find the area of $R$.',m:5}],
+  p:[['A','x-coordinate of A',['Subtract the line from the curve:',`$$${cv} - (-${a3}x + ${a4}) = ${df}$$`,
+    'At the point of contact this has a repeated root, so its derivative is zero there:',`$$${poly([[3,'x^2'],[b6,'x'],[b2,'']])} = 0$$`,
+    `$$(x - ${a1})(3x + ${ab(b2/a1)}) = 0$$`,`$x = ${a1}$ at the point $A$.`]],
+   ['B','x-coordinate of B',[`Substitute $x = -${a2}$ into $${df}$:`,`$$(-${a2})^3 ${b1<0?'-':'+'} ${ab(b1)}(-${a2})^2 ${b2<0?'-':'+'} ${ab(b2)}(-${a2}) + ${b3} = 0$$`,`Hence the $x$-coordinate of $B$ is $-${a2}$.`]],
+   ['C','Area of R',[`Use the difference between the curve and the line, between $-${a2}$ and ${a1}:`,
+    `$$\\int_{-${a2}}^{${a1}} \\left(${df}\\right)dx = \\left[${poly([[[1,4],'x^4'],[[b1,3],'x^3'],[[b2,2],'x^2'],[b3,'x']])}\\right]_{-${a2}}^{${a1}}$$`,
+    `$$= ${neg(c1)} - ${neg(c2)}$$`,`$$\\text{Area} = ${c3}$$`]]]};
+}},
+{id:'int18',name:'Integration 18',sub:'Indefinite integral with a root term',gen(){
+  let a1,a2;do{a1=R(2)+2;a2=R(8)+2}while(a1===a2);
+  const a5=a1*4,a3=a2+1,a4=R(7)+3,k=fr(2*a3,a2);
+  return{q:['Find',`$$\\int \\left(${a5}x^3 - \\frac{${a3}}{${a2}\\sqrt{x}} + ${a4}\\right)dx$$`,{t:'giving your answer in its simplest form.',m:4}],
+  p:[['A','Integral',[`$$\\int ${a5}x^3\\,dx = ${a1}x^4$$`,`$$\\int \\frac{${a3}}{${a2}}x^{-\\frac{1}{2}}\\,dx = ${k}\\sqrt{x}$$`,`$$\\int ${a4}\\,dx = ${a4}x$$`,
+    `$$\\int \\left(${a5}x^3 - \\frac{${a3}}{${a2}\\sqrt{x}} + ${a4}\\right)dx = ${a1}x^4 - ${k}\\sqrt{x} + ${a4}x + c$$`]]]};
+}},
+{id:'int19',name:'Integration 19',sub:'Tangent and area under a root curve',gen(){
+  const a1=2,a2=R(5)+2,a0=1,a3=4,b4=16-12+3*a2,b7=13,b8=6,b10=2*b4,b11=-52,b12=b11+b10,b14=rd(ab(b12/b7),2),b16=rd((a3-b14)/2*(b4/3),2);
+  const c4=rd(64/9-32/3+4*a2,2),c5=rd(c4-b16,2);
+  const C=x=>x*x/3-2*Math.sqrt(x)+a2,L=x=>(13*x+b12)/6,yP=b4/3;
+  const fig=graph({x:[-0.8,5.5],y:[-1.2,Math.max(a2,C(5.5))+1],fns:[x=>x<0?NaN:C(x),L],shade:[x=>x<b14?0:L(x),x=>x<0?a2:C(x),0,a3],pts:[[a3,yP,'P',6,10]],txt:[[1.4,C(1.4)*0.45,'R']]});
+  return{q:['The figure shows a sketch of the curve $C$ with equation',`$$y = \\tfrac{1}{3}x^2 - ${a1}\\sqrt{x} + ${a2},\\quad x \\ge 0$$`,{html:fig},
+    `The point $P$ lies on $C$ and has $x$-coordinate ${a3}. The line $l$ is the tangent to $C$ at $P$.`,
+    {t:`a) Show that $l$ has equation $${b8}y = ${b7}x - ${ab(b12)}$`,m:5},'The region $R$, shown shaded, is bounded by the $y$-axis, the curve $C$, the line $l$ and the $x$-axis.',{t:'b) Find the area of $R$.',m:5}],
+  p:[['A','Equation of l',[`The $y$-coordinate at $P$: $y = \\tfrac{1}{3}(${a3})^2 - ${a1}\\sqrt{${a3}} + ${a2} = \\frac{${b4}}{3}$`,'Find $\\dfrac{dy}{dx}$ for the gradient at $P$:',
+    '$$\\frac{dy}{dx} = \\tfrac{2}{3}x - \\frac{1}{\\sqrt{x}}$$',`When $x = ${a3}$, $\\dfrac{dy}{dx} = \\frac{${b7}}{${b8}}$`,'$$y - y_1 = m(x - x_1)$$',
+    `$$y - \\frac{${b4}}{3} = \\frac{${b7}}{${b8}}(x - ${a3})$$`,`$$${b8}y - ${b10} = ${b7}x - 52$$`,`$$${b8}y = ${b7}x - ${ab(b12)}$$`]],
+   ['B','Area of R',[`Area of $R$ = area under the curve from $x = 0$ to $x = ${a3}$, minus the triangle under $l$.`,'Find where $l$ meets the $x$-axis ($y = 0$):',`$$0 = ${b7}x - ${ab(b12)}$$`,`$$x = ${b14}$$`,
+    `$$\\text{Triangle} = \\tfrac{1}{2}(${a3} - ${b14})\\times \\frac{${b4}}{3} = ${b16}$$`,`$$\\int_0^{${a3}} \\left(\\tfrac{1}{3}x^2 - 2x^{\\frac{1}{2}} + ${a2}\\right)dx = \\left[\\tfrac{1}{9}x^3 - \\tfrac{4}{3}x^{\\frac{3}{2}} + ${a2}x\\right]_0^{${a3}}$$`,
+    `$$= \\tfrac{1}{9}(${a3})^3 - \\tfrac{4}{3}(${a3})^{\\frac{3}{2}} + ${a2}\\times ${a3} - 0 = ${c4}$$`,`$$\\text{Area of } R = ${c4} - ${b16} = ${c5}$$`]]]};
+}},
 {id:'int2',name:'Integration 2',sub:'Definite integral with an unknown limit',gen(){
   let a1,a2,a3;do{a1=R(6)+3;a2=R(6)+3;a3=R(6)+3}while(!(a1!==a2&&a1!==a3&&a2!==a3));
   const a4=a1+a2,a5=a4+a3,b1=a1**2+4*a2*a5,b2=(-a1+Math.sqrt(b1))/(2*a2),b3=(-a1-Math.sqrt(b1))/(2*a2);
@@ -556,6 +671,49 @@ const T=[
    ['B','Values of k',['Let $u = \\sqrt{k}$',`$$${a2}u^2 + ${a1}u - ${a5} = 0$$`,
     `$$u = \\frac{-${a1} \\pm \\sqrt{${a1}^2 - 4\\times ${a2}\\times (-${a5})}}{2\\times ${a2}}$$`,`$$u = ${b4},\\quad u = ${b5}$$`,
     `$$\\sqrt{k} = ${b4},\\quad \\sqrt{k} \\ne ${b5}$$`,`$$k = ${b6}$$`]]]};
+}},
+{id:'int21',name:'Integration 21',sub:'Integrating powers including a half',gen(){
+  let a1,a2;do{a1=(R(5)+2)*3;a2=R(7)+2}while(a1===a2);const b1=a1*2/3;
+  return{q:['Find',`$$\\int \\left(x^4 - ${a1}x^{\\frac{1}{2}} - ${a2}\\right)dx$$`,{t:'giving your answer in its simplest form.',m:4}],
+  p:[['A','Integral',[`$$\\int \\left(x^4 - ${a1}x^{\\frac{1}{2}} - ${a2}\\right)dx = \\tfrac{1}{5}x^5 - ${b1}x^{\\frac{3}{2}} - ${a2}x + c$$`]]]};
+}},
+{id:'int22',name:'Integration 22',sub:'Expand then integrate with fractional powers',gen(){
+  let a1,a2,a3;do{a1=R(6)+2;a2=R(6)+2;a3=R(6)+2}while(!(a1!==a2&&a1!==a3&&a2!==a3&&gcd(a1,a3)===1&&gcd(a2,a3)===1));
+  const p=fr(a1*2,5*a3),q=fr(a2*2,3*a3);
+  return{q:['Find',`$$\\int \\frac{x^{\\frac{1}{2}}(${a1}x - ${a2})}{${a3}}\\,dx$$`,{t:'writing each term in its simplest form.',m:4}],
+  p:[['A','Integral',[`$$= \\frac{1}{${a3}}\\int \\left(${a1}x^{\\frac{3}{2}} - ${a2}x^{\\frac{1}{2}}\\right)dx$$`,
+    `$$= \\frac{1}{${a3}}\\left(\\frac{${a1*2}}{5}x^{\\frac{5}{2}} - \\frac{${a2*2}}{3}x^{\\frac{3}{2}}\\right) + c$$`,
+    `$$= ${p}x^{\\frac{5}{2}} - ${q}x^{\\frac{3}{2}} + c$$`]]]};
+}},
+{id:'int3',name:'Integration 3',sub:'Area between a line and a curve',gen(){
+  let a1,a2,a3,b1,b2,b3,b4,c1,c2,c3,c4;
+  do{a1=R(4)+2;a2=R(3)+5;a3=R(5)+4;b1=a1+a2;b2=a1*a2;b3=b2-a3;b4=b1-1;c1=rd(b4/2,1);
+    const F=x=>-(x**3)/3+c1*x**2-b3*x;c4=rd(F(a2)-F(a1),2);c2=rd(F(a2),2);c3=rd(F(a1),2)}while(!(a1!==a2&&b3>1&&a3>a2));
+  const y1=a3-a1,y2=a3-a2,y3=a2-a1,e1=rd(0.5*(y1+y2)*y3,2),e2=rd(c4-e1,2);
+  const C=x=>-x*x+b4*x-b3,L=x=>a3-x,top=C(b4/2);
+  const fig=graph({x:[-1,a2+2],y:[Math.min(-2,C(a2+2)),Math.max(top,a3)+2],fns:[C,L],shade:[L,C,a1,a2],pts:[[a1,y1,`(${a1}, ${y1})`,-6,-8,'end'],[a2,y2,`(${a2}, ${y2})`,6,14]],txt:[[(a1+a2)/2,(C((a1+a2)/2)+L((a1+a2)/2))/2,'R']]});
+  const q=poly([[-1,'x^2'],[b4,'x'],[-b3,'']]);
+  return{q:[`The graph shows the line with equation $x + y = ${a3}$.`,`It intersects the curve with equation $y = ${q}$.`,{html:fig},
+    {t:'Find the area of the finite region $R$ which is bounded by the line and the curve.',m:8}],
+  p:[['A','Intersections',[`$$y = ${a3} - x$$`,`$$${a3} - x = ${q}$$`,`$$x^2 - ${b1}x + ${b2} = 0$$`,`$$(x - ${a1})(x - ${a2}) = 0$$`,`$$x = ${a1},\\quad x = ${a2}$$`,`$$y = ${y1},\\quad y = ${y2}$$`]],
+   ['B','Area',[`$$I = \\int_{${a1}}^{${a2}} \\left(${q}\\right)dx = \\left[${poly([[[-1,3],'x^3'],[c1,'x^2'],[-b3,'x']])}\\right]_{${a1}}^{${a2}}$$`,
+    `$$I = ${neg(c2)} - ${neg(c3)} = ${c4}$$`,'Subtract the trapezium under the line:',`$$\\text{Trapezium} = \\tfrac{1}{2}(${y1} + ${y2})\\times ${y3} = ${e1}$$`,
+    `$$\\text{Area of } R = ${c4} - ${e1} = ${e2}$$`]]]};
+}},
+{id:'int4',name:'Integration 4',sub:'Area to a maximum point of a cubic',gen(){
+  const a1=R(7)+1,a2=R(7)+3,b1=a2-2*a1,b2=a1**2-2*a1*a2,b3=a1**2*a2,b4=2*b1;
+  const c1=b4**2-12*b2,c5=(-b4+Math.sqrt(c1))/6,c6=(-b4-Math.sqrt(c1))/6,c3=rd(c5,2),c4=rd(c6,2);
+  const F=x=>x**4/4+b1/3*x**3+b2/2*x**2+b3*x,f3=rd(F(c5),4),f4=rd(F(c6),4),f6=rd(F(c5)-F(c6),1);
+  const y=x=>(x-a1)**2*(x+a2),ym=y(c6);
+  const fig=graph({x:[-a2-1.5,a1+2],y:[-ym*0.3,ym*1.3],fns:[y],shade:[()=>0,y,c6,a1],pts:[[-a2,0,'A',-4,16,'end'],[c6,0,'B',0,16,'middle'],[a1,0,'C',4,16]],txt:[[(c6+a1)/2,y((c6+a1)/2)/3,'R']]});
+  const cub=poly([[1,'x^3'],[b1,'x^2'],[b2,'x'],[b3,'']]);
+  return{q:[`The figure shows a sketch of the curve $C$ with equation $y = (x - ${a1})^2(x + ${a2})$.`,{html:fig},
+    'The region $R$, shown shaded, is bounded by $C$, the vertical line through the maximum turning point of $C$, and the $x$-axis.',{t:'Find the area of $R$.',m:9}],
+  p:[['A','Find A, B and C',['First find the roots $A$ and $C$:',`$$A = -${a2},\\quad C = ${a1}$$`,'Differentiate to find $B$, the $x$-coordinate of the maximum point.',
+    `$$y = ${cub}$$`,`$$\\frac{dy}{dx} = ${poly([[3,'x^2'],[b4,'x'],[b2,'']])}$$`,`$$${poly([[3,'x^2'],[b4,'x'],[b2,'']])} = 0$$`,`$$x = ${c3},\\quad x = ${c4}$$`,
+    `We already know that $C = ${c3}$, so $B = ${c4}$.`]],
+   ['B','Area of R',[`$$\\int_{${c4}}^{${c3}} \\left(${cub}\\right)dx = \\left[${poly([[[1,4],'x^4'],[[b1,3],'x^3'],[[b2,2],'x^2'],[b3,'x']])}\\right]_{${c4}}^{${c3}}$$`,
+    `$$= (${f3}) - (${f4})$$`,`$$\\text{Area of } R = ${f6}$$`]]]};
 }},
 {id:'logs1',name:'Logs 1',sub:'Exponential model of advert views',gen(){
   let a1=0,a2=0,a3=0;
