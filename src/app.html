@@ -214,6 +214,7 @@ function gridHtml(rows){return '<div class="scroll"><table class="gm">'+rows.map
 function surdParts(n){let o=1,i=n;for(let k=Math.floor(Math.sqrt(n));k>=2;k--){while(i%(k*k)===0){o*=k;i/=k*k}}return[o,i]}
 function surd(n){const [o,i]=surdParts(n);return i===1?`${o}`:o===1?`\\sqrt{${i}}`:`${o}\\sqrt{${i}}`}
 const nf=x=>String(+(+x).toFixed(9)); // tidy float noise for display
+const MCQ={}; /*MCQ_DATA*/
 const suv=(s,u,v,a,t)=>gridHtml([['s',String(s)],['u',String(u)],['v',String(v)],['a',String(a)],['t',String(t)]]);
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
 const sg=x=>x<0?`- ${nf(-x)}`:`+ ${nf(x)}`; // signed term

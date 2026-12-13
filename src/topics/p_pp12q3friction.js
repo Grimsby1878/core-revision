@@ -1,0 +1,18 @@
+{id:'p_pp12q3friction',subj:'phys',name:'PP12 Q3 Friction',sub:'Projected up a rough slope and back',gen(){
+  const slope=(deg,arr,alab)=>{const t=deg*Math.PI/180,L=230,x0=40,y0=200,xt=x0+L*Math.cos(t),yt=y0-L*Math.sin(t),f=v=>v.toFixed(1);
+    const mx=x0+0.55*L*Math.cos(t),my=y0-0.55*L*Math.sin(t),cx=mx-13*Math.sin(t),cy=my-13*Math.cos(t);
+    let b=`<path d="M${x0} ${y0} H${f(xt)} V${f(yt)} Z" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.6"/><rect x="${f(cx-12)}" y="${f(cy-12)}" width="24" height="24" fill="currentColor" opacity=".55" transform="rotate(${-deg} ${f(cx)} ${f(cy)})"/><path d="M${x0+34} ${y0} A34 34 0 0 0 ${f(x0+34*Math.cos(t))} ${f(y0-34*Math.sin(t))}" fill="none" stroke="currentColor"/><text x="${x0+40}" y="${y0-6}" font-size="12">${alab||deg+'°'}</text>`;
+    let X0=0,X1=xt+20,Y0=Math.min(yt,0)-10,Y1=y0+12;
+    for(const a of arr){const u=a[0]*Math.PI/180,dx=Math.cos(u),dy=-Math.sin(u),l=a[1]||50,k=a[3]?-1:1,sx=a[3]?cx-(16+l)*dx:cx+16*dx,sy=a[3]?cy-(16+l)*dy:cy+16*dy,ex=a[3]?cx-16*dx:cx+(16+l)*dx,ey=a[3]?cy-16*dy:cy+(16+l)*dy,lx=a[3]?sx-14*dx:ex+14*dx,ly=(a[3]?sy-14*dy:ey+14*dy)+4;
+      b+=`<line x1="${f(sx)}" y1="${f(sy)}" x2="${f(ex)}" y2="${f(ey)}" stroke="currentColor" stroke-width="1.6"/><path d="M${f(ex)} ${f(ey)} l${f(-8*dx-4*dy)} ${f(-8*dy+4*dx)} l${f(8*dy)} ${f(-8*dx)}z" fill="currentColor"/><text x="${f(lx)}" y="${f(ly)}" font-size="12" text-anchor="middle">${a[2]}</text>`;
+      X0=Math.min(X0,lx-40);X1=Math.max(X1,lx+40);Y0=Math.min(Y0,ly-14);Y1=Math.max(Y1,ly+6);}
+    return svgWrap([f(X0),f(Y0),f(X1-X0),f(Y1-Y0)],b)};
+  let a1,a2,a3,a4,b1,b2,b4,b5,b7,b8,b9,b10;
+  do{a1=R(15)+25;a2=(R(20)+15)/10;a3=(R(30)+40)/10;a4=(R(300)+150)/1000;const t=a1*Math.PI/180;
+    b1=rd(a2*9.8*Math.cos(t),2);b5=rd(b1*a4,2);b2=rd(a2*9.8*Math.sin(t),2);b4=rd((b5+b2)/a2,2);b7=rd(a3*a3/(2*b4),2);b8=rd((b2-b5)/a2,2);b9=rd(2*b7*b8,2);b10=rd(Math.sqrt(2*b7*b8),1);}while(b8<0.2);
+  const pic=slope(a1,[[270,45,`${a2}g`],[90+a1,40,'R'],[180+a1,40,'F'],[a1,45,`${a3} m s⁻¹`]]);
+  return{q:[{html:pic},`A rough plane is inclined at ${a1}° to the horizontal.`,`A particle P of mass ${a2} kg is projected with speed ${a3} m s⁻¹ from a point O on the plane, up a line of greatest slope of the plane.`,`The coefficient of friction between the particle and the plane is ${a4}.`,'a) Find the magnitude of the frictional force acting on the particle as it moves up the plane. (3 marks)','The particle comes to instantaneous rest at the point A.','b) Find the distance OA. (5 marks)','The particle now moves down the plane from A.','c) Find the speed of P as it passes through O. (5 marks)'],
+  p:[['A','Friction',['Resolving perpendicular to the slope:',`$$R = ${a2}g\\cos ${a1}^\\circ = ${b1}\\text{ N}$$`,`$$F = \\mu R = ${a4} \\times ${b1} = ${b5}\\text{ N}$$`]],
+     ['B','Distance OA',['Moving up, both the weight component and friction act down the slope. Resolving parallel (up positive), F = ma:',`$$-${a2}g\\sin ${a1}^\\circ - ${b5} = ${a2}a$$`,`$$${a2}a = -${b2} - ${b5} \\;\\Rightarrow\\; a = -${b4}\\text{ m s}^{-2}$$`,`$s = ?$, $u = ${a3}$, $v = 0$, $a = -${b4}$`,'$$v^2 = u^2 + 2as \\;\\Rightarrow\\; s = \\frac{v^2 - u^2}{2a}$$',`$$s = \\frac{0 - ${a3}^2}{2 \\times (-${b4})} = ${b7}\\text{ m}$$`]],
+     ['C','Speed at O',['Moving down, friction now acts up the slope. Resolving parallel (down positive):',`$$${a2}g\\sin ${a1}^\\circ - ${b5} = ${a2}a$$`,`$$a = ${b8}\\text{ m s}^{-2}$$`,`$s = ${b7}$, $u = 0$, $v = ?$, $a = ${b8}$`,`$$v^2 = 0 + 2 \\times ${b8} \\times ${b7} = ${b9}$$`,`$$v = ${b10}\\text{ m s}^{-1}$$`]]]};
+}}

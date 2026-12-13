@@ -1,0 +1,10 @@
+{id:'p_friction3',subj:'phys',name:'Friction 3',sub:'Trailer in limiting equilibrium',gen(){
+  const a1=R(15)+20,a2=R(15)+20,a3=R(10)+15,t=a2*Math.PI/180;
+  const b2=rd(a1*9.8-a3*Math.sin(t),1),b1=rd(a3*Math.cos(t),2),b3=rd(b1/b2,3);
+  const ex=200+80*Math.cos(t),ey=110-80*Math.sin(t);
+  const ar=(x1,y1,x2,y2)=>{const L=Math.hypot(x2-x1,y2-y1),dx=(x2-x1)/L,dy=(y2-y1)/L;return`<line x1="${x1}" y1="${y1}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-width="1.6"/><path d="M${x2.toFixed(1)} ${y2.toFixed(1)} l${(-8*dx-4*dy).toFixed(1)} ${(-8*dy+4*dx).toFixed(1)} l${(8*dy).toFixed(1)} ${(-8*dx).toFixed(1)}z" fill="currentColor"/>`};
+  const pic=svgWrap([0,0,320,200],`<line x1="10" y1="130" x2="310" y2="130" stroke="currentColor" stroke-width="2"/><rect x="120" y="90" width="80" height="40" fill="currentColor" opacity=".5"/>${ar(200,110,ex,ey)}<path d="M240 110 A40 40 0 0 0 ${(200+40*Math.cos(t)).toFixed(1)} ${(110-40*Math.sin(t)).toFixed(1)}" fill="none" stroke="currentColor"/><line x1="200" y1="110" x2="250" y2="110" stroke="currentColor" stroke-dasharray="3 3"/><text x="246" y="104" font-size="12">${a2}°</text><text x="${(ex+6).toFixed(1)}" y="${(ey-4).toFixed(1)}" font-size="12">${a3} N</text>${ar(160,130,160,185)}<text x="168" y="186" font-size="12">${a1}g</text>${ar(150,90,150,50)}<text x="138" y="50" font-size="12">R</text>${ar(120,125,70,125)}<text x="60" y="120" font-size="12">F</text>`);
+  return{q:[{html:pic},`A trailer of mass ${a1} kg is at rest on a rough horizontal plane.`,`A force of ${a3} N pulls the trailer at an angle of ${a2}° above the horizontal.`,'Given that the trailer is in limiting equilibrium, work out the coefficient of friction. (6 marks)'],
+  p:[['A','Normal reaction',['Limiting equilibrium: the acceleration is zero and friction takes its maximum value, F = μR.','Resolving vertically:',`$$R + ${a3}\\sin ${a2}^\\circ = ${a1}g$$`,`$$R = ${b2}\\text{ N}$$`]],
+     ['B','Coefficient of friction',['Resolving horizontally:',`$$F = ${a3}\\cos ${a2}^\\circ = ${b1}\\text{ N}$$`,`$$\\mu = \\frac{F}{R} = \\frac{${b1}}{${b2}} = ${b3}$$`]]]};
+}}
