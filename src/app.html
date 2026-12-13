@@ -199,6 +199,25 @@ function regionSvg(a1,a2,a3,a4,b2,b1){
     txt:[[(xl+a3)/2,(C((xl+a3)/2)+L((xl+a3)/2))/2,'R'],[(a2+Math.sqrt(a2*a2+4*0.9*y1/a1))/2+.4,0.9*y1,'C','start'],[x0+.4,L(x0+.4)+(y1-y0)*0.05,'L','start']]});
 }
 function gridHtml(rows){return '<div class="scroll"><table class="gm">'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+math('$'+c+'$')+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+// simplified surd sqrt(n) in LaTeX, e.g. surd(72) = 6\sqrt{2}; surdParts gives [outer, inner]
+function surdParts(n){let o=1,i=n;for(let k=Math.floor(Math.sqrt(n));k>=2;k--){while(i%(k*k)===0){o*=k;i/=k*k}}return[o,i]}
+function surd(n){const [o,i]=surdParts(n);return i===1?`${o}`:o===1?`\\sqrt{${i}}`:`${o}\\sqrt{${i}}`}
+const RI=(lo,hi)=>Math.floor(Math.random()*(hi-lo+1))+lo;
+// equal-scale geometry sketch: o={x:[x0,x1],y:[y0,y1],circles:[[cx,cy,r]],lines:[[m,c,label]],segs:[[x1,y1,x2,y2,dashed]],pts:[[x,y,label,dx,dy,anchor]]}
+function geo(o){
+  const [x0,x1]=o.x,[y0,y1]=o.y,W=320,k=W/(x1-x0),H=Math.min(420,(y1-y0)*k),P=X=>+((X-x0)*k).toFixed(1),Q=Y=>+((y1-Y)*k).toFixed(1);
+  const id='q'+Math.random().toString(36).slice(2,8);
+  let b=`<defs><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath></defs><g stroke="currentColor" fill="none" clip-path="url(#${id})">`;
+  if(y0<0&&y1>0)b+=`<line x1="0" y1="${Q(0)}" x2="${W}" y2="${Q(0)}" opacity=".4"/>`;
+  if(x0<0&&x1>0)b+=`<line x1="${P(0)}" y1="0" x2="${P(0)}" y2="${H}" opacity=".4"/>`;
+  for(const [cx,cy,r] of o.circles||[])b+=`<circle cx="${P(cx)}" cy="${Q(cy)}" r="${+(r*k).toFixed(1)}" stroke-width="2.2"/>`;
+  for(const [m,c] of o.lines||[])b+=`<line x1="${P(x0)}" y1="${Q(m*x0+c)}" x2="${P(x1)}" y2="${Q(m*x1+c)}" stroke-width="2.2"/>`;
+  for(const [a,c,d,e,dash] of o.segs||[])b+=`<line x1="${P(a)}" y1="${Q(c)}" x2="${P(d)}" y2="${Q(e)}" stroke-width="1.6"${dash?' stroke-dasharray="5 4"':''}/>`;
+  b+='</g>';
+  for(const [m,c,t] of o.lines||[]){if(!t)continue;const xl=x0+(x1-x0)*0.08;b+=`<text x="${P(xl)}" y="${Q(m*xl+c)-8}" font-size="14" font-style="italic">${t}</text>`}
+  for(const [x,y,t,dx=6,dy=-6,a='start'] of o.pts||[])b+=`<circle cx="${P(x)}" cy="${Q(y)}" r="3.5" fill="currentColor"/><text x="${P(x)+dx}" y="${Q(y)+dy}" font-size="13" text-anchor="${a}">${t}</text>`;
+  return svgWrap([-10,-10,W+20,H+20],b);
+}
 // workbook menu, from the Home sheet
 const AREAS=[
  [12,'Quadratics','Quadratics',[1,2,3,4,5,6,7,8,9]],[12,'Factor Theorem','Factor Theorem',[1,2,4]],

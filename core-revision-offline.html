@@ -244,6 +244,54 @@ const T=[
     `$Q = (${a5},\\,k)$`,`$$${b6===1?'':b6}k + ${b5}\\times ${a5} ${b7<0?'-':'+'} ${ab(b7)} = 0$$`,
     `$$k = ${kf}${kn/b6===b8||kf===String(b8)?'':' \\approx '+b8}$$`]]]};
 }},
+{id:'circ3',name:'Circles 3',sub:'Shortest distance from a circle to a line',gen(){
+  let a1,a2,a5,a7,a3,a4,a6,b1,b2,b3,b4,b5,b15,b6,b7,b8,b9,b12,b13;
+  do{a1=R(3)+3;a2=R(3)+3;a5=R(10)+15;a7=R(3)+2;a6=a7*2;a3=a1*2;a4=a2*2;b1=a1**2;b2=a2**2;b3=b1+b2-a5;b4=a2-2*a1;b5=-a7-b4;
+    b6=rd(b5/2.5,2);b7=rd(2*b6+b4,2);b8=rd(a1-b6,2);b9=rd(a2-b7,2);b12=rd(b8**2+b9**2,4);b13=rd(Math.sqrt(b12),2);b15=rd(b13-Math.sqrt(Math.max(b3,0)),2);
+  }while(!(a1!==a2&&![4,9,25,36,49,64,81].includes(b3)&&b5!==0&&b3>0&&b15>0));
+  const r=Math.sqrt(b3),G=sg=>geo({x:[Math.min(b6,-a6)-3,a1+r+2],y:[Math.min(b7,-a7)-3,a2+r+1.5],circles:[[a1,a2,r]],lines:[[-0.5,-a7,'l']],segs:sg?[[a1,a2,b6,b7,1]]:[],pts:[[a1,a2,`(${a1}, ${a2})`,6,-6]].concat(sg?[[b6,b7,`(${b6}, ${b7})`,8,12]]:[])});
+  return{q:['The figure shows a circle $C$ with equation',`$$x^2 + y^2 - ${a3}x - ${a4}y + ${a5} = 0$$`,'and the line $l$ with equation',`$$2y + x + ${a6} = 0$$`,
+    {html:G(0)},'a) Find','(i) the coordinates of the centre of $C$',{t:'(ii) the radius of $C$.',m:3},{t:'b) Find the shortest distance between $C$ and $l$.',m:5}],
+  p:[['A','Centre and radius',[`$$x^2 - ${a3}x + y^2 - ${a4}y + ${a5} = 0$$`,`$$(x - ${a1})^2 - ${b1} + (y - ${a2})^2 - ${b2} + ${a5} = 0$$`,`$$(x - ${a1})^2 + (y - ${a2})^2 = ${b3}$$`,
+    `Centre $= (${a1},\\,${a2})$`,`Radius $= \\sqrt{${b3}}$`]],
+   ['B','Shortest distance',[{html:G(1)},'Shortest distance = perpendicular distance from the centre to the line, minus the radius.',`$$2y + x + ${a6} = 0 \\Rightarrow y = -\\tfrac{1}{2}x - ${a7}$$`,
+    'Line through the centre, perpendicular to $l$: gradient $= 2$','$$y - y_1 = m(x - x_1)$$',`$$y - ${a2} = 2(x - ${a1})$$`,`$$y = ${poly([[2,'x'],[b4,'']])}$$`,
+    'Find where this line meets $l$:',`$$-\\tfrac{1}{2}x - ${a7} = ${poly([[2,'x'],[b4,'']])}$$`,`$$2.5x = ${b5}$$`,`$$x = ${b6},\\quad y = ${b7}$$`,
+    'Distance from the centre to this point, using Pythagoras:',`$$\\text{Distance} = \\sqrt{${neg(b8)}^2 + ${neg(b9)}^2} = ${b13}$$`,
+    `$$\\text{Shortest distance} = ${b13} - \\sqrt{${b3}} = ${b15}$$`]]]};
+}},
+{id:'circ4',name:'Circles 4',sub:'Is the origin inside the circle?',gen(){
+  let a1,a2;do{a1=R(8)+2;a2=R(8)+2}while(a1===a2);
+  const b1=a1**2+a2**2,b3=Math.floor(b1/10)*10;
+  const v=b1<b3?'Yes, the origin lies inside the circle $C$, as the distance from the centre to the origin is less than the radius.'
+    :b1===b3?'The origin lies exactly on the circle $C$, as the distance from the centre to the origin is equal to the radius.'
+    :'No, the origin does not lie inside the circle $C$, as the distance from the centre to the origin is greater than the radius.';
+  return{q:['The circle $C$ has equation',`$$(x - ${a1})^2 + (y + ${a2})^2 = ${b3}$$`,'a) (i) State the coordinates of the centre of $C$.',{t:'(ii) Find the radius of $C$.',m:3},
+    {t:'b) Determine, giving a reason, whether or not the origin lies inside the circle $C$.',m:2}],
+  p:[['A','Centre and radius',[`Centre $= (${a1},\\,-${a2})$`,`Radius $= ${surd(b3)}$`]],
+   ['B','Origin',['Use Pythagoras to find the distance $D$ from the centre to the origin $(0,\\,0)$.',`$$D^2 = ${a1}^2 + ${a2}^2$$`,`$$D^2 = ${b1}$$`,
+    `Compare with $r^2 = ${b3}$.`,v]]]};
+}},
+{id:'circ5',name:'Circles 5',sub:'Circle in terms of k meets a line',gen(){
+  let a1,a2,a3,a4,a5,a6,a7,c1,c2,c3,c4,c5,d1,d2,d3,e1,e2,e3,e4,e5,e6,e7,f1;
+  do{a1=R(10)+2;a2=R(10)+2;a3=a1*2;a4=a2*2;a5=(R(4)+1)*2+1;a6=R(3)+2;a7=R(3)+1;
+    c1=a6**2;c2=2*a6*a7;c3=a7**2;c4=a4*a6;c5=a4*a7;d1=c1+1;d2=a3-c4;d3=c3+a5;
+    e1=d2**2;e2=2*c2*d2;e3=c2**2;e4=4*d1*d3;e5=4*d1*c5;e6=e2+e5;e7=e3-e4;f1=e6**2-4*e1*e7;
+  }while(!(a1!==a2&&a6!==a7&&d2>0&&f1>0));
+  const b1=a1**2,b2=a2**2,b3=b1+b2,f2=2*e1,s=Math.sqrt(f1),k1=rd((e6-s)/f2,3),k2=rd((e6+s)/f2,3);
+  return{q:['A circle $C$ has equation',`$$x^2 + y^2 + ${a3}kx - ${a4}ky + ${a5} = 0$$`,'where $k$ is a constant.',
+    {t:'a) Find, in terms of $k$, the coordinates of the centre of $C$ and the radius of $C$.',m:3},
+    `A line with equation $y = ${a6}x - ${a7}$ intersects $C$ at two distinct points.`,{t:'b) Find the range of possible values of $k$.',m:6}],
+  p:[['A','Centre and radius',[`$$x^2 + ${a3}kx + y^2 - ${a4}ky + ${a5} = 0$$`,`$$(x + ${a1}k)^2 - ${b1}k^2 + (y - ${a2}k)^2 - ${b2}k^2 + ${a5} = 0$$`,
+    `$$(x + ${a1}k)^2 + (y - ${a2}k)^2 = ${b3}k^2 - ${a5}$$`,`Centre $= (-${a1}k,\\,${a2}k)$`,`Radius $= \\sqrt{${b3}k^2 - ${a5}}$`]],
+   ['B','Range of k',['Substitute the line into the circle; two distinct points means $b^2 - 4ac > 0$.',
+    `$$x^2 + (${a6}x - ${a7})^2 + ${a3}kx - ${a4}k(${a6}x - ${a7}) + ${a5} = 0$$`,
+    `$$x^2 + ${c1}x^2 - ${c2}x + ${c3} + ${a3}kx - ${c4}kx + ${c5}k + ${a5} = 0$$`,
+    `$$${d1}x^2 + (${d2}k - ${c2})x + ${d3} + ${c5}k = 0$$`,`$$a = ${d1},\\quad b = ${d2}k - ${c2},\\quad c = ${d3} + ${c5}k$$`,
+    `$$(${d2}k - ${c2})^2 - 4\\times ${d1}\\times (${d3} + ${c5}k) > 0$$`,`$$${e1}k^2 - ${e2}k + ${e3} - ${e4} - ${e5}k > 0$$`,
+    `$$${poly([[e1,'k^2'],[-e6,'k'],[e7,'']])} > 0$$`,`$$\\text{Critical values: } k = \\frac{${e6} \\pm \\sqrt{${f1}}}{${f2}}$$`,
+    `$$k < \\frac{${e6} - \\sqrt{${f1}}}{${f2}} \\quad\\text{or}\\quad k > \\frac{${e6} + \\sqrt{${f1}}}{${f2}}$$`,`$$k < ${k1} \\quad\\text{or}\\quad k > ${k2}$$`]]]};
+}},
 {id:'diff1',name:'Differentiation 1',sub:'Tangent to a cubic',gen(){
   let a1,a2,a3;do{a1=R(3)+3;a2=R(3)+4;a3=R(4)+5}while(!(a1!==a2&&a1!==a3&&a2!==a3));
   const a4=R(4)+2,a5=a1*a4**3-a2*a4+a3,b1=a1*3,b2=b1*a4**2-a2,b3=-b2*a4+a5;
@@ -283,6 +331,48 @@ const T=[
     {t:'Give your answer in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers.',m:3}],
   p:[['A','Equation of l',ls]]};
 }},
+{id:'eq10',name:'Equations 10',sub:'Line and quadratic: sketch and intersect',gen(){
+  let a1,a2;do{a1=R(5)+2;a2=R(7)+2}while(!(a1<a2));
+  const a3=a1+a2,a4=a1*a2,a5=a3-1,a6=a4-a5,p=x=>x+a4,q=x=>(x+a1)*(x+a2);
+  const xm=-a3/2,fig=graph({x:[-a4-1.5,2.5],y:[q(xm)-3,a4*1.4],fns:[p,q],
+    pts:[[-a4,0,`−${a4}`,0,16,'middle'],[-a2,0,`−${a2}`,-2,-8,'end'],[-a1,0,`−${a1}`,2,-8,'start'],[0,a4,`${a4}`,8,4]]});
+  return{q:[`$$p(x) = x + ${a4} \\quad\\text{and}\\quad q(x) = x^2 + ${a3}x + ${a4}$$`,{t:'a) Solve the equation $q(x) = 0$.',m:2},
+    {t:'b) Sketch the graphs of $y = p(x)$ and $y = q(x)$ on the same set of axes. Label all points where the graphs meet the coordinate axes.',m:4},
+    {t:'c) Use an algebraic method to find the coordinates of any points of intersection of the graphs $y = p(x)$ and $y = q(x)$.',m:4},
+    {t:'d) Write down the set of values of $x$ for which $p(x) < q(x)$.',m:2}],
+  p:[['A','Solve q(x) = 0',[`$$x^2 + ${a3}x + ${a4} = 0$$`,`$$(x + ${a1})(x + ${a2}) = 0$$`,`$$x = -${a1} \\text{ or } x = -${a2}$$`]],
+   ['B','Sketch',[{html:fig},`Line through $(-${a4},\\,0)$ and $(0,\\,${a4})$. U-shaped curve through $(-${a2},\\,0)$, $(-${a1},\\,0)$ and $(0,\\,${a4})$.`]],
+   ['C','Intersections',[`$$x^2 + ${a3}x + ${a4} = x + ${a4}$$`,`$$x^2 + ${a5}x = 0$$`,`$$x(x + ${a5}) = 0$$`,`$$x = 0,\\quad x = -${a5}$$`,
+    `When $x = 0$, $y = ${a4}$`,`When $x = -${a5}$, $y = ${a6}$`,`Points of intersection: $(0,\\,${a4})$ and $(-${a5},\\,${a6})$`]],
+   ['D','p(x) < q(x)',[`$$x < -${a5} \\quad\\text{or}\\quad x > 0$$`]]]};
+}},
+{id:'eq11',name:'Equations 11',sub:'Distance between points with unknown k',gen(){
+  let a1,a2,a3,a4,b3,c4,d1;
+  do{a1=R(8)+2;a2=R(8)+2;a3=R(8)+2;a4=R(8)+2;b3=(a3-a1)**2+(a4+a2)**2;c4=a1**2+(a4+a2)**2-b3;d1=(2*a1)**2-4*c4}
+  while(!(a1!==a2&&a1!==a3&&a1!==a4&&a2!==a3&&a2!==a4&&a3!==a4&&!Number.isInteger(Math.sqrt(b3))&&c4>0&&d1>0));
+  const c1=2*a1,c2=a1**2,c3=(a4+a2)**2,r=[a3,2*a1-a3].sort((x,y)=>x-y);
+  return{q:[`The point $P$ has coordinates $(${a1},\\,-${a2})$.`,`The distance from $P$ to the point $R(k,\\,${a4})$ is $\\sqrt{${b3}}$.`,{t:'Find the two possible values of $k$.',m:6}],
+  p:[['A','Values of k',[`$P = (${a1},\\,-${a2})$, $R = (k,\\,${a4})$`,"Using Pythagoras' theorem:",`$$(k - ${a1})^2 + (${a4} + ${a2})^2 = \\left(\\sqrt{${b3}}\\right)^2$$`,
+    `$$k^2 - ${c1}k + ${c2} + ${c3} = ${b3}$$`,`$$k^2 - ${c1}k + ${c4} = 0$$`,`$$(k - ${r[0]})(k - ${r[1]}) = 0$$`,`$$k = ${r[0]},\\quad k = ${r[1]}$$`]]]};
+}},
+{id:'eq12',name:'Equations 12',sub:'Line meets a curve: simultaneous equations',gen(){
+  const RI=(lo,hi)=>R(hi-lo+1)+lo;let al,be,k,y1,y2,b,aA,nN;
+  for(;;){al=RI(1,2);be=RI(1,3);k=RI(-3,3);y1=RI(-4,4);b=RI(-8,8);aA=al*k*k+be;
+    if(k!==0){const t=2*al*b*k/aA;if(Number.isInteger(t)){y2=t-y1;nN=al*b*b-aA*y1*y2;if(y2!==y1&&nN>0&&ab(y2)<=9)break}}}
+  const x1=b-k*y1,x2=b-k*y2,bq=-2*al*b*k,cq=al*b*b-nN,xS=poly([[-k,'y'],[b,'']]),quad=poly([[aA,'y^2'],[bq,'y'],[cq,'']])+' = 0';
+  const fac=r=>r===0?'y':`(${poly([[1,'y'],[-r,'']])})`,dx=x2-x1,dy=y2-y1,d2=dx*dx+dy*dy;
+  const B=[];if(aA!==1)B.push(`Divide by ${aA}:`,`$$${poly([[1,'y^2'],[-(y1+y2),'y'],[y1*y2,'']])} = 0$$`);
+  B.push(`$$${y2===0?fac(y2)+fac(y1):fac(y1)+fac(y2)} = 0$$`,`$$y = ${y1} \\text{ or } y = ${y2}$$`,`$$x = ${xS}$$`,`When $y = ${y1}$, $x = ${x1}$`,`When $y = ${y2}$, $x = ${x2}$`,
+    `$$x = ${x1},\\ y = ${y1} \\quad\\text{and}\\quad x = ${x2},\\ y = ${y2}$$`);
+  return{q:['The line $l$ and the curve $C$ have equations',`$$l:\\ ${poly([[1,'x'],[k,'y']])} = ${b}$$`,`$$C:\\ ${poly([[al,'x^2'],[be,'y^2']])} = ${nN}$$`,
+    {t:`a) Show that the $y$-coordinates of the points where $l$ meets $C$ satisfy $$${quad}$$`,m:3},{t:'b) Hence solve the simultaneous equations.',m:4},
+    {t:'c) $l$ meets $C$ at the points $P$ and $Q$. Find the exact length of $PQ$, giving your answer as a simplified surd.',m:3}],
+  p:[['A','Show that',['Make $x$ the subject of the line:',`$$x = ${xS}$$`,'Substitute into $C$:',`$$${al===1?'':al}(${xS})^2 + ${be===1?'':be}y^2 = ${nN}$$`,
+    `$$(${xS})^2 = ${poly([[k*k,'y^2'],[-2*b*k,'y'],[b*b,'']])}$$`,`$$${poly([[al*k*k,'y^2'],[-2*al*b*k,'y'],[al*b*b,''],[be,'y^2']])} = ${nN}$$`,`$$${quad}$$`]],
+   ['B','Solve',B],
+   ['C','Length of PQ',[`$P(${x1},\\,${y1})$, $Q(${x2},\\,${y2})$`,`$$PQ^2 = (${x2} - ${neg(x1)})^2 + (${y2} - ${neg(y1)})^2$$`,`$$PQ^2 = ${neg(dx)}^2 + ${neg(dy)}^2 = ${dx*dx} + ${dy*dy} = ${d2}$$`,
+    `$$PQ = \\sqrt{${d2}}${surd(d2)!==`\\sqrt{${d2}}`?' = '+surd(d2):''}$$`]]]};
+}},
 {id:'eq2',name:'Equations 2',sub:'Linear model for car emissions',gen(){
   const a1=R(20)+180,a2=R(20)+150,a3=R(5)+4,a5=R(7)+17,a4=1997+a3,a6=1997+a5,a9=1-(R(10)+10)/100;
   const b1=a1-a2,b3=gcd(b1,a3),b4=b1/b3,b5=a3/b3,valid=R(5)===0;
@@ -298,6 +388,90 @@ const T=[
     `$$\\text{Gradient} = \\frac{\\text{change in CO}_2}{\\text{years}} = \\frac{${a2} - ${a1}}{${a4} - 1997} = -${g}$$`,`$$A = ${a1} - ${g}n$$`]],
    ['B','Suitability',[`$$n = ${a5}$$`,`$$A = ${a1} - ${g}\\times ${a5}$$`,`$$A = ${a10}$$`,
     valid?'The model has predicted the CO₂ level well, so it is valid.':`The model has predicted a lower CO₂ level than the actual ${a8} g/km, so it is not valid.`]]]};
+}},
+{id:'eq3',name:'Equations 3',sub:'Adding algebraic fractions',gen(){
+  let a1,a2,a3,a4,a5,a6,c2,c3;
+  do{a1=R(2)+2;a2=R(2)+2;a3=R(6)+2;a4=R(6)+2;a5=R(15)+10;a6=R(5)+2;c2=a4-a1*a6;c3=a5-a6*a4}while(!(c2!==0&&c3!==0));
+  const b1=a1*a2,b2=a4*a1+a3*a2,b3=a3*a4,D=`(${a2}x + ${a3})(${a1}x + ${a4})`;
+  return{q:['Express',`$$\\frac{${a5}}{${b1}x^2 + ${b2}x + ${b3}} + \\frac{x - ${a6}}{${a2}x + ${a3}}$$`,{t:'as a single fraction in its simplest form.',m:4}],
+  p:[['A','Single fraction',['Factorise the first denominator:',`$$\\frac{${a5}}{${D}} + \\frac{x - ${a6}}{${a2}x + ${a3}}$$`,
+    `$$= \\frac{${a5}}{${D}} + \\frac{(x - ${a6})(${a1}x + ${a4})}{${D}}$$`,`$$= \\frac{${a5} + (x - ${a6})(${a1}x + ${a4})}{${D}}$$`,
+    `$$= \\frac{${poly([[a1,'x^2'],[c2,'x'],[c3,'']])}}{${D}}$$`]]]};
+}},
+{id:'eq4',name:'Equations 4',sub:'Simplifying products of algebraic fractions',gen(){
+  let a1,a2,a3,a7;do{a1=R(7)+3;a2=R(7)+3;a3=R(7)+3;a7=R(7)+3}while(!(a1!==a2&&a1!==a3&&a1!==a7&&a2!==a3&&a2!==a7&&a3!==a7));
+  const a4=R(3)+2,a6=R(3)+2,a5=R(5)+1,b1=a1**2,b2=a2-a1,b3=a2*a1,b4=a2**2,b5=a6*a4,b6=a7*a4-a5*a6,b7=a5*a7,b8=a1*a4-a5,b9=a5*a1;
+  const c1=a6*a3+a7,c2=a7*a3;
+  const F=(n,d)=>`\\frac{${n}}{${d}}`;
+  return{q:['Given that',`$$${F(`x^2 - ${b1}`,poly([[1,'x^2'],[b2,'x'],[-b3,'']]))}\\times ${F(`${b4} - x^2`,'Ax^2 + Bx + C')}\\times ${F(poly([[b5,'x^2'],[b6,'x'],[-b7,'']]),poly([[a4,'x^2'],[b8,'x'],[-b9,'']]))} = ${F(`${a2} - x`,`x + ${a3}`)}$$`,
+    {t:'find the values of the constants $A$, $B$ and $C$, where $A$, $B$ and $C$ are integers.',m:5}],
+  p:[['A','A, B and C',['Factorise everything:',
+    `$$${F(`(x + ${a1})(x - ${a1})`,`(x + ${a2})(x - ${a1})`)}\\times ${F(`(${a2} - x)(x + ${a2})`,'Ax^2 + Bx + C')}\\times ${F(`(${a6}x + ${a7})(${a4}x - ${a5})`,`(${a4}x - ${a5})(x + ${a1})`)} = ${F(`${a2} - x`,`x + ${a3}`)}$$`,
+    'Cancel the common factors:',`$$${F(`(${a2} - x)(${a6}x + ${a7})`,'Ax^2 + Bx + C')} = ${F(`${a2} - x`,`x + ${a3}`)}$$`,
+    `$$Ax^2 + Bx + C = (${a6}x + ${a7})(x + ${a3})$$`,`$$Ax^2 + Bx + C = ${a6}x^2 + ${c1}x + ${c2}$$`,`$$A = ${a6},\\quad B = ${c1},\\quad C = ${c2}$$`]]]};
+}},
+{id:'eq5',name:'Equations 5',sub:'Perpendicular lines and a triangle',gen(){
+  let a1,a2,a3,b1,b2,b3;
+  do{a1=R(3)+2;a2=R(4)+5;a3=R(5)+6;if(a3===a2)a3++;b1=a3*5;b2=a2*5;b3=a3*a1+b2}while(Number.isInteger(b3/a1));
+  const b4=rd(b1/a1,2),b5=rd(a1/5+5/a1,2),b6=rd(b1/a1-a2,2),b7=rd(b6/b5,2),b8=rd((a1/5)*b7+a2,2),b9=rd(0.5*(b3/a1)*b8,2);
+  const xA=-b2/a1,L1=x=>a1/5*x+a2,L2=x=>(b1-5*x)/a1,xC=(b1/a1-a2)/(a1/5+5/a1),yC=L1(xC);
+  const fig=graph({x:[xA-2,a3+3],y:[-2,yC*1.35],fns:[L1,L2],shade:[()=>0,x=>Math.min(L1(x),L2(x)),xA,a3],
+    pts:[[xA,0,'A',-4,16,'end'],[a3,0,'B',4,16],[xC,yC,'C',0,-10,'middle']],txt:[[xA+1.2,L1(xA+1.2)+2.2,'L₁','end'],[a3+1.6,L2(a3+1.6)+1.5,'L₂','start']]});
+  return{q:[`The line $L_1$ has equation $y = \\frac{${a1}}{5}x + ${a2}$.`,`The line $L_2$ is perpendicular to $L_1$ and passes through the point $B(${a3},\\,0)$, as shown in the sketch.`,{html:fig},
+    {t:`a) Show that an equation for the line $L_2$ is $5x + ${a1}y = ${b1}$.`,m:3},
+    'Given that lines $L_1$ and $L_2$ intersect at the point $C$, and line $L_1$ crosses the $x$-axis at $A$,',{t:'b) find the area of triangle $ABC$.',m:5}],
+  p:[['A','Equation of L₂',[`$$\\text{Gradient of } L_2 = -\\frac{5}{${a1}}$$`,`$B = (${a3},\\,0)$`,'$$y - y_1 = m(x - x_1)$$',`$$y - 0 = -\\frac{5}{${a1}}(x - ${a3})$$`,
+    `$$${a1}y = -5x + ${b1}$$`,`$$5x + ${a1}y = ${b1}$$`]],
+   ['B','Area of ABC',['To find $A$:',`$$\\frac{${a1}}{5}x + ${a2} = 0$$`,`$$x = -\\frac{${b2}}{${a1}}$$`,`$$\\text{Length of base} = \\frac{${b2}}{${a1}} + ${a3} = \\frac{${b3}}{${a1}}$$`,
+    'To find $C$:',`$5x + ${a1}y = ${b1}$ is the same as $y = -\\frac{5}{${a1}}x + ${b4}$`,`$$\\frac{${a1}}{5}x + ${a2} = -\\frac{5}{${a1}}x + ${b4}$$`,
+    `$$${b5}x = ${b6} \\text{ therefore } x = ${b7}$$`,`When $x = ${b7}$, $y = \\frac{${a1}}{5}(${b7}) + ${a2} = ${b8}$`,'The $y$-coordinate of $C$ is the height of the triangle.',
+    `$$\\text{Area of } ABC = \\tfrac{1}{2}\\times \\frac{${b3}}{${a1}}\\times ${b8} = ${b9}$$`]]]};
+}},
+{id:'eq6',name:'Equations 6',sub:'Cubic sketch and a horizontal line',gen(){
+  const a1=R(6)+4,a2=a1**2,xs=a1/Math.sqrt(3),b5=rd(a2*xs-xs**3,1);
+  const rt=a1%3===0?`\\sqrt{${a2/3}}`:`\\frac{${a1}}{\\sqrt{3}}`;
+  const C=x=>a2*x-x**3,ym=a2*xs-xs**3;
+  const fig=graph({x:[-a1*1.35,a1*1.35],y:[-ym*1.4,ym*1.4],fns:[C],pts:[[-a1,0,`(−${a1}, 0)`,0,-10,'middle'],[0,0,'O',-6,16,'end'],[a1,0,`(${a1}, 0)`,0,18,'middle']]});
+  return{q:[{t:`a) Factorise completely $${a2}x - x^3$.`,m:2},`The curve $C$ has equation $y = ${a2}x - x^3$.`,
+    {t:'b) Sketch $C$, showing the coordinates of the points at which the curve cuts the $x$-axis.',m:2},
+    'The line $l$ has equation $y = k$, where $k$ is a constant.','Given that $C$ and $l$ intersect at 3 distinct points,',{t:'c) find the range of values for $k$.',m:3}],
+  p:[['A','Factorise',[`$$${a2}x - x^3 = x(${a2} - x^2)$$`,`$$= x(${a1} + x)(${a1} - x)$$`]],
+   ['B','Sketch',[{html:fig},`Negative cubic through $(-${a1},\\,0)$, $(0,\\,0)$ and $(${a1},\\,0)$.`]],
+   ['C','Range of k','Need the $y$-coordinates of the maximum and minimum points.|Differentiate to find them.'.split('|').concat([
+    `$$\\frac{dy}{dx} = ${a2} - 3x^2$$`,`$$\\frac{dy}{dx} = 0 \\text{ therefore } ${a2} - 3x^2 = 0$$`,`$$x = \\pm ${rt}$$`,
+    `When $x = ${rt}$, $y = ${b5}$`,`When $x = -${rt}$, $y = -${b5}$`,`$$-${b5} < k < ${b5}$$`])]]};
+}},
+{id:'eq7',name:'Equations 7',sub:'Modelling the height of a sea bird',gen(){
+  const b1=R(10)+15,b2=(R(5)+2)/10,a2=4,a4=9,a1=rd(b1-b2*8,1),a3=rd(b1-b2*27,1),a5=8,a6=27,b3=rd(a1-a3,2),b4=19;
+  const c2=rd((b1/b2)**(2/3),1);
+  return{q:['A scientist is monitoring the flight of sea birds after they leave their nests on a cliff.','The height above the sea, $h$ metres, of one of the birds is modelled by the equation',
+    '$$h = A - Bt^{1.5},\\quad h \\ge 0,\\quad 0 \\le t \\le T$$','where $t$ seconds is the time after the bird leaves its nest and $A$, $B$ and $T$ are positive constants.','Given that',
+    `• the bird was ${a1} m above the sea exactly ${a2} seconds after leaving its nest`,`• the bird was ${a3} m above the sea exactly ${a4} seconds after leaving its nest`,
+    {t:'a) find a complete equation for the model.',m:4},'Find, according to the model,',{t:"b) the height of the bird's nest above the sea",m:1},{t:'c) the limitation on the value of $T$.',m:2}],
+  p:[['A','Equation of the model',[`$$${a1} = A - B\\times ${a2}^{1.5}$$`,`$$${a3} = A - B\\times ${a4}^{1.5}$$`,`$$${a1} = A - ${a5}B$$`,`$$${a3} = A - ${a6}B$$`,
+    'Solving simultaneously (subtract):',`$$${b3} = ${b4}B \\text{ therefore } B = ${b2}$$`,`$$A = ${b1}$$`,`$$h = ${b1} - ${b2}t^{1.5}$$`]],
+   ['B','Height of nest',[`When $t = 0$, $h = ${b1}$`,`Height of the nest $= ${b1}$ metres`]],
+   ['C','Limit on T',['$$h \\ge 0$$',`$$${b1} - ${b2}t^{1.5} \\ge 0$$`,`$$t^{1.5} \\le \\frac{${b1}}{${b2}}$$`,`$$t \\le ${c2}$$`,`$$T \\le ${c2}$$`]]]};
+}},
+{id:'eq8',name:'Equations 8',sub:'Quartic from its turning points',gen(){
+  const a1=-(R(4)+1),a2=R(4)+6,a3=R(4)+3,b2=(a1+a2)/2,b1=-a3*a1**2*a2**2,b3=a3*((b2-a1)*(b2-a2))**2;
+  const f=x=>-a3*(x-a1)**2*(x-a2)**2,lo=Math.min(b1,-b3);
+  const fig=graph({x:[a1-2,a2+2],y:[lo*1.25,-lo*0.25],fns:[f],pts:[[a1,0,`${a1}`,0,-10,'middle'],[a2,0,`${a2}`,0,-10,'middle'],[0,b1,`(0, ${b1})`,6,14],[b2,-b3,`x = ${b2}`,0,18,'middle']]});
+  return{q:['The figure shows a sketch of a curve $C$ with equation $y = f(x)$, where $f(x)$ is a quartic expression in $x$.',{html:fig},'The curve',
+    `• has maximum turning points at $(${a1},\\,0)$ and $(${a2},\\,0)$`,`• crosses the $y$-axis at $(0,\\,${b1})$`,`• has a minimum turning point at $x = ${b2}$`,
+    {t:"a) Find the set of values of $x$ for which $f'(x) \\ge 0$.",m:2},{t:'b) Find the equation of $C$. You may leave your answer in factorised form.',m:3},
+    'The curve $C_1$ has equation $y = f(x) + k$, where $k$ is a constant.','Given that the graph of $C_1$ meets the $x$-axis at exactly four places,',{t:'c) find the range of possible values for $k$.',m:2}],
+  p:[['A','Increasing',['The gradient is positive or zero where the curve is increasing:',`$$x \\le ${a1} \\quad\\text{and}\\quad ${b2} \\le x \\le ${a2}$$`]],
+   ['B','Equation of C',['Repeated roots at the maximum points on the $x$-axis:',`$$f(x) = a(x + ${-a1})^2(x - ${a2})^2$$`,`When $x = 0$, $f(x) = ${b1}$`,
+    `$$a\\times ${-a1}^2\\times (-${a2})^2 = ${b1}$$`,`$$${a1**2*a2**2}a = ${b1}$$`,`$$a = -${a3}$$`,`$$f(x) = -${a3}(x + ${-a1})^2(x - ${a2})^2$$`]],
+   ['C','Range of k',[`$C_1$ is a vertical translation of $C$. It meets the $x$-axis four times when the minimum point at $x = ${b2}$ is below the axis and the maxima are above it.`,
+    `When $x = ${b2}$:`,`$$y = -${a3}(${b2} + ${-a1})^2(${b2} - ${a2})^2 = -${b3}$$`,`$$0 < k < ${b3}$$`]]]};
+}},
+{id:'eq9',name:'Equations 9',sub:'Factorising a cubic completely',gen(){
+  let a1,a2,a3;do{a1=R(2)+2;a2=R(6)+2;a3=R(6)+2}while(!(a1!==a2&&a2!==a3&&a1!==a3));
+  if(R(2)===0)a2=-a2;if(R(2)===0)a3=-a3;
+  return{q:['Factorise completely',{t:`$$${poly([[a1,'x^3'],[(a2+a3)*a1,'x^2'],[a2*a3*a1,'x']])}$$`,m:3}],
+  p:[['A','Factorised',[`$$${a1}x\\left(${poly([[1,'x^2'],[a2+a3,'x'],[a2*a3,'']])}\\right)$$`,`$$${a1}x(${poly([[1,'x'],[a2,'']])})(${poly([[1,'x'],[a3,'']])})$$`]]]};
 }},
 {id:'fact1',name:'Factor Theorem 1',sub:'Show the only real root',gen(){
   let a1,a2,a3,a4;do{a1=R(7)+2;a2=R(3)+3;a3=R(4)+2;a4=R(6)+4}while(!(a3**2-4*a2*a4<0));
@@ -698,6 +872,25 @@ function regionSvg(a1,a2,a3,a4,b2,b1){
     txt:[[(xl+a3)/2,(C((xl+a3)/2)+L((xl+a3)/2))/2,'R'],[(a2+Math.sqrt(a2*a2+4*0.9*y1/a1))/2+.4,0.9*y1,'C','start'],[x0+.4,L(x0+.4)+(y1-y0)*0.05,'L','start']]});
 }
 function gridHtml(rows){return '<div class="scroll"><table class="gm">'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+math('$'+c+'$')+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+// simplified surd sqrt(n) in LaTeX, e.g. surd(72) = 6\sqrt{2}; surdParts gives [outer, inner]
+function surdParts(n){let o=1,i=n;for(let k=Math.floor(Math.sqrt(n));k>=2;k--){while(i%(k*k)===0){o*=k;i/=k*k}}return[o,i]}
+function surd(n){const [o,i]=surdParts(n);return i===1?`${o}`:o===1?`\\sqrt{${i}}`:`${o}\\sqrt{${i}}`}
+const RI=(lo,hi)=>Math.floor(Math.random()*(hi-lo+1))+lo;
+// equal-scale geometry sketch: o={x:[x0,x1],y:[y0,y1],circles:[[cx,cy,r]],lines:[[m,c,label]],segs:[[x1,y1,x2,y2,dashed]],pts:[[x,y,label,dx,dy,anchor]]}
+function geo(o){
+  const [x0,x1]=o.x,[y0,y1]=o.y,W=320,k=W/(x1-x0),H=Math.min(420,(y1-y0)*k),P=X=>+((X-x0)*k).toFixed(1),Q=Y=>+((y1-Y)*k).toFixed(1);
+  const id='q'+Math.random().toString(36).slice(2,8);
+  let b=`<defs><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath></defs><g stroke="currentColor" fill="none" clip-path="url(#${id})">`;
+  if(y0<0&&y1>0)b+=`<line x1="0" y1="${Q(0)}" x2="${W}" y2="${Q(0)}" opacity=".4"/>`;
+  if(x0<0&&x1>0)b+=`<line x1="${P(0)}" y1="0" x2="${P(0)}" y2="${H}" opacity=".4"/>`;
+  for(const [cx,cy,r] of o.circles||[])b+=`<circle cx="${P(cx)}" cy="${Q(cy)}" r="${+(r*k).toFixed(1)}" stroke-width="2.2"/>`;
+  for(const [m,c] of o.lines||[])b+=`<line x1="${P(x0)}" y1="${Q(m*x0+c)}" x2="${P(x1)}" y2="${Q(m*x1+c)}" stroke-width="2.2"/>`;
+  for(const [a,c,d,e,dash] of o.segs||[])b+=`<line x1="${P(a)}" y1="${Q(c)}" x2="${P(d)}" y2="${Q(e)}" stroke-width="1.6"${dash?' stroke-dasharray="5 4"':''}/>`;
+  b+='</g>';
+  for(const [m,c,t] of o.lines||[]){if(!t)continue;const xl=x0+(x1-x0)*0.08;b+=`<text x="${P(xl)}" y="${Q(m*xl+c)-8}" font-size="14" font-style="italic">${t}</text>`}
+  for(const [x,y,t,dx=6,dy=-6,a='start'] of o.pts||[])b+=`<circle cx="${P(x)}" cy="${Q(y)}" r="3.5" fill="currentColor"/><text x="${P(x)+dx}" y="${Q(y)+dy}" font-size="13" text-anchor="${a}">${t}</text>`;
+  return svgWrap([-10,-10,W+20,H+20],b);
+}
 // workbook menu, from the Home sheet
 const AREAS=[
  [12,'Quadratics','Quadratics',[1,2,3,4,5,6,7,8,9]],[12,'Factor Theorem','Factor Theorem',[1,2,4]],
