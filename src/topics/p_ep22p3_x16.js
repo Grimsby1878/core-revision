@@ -1,0 +1,4 @@
+{id:'p_ep22p3_x16',subj:'phys',name:"Year 13 June 2022 P3: Timing the metronome (Q4 (5 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2022 · Q4 (5 marks). Write your answer in full sentences, then self-assess against the model answer.", "A student checked the period T of a metronome pendulum with a stopwatch, timing it as it moved from one extreme of the oscillation to the other.", "Explain how the procedure used to determine T could have been improved.  (5)"],
+  p:[['A','Model answer',["Time a number of complete oscillations and divide by the number;", "this makes the total time larger / reduces the effect of reaction time;", "time from the mid-point (equilibrium position);", "use a marker there — the pendulum moves fastest there;", "each change reduces the percentage uncertainty in T."]]]};
+}}

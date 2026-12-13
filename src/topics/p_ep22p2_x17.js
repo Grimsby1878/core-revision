@@ -1,0 +1,4 @@
+{id:'p_ep22p2_x17',subj:'phys',name:"Year 13 June 2022 P2: The line spectrum of neon (*Q19(b) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2022 · *Q19(b) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Electrons in a fine-beam tube collide with neon atoms, making the beam visible. The light forms a line spectrum.", "*Explain the process that results in the emission of this spectrum. Refer to energy levels in atoms.  (6)"],
+  p:[['A','Model answer',["Neon atoms absorb energy in collisions with the beam electrons;", "electrons in the atoms move to higher energy levels (excited);", "a photon is emitted when an electron drops to a lower level;", "atoms have discrete energy levels;", "photon frequency is set by the energy difference: ΔE = hf;", "only certain differences exist, so only certain wavelengths."]]]};
+}}

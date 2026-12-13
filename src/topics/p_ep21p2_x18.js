@@ -1,0 +1,4 @@
+{id:'p_ep21p2_x18',subj:'phys',name:"Year 13 June 2021 P2: The octopus eye (Q19(a)(iii), (b) (5 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2021 · Q19(a)(iii), (b) (5 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a)(iii) An octopus in seawater (n = 1.37) can focus on objects 14.8 mm away. Explain how this distance would change in freshwater (n = 1.33).  (3)", "(b) Octopuses can detect polarised light. State what is meant by polarised light.  (2)"],
+  p:[['A','Model answer',["(a) Lower refractive index outside the lens,", "so more refraction at the lens surface;", "greater power (shorter focal length), so the shortest distance decreases.", "(b) Oscillations in a single plane,", "which includes the direction of travel."]]]};
+}}

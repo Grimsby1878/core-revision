@@ -1,4 +1,4 @@
-{id:'p_ep18p3_x17',subj:'phys',name:"Year 13 June 2018 P3: gas pressure (*Q12(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p3_x17',subj:'phys',name:"Year 13 June 2018 P3: Gas pressure (*Q12(a) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · *Q12(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Gas atoms can be modelled as hard spheres moving rapidly and randomly.", "*Explain, using ideas of momentum, why the pressure of a gas increases as its temperature increases.  (6)"],
   p:[['A','Model answer',["As temperature rises the mean speed (KE) of the atoms increases.", "So the momentum of each atom increases.", "Atoms hit the walls more often (less time between collisions).", "So the rate of change of momentum at the walls increases.", "Rate of change of momentum = force.", "Pressure = force/area, so the pressure increases."]]]};
 }}

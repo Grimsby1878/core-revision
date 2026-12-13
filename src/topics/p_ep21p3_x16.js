@@ -1,0 +1,4 @@
+{id:'p_ep21p3_x16',subj:'phys',name:"Year 13 June 2021 P3: Exponential decay (*Q4(b) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2021 · *Q4(b) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Radioactive decay is often described as a spontaneous, random process.", "*Explain why there is an exponential decrease in the rate of decay for a sample containing a large number of unstable nuclei.  (6)"],
+  p:[['A','Model answer',["Each nucleus has a fixed probability λ of decaying per second.", "With large numbers there is a predictable pattern.", "The fraction decaying per second equals λ,", "so the number decaying depends on the number left: A = λN.", "N decreases exponentially: N = N₀e^(−λt),", "so the rate of decay decreases exponentially: A = A₀e^(−λt)."]]]};
+}}

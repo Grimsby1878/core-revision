@@ -1,0 +1,4 @@
+{id:'p_ep24p1_x18',subj:'phys',name:"Year 13 June 2024 P1: Regenerative braking (Q18(a), (c)(i) (8 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2024 · Q18(a), (c)(i) (8 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a) A coil turns with a train's wheels in a magnetic field and is connected to the power lines. Describe how this works as a brake.  (4)", "(c)(i) Explain why there is a maximum safe speed for a train on a curved track.  (4)"],
+  p:[['A','Model answer',["(a) The flux linkage of the rotating coil changes;", "an e.m.f. (and current) is induced;", "by Lenz's law it opposes the change causing it,", "so the wheels slow down.", "(c)(i) A centripetal force is needed on a curve,", "provided by the reaction/friction between wheels and rails;", "F = mv²/r increases with speed,", "but the force available has a maximum, so above some speed the train leaves the track."]]]};
+}}

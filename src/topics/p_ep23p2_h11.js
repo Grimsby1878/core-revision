@@ -1,0 +1,1 @@
+{id:'p_ep23p2_h11',subj:'phys',name:"Year 13 June 2023 P2: Hinge questions: polarisation and decay",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2023 · Q2 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['23p2']('H11'))}}

@@ -1,0 +1,1 @@
+{id:'p_ep24p2_halpha',subj:'phys',name:"Year 13 June 2024 P2: Energy levels and Doppler shift (Q18(b), (c)(ii))",sub:"Randomised question with worked steps",gen(){return epq(EPV['24p2']('HALPHA'),'gen')}}

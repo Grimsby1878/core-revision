@@ -1,0 +1,4 @@
+{id:'p_ep24p3_x16',subj:'phys',name:"Year 13 June 2024 P3: Three bulbs (*Q3 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2024 · *Q3 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Three identical bulbs: bulbs 1 and 2 in series across a 6 V battery. Closing S2 connects bulb 3 in parallel with bulb 1.", "*Explain how the brightness of bulb 1 compares with bulb 2 before and after S2 is closed.  (6)"],
+  p:[['A','Model answer',["Before: bulbs 1 and 2 have equal p.d. and current, so are equally bright;", "closing S2 puts bulb 3 in parallel with bulb 1;", "the parallel pair has a smaller resistance;", "so the p.d. across bulb 1 falls and across bulb 2 rises;", "the current increases, so bulb 2 is brighter (P = V²/R);", "after S2 is closed, bulb 1 is dimmer than bulb 2."]]]};
+}}

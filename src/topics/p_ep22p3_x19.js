@@ -1,0 +1,4 @@
+{id:'p_ep22p3_x19',subj:'phys',name:"Year 13 June 2022 P3: The sonometer (Q13(a), (c)(i) (5 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2022 · Q13(a), (c)(i) (5 marks). Write your answer in full sentences, then self-assess against the model answer.", "A tuning fork at one bridge sets a sonometer wire vibrating in a single loop between two bridges.", "(a) Explain how an antinode is produced at the mid-point of the wire.  (3)", "(c)(i) Explain one technique to use when measuring the wire's diameter with a micrometer.  (2)"],
+  p:[['A','Model answer',["(a) Waves reflect at the far bridge;", "they meet in phase at the mid-point and superpose;", "constructive interference gives maximum displacement.", "(c)(i) Measure at several places and orientations and take a mean,", "because the wire may not be uniform (or: check for zero error — a systematic error)."]]]};
+}}

@@ -1,0 +1,4 @@
+{id:'p_ep23p1_x16',subj:'phys',name:"Year 13 June 2023 P1: The delta particle (Q15(a) (8 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2023 · Q15(a) (8 marks). Write your answer in full sentences, then self-assess against the model answer.", "A neutral delta particle decays into a proton and a pion, leaving two curved tracks in a detector; the proton's track is much less curved.", "(i) Why is the delta neutral?  (1)   (ii) Deduce the pion's charge.  (2)   (iii) Write the equation.  (1)", "(iv) Why must the delta be a baryon?  (1)   (v) Compare the momenta of the proton and pion.  (3)"],
+  p:[['A','Model answer',["(i) It leaves no track.", "(ii) The proton is positive; charge conservation makes the pion negative.", "(iii) Δ⁰ → p + π⁻.", "(iv) Baryon number conserved: the proton is a baryon, the pion is not.", "(v) The proton's radius is much larger;", "p = BQr (same B and Q);", "so the proton has more momentum."]]]};
+}}

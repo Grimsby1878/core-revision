@@ -1,0 +1,1 @@
+{id:'p_ep24p1_h11',subj:'phys',name:"Year 13 June 2024 P1: Hinge questions: charges and fields",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2024 · Q2 and Q5. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['24p1']('H11'))}}

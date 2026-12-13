@@ -1,4 +1,4 @@
-{id:'p_ep20p2_x19',subj:'phys',name:"Year 13 June 2020 P2: why fusion needs extremes (Q18(b), Q14(b)(ii) (4 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p2_x19',subj:'phys',name:"Year 13 June 2020 P2: Why fusion needs extremes (Q18(b), Q14(b)(ii) (4 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q18(b), Q14(b)(ii) (4 marks). Write your answer in full sentences, then self-assess against the model answer.", "Q18(b) Explain why very high densities and very high temperatures are needed to bring about and maintain nuclear fusion in stars.  (2)", "Q14(b)(ii) Use a black-body graph to explain why filament light bulbs are considered inefficient.  (2)"],
   p:[['A','Model answer',["High temperature: nuclei have enough KE to overcome their electrostatic repulsion.", "High density: nuclei are close enough together to keep the collision rate high.", "Most radiation from the filament is infrared (λ(max) is not visible),", "so only a small proportion of the energy is useful light."]]]};
 }}

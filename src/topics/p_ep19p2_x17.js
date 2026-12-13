@@ -1,4 +1,4 @@
-{id:'p_ep19p2_x17',subj:'phys',name:"Year 13 June 2019 P2: standing waves and mice (Q15(c) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep19p2_x17',subj:'phys',name:"Year 13 June 2019 P2: Standing waves and mice (Q15(c) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2019 · Q15(c) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Ultrasound of wavelength 0.013 m reflects off a wall directly opposite the repeller.", "A student says: \"A standing wave is formed, so there will be areas in the room where the mice will not hear the ultrasound.\"", "Evaluate this suggestion.  (6)"],
   p:[['A','Model answer',["The wave and its reflection meet.", "They superpose (interfere).", "Where they are in antiphase there is destructive interference.", "At nodes the amplitude is zero, so the mice would not hear it there.", "But nodes are only λ/2 ≈ 7 mm apart,", "far too small for a mouse, so the suggestion is not correct."]]]};
 }}

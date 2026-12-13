@@ -1,0 +1,1 @@
+{id:'p_ep23p1_h8',subj:'phys',name:"Year 13 June 2023 P1: Hinge questions: exponentials and efficiency",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2023 · Q3 and Q6. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['23p1']('H8'))}}

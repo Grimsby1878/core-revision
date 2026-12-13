@@ -1,0 +1,4 @@
+{id:'p_ep24p3_x18',subj:'phys',name:"Year 13 June 2024 P3: Timing oscillations (Q5 (10 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2024 · Q5 (10 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a) A student times one oscillation of a trolley from release. Explain how to improve the procedure.  (6)", "(b) The student adds masses m to the trolley (mass M) and plots T² against m. Explain how to find M.  (4)"],
+  p:[['A','Model answer',["(a) Time many oscillations and divide; this reduces the effect of random (reaction-time) error;", "let the oscillation settle first; use a fiducial marker;", "time from the equilibrium position, where the trolley moves fastest.", "(b) T = 2π√((M + m)/k), so T² = (4π²/k)m + 4π²M/k;", "gradient = 4π²/k;", "intercept = 4π²M/k, so M = intercept ÷ gradient."]]]};
+}}

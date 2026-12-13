@@ -1,0 +1,4 @@
+{id:'p_ep23p1_x15',subj:'phys',name:"Year 13 June 2023 P1: The d.c. motor (*Q16(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2023 · *Q16(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A simplified d.c. motor has a coil ABCD between magnets, attached to a split ring touching two carbon brushes.", "*Describe how this arrangement can lead to the coil rotating.  (6)"],
+  p:[['A','Model answer',["Current flows D to C (and B to A) in the coil;", "a current-carrying conductor in a field feels a force (F = BIl);", "the force on DC is down and on BA is up;", "these forces give a moment about the axis, so it rotates;", "every half turn the split ring reverses the current,", "so the coil keeps turning the same way."]]]};
+}}

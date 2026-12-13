@@ -1,0 +1,1 @@
+{id:'p_ep21p2_h9',subj:'phys',name:"Year 13 June 2021 P2: Hinge questions: g and standing waves",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2021 · Q8 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['21p2']('H9'))}}

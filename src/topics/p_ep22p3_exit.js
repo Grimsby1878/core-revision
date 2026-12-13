@@ -1,0 +1,1 @@
+{id:'p_ep22p3_exit',subj:'phys',name:"Year 13 June 2022 P3: Exit ticket",sub:"Three quick questions: Q3, Q12",gen(){return epq(EPV['22p3']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}}

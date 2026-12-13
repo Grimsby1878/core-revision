@@ -1,0 +1,1 @@
+{id:'p_ep24p1_h5',subj:'phys',name:"Year 13 June 2024 P1: Hinge questions: forces and motion",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2024 · Q9 and Q10. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['24p1']('H5'))}}

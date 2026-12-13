@@ -1,0 +1,4 @@
+{id:'p_ep23p1_x17',subj:'phys',name:"Year 13 June 2023 P1: LDRs and batteries (Q13(b), Q16(c) (5 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2023 · Q13(b), Q16(c) (5 marks). Write your answer in full sentences, then self-assess against the model answer.", "Q13(b): Explain how the resistance of the LDR changes as the light level increases.  (2)", "Q16(c): Fast-charging may increase the internal resistance of an electric car's battery. Explain why this is a disadvantage.  (3)"],
+  p:[['A','Model answer',["Q13(b): more electrons are freed (into the conduction band),", "so the resistance decreases.", "Q16(c): more energy is wasted heating the battery;", "the battery is less efficient;", "so it needs charging more often (or: lower terminal p.d., less current, less power)."]]]};
+}}

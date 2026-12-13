@@ -1,0 +1,4 @@
+{id:'p_ep24p2_x18',subj:'phys',name:"Year 13 June 2024 P2: Beta from americium (Q19(b), (c)(ii) (7 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2024 · Q19(b), (c)(ii) (7 marks). Write your answer in full sentences, then self-assess against the model answer.", "(b) Describe how to find the percentage of a source's activity due to beta, using a GM tube and ratemeter.  (4)", "(c)(ii) Am-241 (α, 432 years) → Np-237 (α, 2.1 million years) → Pa-233 (β, 27 days). A student says a 34-year-old source now emits significant beta. Discuss.  (3)"],
+  p:[['A','Model answer',["(b) Measure the background count rate;", "measure the count rate from the source;", "repeat with paper to absorb the alpha;", "% = (paper count − background) ÷ (source count − background) × 100.", "(c)(ii) Beta only comes from Pa-233, after Np-237 decays;", "Np-237's half-life is extremely long;", "so there is very little Pa-233: the student is wrong."]]]};
+}}

@@ -1,0 +1,4 @@
+{id:'p_ep23p3_x19',subj:'phys',name:"Year 13 June 2023 P3: Timing and data loggers (Q6(a), Q8(b) (7 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2023 · Q6(a), Q8(b) (7 marks). Write your answer in full sentences, then self-assess against the model answer.", "Q6(a): Describe how to measure the period of a trolley oscillating between springs accurately.  (4)", "Q8(b): A student says a data logger should be used to record the p.d. across a discharging capacitor. Discuss.  (3)"],
+  p:[['A','Model answer',["Q6(a): time several oscillations and divide;", "repeat and take a mean;", "use a fiducial marker at the centre of the oscillation.", "Q8(b): readings must be taken quickly (high sampling rate);", "it is hard to read the voltmeter and stopwatch together;", "so the student is correct."]]]};
+}}

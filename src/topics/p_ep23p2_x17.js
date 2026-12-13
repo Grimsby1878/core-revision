@@ -1,0 +1,4 @@
+{id:'p_ep23p2_x17',subj:'phys',name:"Year 13 June 2023 P2: The diffraction grating (*Q17(a) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2023 · *Q17(a) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "Scientists analyse starlight using a diffraction grating.", "*Explain the pattern produced when a mixture of blue and red light from the same source passes through a diffraction grating.  (6)"],
+  p:[['A','Model answer',["Waves from different slits superpose (interfere);", "constructive interference where the path difference = nλ;", "bright lines where interference is constructive;", "the central maximum is a mix of red and blue (purple);", "nλ = d sin θ, so longer wavelengths are at larger angles;", "so each blue line is closer to the centre than the red one."]]]};
+}}

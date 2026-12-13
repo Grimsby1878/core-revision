@@ -1,4 +1,4 @@
-{id:'p_ep18p1_x16',subj:'phys',name:"Year 13 June 2018 P1: the standard model (Q15(a), (c)(i) (8 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p1_x16',subj:'phys',name:"Year 13 June 2018 P1: The standard model (Q15(a), (c)(i) (8 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q15(a), (c)(i) (8 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a) Describe the standard model for subatomic particles. Identify the fundamental particles and the composition of the particles we can observe.  (5)", "(c)(i) The Higgs particle was found by colliding very high-energy protons. Explain the need for such high-energy collisions.  (3)"],
   p:[['A','Model answer',["(a) Fundamental particles: quarks and leptons.", "6 quarks and 6 leptons.", "Baryons are 3 quarks (proton uud, neutron udd).", "Mesons are a quark and an antiquark.", "Every particle has an antiparticle.", "(c)(i) Kinetic energy is converted into the mass of new particles, ΔE = c²Δm; the Higgs is very massive, so a lot of energy is needed."]]]};
 }}

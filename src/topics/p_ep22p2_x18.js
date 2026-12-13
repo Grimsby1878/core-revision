@@ -1,0 +1,4 @@
+{id:'p_ep22p2_x18',subj:'phys',name:"Year 13 June 2022 P2: Optics explained (Q11(b), Q17 (5 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2022 · Q11(b), Q17 (5 marks). Write your answer in full sentences, then self-assess against the model answer.", "Q11(b): State why a phone camera's lens and sensors can be a fixed distance apart.  (1)", "Q17(a)(i): Explain why the lens separation in a telescope (final image at infinity) is f(objective) + f(eyepiece).  (2)   (ii) State why the image is inverted.  (1)", "Q17(b)(ii): State why white light reflected from coated lenses looks purple.  (1)"],
+  p:[['A','Model answer',["Q11(b): u ≫ f, so v is always very close to f.", "Q17(a)(i): star at infinity, so its image forms at f(objective);", "final image at infinity, so that image is at f(eyepiece).", "(ii) the rays cross over after the objective lens.", "(b)(ii) green is cancelled; red and blue remain."]]]};
+}}

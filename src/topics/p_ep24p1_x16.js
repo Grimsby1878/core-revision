@@ -1,0 +1,4 @@
+{id:'p_ep24p1_x16',subj:'phys',name:"Year 13 June 2024 P1: E.m.f. and sparks (Q15(a)(ii), (b)(ii) (5 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2024 · Q15(a)(ii), (b)(ii) (5 marks). Write your answer in full sentences, then self-assess against the model answer.", "A power supply with a very large internal resistance is connected to two parallel plates.", "(a)(ii) Explain why the voltmeter reading equals the e.m.f.  (2)", "(b)(ii) Explain why the reading falls sharply whenever a spark jumps the gap.  (3)"],
+  p:[['A','Model answer',["(a)(ii) No current is drawn from the supply,", "so there are no lost volts: V = ε.", "(b)(ii) A spark is a current drawn from the supply;", "there is now a p.d. across the internal resistance (lost volts);", "V = ε − Ir, and r is very large, so V falls a lot."]]]};
+}}

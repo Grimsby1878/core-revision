@@ -1,0 +1,4 @@
+{id:'p_ep22p1_x14',subj:'phys',name:"Year 13 June 2022 P1: The linear accelerator (*Q15(a), (b) (8 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2022 · *Q15(a), (b) (8 marks). Write your answer in full sentences, then self-assess against the model answer.", "A series of experiments in the 1970s used the Stanford linac to investigate the structure of the proton.", "*(a) Explain how an electron is accelerated in a linac.  (6)", "(b) Explain why electrons need high energies to investigate the structure of a proton.  (2)"],
+  p:[['A','Model answer',["(a) A line of metal drift tubes;", "electrons accelerated by the p.d./electric field across the gaps;", "adjacent tubes connected to opposite terminals;", "the p.d. alternates so the next tube is always positive;", "tubes get longer so the time in each stays the same.", "(b) High energy gives a short de Broglie wavelength,", "comparable to or smaller than the proton."]]]};
+}}

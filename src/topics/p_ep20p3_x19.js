@@ -1,4 +1,4 @@
-{id:'p_ep20p3_x19',subj:'phys',name:"Year 13 June 2020 P3: solar power from space (Q11(b)(i), (c)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep20p3_x19',subj:'phys',name:"Year 13 June 2020 P3: Solar power from space (Q11(b)(i), (c)(i) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2020 · Q11(b)(i), (c)(i) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "(b)(i) The average intensity at the Earth's surface is much less than at the top of the atmosphere. Explain why.  (4)", "(c)(i) Explain one advantage of a solar space station in a geostationary orbit.  (2)"],
   p:[['A','Model answer',["(b)(i) Radiation is absorbed and scattered by the atmosphere.", "Some is reflected from the top of the atmosphere.", "Only half the Earth is lit at any time.", "The intensity is lower away from the equator.", "(c)(i) It stays above the same point on the Earth,", "so contact with the ground station is continuous."]]]};
 }}

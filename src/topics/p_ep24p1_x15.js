@@ -1,0 +1,4 @@
+{id:'p_ep24p1_x15',subj:'phys',name:"Year 13 June 2024 P1: The particle detector (Q14(c), (d) (7 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2024 · Q14(c), (d) (7 marks). Write your answer in full sentences, then self-assess against the model answer.", "A positive muon decays in a particle detector into a positron and two neutrinos. Only the muon and positron leave tracks.", "(c) Describe the role of the magnetic field in a particle detector.  (3)", "(d) Explain how the tracks show that other particles were produced.  (4)"],
+  p:[['A','Model answer',["(c) The field curves the tracks (centripetal force);", "the direction of curvature gives the sign of the charge;", "the radius gives the momentum (r = p/BQ).", "(d) The positron moves off in a different direction from the muon,", "so its momentum is different;", "momentum is conserved,", "so unseen particles must carry the missing momentum."]]]};
+}}

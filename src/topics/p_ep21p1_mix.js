@@ -1,0 +1,1 @@
+{id:'p_ep21p1_mix',subj:'phys',name:"Year 13 June 2021 P1: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(EPV['21p1']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}}

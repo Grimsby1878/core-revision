@@ -1,0 +1,4 @@
+{id:'p_ep23p2_x16',subj:'phys',name:"Year 13 June 2023 P2: Fusion (Q13 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2023 · Q13 (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "A fusion research centre tests materials in the conditions inside a fusion reactor.", "(a) Describe the extreme conditions inside a fusion reactor.  (3)", "(b) Explain why fusion can produce large amounts of energy, using the binding-energy-per-nucleon graph.  (3)"],
+  p:[['A','Model answer',["(a) Very high temperatures (10⁷–10⁸ K);", "strong magnetic fields; neutron bombardment;", "the material is a plasma (fully ionised).", "(b) Small nuclei fuse to make larger nuclei;", "binding energy per nucleon increases, releasing energy;", "e.g. H → He gains about 7 MeV per nucleon."]]]};
+}}

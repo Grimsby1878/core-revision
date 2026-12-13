@@ -1,0 +1,4 @@
+{id:'p_ep24p3_x19',subj:'phys',name:"Year 13 June 2024 P3: The LDR and the lamp (Q9(a)(i), (b) (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2024 · Q9(a)(i), (b) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a)(i) A student plans readings at equal distance steps from 20 cm to 10 cm, expecting intensity to rise uniformly. Criticise the plan.  (3)", "(b) Explain why the current rises as the LDR gets closer to the lamp, referring to charge carriers.  (3)"],
+  p:[['A','Model answer',["(a)(i) Intensity follows an inverse square law,", "so equal distance steps don't give equal intensity steps;", "use smaller steps closer to the lamp (or a wider range).", "(b) Photons free more electrons (into the conduction band);", "the number of charge carriers per unit volume increases;", "I = nqvA, so the current increases."]]]};
+}}

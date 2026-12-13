@@ -1,4 +1,4 @@
-{id:'p_ep18p3_x18',subj:'phys',name:"Year 13 June 2018 P3: finding h from a graph (Q9(b), (c) (7 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p3_x18',subj:'phys',name:"Year 13 June 2018 P3: Finding h from a graph (Q9(b), (c) (7 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q9(b), (c) (7 marks). Write your answer in full sentences, then self-assess against the model answer.", "A student shines light of known frequency f on a photocell and adjusts a potential divider until the current is zero, recording the stopping voltage V(s). He repeats for other frequencies. At zero current, KE(max) = eV(s).", "(b) Explain how he can find the Planck constant h using a graph.  (5)", "(c) Explain what is meant by the particle nature of light.  (2)"],
   p:[['A','Model answer',["(b) Photoelectric equation: hf = ϕ + KE(max).", "So eV(s) = hf − ϕ.", "Compare with y = mx + c.", "Plot V(s) against f.", "Gradient = h/e, so h = gradient × e (or plot eV(s) and gradient = h).", "(c) Light consists of photons: discrete packets (quanta) of energy."]]]};
 }}

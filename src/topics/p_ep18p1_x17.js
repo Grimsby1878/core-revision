@@ -1,4 +1,4 @@
-{id:'p_ep18p1_x17',subj:'phys',name:"Year 13 June 2018 P1: fields and the Faraday cage (Q16(a), (c) (6 marks))",sub:'Extended answer with model answer',gen(){
+{id:'p_ep18p1_x17',subj:'phys',name:"Year 13 June 2018 P1: Fields and the Faraday cage (Q16(a), (c) (6 marks))",sub:'Extended answer with model answer',gen(){
   return{q:["June 2018 · Q16(a), (c) (6 marks). Write your answer in full sentences, then self-assess against the model answer.", "(a) Sketch the electric field around a positive point charge.  (3)", "(c) A magician stands midway between two highly charged spheres, wearing an earthed chain-mail suit and a metal-cage helmet. A scientist says 'there is no danger in this'.", "Explain whether this statement is justified.  (3)"],
   p:[['A','Model answer',["(a) At least 4 straight radial lines.", "Arrows pointing outwards.", "Symmetrical and evenly spaced.", "(c) There cannot be a p.d. across his body.", "The field inside the metal cage is zero, as there is no potential gradient (a Faraday cage).", "Any current would flow through the suit, not through his body, so the scientist is justified."]]]};
 }}

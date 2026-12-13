@@ -1,0 +1,1 @@
+{id:'p_ep21p1_h8',subj:'phys',name:"Year 13 June 2021 P1: Hinge questions: fields and capacitor energy",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2021 · Q8 and Q9. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",EPV['21p1']('H8'))}}
