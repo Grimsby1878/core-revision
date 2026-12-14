@@ -1,0 +1,1 @@
+{id:'p_mp18p2_h11',subj:'maths',name:"Year 13 June 2018 P2: Hinge questions: identities and limits",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q12 and Q14. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m18p2']('H11'))}}

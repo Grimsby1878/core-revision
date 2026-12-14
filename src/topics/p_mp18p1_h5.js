@@ -1,0 +1,1 @@
+{id:'p_mp18p1_h5',subj:'maths',name:"Year 13 June 2018 P1: Hinge questions: calculus",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q1 and Q2. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m18p1']('H5'))}}

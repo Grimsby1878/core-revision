@@ -255,6 +255,7 @@ T.push({id:'y11s_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for 
 Y11NAMES.forEach((n,i)=>T.push({id:'y11s_'+String(i+1).padStart(2,'0'),subj:'y11',name:n,sub:i<21?'Grade 4/5 and grade 6/7 questions side by side':'One grade 4/5 and one grade 6/7 problem, worked one step at a time',split:true,deck:true,ps:i>=21,page:i+1,gen(){return Y11.page(this.page)}}));
 /*Y10R_ENGINE*/
 /*EP_ENGINE*/
+/*MP_ENGINE*/
 const Y10RIMG={}; /*Y10R_IMG*/
 const Y10RNAMES={2:'Compound interest & depreciation',3:'Cones: curved surface area',4:'Spheres & hemispheres',5:'Fractions, reciprocals & parallelograms',6:'Trigonometry & Venn diagrams',7:'Pyramids & prisms',8:'Cones & frustums',9:'Simultaneous equations',10:'Changing the subject 1',11:'Trigonometry & changing the subject',12:'Trigonometry & Pythagoras',13:'Two right-angled triangles',14:'Trigonometry in context',15:'Line from gradient & a point',16:'Line from two points & parallel lines',17:'Tangents to circles',18:'Venn diagrams & set notation',19:'Venn diagrams & probability',20:'Trigonometry problems',21:'Elevation & bearings',22:'Simultaneous equations in context 1',23:'Simultaneous equations in context 2',24:'Real-life graphs',25:'Conversion & filling graphs',26:'Loci',27:'Scale & maps',28:'3D trigonometry',29:'Cylinders & volume',30:'Tree diagrams'};
 T.push({id:'y10r_game',subj:'y10',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y10r',deck:true,recap:true,gen(){return{q:[],p:[]}}});
@@ -369,6 +370,7 @@ const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv
   ["Year 13 June 2024 P1", ["p_ep24p1_donow", "p_ep24p1_lift", "p_ep24p1_bus", "p_ep24p1_h5", "p_ep24p1_train", "p_ep24p1_curve", "p_ep24p1_h8", "p_ep24p1_nscable", "p_ep24p1_bulb", "p_ep24p1_h11", "p_ep24p1_alpha", "p_ep24p1_anti", "p_ep24p1_mix", "p_ep24p1_x15", "p_ep24p1_x16", "p_ep24p1_x17", "p_ep24p1_x18", "p_ep24p1_exit"]],
   ["Year 13 June 2024 P2", ["p_ep24p2_donow", "p_ep24p2_bmmd", "p_ep24p2_string", "p_ep24p2_h5", "p_ep24p2_lens", "p_ep24p2_star", "p_ep24p2_h8", "p_ep24p2_balloon", "p_ep24p2_rms", "p_ep24p2_h11", "p_ep24p2_halpha", "p_ep24p2_decay", "p_ep24p2_mix", "p_ep24p2_x15", "p_ep24p2_x16", "p_ep24p2_x17", "p_ep24p2_x18", "p_ep24p2_exit"]],
   ["Year 13 June 2024 P3", ["p_ep24p3_donow", "p_ep24p3_pend", "p_ep24p3_jump", "p_ep24p3_h5", "p_ep24p3_yld", "p_ep24p3_coin", "p_ep24p3_h8", "p_ep24p3_helium", "p_ep24p3_chladni", "p_ep24p3_h11", "p_ep24p3_radon", "p_ep24p3_choc", "p_ep24p3_melt", "p_ep24p3_mix", "p_ep24p3_x16", "p_ep24p3_x17", "p_ep24p3_x18", "p_ep24p3_x19", "p_ep24p3_exit"]]]; // physics exam papers: [paper, [topic ids in page order]]
+const MEXAMS=[["Year 13 June 2018 P1", ["p_mp18p1_donow", "p_mp18p1_small", "p_mp18p1_stat", "p_mp18p1_h5", "p_mp18p1_circle", "p_mp18p1_logint", "p_mp18p1_h8", "p_mp18p1_harbour", "p_mp18p1_implicit", "p_mp18p1_h11", "p_mp18p1_binom", "p_mp18p1_car", "p_mp18p1_mix", "p_mp18p1_x15", "p_mp18p1_x16", "p_mp18p1_x17", "p_mp18p1_x18", "p_mp18p1_exit"]], ["Year 13 June 2018 P2", ["p_mp18p2_donow", "p_mp18p2_func", "p_mp18p2_vect", "p_mp18p2_h5", "p_mp18p2_series", "p_mp18p2_nr", "p_mp18p2_h8", "p_mp18p2_trig", "p_mp18p2_rugby", "p_mp18p2_h11", "p_mp18p2_mint", "p_mp18p2_partial", "p_mp18p2_mix", "p_mp18p2_x15", "p_mp18p2_x16", "p_mp18p2_x17", "p_mp18p2_x18", "p_mp18p2_exit"]]]; // maths past-paper lessons: [paper, [topic ids in page order]]
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year 11'};
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
@@ -378,6 +380,7 @@ const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t])
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
 // menu areas: {subj, label, group, items:[topics]}
 const MENU=[...AREAS.map(([y,label,p,ns])=>({subj:'maths',label,group:y,items:ns.map(n=>byName[p+' '+n]).filter(Boolean)})),
+  ...MEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'pp',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...Y10AREAS.map(([label,ids,ex])=>({subj:'y10',exam:!!ex,label,items:ids.map(id=>{const t=byId[id];if(t&&ex)t.paper=label;return t}).filter(Boolean)})),
   ...Y11AREAS.map(([label,ids])=>({subj:'y11',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...EXAMS.map(([label,ids])=>({subj:'phys',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t){t.paper=label;t.tag='P'}return t}).filter(Boolean)})),
@@ -399,9 +402,9 @@ function math(s){
 const line=l=>typeof l==='string'?(l.startsWith('<div class="scroll">')?l:`<p class="ln">${math(l)}</p>`):l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
 const $=id=>document.getElementById(id);
 
-let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:(g=>g==='rl'?g:+g)(localStorage.getItem('cr-year')||'12'),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
+let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:(g=>g==='rl'||g==='pp'?g:+g)(localStorage.getItem('cr-year')||'12'),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
 if(!T.some(t=>t.subj===mSubj))mSubj='maths';
-const GROUPS={maths:[[12,'Year 12'],[13,'Year 13'],['rl','Revision lessons']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[],y11:[]};
+const GROUPS={maths:[[12,'Year 12'],[13,'Year 13'],['pp','Past papers'],['rl','Revision lessons']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[],y11:[]};
 const shows=(a,t)=>a.subj==='maths'?a.group===mGroup.maths:a.subj==='phys'?(mGroup.phys==='exam'?!!a.exam:!a.exam&&(mGroup.phys==='all'||!t.tag||t.tag===mGroup.phys)):true;
 const topicsOf=a=>a.items.filter(t=>shows(a,t));
 function showCard(id){mSel=id;const t=byId[id];const c=$('card');
@@ -419,7 +422,8 @@ function drawMenu(){
   $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;return n?`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.label}<small>${n}</small></button>`:''}).join('');
   const rlOn=mSubj==='maths'&&mGroup.maths==='rl';$('rl').hidden=!rlOn;$('areas').hidden=rlOn;
   if(rlOn){drawRL();$('count').textContent='Download the revision PowerPoints and student notes. The PowerPoints use macros: open one, click Enable Content if PowerPoint asks, then start the slide show to use the question buttons.';return}
-  const n=T.filter(t=>t.subj===mSubj).length;
+  const n=T.filter(t=>t.subj===mSubj&&!t.paper).length;
+  if(mSubj==='maths'&&mGroup.maths==='pp'){const k=MENU.filter(a=>a.subj==='maths'&&a.exam).length;$('count').textContent=`${k} past paper lesson${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
   if(mSubj==='y11'){$('count').textContent='Grade 5 / 7 Split Retrieval opens on the team game. Use Random question to jump to a page, or the arrows (and the ← and → keys) to move through the 30 pages. Each page has grade 4/5 questions on the left and grade 6/7 on the right, with fresh numbers every time.';return}
   if(mSubj==='y10'){$('count').textContent='Year 10 Christmas Test Revision has '+MENU.find(a=>a.subj==='y10'&&!a.exam).items.length+' randomised question types. Year 10 Recap opens on the team game; use Random question to jump to a page, or the arrows (and the ← and → keys) to move through its pages.';return}
   if(mSubj==='phys'&&mGroup.phys==='exam'){const k=MENU.filter(a=>a.exam).length;$('count').textContent=`${k} exam paper${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
@@ -433,7 +437,7 @@ function drawRL(){const yrs={};for(const [p,fs] of RL){const [y,...rest]=p.split
   $('rl').innerHTML=Object.keys(yrs).sort().map(y=>`<h3>${esc(y)}</h3><div class="rlg">${yrs[y].sort((a,b)=>(a[0]===''?-1:b[0]===''?1:0)||(/^(M |Mechanics)/.test(a[0].replace(/^Y1. /,''))-/^(M |Mechanics)/.test(b[0].replace(/^Y1. /,'')))||a[0].localeCompare(b[0])).map(([t,fs])=>
     `<div class="rlc"><b>${esc(t?rlName(t):'Other files')}</b>${fs.map(([f,b])=>`<a href="${RLBASE}revision-lessons/${[y,...(t?t.split(' / '):[]),f].map(encodeURIComponent).join('/')}" download title="${esc(f)}">${t?rlKind(f):esc(f)}<small>${rlSize(b)}</small></a>`).join('')}</div>`).join('')}</div>`).join('')}
 function closeDD(){mArea=null;$('dd').hidden=true;drawMenu()}
-$('yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;e.stopPropagation();const g=b.dataset.y;mGroup[mSubj]=mSubj==='maths'&&g!=='rl'?+g:g;localStorage.setItem(mSubj==='maths'?'cr-year':'cr-pf',g);$('find').value='';closeDD()});
+$('yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;e.stopPropagation();const g=b.dataset.y;mGroup[mSubj]=mSubj==='maths'&&!isNaN(+g)?+g:g;localStorage.setItem(mSubj==='maths'?'cr-year':'cr-pf',g);$('find').value='';closeDD()});
 $('subj').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;e.stopPropagation();mSubj=b.dataset.s;localStorage.setItem('cr-subj',mSubj);$('find').value='';closeDD()});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.stopPropagation();const i=+b.dataset.a;if(MENU[i].exam){location.hash=MENU[i].items[0].id;return}
   if(mArea===i){closeDD();return}mArea=i;$('find').value='';drawMenu();openDD(topicsOf(MENU[i]),$('areas').querySelector(`[data-a="${i}"]`))});

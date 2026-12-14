@@ -1,0 +1,1 @@
+{id:'p_mp18p2_partial',subj:'maths',name:"Year 13 June 2018 P2: Partial fractions and decreasing functions (Q11)",sub:"Randomised question with worked steps",gen(){return mpq(MPV['m18p2']('PARTIAL'))}}

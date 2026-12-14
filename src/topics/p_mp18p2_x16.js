@@ -1,0 +1,4 @@
+{id:'p_mp18p2_x16',subj:'maths',name:"Year 13 June 2018 P2: Trig identity and equation (Q12 (9 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["June 2018 · Q12 (9 marks). Write your full solution, then self-assess against the model answer.", "(a) Prove that 1 − cos 2θ ≡ tan θ sin 2θ,  θ ≠ (2n + 1)π/2, n ∈ ℤ.  (3)", "(b) Hence solve, for −π/2 < x < π/2, the equation", "(sec²x − 5)(1 − cos 2x) = 3tan²x sin 2x", "Give any non-exact answer to 3 decimal places where appropriate.  (6)"],
+  p:[['A','Model answer',["(a) tan θ sin 2θ = (sin θ/cos θ)(2 sin θ cos θ)", "= 2sin²θ = 1 − cos 2θ  (since cos 2θ = 1 − 2sin²θ)", "(b) Using (a): (sec²x − 5) tan x sin 2x = 3tan²x sin 2x", "tan x sin 2x = 0 gives x = 0", "Otherwise: sec²x − 5 = 3tan x, and sec²x = 1 + tan²x", "tan²x − 3tan x − 4 = 0", "(tan x − 4)(tan x + 1) = 0", "tan x = −1: x = −π/4;   tan x = 4: x = 1.326", "Solutions: x = 0, −π/4, 1.326"]]]};
+}}

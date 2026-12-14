@@ -9449,5 +9449,5 @@ function ephinge(head,qs){
     const o=num?opts.map((t,i)=>[t,i===ci]):sh(opts.map((t,i)=>[t,i===ci]));
     const k=o.findIndex(x=>x[1]);
     q.push((n+1)+'. '+stem,...o.map((x,i)=>'ABCD'[i]+'   '+x[0]));
-    p.push([String.fromCharCode(65+n),'Question '+(n+1),['Answer '+'ABCD'[k]+': '+o[k][0]+'. '+(/^([a-z]{2,}|a)\s(?!=)/.test(why)?why.charAt(0).toUpperCase()+why.slice(1):why)]])});
+    p.push([String.fromCharCode(65+n),'Question '+(n+1),['Answer '+'ABCD'[k]+': '+o[k][0]+'. '+(/^(?!(sin|cos|tan|sec|cosec|cot|ln|log|lim|max|min|dy|dx|e)\s)([a-z]{2,}|a)\s(?!=)/.test(why)?why.charAt(0).toUpperCase()+why.slice(1):why)]])});
   return{q,p}}

@@ -1,0 +1,1 @@
+{id:'p_mp18p1_h11',subj:'maths',name:"Year 13 June 2018 P1: Hinge questions: validity and range",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2018 · Q11 and Q14. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m18p1']('H11'))}}
