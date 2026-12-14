@@ -1511,7 +1511,7 @@ function gensmall(s) {
   F2: for (i = 1, _eF2 = 20; i<=_eF2; i += 1) {
     x = (x-((((cos(x)-(m*x))-c))/(((-sin(x))-m))));
   }
-  sett(s,"QText",cat("x is measured in radians. Consider the equation  cos x",terms((-m),"x",false)," {neg} ",n(c)," = 0|","(a) Using a sketch of y = cos x, explain why the equation has only one real root.   (b) The root is {alpha}, and {alpha} is small. Use the small angle approximation for cos x to estimate {alpha} to 3 decimal places."));
+  sett(s,"QText",cat("x is measured in radians. Consider the equation  cos x",terms((-m),"x",false)," {neg} ",n(c)," = 0|","(a) Using a sketch of y = cos x, explain why the equation has only one real root.|(b) The root is {alpha}, and {alpha} is small. Use the small angle approximation for cos x to estimate {alpha} to 3 decimal places."));
   setsteps(s,array(cat("(a) Rearrange: cos x = ",terms(m,"x",true)," + ",n(c),". This straight line has positive gradient and meets y = cos x exactly once, so one real root"),cat("(b) cos x {approx} 1 {neg} x{^2}/2:   1 {neg} x{^2}/2",terms((-m),"x",false)," {neg} ",n(c)," = 0"),cat("Multiply by {neg}2:   x{^2}",terms((2*m),"x",false)," {neg} ",n((2-(2*c)))," = 0"),cat("x = {neg}",m," {pm} {sqrt}(",(m*m)," + ",n((2-(2*c))),") = {neg}",m," {pm} {sqrt}",n((((m*m)+2)-(2*c)))),cat("{alpha} is small, so take the + sign:  {alpha} {approx} ",f(al,3),"   (the true root is ",f(x,3),")")));
 }
 
@@ -1525,7 +1525,7 @@ function genquot(s) {
   } while (!((a!=0)));
   num = cat(terms(p,"x{^2}",true),terms(((2*p)*k),"x",false),terms(r,"",false));
   xk = brx("x",(-k));
-  sett(s,"QText",cat("y = (",num,") / ",xk,"{^2},   x {ne} ",f((-k),0),"|","(a) Show that dy/dx = A / ",xk,"^n, where A and n are constants to be found.   (b) Hence deduce the range of values of x for which dy/dx < 0."));
+  sett(s,"QText",cat("y = (",num,") / ",xk,"{^2},   x {ne} ",f((-k),0),"|","(a) Show that dy/dx = A / ",xk,"^n, where A and n are constants to be found.|(b) Hence deduce the range of values of x for which dy/dx < 0."));
   setsteps(s,array(cat("(a) u = ",num,", u{prime} = ",terms((2*p),"x",true),terms(((2*p)*k),"",false),";   v = ",xk,"{^2}, v{prime} = 2",xk),cat("dy/dx = [(",terms((2*p),"x",true),terms(((2*p)*k),"",false),")",xk,"{^2} {neg} 2",xk,"(",num,")] / ",xk,"{^4}"),cat("Cancel ",xk,":  numerator (",terms((2*p),"x",true),terms(((2*p)*k),"",false),")",xk," {neg} 2(",num,") = ",f(a,0)),cat("dy/dx = ",f(a,0)," / ",xk,"{^3}:   A = ",f(a,0),", n = 3"),cat("(b) ",iif((a>0),cat("A > 0, so dy/dx < 0 when ",xk,"{^3} < 0:   x < ",f((-k),0)),cat("A < 0, so dy/dx < 0 when ",xk,"{^3} > 0:   x > ",f((-k),0))))));
 }
 
@@ -1567,7 +1567,7 @@ function genquad(s) {
   e = clng(((c-(b*t))+sh));
   k = clng((q*ri(2,5)));
   xt = brx("x",t);
-  sett(s,"QText",cat("f(x) = ",terms(a,"x{^2}",true),terms(b,"x",false),terms(c,"",false),"|","(a) Write f(x) in the form a(x + b){^2} + c.   (b) Sketch y = f(x), showing where it meets the axes and its turning point.   (c)(i) Describe fully the transformation that maps y = f(x) onto y = g(x), where g(x) = ",iif((a==1),"",cstr(a)),xt,"{^2}",terms(b,"x",false),terms(e,"",false),".   (ii) Find the range of h(x) = ",k,"/(",terms(a,"x{^2}",true),terms(b,"x",false),terms(c,"",false),")."));
+  sett(s,"QText",cat("f(x) = ",terms(a,"x{^2}",true),terms(b,"x",false),terms(c,"",false),"|","(a) Write f(x) in the form a(x + b){^2} + c.|(b) Sketch y = f(x), showing where it meets the axes and its turning point.|(c)(i) Describe fully the transformation that maps y = f(x) onto y = g(x), where g(x) = ",iif((a==1),"",cstr(a)),xt,"{^2}",terms(b,"x",false),terms(e,"",false),".   (ii) Find the range of h(x) = ",k,"/(",terms(a,"x{^2}",true),terms(b,"x",false),terms(c,"",false),")."));
   setsteps(s,array(cat("(a) f(x) = ",iif((a==1),"",cat(a,"[")),"x{^2}",terms((2*p),"x",false),iif((a==1),"","]")," + ",c," = ",iif((a==1),"",cstr(a)),brx("x",(-p)),"{^2} {neg} ",((a*p)*p)," + ",c),cat("= ",iif((a==1),"",cstr(a)),brx("x",(-p)),"{^2} + ",q,":   a = ",a,", b = ",f(p,0),", c = ",q),cat("(b) U-shaped; crosses the y-axis at (0, ",c,"); minimum point (",f((-p),0),", ",q,"); no x-intercepts since the minimum is above the x-axis"),cat("(c)(i) g(x) = ",iif((a==1),"",cstr(a)),xt,"{^2}",terms(b,"x",false),terms(((-b)*t),"",false),terms(c,"",false),terms(sh,"",false)," = f(x",terms((-t),"",false),")",terms(sh,"",false)),cat("A translation by ",f(t,0)," in the x-direction and ",f(sh,0)," in the y-direction  (vector (",f(t,0),", ",f(sh,0),"))"),cat("(ii) f(x) {ge} ",q," for all x, so 0 < h(x) {le} ",k,"/",q,":   0 < h(x) {le} ",fr(k,q))));
 }
 
@@ -1602,7 +1602,7 @@ function genarea(s) {
   d = ((b1*b1)-(12*c1));
   b0 = ((((-b1)-sqr(d)))/6);
   b2 = ((((-b1)+sqr(d)))/6);
-  sett(s,"QText",cat("The curve y = x(x + ",p,")(x {neg} ",q,") crosses the x-axis at ",f((-p),0),", 0 and ",q,". R{sub1} is bounded by the curve and the negative x-axis. R{sub2} is bounded by the curve, the positive x-axis and the line x = b, where 0 < b < ",q,".|","(a) Show that the area of R{sub1} is ",fr(k,12),".   (b) Given that R{sub1} and R{sub2} have equal areas, show that (b + ",p,"){^2}(3b{^2}",terms(b1,"b",false),terms(c1,"",false),") = 0 and find b.   (c) Explain the significance of the other root, ",f(b2,3),"."));
+  sett(s,"QText",cat("The curve y = x(x + ",p,")(x {neg} ",q,") crosses the x-axis at ",f((-p),0),", 0 and ",q,". R{sub1} is bounded by the curve and the negative x-axis. R{sub2} is bounded by the curve, the positive x-axis and the line x = b, where 0 < b < ",q,".|","(a) Show that the area of R{sub1} is ",fr(k,12),".|(b) Given that R{sub1} and R{sub2} have equal areas, show that (b + ",p,"){^2}(3b{^2}",terms(b1,"b",false),terms(c1,"",false),") = 0 and find b.|(c) Explain the significance of the other root, ",f(b2,3),"."));
   setsteps(s,array(cat("(a) y = x{^3}",terms((p-q),"x{^2}",false),terms(((-p)*q),"x",false),":   {int} y dx = x{^4}/4",termf((p-q),3,"x{^3}",false),termf(((-p)*q),2,"x{^2}",false)),cat("R{sub1} = [ ] from ",f((-p),0)," to 0 = 0 {neg} (",fr((-k),12),") = ",fr(k,12)),cat("(b) R{sub2} is below the axis, so equal areas means {int} from ",f((-p),0)," to b of y dx = 0"),cat("Multiply by 12:   3b{^4}",terms((4*((p-q))),"b{^3}",false),terms((((-6)*p)*q),"b{^2}",false)," + ",k," = 0"),cat("b = ",f((-p),0)," is a double root:   (b + ",p,"){^2}(3b{^2}",terms(b1,"b",false),terms(c1,"",false),") = 0"),cat("3b{^2}",terms(b1,"b",false),terms(c1,"",false)," = 0:   b = ",f(b0,3)," (since 0 < b < ",q,")"),cat("(c) b = ",f(b2,3)," > ",q,": there the area above the axis from ",q," to b, added to R{sub1}, equals the area below the axis from 0 to ",q)));
 }
 
@@ -1616,7 +1616,7 @@ function genrace(s) {
   a6 = (((m*t)+(t*r))+((t*r)*r));
   sr = (((t*r)*((Math.pow(r,((nk-m)))-1)))/((r-1)));
   tot = ((m*t)+sr);
-  sett(s,"QText",cat("A runner enters a ",nk," km race. Each of the first ",m," km takes ",n(t)," minutes. After that, each kilometre is modelled to take ",pc,"% longer than the one before.|","(a) Show that the first ",(m+2)," km take ",minsec(a6),".   (b) Show that kilometre k, for ",(m+1)," {le} k {le} ",nk,", takes ",n(t)," {x} ",n(r),"^(k {neg} ",m,") minutes.   (c) Estimate the total time for the race, in minutes and seconds."));
+  sett(s,"QText",cat("A runner enters a ",nk," km race. Each of the first ",m," km takes ",n(t)," minutes. After that, each kilometre is modelled to take ",pc,"% longer than the one before.|","(a) Show that the first ",(m+2)," km take ",minsec(a6),".|(b) Show that kilometre k, for ",(m+1)," {le} k {le} ",nk,", takes ",n(t)," {x} ",n(r),"^(k {neg} ",m,") minutes.|(c) Estimate the total time for the race, in minutes and seconds."));
   setsteps(s,array(cat("(a) First ",m," km: ",m," {x} ",n(t)," = ",n((m*t))," min"),cat("Next two: ",n(t)," {x} ",n(r)," + ",n(t)," {x} ",n(r),"{^2} = ",f(((t*r)+((t*r)*r)),4),";  total ",f(a6,4)," min = ",minsec(a6)),cat("(b) Kilometre ",(m+1)," takes ",n(t)," {x} ",n(r),", and each later one is {x} ",n(r),": kilometre k takes ",n(t)," {x} ",n(r),"^(k {neg} ",m,")"),cat("(c) The last ",(nk-m)," km form a geometric series:  a = ",f((t*r),3),",  r = ",n(r),",  n = ",(nk-m)),cat("S = ",f((t*r),3),"(",n(r),"^",(nk-m)," {neg} 1)/(",n(r)," {neg} 1) = ",f(sr,3)," min"),cat("Total = ",n((m*t))," + ",f(sr,3)," = ",f(tot,3)," min = ",minsec(tot))));
 }
 
@@ -2194,7 +2194,7 @@ function gentrap(s) {
   } while (!((ok&&(v5<=90))));
   a = ((h/2)*(((v0+v5)+(2*((((v1+v2)+v3)+v4))))));
   tt = cat("Time (s): 0, ",h,", ",(2*h),", ",(3*h),", ",(4*h),", ",(5*h),"    Speed (m s{^-1}): ",v0,", ",v1,", ",v2,", ",v3,", ",v4,", ",v5);
-  sett(s,"QText",cat("A light aircraft's speed was recorded every ",h," seconds from when it turned onto the runway until it left the ground.|",tt,"|","(a) Use the trapezium rule with all of these values to estimate the length of runway used.   (b) The aircraft accelerated smoothly, with the speed-time graph curving upwards. Is your answer an underestimate or an overestimate? Explain."));
+  sett(s,"QText",cat("A light aircraft's speed was recorded every ",h," seconds from when it turned onto the runway until it left the ground.|",tt,"|","(a) Use the trapezium rule with all of these values to estimate the length of runway used.|(b) The aircraft accelerated smoothly, with the speed-time graph curving upwards. Is your answer an underestimate or an overestimate? Explain."));
   setsteps(s,array(cat("(a) Distance = area under the speed-time graph;  h = ",h,", six ordinates"),cat("Area {approx} ",h,"/2 [",v0," + ",v5," + 2(",v1," + ",v2," + ",v3," + ",v4,")]"),cat("= ",n((h/2))," {x} ",((v0+v5)+(2*((((v1+v2)+v3)+v4))))," = ",n(a)," m"),"(b) The graph is convex (curves upwards), so each trapezium's top lies above the curve: an overestimate"));
 }
 
@@ -2243,7 +2243,7 @@ function genfunc(s) {
     gg = clng(((m*g0)-c));
   }
   wn = clng(pick(1,3,5));
-  sett(s,"QText",cat("g(x) = (x {neg} ",p,"){^2}",terms(q,"",false)," for x {le} ",p,",   g(x) = ",m,"x",terms((-c),"",false)," for x > ",p,"|","(a) Find gg(0).   (b) Find all values of x for which g(x) = ",k,".   (c) h(x) = (x {neg} ",p,"){^2}",terms(q,"",false),", x {le} ",p,". Explain why h has an inverse but g does not.   (d) Solve h{^-1}(x) = ",fr(((2*p)-wn),2),"."));
+  sett(s,"QText",cat("g(x) = (x {neg} ",p,"){^2}",terms(q,"",false)," for x {le} ",p,",   g(x) = ",m,"x",terms((-c),"",false)," for x > ",p,"|","(a) Find gg(0).|(b) Find all values of x for which g(x) = ",k,".|(c) h(x) = (x {neg} ",p,"){^2}",terms(q,"",false),", x {le} ",p,". Explain why h has an inverse but g does not.|(d) Solve h{^-1}(x) = ",fr(((2*p)-wn),2),"."));
   setsteps(s,array(cat("(a) g(0) = (0 {neg} ",p,"){^2}",terms(q,"",false)," = ",g0),cat("gg(0) = g(",g0,") = ",iif((g0<=p),cat("(",g0," {neg} ",p,"){^2}",terms(q,"",false)),cat(m," {x} ",g0,terms((-c),"",false)))," = ",gg),cat("(b) x {le} ",p,":  (x {neg} ",p,"){^2} = ",(d*d),",  x = ",p," {neg} ",d," = ",f((p-d),0),"  (x = ",(p+d)," is not in this part)"),cat("x > ",p,":  ",m,"x = ",(k+c),",  x = ",fr((k+c),m)),cat("(c) h is one-to-one on x {le} ",p,". g is many-to-one (two x values give g(x) = ",k,"), so g has no inverse"),cat("(d) h{^-1}(x) = ",fr(((2*p)-wn),2),"  {arr}  x = h(",fr(((2*p)-wn),2),") = (",fr((-wn),2),"){^2}",terms(q,"",false)," = ",fr(((wn*wn)+(4*q)),4))));
 }
 
@@ -2263,7 +2263,7 @@ function gensoap(s) {
   p1 = ((pr*n1)-((fc+(kc*n1))));
   l2 = ((fc+(kc*n2))-(pr*n2));
   least = clng((int(be)+1));
-  sett(s,"QText",cat("A workshop makes candles. The daily cost, {gbp}y, of making x candles is a fixed cost plus a cost proportional to x. Each candle sells for ",mon(pr),".|","(a) Write down a general equation for y.   (b) Making and selling ",n1," candles gives a profit of ",mon(p1),";  ",n2," candles gives a loss of ",mon(l2),". Show that y = ",n(kc),"x + ",fc,".   (c) Interpret ",n(kc),".   (d) Find the least number of candles for a profit."));
+  sett(s,"QText",cat("A workshop makes candles. The daily cost, {gbp}y, of making x candles is a fixed cost plus a cost proportional to x. Each candle sells for ",mon(pr),".|","(a) Write down a general equation for y.|(b) Making and selling ",n1," candles gives a profit of ",mon(p1),";  ",n2," candles gives a loss of ",mon(l2),". Show that y = ",n(kc),"x + ",fc,".|(c) Interpret ",n(kc),".|(d) Find the least number of candles for a profit."));
   setsteps(s,array("(a) y = a + bx  (a = fixed cost, b = cost of each candle)",cat("(b) Profit = ",n(pr),"x {neg} y:   ",n((pr*n1))," {neg} (a + ",n1,"b) = ",n(p1),",   ",n((pr*n2))," {neg} (a + ",n2,"b) = {neg}",n(l2)),cat("a + ",n1,"b = ",n(((pr*n1)-p1)),",   a + ",n2,"b = ",n(((pr*n2)+l2))),cat("Subtract: ",(n1-n2),"b = ",n(((((pr*n1)-p1)-(pr*n2))-l2)),",  b = ",n(kc),",  a = ",fc),cat("(c) Each extra candle costs ",mon(kc),iif((kc<1),cat(" (",n((kc*100)),"p)"),"")," to make"),cat("(d) ",n(pr),"x > ",n(kc),"x + ",fc,":   x > ",fc,"/",n((pr-kc))," = ",f(be,2),",  so at least ",least," candles")));
 }
 
@@ -2299,7 +2299,7 @@ function genbrake(s) {
   if ((abs((dp-((dr+db))))<1)) {
     dp = clng((dp+3));
   }
-  sett(s,"QText",cat("The braking distance, d m, of a car in wet conditions from a speed of V km/h is studied. A graph of log{sub1}{sub0}d against log{sub1}{sub0}V is a straight line with intercept (0, ",f(ci,2),"), and the point (",v0,", ",d0,") lies on the curve of d against V.|","(a) Explain why d = kV^n, with k {approx} ",n(kk),".   (b) Find n to 3 s.f.   (c) A driver at ",vd," km/h sees an obstacle ",dp," m ahead and reacts after ",n(rt)," s. Can the car stop in time?"));
+  sett(s,"QText",cat("The braking distance, d m, of a car in wet conditions from a speed of V km/h is studied. A graph of log{sub1}{sub0}d against log{sub1}{sub0}V is a straight line with intercept (0, ",f(ci,2),"), and the point (",v0,", ",d0,") lies on the curve of d against V.|","(a) Explain why d = kV^n, with k {approx} ",n(kk),".|(b) Find n to 3 s.f.|(c) A driver at ",vd," km/h sees an obstacle ",dp," m ahead and reacts after ",n(rt)," s. Can the car stop in time?"));
   setsteps(s,array("(a) Straight line: log d = log k + n log V, so d = kV^n (gradient n, intercept log k)",cat("log k = ",f(ci,2),":   k = 10^(",f(ci,2),") = ",f(Math.pow(10,ci),4)," {approx} ",n(kk)),cat("(b) ",d0," = ",n(kk)," {x} ",v0,"^n:   n = log(",d0,"/",n(kk),") / log ",v0," = ",n(nf),",  so d = ",n(kk),"V^",n(nf)),cat("(c) Reaction distance: ",vd," km/h = ",f((vd/3.6),2)," m/s;  ",f((vd/3.6),2)," {x} ",n(rt)," = ",f(dr,1)," m"),cat("Braking distance: ",n(kk)," {x} ",vd,"^",n(nf)," = ",f(db,1)," m"),cat("Total ",f((dr+db),1)," m ",iif(((dr+db)<dp),cat("< ",dp," m: the car stops in time"),cat("> ",dp," m: the car does not stop in time")))));
 }
 
@@ -2308,7 +2308,7 @@ function gentank(s) {
   v = clng(ri(3,20));
   r = Math.pow((((3*v)/((5*pi_)))),((1/3)));
   sm = (((2*v)/r)+((((5/3)*pi_)*r)*r));
-  sett(s,"QText",cat("A storage tank is a hollow cylinder (radius r m, height h m) closed at one end, with a hemisphere of radius r m on the other end. The walls have negligible thickness and the volume is ",v," m{^3}.|","(a) Show that the surface area is S = ",fr((2*v),1),"/r + (5/3){pi}r{^2}.   (b) Use calculus to find the radius that minimises S.   (c) Find the minimum surface area to the nearest m{^2}.   [Sphere: V = (4/3){pi}r{^3}, A = 4{pi}r{^2}]"));
+  sett(s,"QText",cat("A storage tank is a hollow cylinder (radius r m, height h m) closed at one end, with a hemisphere of radius r m on the other end. The walls have negligible thickness and the volume is ",v," m{^3}.|","(a) Show that the surface area is S = ",fr((2*v),1),"/r + (5/3){pi}r{^2}.|(b) Use calculus to find the radius that minimises S.|(c) Find the minimum surface area to the nearest m{^2}.   [Sphere: V = (4/3){pi}r{^3}, A = 4{pi}r{^2}]"));
   setsteps(s,array(cat("(a) Volume: {pi}r{^2}h + (2/3){pi}r{^3} = ",v,"  {arr}  {pi}r{^2}h = ",v," {neg} (2/3){pi}r{^3}"),"S = {pi}r{^2} (base) + 2{pi}rh (side) + 2{pi}r{^2} (hemisphere) = 3{pi}r{^2} + 2{pi}rh",cat("2{pi}rh = (2/r)({pi}r{^2}h) = ",(2*v),"/r {neg} (4/3){pi}r{^2},  so S = ",(2*v),"/r + (5/3){pi}r{^2}"),cat("(b) dS/dr = {neg}",(2*v),"/r{^2} + (10/3){pi}r = 0  {arr}  r{^3} = ",iif((vmod((3*v),5)==0),cat(idiv(((3*v)),5),"/{pi}"),cat((3*v),"/(5{pi})"))),cat("r = ",f(r,3)," m;   d{^2}S/dr{^2} = ",(4*v),"/r{^3} + 10{pi}/3 > 0, so a minimum"),cat("(c) S = ",(2*v),"/",f(r,3)," + (5/3){pi}(",f(r,3),"){^2} = ",f(sm,2)," {approx} ",f(sm,0)," m{^2}")));
 }
 
@@ -2782,7 +2782,7 @@ return P})();
 // maths past-paper pages: the part label "(a)" is on the FIRST step of each part
 function mpq(o){
   const L=s=>String(s||'').split(/\r\n|\r|\n/).filter(x=>x.trim()!=='');
-  const q=L(o.QText),steps=[];for(let i=1;i<=15;i++)if(o['Step'+i])for(const x of L(o['Step'+i]))steps.push(...x.split(/\.?\s{2,}(?=\([a-h]\)\s)/));
+  const q=L(o.QText).flatMap(x=>x.split(/\s{2,}(?=\([a-h]\)|\((?:i|ii|iii)\)\s)/)),steps=[];for(let i=1;i<=15;i++)if(o['Step'+i])for(const x of L(o['Step'+i]))steps.push(...x.split(/\.?\s{2,}(?=\([a-h]\)\s)/));
   const qs=q.join(' '),heads={};let m;const re=/\(([a-h])\)\s*(.*?)(?=\s+\([a-h]\)\s|$)/g;while((m=re.exec(qs)))heads[m[1]]=m[2].trim();
   const first=Object.keys(heads)[0];
   const p=[];let cur=null;
