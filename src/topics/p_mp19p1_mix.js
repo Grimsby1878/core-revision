@@ -1,0 +1,1 @@
+{id:'p_mp19p1_mix',subj:'maths',name:"Year 13 June 2019 P1: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(MPV['m19p1']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}}

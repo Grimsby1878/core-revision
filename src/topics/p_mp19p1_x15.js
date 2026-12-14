@@ -1,0 +1,4 @@
+{id:'p_mp19p1_x15',subj:'maths',name:"Year 13 June 2019 P1: Proof (Q10 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["Based on June 2019 · Q10 (6 marks). Write a full solution, then mark it against the model answer.", "(i) Prove that, for every natural number n, n² + 2 is not a multiple of 4.  (4)", "(ii) For real values of x, consider the claim  |3x − 28| ≥ x − 9.", "Decide whether the claim is always true, sometimes true or never true, and give a reason.  (2)"],
+  p:[['A','Model answer',["(i) n even: n = 2k, so n² + 2 = 4k² + 2, which leaves remainder 2 when divided by 4", "n odd: n = 2k + 1, so n² + 2 = 4k² + 4k + 3, which leaves remainder 3", "Every natural number is odd or even, so n² + 2 is never divisible by 4", "(ii) Sometimes true:", "x = 0 gives 28 ≥ −9, which is true", "x = 9.4 gives 0.2 ≥ 0.4, which is false"]]]};
+}}

@@ -1,0 +1,1 @@
+{id:'p_mp19p2_h5',subj:'maths',name:"Year 13 June 2019 P2: Hinge questions: sectors and limits",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q3 and Q5. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m19p2']('H5'))}}

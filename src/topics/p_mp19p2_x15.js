@@ -1,0 +1,4 @@
+{id:'p_mp19p2_x15',subj:'maths',name:"Year 13 June 2019 P2: Vectors in a triangle (Q10 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["Based on June 2019 · Q10 (6 marks). Write a full solution, then mark it against the model answer.", "In triangle OAB, OA = a and OB = b.", "C is the point with OC = 2OA, M is the midpoint of AB, and the line through C and M meets OB at N.", "(a) Find CM in terms of a and b.  (2)", "(b) Show that ON = (2 − (3/2)λ)a + ½λb, where λ is a scalar.  (2)", "(c) Hence prove that ON : NB = 2 : 1.  (2)"],
+  p:[['A','Model answer',["(a) OM = ½(a + b), OC = 2a", "CM = OM − OC = −(3/2)a + ½b", "(b) N lies on CM: ON = OC + λCM = 2a + λ(−(3/2)a + ½b)", "= (2 − (3/2)λ)a + ½λb", "(c) N is on OB, so the coefficient of a is 0: λ = 4/3, ON = (2/3)b", "NB = (1/3)b, so ON : NB = 2/3 : 1/3 = 2 : 1"]]]};
+}}

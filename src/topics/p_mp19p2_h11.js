@@ -1,0 +1,1 @@
+{id:'p_mp19p2_h11',subj:'maths',name:"Year 13 June 2019 P2: Hinge questions: log graphs and iteration",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q9 and Q11. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m19p2']('H11'))}}

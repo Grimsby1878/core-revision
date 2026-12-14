@@ -1,0 +1,1 @@
+{id:'p_mp19p1_h11',subj:'maths',name:"Year 13 June 2019 P1: Hinge questions: models and logarithms",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q7 and Q9. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m19p1']('H11'))}}

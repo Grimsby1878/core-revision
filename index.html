@@ -3892,6 +3892,66 @@ const T=[
   return{q:["Based on June 2018 · Q14 (10 marks). Write a full solution, then mark it against the model answer.", "In a study, the number of mice t months after it began is modelled by N = 900/(3 + 7e^(−0.25t)), t ≥ 0.", "(a) How many mice were there when the study began?  (1)", "(b) Prove that dN/dt = N(300 − N)/1200.  (4)", "(c) The population grows fastest at t = T. Find T.  (4)", "(d) Write down P, the largest number of mice the model allows.  (1)"],
   p:[['A','Model answer',["(a) t = 0: 900/10 = 90", "(b) N = 900(3 + 7e^(−0.25t))⁻¹, so dN/dt = 1575e^(−0.25t)/(3 + 7e^(−0.25t))²", "3 + 7e^(−0.25t) = 900/N and 7e^(−0.25t) = (900 − 3N)/N", "dN/dt = 225 × (900 − 3N)/N × N²/900² = N(300 − N)/1200", "(c) N(300 − N) is greatest when N = 150", "150 = 900/(3 + 7e^(−0.25T)): 3 + 7e^(−0.25T) = 6", "e^(−0.25T) = 3/7, T = 4 ln(7/3) = 3.39 months", "(d) P = 300"]]]};
 }},
+{id:'p_mp19p1_area',subj:'maths',name:"Year 13 June 2019 P1: Area between a curve and the x-axis (Q8)",sub:"Randomised question with worked steps",gen(){return mpq(MPV['m19p1']('AREA'))}},
+{id:'p_mp19p1_binom',subj:'maths',name:"Year 13 June 2019 P1: Binomial expansion and validity (Q4)",sub:"Randomised question with worked steps",gen(){return mpq(MPV['m19p1']('BINOM'))}},
+{id:'p_mp19p1_donow',subj:'maths',name:"Year 13 June 2019 P1: Do Now",sub:'Five warm-up questions',gen(){return MPV['m19p1']('DONOW')}},
+{id:'p_mp19p1_exit',subj:'maths',name:"Year 13 June 2019 P1: Exit ticket",sub:"Three quick questions: Q1, Q6, Q11",gen(){return epq(MPV['m19p1']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_mp19p1_factor',subj:'maths',name:"Year 13 June 2019 P1: Factor theorem (Q1)",sub:"Randomised question with worked steps",gen(){return mpq(MPV['m19p1']('FACTOR'))}},
+{id:'p_mp19p1_h11',subj:'maths',name:"Year 13 June 2019 P1: Hinge questions: models and logarithms",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q7 and Q9. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m19p1']('H11'))}},
+{id:'p_mp19p1_h5',subj:'maths',name:"Year 13 June 2019 P1: Hinge questions: factors and small angles",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q1 and Q2. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m19p1']('H5'))}},
+{id:'p_mp19p1_h8',subj:'maths',name:"Year 13 June 2019 P1: Hinge questions: expansions and graphs",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q4 and Q5. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m19p1']('H8'))}},
+{id:'p_mp19p1_mix',subj:'maths',name:"Year 13 June 2019 P1: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(MPV['m19p1']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_mp19p1_quad',subj:'maths',name:"Year 13 June 2019 P1: Completing the square and transformations (Q5)",sub:"Randomised question with worked steps",gen(){return mpq(MPV['m19p1']('QUAD'))}},
+{id:'p_mp19p1_quot',subj:'maths',name:"Year 13 June 2019 P1: The quotient rule (Q3)",sub:"Randomised question with worked steps",gen(){return mpq(MPV['m19p1']('QUOT'))}},
+{id:'p_mp19p1_race',subj:'maths',name:"Year 13 June 2019 P1: Geometric series: the race (Q11)",sub:"Geometric series",gen(){return mpq(MPV['m19p1']('RACE'))}},
+{id:'p_mp19p1_small',subj:'maths',name:"Year 13 June 2019 P1: Small angle approximations (Q2)",sub:"Randomised question with worked steps",gen(){return mpq(MPV['m19p1']('SMALL'))}},
+{id:'p_mp19p1_trig',subj:'maths',name:"Year 13 June 2019 P1: Trigonometric equations (Q6)",sub:"Randomised question with worked steps",gen(){return mpq(MPV['m19p1']('TRIG'))}},
+{id:'p_mp19p1_x15',subj:'maths',name:"Year 13 June 2019 P1: Proof (Q10 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["Based on June 2019 · Q10 (6 marks). Write a full solution, then mark it against the model answer.", "(i) Prove that, for every natural number n, n² + 2 is not a multiple of 4.  (4)", "(ii) For real values of x, consider the claim  |3x − 28| ≥ x − 9.", "Decide whether the claim is always true, sometimes true or never true, and give a reason.  (2)"],
+  p:[['A','Model answer',["(i) n even: n = 2k, so n² + 2 = 4k² + 2, which leaves remainder 2 when divided by 4", "n odd: n = 2k + 1, so n² + 2 = 4k² + 4k + 3, which leaves remainder 3", "Every natural number is odd or even, so n² + 2 is never divisible by 4", "(ii) Sometimes true:", "x = 0 gives 28 ≥ −9, which is true", "x = 9.4 gives 0.2 ≥ 0.4, which is false"]]]};
+}},
+{id:'p_mp19p1_x16',subj:'maths',name:"Year 13 June 2019 P1: The bouncing ball (Q12 (10 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["Based on June 2019 · Q12 (10 marks). Write a full solution, then mark it against the model answer.", "f(x) = 10e^(−0.25x) sin x,  x ≥ 0", "(a) Show that the x coordinates of the turning points of y = f(x) satisfy tan x = 4.  (4)", "(b) Sketch the graph of H(t) = |10e^(−0.25t) sin t|, t ≥ 0, showing how it behaves in the long term.  (2)", "H(t) models the height, in metres, of a ball t seconds after it is kicked.", "(c) Using the model, find the greatest height of the ball between its first and second bounce.  (3)", "(d) Give a reason why the model should not be used to predict when each bounce happens.  (1)"],
+  p:[['A','Model answer',["(a) f′(x) = 10e^(−0.25x) cos x − 2.5e^(−0.25x) sin x", "f′(x) = 0: 10 cos x = 2.5 sin x, so tan x = 4", "(b) Arches touching the t-axis at t = 0, π, 2π, …, each lower than the last; H → 0 as t → ∞", "(c) Between the 1st and 2nd bounce, π < t < 2π: t = π + arctan 4 = 4.467", "H = 10e^(−0.25 × 4.467) × |sin 4.467| = 3.18 m", "(d) The model has a bounce every π seconds; in reality the time between bounces gets shorter"]]]};
+}},
+{id:'p_mp19p1_x17',subj:'maths',name:"Year 13 June 2019 P1: Partial fractions and area (Q13 (11 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["Based on June 2019 · Q13 (11 marks). Write a full solution, then mark it against the model answer.", "The curve C has equation y = (p − 3x)/((2x − q)(x + 3)),  x ≠ −3, x ≠ 2, where p and q are constants.", "C has vertical asymptotes x = 2 and x = −3, and passes through the point (3, ½).", "(a) (i) Explain why q must be 4.   (ii) Show that p = 15.  (3)", "The finite region R, for x ≥ 3, is bounded by C, the x-axis and the line x = 3.", "(b) Show that the area of R is exactly a ln 2 + b ln 3, where a and b are rational constants to be found.  (8)"],
+  p:[['A','Model answer',["(a)(i) x = 2 is where 2x − q = 0, so q = 4", "(ii) At (3, ½): (p − 9)/(2 × 6) = ½, so p = 15", "(b) y = 0 when 15 − 3x = 0: x = 5, so the area is ∫ from 3 to 5", "15 − 3x = A(x + 3) + B(2x − 4):  x = 2 gives A = 9/5;  x = −3 gives B = −12/5", "∫ = [(9/10) ln(2x − 4) − (12/5) ln(x + 3)] from 3 to 5", "= (9/10) ln 3 − (12/5) ln(4/3) = (33/10) ln 3 − (24/5) ln 2", "a = −24/5,  b = 33/10"]]]};
+}},
+{id:'p_mp19p1_x18',subj:'maths',name:"Year 13 June 2019 P1: Small angles and dy/dx (Q14 (7 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["Based on June 2019 · Q14 (7 marks). Write a full solution, then mark it against the model answer.", "The curve C is given by x = 4 sin 2y,  −π/4 < y < π/4, and passes through the origin O.", "(a) Find dy/dx at O.  (2)", "(b) (i) Use the small angle approximation for sin 2y to write down an equation connecting x and y for points near O.   (ii) Explain how your answers to (a) and (b)(i) are related.  (2)", "(c) Show that, at every point (x, y) on C, dy/dx = 1/(a√(b − x²)), where a and b are constants to be found.  (3)"],
+  p:[['A','Model answer',["(a) dx/dy = 8 cos 2y; at O, y = 0: dx/dy = 8, so dy/dx = 1/8", "(b)(i) sin 2y ≈ 2y, so x ≈ 8y, i.e. y = x/8", "(ii) y = x/8 is the tangent to C at O; its gradient 1/8 matches (a)", "(c) dy/dx = 1/(8 cos 2y), with cos 2y = √(1 − sin²2y) = √(1 − x²/16)", "8√(1 − x²/16) = 2√(16 − x²)", "dy/dx = 1/(2√(16 − x²)):  a = 2, b = 16"]]]};
+}},
+{id:'p_mp19p2_brake',subj:'maths',name:"Year 13 June 2019 P2: Logarithmic models: braking distance (Q9)",sub:"Logarithmic models",gen(){return mpq(MPV['m19p2']('BRAKE'))}},
+{id:'p_mp19p2_donow',subj:'maths',name:"Year 13 June 2019 P2: Do Now",sub:'Five warm-up questions',gen(){return MPV['m19p2']('DONOW')}},
+{id:'p_mp19p2_exit',subj:'maths',name:"Year 13 June 2019 P2: Exit ticket",sub:"Three quick questions: Q1, Q8, Q7",gen(){return epq(MPV['m19p2']('EXIT'),'mix',"Mini whiteboards or a sticky note. New question gives a fresh set for each class.")}},
+{id:'p_mp19p2_func',subj:'maths',name:"Year 13 June 2019 P2: Functions: piecewise and inverse (Q6)",sub:"Functions",gen(){return mpq(MPV['m19p2']('FUNC'))}},
+{id:'p_mp19p2_h11',subj:'maths',name:"Year 13 June 2019 P2: Hinge questions: log graphs and iteration",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q9 and Q11. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m19p2']('H11'))}},
+{id:'p_mp19p2_h5',subj:'maths',name:"Year 13 June 2019 P2: Hinge questions: sectors and limits",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q3 and Q5. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m19p2']('H5'))}},
+{id:'p_mp19p2_h8',subj:'maths',name:"Year 13 June 2019 P2: Hinge questions: functions and models",sub:'Multiple choice: write A, B, C or D',gen(){return ephinge("June 2019 · Q6 and Q7. Mini whiteboards: write A, B, C or D. 3, 2, 1, show me!",MPV['m19p2']('H8'))}},
+{id:'p_mp19p2_index',subj:'maths',name:"Year 13 June 2019 P2: Indices: y as a function of x (Q1)",sub:"Indices",gen(){return mpq(MPV['m19p2']('INDEX'))}},
+{id:'p_mp19p2_mix',subj:'maths',name:"Year 13 June 2019 P2: Independent practice",sub:"Mixed questions from the paper",gen(){return epq(MPV['m19p2']('MIX'),'mix',"Work alone in your book. New question gives a fresh set; answers appear one at a time with Next step.")}},
+{id:'p_mp19p2_param',subj:'maths',name:"Year 13 June 2019 P2: Parametric curve meets a circle (Q4)",sub:"Randomised question with worked steps",gen(){return mpq(MPV['m19p2']('PARAM'))}},
+{id:'p_mp19p2_series',subj:'maths',name:"Year 13 June 2019 P2: Series: geometric and telescoping (Q8)",sub:"Series",gen(){return mpq(MPV['m19p2']('SERIES'))}},
+{id:'p_mp19p2_soap',subj:'maths',name:"Year 13 June 2019 P2: Linear models: costs and profit (Q7)",sub:"Linear models",gen(){return mpq(MPV['m19p2']('SOAP'))}},
+{id:'p_mp19p2_tank',subj:'maths',name:"Year 13 June 2019 P2: Optimisation: the storage tank (Q13)",sub:"Optimisation",gen(){return mpq(MPV['m19p2']('TANK'))}},
+{id:'p_mp19p2_trap',subj:'maths',name:"Year 13 June 2019 P2: The trapezium rule: the runway (Q2)",sub:"The trapezium rule",gen(){return mpq(MPV['m19p2']('TRAP'))}},
+{id:'p_mp19p2_x15',subj:'maths',name:"Year 13 June 2019 P2: Vectors in a triangle (Q10 (6 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["Based on June 2019 · Q10 (6 marks). Write a full solution, then mark it against the model answer.", "In triangle OAB, OA = a and OB = b.", "C is the point with OC = 2OA, M is the midpoint of AB, and the line through C and M meets OB at N.", "(a) Find CM in terms of a and b.  (2)", "(b) Show that ON = (2 − (3/2)λ)a + ½λb, where λ is a scalar.  (2)", "(c) Hence prove that ON : NB = 2 : 1.  (2)"],
+  p:[['A','Model answer',["(a) OM = ½(a + b), OC = 2a", "CM = OM − OC = −(3/2)a + ½b", "(b) N lies on CM: ON = OC + λCM = 2a + λ(−(3/2)a + ½b)", "= (2 − (3/2)λ)a + ½λb", "(c) N is on OB, so the coefficient of a is 0: λ = 4/3, ON = (2/3)b", "NB = (1/3)b, so ON : NB = 2/3 : 1/3 = 2 : 1"]]]};
+}},
+{id:'p_mp19p2_x16',subj:'maths',name:"Year 13 June 2019 P2: The curve y = x^x (Q11 (11 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["Based on June 2019 · Q11 (11 marks). Write a full solution, then mark it against the model answer.", "The curve C has equation y = x^x,  x > 0.", "(a) By first taking logarithms, find the x coordinate of the turning point of C. Solutions based entirely on graphical or numerical methods are not acceptable.  (5)", "The point P(α, 2) lies on C.", "(b) Show that 1.5 < α < 1.6.  (2)", "An iteration formula that might be used to find α is xₙ₊₁ = 2xₙ^(1 − xₙ).", "(c) Starting with x₁ = 1.5, find x₄ to 3 decimal places.  (2)", "(d) Describe the long-term behaviour of xₙ.  (2)"],
+  p:[['A','Model answer',["(a) ln y = x ln x", "(1/y) dy/dx = ln x + 1, so dy/dx = x^x(ln x + 1)", "dy/dx = 0 gives ln x = −1, so x = 1/e  (x^x is never 0)", "(b) 1.5^1.5 = 1.837 < 2 and 1.6^1.6 = 2.121 > 2", "y = x^x is continuous, so 1.5 < α < 1.6", "(c) x₂ = 1.633, x₃ = 1.466, x₄ = 1.673", "(d) The values oscillate on either side of α and move further away: the sequence diverges"]]]};
+}},
+{id:'p_mp19p2_x17',subj:'maths',name:"Year 13 June 2019 P2: Trigonometric identity (Q12 (7 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["Based on June 2019 · Q12 (7 marks). Write a full solution, then mark it against the model answer.", "(a) Prove that  cos 3θ/sin θ + sin 3θ/cos θ ≡ 2 cot 2θ,  θ ≠ (90n)°, n ∈ ℤ.  (4)", "(b) Hence solve, for 90° < θ < 180°, the equation  cos 3θ/sin θ + sin 3θ/cos θ = 4,  giving any solutions to one decimal place.  (3)"],
+  p:[['A','Model answer',["(a) Common denominator: (cos 3θ cos θ + sin 3θ sin θ)/(sin θ cos θ)", "Numerator = cos(3θ − θ) = cos 2θ", "Denominator = ½ sin 2θ", "So the expression = 2 cos 2θ/sin 2θ = 2 cot 2θ", "(b) 2 cot 2θ = 4, so tan 2θ = ½", "180° < 2θ < 360°: 2θ = 180° + 26.57° = 206.57°", "θ = 103.3°"]]]};
+}},
+{id:'p_mp19p2_x18',subj:'maths',name:"Year 13 June 2019 P2: The growing tree (Q14 (15 marks))",sub:'Extended answer with model answer',gen(){
+  return{q:["Based on June 2019 · Q14 (15 marks). Write a full solution, then mark it against the model answer.", "(a) Using the substitution u = 4 − √h, show that  ∫ dh/(4 − √h) = −8 ln|4 − √h| − 2√h + k,  where k is a constant.  (6)", "Scientists model the height, h metres, of a slow-growing tree t years after it is planted by  dh/dt = t^0.25 (4 − √h)/20.", "(b) According to the model, what range of heights can these trees have?  (2)", "One tree is 1 m tall when it is planted.", "(c) Use the model to find how long this tree takes to reach a height of 12 m, giving your answer to 3 significant figures.  (7)"],
+  p:[['A','Model answer',["(a) √h = 4 − u, so h = (4 − u)² and dh = −2(4 − u) du", "∫ −2(4 − u)/u du = ∫ (2 − 8/u) du = 2u − 8 ln|u| + c", "= 8 − 2√h − 8 ln|4 − √h| + c = −8 ln|4 − √h| − 2√h + k", "(b) Growth stops when √h = 4, so heights are less than 16 m (0 < h < 16)", "(c) ∫ dh/(4 − √h) = ∫ t^0.25/20 dt = t^1.25/25 + c", "t = 0, h = 1: c = −8 ln 3 − 2", "h = 12: −8 ln(4 − √12) − 2√12 = t^1.25/25 − 8 ln 3 − 2", "t^1.25 = 221.3, so t = 75.2 years"]]]};
+}},
 {id:'p_multiple',subj:'phys',name:'Physics Questions (Multiple)',sub:'79 multiple-choice exam questions',gen(){
   const D=[["Strain = change in length ÷ original length", "Correct answer = B"], ["Force is a vector quantity - as is displacement", "Correct answer = B"], ["Horizontal velocity is constant - so either A or C", "Velocity starts as positive then instantaneously zero then negative", "Correct answer = C"], ["X is brittle - it has very little yield and rupture occurs with no noticeable rate in elongation", "Y is ductile - there is some plastic deformation after Hooke's Law has been obeyed. Hard materials resist plastic deformation", "Correct answer = A"], ["Resolving Vertically - downward force = W", "Upward force = 3T cosθ therefore 3T cosθ = W", "Correct answer = C"], ["Correct answer = C"], ["Conservation of energy mgh = ½mv²", "gh = ½v² therefore v = √2gh", "Correct answer = D"], ["Newton's 1st = a body remains at rest or constant speed unless acted upon by a force", "Newton's 3rd = when two bodies interact, they exert equal and opposite forces on each other", "Correct answer = D"], ["Work Done = Scalar (no direction just magnitude)", "Displacement = vector (direction and magnitude)", "Correct answer = B"], ["F=kx --> 2.5 = 4k --> k = 5/8", "F=5x/8 --> 10 = 5x/8  --> x = 16.", "Correct answer = C (an ADDITIONAL 12cm)"], ["The reaction has to be perpendicular to slope so either A or C", "C is incorrect as the Tension is too short (F + horizontal component of W)", "Correct answer = A"], ["u=0, s=? a=9.8 t = 1.6     s = ut + ½at²", "s = ½ x 9.8 x 1.6² --> s = 12.544", "Correct answer = B"], ["Both A & B are incorrect as the ball falls from rest (i.e. v = 0 at t = 0)", "C is not correct as the ball rebounds with a greater velocity than the velocity it hit the ground", "Correct answer = D"], ["A & B are incorrect as both time and volume are scalar", "C is incorrect because although velocity is a vector, speed is scalar", "Correct answer = D"], ["C&D are incorrect as they concern the circumference (i.e. distance travelled)", "A is not correct as it is only half the distance", "Correct answer = B"], ["v² = u² + 2as --> v² = 2 x 9.81 x 1.5 --> v² = 29.43", "KE = ½mv² --> KE = ½ x 0.04 x 29.43 --> KE = 0.5886", "Correct answer = D"], ["Constant velocity therefore all forces are in equilibrium", "Correct answer = B"], ["Using Pythagoras", "R = √4² + 3² therefore R = 5", "Correct answer = C"], ["h = 450sin25 (using trigonometry)", "Work done = mgh = 80 x g x 450sin25", "Correct answer = D"], ["Extension of M is the same as L - which is x", "Extension of N is the same as L and M", "Correct answer = D"], ["Acceleration is not a force", "Correct answer = D"], ["F = kx --> 5 = 25x --> x = 0.2m", "Two springs therefore extension = 0.1m", "Correct answer = A"], ["W.D. = F x d - the greatest work done is the force with greatest horizontal component", "cos(30) > cos (45) > cos(60)", "Correct answer = C"], ["Work Done is the area under a force / extension graph", "Not answer A as the area is greater than the projected triangle", "Correct answer = B"], ["Newton's 3rd = when two bodies interact, they exert equal and opposite forces on each other", "Correct answer = D"], ["work done is a scalar, velocity is a vector", "weight is a vector", "Correct answer = D"], ["brittle materials do not deform plastically, ductile materials deform under tension", "tough is about the energy required to fracture", "Correct answer = C"], ["a = (v - u) / t", "a = 30 / 7.5", "Correct answer = C"], ["A is not correct because Q has the same change in Egrav.", "Correct answer = B"], ["This object is decelerating because the gradient of the graph is decreasing.", "A & B are not correct because the object would be accelerating, D is not correct because there would be no change of velocity", "Correct answer = C"], ["Newton's 1st = a body remains at rest or constant speed unless acted upon by a force", "A is not correct because they are equal according to Newton’s third law, B is not correct because Nt > Nb due to the weight of the box.  D is not correct because Nt > Wt due to the weight of the box", "Correct answer = C"], ["C is correct because half the force is on each spring so the spring constant is doubled, which will halve the extension for a given load", "Correct answer = C"], ["The bubble is moving at constant velocity - therefore all forces are in equilibrium", "Resolving vertically: drag + weight = upthrust", "Correct answer = C"], ["The key part of the question is whilst braking... need to find the area under the graph from 1s", "½ x 5 x 15 = 37.5m", "Correct answer = A"], ["A = nano and giga, C = nano and mega, D = pico and mega", "Correct answer = B"], ["GPE = mgh - since maass and height are the same, GPE is the same - so either C or D are correct", "Power = Work Done ÷ time. Since student P has lower time, the power generated is higher", "Correct answer = C"], ["The initial velocity is in a downward direction - so displacement is negative from starting point", "D is incorrect as the displacement cannot instantaneously change position", "Correct answer = B"], ["the reading on the scales (assuming it is in newtons) = ma + mg. There is only a change in the reading as the lift starts its motion i.e. the reading goes from mg to mg + ma", "The reading will increase - B is incorrect as the reading increases from mg to mg + ma at the instant it starts to accelerate only (constant acceleration)", "Correct answer = A"], ["W is the force required to fracture the wire, X is the yield point (beyond this point, permananent deformation will occur", "Z is the limit of proportionality (the point beyond which Hooke's law is no longer true when stretching a material)", "Correct answer = A"], ["Acceleration of a velocity / time graph is the gradient of the line. The gradient of the line is negative - so this rules out A & C", "Gradient = Δy ÷ Δx = -15/2 = -7.5", "Correct answer = B"], ["Distance - not displacement - so area between the velocity line and x-axis", "½ x 2 x 15 + ½ x 2 x 15 = 30m", "Correct answer = C"], ["Perpendicular component of W is W cosθ", "As θ increases, cosθ decreases", "Correct answer = A"], ["F = kx therefore k = F/x", "k = 1.5/0.03 = 50", "Correct answer = D"], ["The horizontal component of velocity is constant as there are no external forces acting on it", "The only external forces acting is gravity in a vertical direction", "Correct answer = C"], ["A is incorrect since this graph shows a constant velocity, B is incorrect since the graph is plotted against distance, not time.", "D is incorrect since this shows an increasing acceleration. C is correct as it shows a constant acceleration for the constant resultant force.", "Correct answer = C"], ["power = work done / time. Work done = mgh", "power = 650 x 9.81 x 140 / 25 = 35708", "Correct answer = C"], ["Displacement = √6² + 6²", "Displacement = √72", "Correct answer = D"], ["Constant speed therefore resultant forces are in equilibrium - therefore horizontal forces in equilibrium", "Tp cosθ + Tq cos 2θ", "Correct answer = B"], ["Check the gradient is correct", "acceleration is the gradient of a velocity / time graph", "Correct answer = B"], ["Using SOH CAH TOA", "sin(22.6) = 5.5 / vel therefore vel = 5.5/sin22.6", "Correct answer = C"], ["Consider clockwise and anttclockwise moments around pivot", "Which arrangement has both in same direction (not in equilibrium)", "Correct answer = B"], ["Normal force acts up perpendicular to slope - rules out B and D", "Normal force is perpendicular to Force which acts up slope", "Correct answer = A"], ["GPE = mgh", "Notice weight is given (i.e. mg) - so just weight x height", "Correct answer = B"], ["SUVAT = s = ut + ½at²", "Note distance is in cm", "Correct answer = A"], ["Resultant Force: T = mg + D", "T - mg - D = ma", "Correct answer = D"], ["Resolve perpendicular to lever & moment = perdicular force x distance", "Perpendicular force = Wcosθ", "Correct answer = B"], ["From formula sheet T = 2π/ω therefore ω = 2π/T", "T = time for one complete oscillation = 1/50 therefore ω = 2π x 50", "Correct answer = D"], ["Conservation of momentum", "Momentum before = 0.5 x 2 + -1 x 1 = 0", "Correct answer = A"], ["Correct answer is A", "C & D are not correct as the velocity must switch sign when ball rebounds", "B is not correct as rebound velocity will be about 0.7 x initial velocity"], ["Correct answer is A", "The other diagrams are not showing forces in equilibrium"], ["Correct answer is B", "Work done = power x time (5.2 x 1.1)", "Change in energy is 0.4 - so work done against resistive forces = 5.2 x 1.1 - 0.4"], ["Correct answer is A", "Angular Velocity = 5 x 2π/20"], ["Correct answer is D", "mg - r = ma"], ["Correct answer is B", "According to m/s the others are correct equations in vertical plane"], ["Correct answer is B", "gravitational force is equal to centripetal force, so the velocity is independent of the mass of the satellite"], ["Correct answer is C", "A & B are incorrect because the atomic mass number must decrease by 16, which corresponds to 4 alpha decays", "D is not correct because the atomic number would decrease by 8 due to alpha decay, then increase by 6 due to beta decay"], ["Correct answer is D", "elastic strain energy is equal to ½F²/k"], ["Correct answer is B", "A is not correct because the initial gradient is not zero. The acceleration at the start is zero, so the velocity graph must have an initial gradient of zero", "C is not correct because the initial gradient is not zero", "D is not correct because the velocity in the first quarter cycle is decreasing"], ["Correct answer is D", "doubling the force and the length whilst halving the diameter leads to an increase by a factor of 16"], ["Correct answer is D", "A&B - car keeps moving with centripetal motion", "C - car keeps moving with circular motion"], ["Correct answer is D", "efficiency = useful output/input = 40/44"], ["Correct answer is D", "A is not the correct answer, as change in momentum is the same.", "B is not the correct answer, as change in velocity is the same.", "C is not the correct answer, as force decreases."], ["Correct answer is B", "the gradient of the velocity graph must increase."], ["Correct answer is B", "A is not correct as Ek = 0 when x = amplitude", "C and D are not correct as Ek is a scalar quantity"], ["Correct answer is B", "Q moves faster than P as it has a smaller mass and they have the same magnitude of momentum."], ["Correct answer is A", "the only force on the ball is weight"], ["Correct answer is C", "√(2 x 9.81 x 0.83) + 1.72² from combining the vertical velocity from v² = u² + 2as and horizontal velocity of the ball"], ["Correct answer is C", "W s: from P = ΔE/t, energy = power × time, so 1 J = 1 W s", "A is not correct because this answer is the unit of force x time", "B is not correct because this answer is the unit of force", "D is not correct because this answer is the unit of momentum"], ["Correct answer is A The v-t graph is a graph of the gradient of the s-t graph.", "B is not correct because this answer shows a decreasing positive velocity, followed by an increasing negative velocity", "C is not correct because this answer shows a constant positive velocity followed by a constant negative velocity then an increasing Negative velocity", "D is not correct because this answer shows a velocity of zero, then an infinite velocity, followed by a velocity of zero again."]];
   const n=R(D.length)+1,L=D[n-1],ai=L.findIndex(x=>/^Correct answer (=|is) [A-D]/.test(x)),ans=L[ai].replace(/^Correct answer (=|is) /,''),rest=L.filter((_,i)=>i!==ai);
@@ -23472,6 +23532,1346 @@ function genh11(s) {
 }
 
 const M={FUNC:genfunc,VECT:genvect,SERIES:genseries,NR:gennr,TRIG:gentrig,RUGBY:genrugby,MINT:genmint,PARTIAL:genpartial,MIX:genmix,EXIT:genexit,DONOW:gendonow,H8:genh8,H11:genh11};return t=>{OUT={};const r=M[t](null);return r!==undefined?r:OUT}})();
+P['m19p1']=(()=>{let OUT={};function sett(s,nm,txt){OUT[nm]=u(vstr(txt))}function setq(s,nm,k,txt){OUT[nm]=u(vstr(txt))}function setsteps(s,a){a.forEach((x,i)=>sett(s,'Step'+(i+1),vstr(x)))}
+const pi_=Math.PI;
+function pb(v) {
+  v = clng(v);
+  let __r = "";
+  if ((v<0)) {
+    __r = cat("(",f(v,0),")");
+  } else {
+    __r = cstr(v);
+  }
+  return __r;
+}
+
+function minsec(t) {
+  let secs = 0, __r = "";
+  secs = clng(int(((t*60)+0.5)));
+  __r = cat((idiv(secs,60))," minutes ",(vmod(secs,60))," seconds");
+  return __r;
+}
+
+function acosd(c) {
+  let __r = 0;
+  if ((c>=1)) {
+    __r = 0;
+  } else if ((c<=(-1))) {
+    __r = 180;
+  } else if ((c==0)) {
+    __r = 90;
+  } else if ((c>0)) {
+    __r = ((atn((sqr((1-(c*c)))/c))*180)/pi_);
+  } else {
+    __r = (180+((atn((sqr((1-(c*c)))/c))*180)/pi_));
+  }
+  return __r;
+}
+
+function minpos(best, v) {
+  let __r = 0;
+  if (((v>0.0000001)&&(((best==0)||(v<best))))) {
+    __r = v;
+  } else {
+    __r = best;
+  }
+  return __r;
+}
+
+function genfactor(s) {
+  let p = 0, q = 0, r = 0, c = 0, h = 0, nu = 0, de = 0, a = 0;
+  D1: do {
+    p = clng(ri(1,4));
+    q = clng(ri(1,3));
+    r = clng(ri((-6),6));
+    c = clng(ri(1,6));
+    h = clng(pick((-3),(-2),(-1),1,2,3));
+    nu = clng((-(((((p*h)*h)*h)+(r*h)))));
+    de = clng((((q*h)*h)+c));
+  } while (!(((((r!=0)&&(nu!=0))&&(vmod(nu,de)==0))&&(abs(idiv(nu,de))<=12))));
+  a = clng(idiv(nu,de));
+  sett(s,"QText",cat("f(x) = ",terms(p,"x{^3}",true),terms(q,"ax{^2}",false),terms(r,"x",false),terms(c,"a",false),"|","Given that ",brx("x",h)," is a factor of f(x), find the value of the constant a."));
+  setsteps(s,array(cat(brx("x",h)," is a factor, so f(",f(h,0),") = 0  (factor theorem)"),cat("f(",f(h,0),") = ",iif((p==1),"",cstr(p)),"(",f(h,0),"){^3} + ",iif((q==1),"",cstr(q)),"a(",f(h,0),"){^2} + ",pb(r),"(",f(h,0),") + ",iif((c==1),"",cstr(c)),"a"),cat("= ",f(((((p*h)*h)*h)+(r*h)),0),terms((((q*h)*h)+c),"a",false)," = 0"),cat(terms(de,"a",true)," = ",f(nu,0),"  {arr}  a = ",f(a,0))));
+}
+
+function gensmall(s) {
+  let m = 0, c = 0, al = 0, x = 0, i = 0, _ef2 = undefined;
+  D1: do {
+    m = clng(ri(1,4));
+    c = pick(0.5,0.6,0.7,0.8,0.9);
+    al = ((-m)+sqr((((m*m)+2)-(2*c))));
+  } while (!((al<0.42)));
+  x = al;
+  F2: for (i = 1, _eF2 = 20; i<=_eF2; i += 1) {
+    x = (x-((((cos(x)-(m*x))-c))/(((-sin(x))-m))));
+  }
+  sett(s,"QText",cat("x is measured in radians. Consider the equation  cos x",terms((-m),"x",false)," {neg} ",n(c)," = 0|","(a) Using a sketch of y = cos x, explain why the equation has only one real root.   (b) The root is {alpha}, and {alpha} is small. Use the small angle approximation for cos x to estimate {alpha} to 3 decimal places."));
+  setsteps(s,array(cat("(a) Rearrange: cos x = ",terms(m,"x",true)," + ",n(c),". This straight line has positive gradient and meets y = cos x exactly once, so one real root"),cat("(b) cos x {approx} 1 {neg} x{^2}/2:   1 {neg} x{^2}/2",terms((-m),"x",false)," {neg} ",n(c)," = 0"),cat("Multiply by {neg}2:   x{^2}",terms((2*m),"x",false)," {neg} ",n((2-(2*c)))," = 0"),cat("x = {neg}",m," {pm} {sqrt}(",(m*m)," + ",n((2-(2*c))),") = {neg}",m," {pm} {sqrt}",n((((m*m)+2)-(2*c)))),cat("{alpha} is small, so take the + sign:  {alpha} {approx} ",f(al,3),"   (the true root is ",f(x,3),")")));
+}
+
+function genquot(s) {
+  let p = 0, k = 0, r = 0, a = 0, num = "", xk = "";
+  D1: do {
+    p = clng(ri(2,6));
+    k = clng(pick(1,2,3,(-1),(-2)));
+    r = clng(ri((-5),5));
+    a = clng(((((2*p)*k)*k)-(2*r)));
+  } while (!((a!=0)));
+  num = cat(terms(p,"x{^2}",true),terms(((2*p)*k),"x",false),terms(r,"",false));
+  xk = brx("x",(-k));
+  sett(s,"QText",cat("y = (",num,") / ",xk,"{^2},   x {ne} ",f((-k),0),"|","(a) Show that dy/dx = A / ",xk,"^n, where A and n are constants to be found.   (b) Hence deduce the range of values of x for which dy/dx < 0."));
+  setsteps(s,array(cat("(a) u = ",num,", u{prime} = ",terms((2*p),"x",true),terms(((2*p)*k),"",false),";   v = ",xk,"{^2}, v{prime} = 2",xk),cat("dy/dx = [(",terms((2*p),"x",true),terms(((2*p)*k),"",false),")",xk,"{^2} {neg} 2",xk,"(",num,")] / ",xk,"{^4}"),cat("Cancel ",xk,":  numerator (",terms((2*p),"x",true),terms(((2*p)*k),"",false),")",xk," {neg} 2(",num,") = ",f(a,0)),cat("dy/dx = ",f(a,0)," / ",xk,"{^3}:   A = ",f(a,0),", n = 3"),cat("(b) ",iif((a>0),cat("A > 0, so dy/dx < 0 when ",xk,"{^3} < 0:   x < ",f((-k),0)),cat("A < 0, so dy/dx < 0 when ",xk,"{^3} > 0:   x > ",f((-k),0))))));
+}
+
+function genbinom(s) {
+  let c = 0, c2 = 0, x1 = 0, x2 = 0, sg = 0, kd = 0, x3 = 0, l1 = "", l2 = "", l3 = "", lst = "", ap = 0, _sc0 = undefined;
+  c = clng(pick(2,2,3));
+  c2 = clng((c*c));
+  x1 = clng((-((c2+ri(2,12)))));
+  x2 = clng(ri(1,(c2-1)));
+  sg = clng(pick(1,(-1)));
+  kd = clng(ri(2,4));
+  x3 = (sg/kd);
+  l1 = cat("x = ",f(x1,0));
+  l2 = cat("x = ",x2);
+  l3 = cat("x = ",fr(sg,kd));
+  _sc0 = ri(1,3);
+  if (false) {
+  } else if ((_sc0==1)) {
+    lst = cat(l1,",   ",l2,",   ",l3);
+  } else if ((_sc0==2)) {
+    lst = cat(l2,",   ",l3,",   ",l1);
+  } else {
+    lst = cat(l3,",   ",l1,",   ",l2);
+  }
+  ap = (((1/c)+(x3/((2*Math.pow(c,3)))))+(((3*x3)*x3)/((8*Math.pow(c,5)))));
+  sett(s,"QText",cat("(a) Find the first three terms, in ascending powers of x, of the binomial expansion of 1/{sqrt}(",c2," {neg} x), giving each coefficient in its simplest form.|","(b) Without evaluating the expansion, and giving reasons, state which of  ",lst,"  (i) must not be substituted  (ii) gives the most accurate approximation."));
+  setsteps(s,array(cat("(a) (",c2," {neg} x)^({neg}{half}) = ",c2,"^({neg}{half})(1 {neg} x/",c2,")^({neg}{half}) = (1/",c,")(1 {neg} x/",c2,")^({neg}{half})"),cat("(1 + y)^({neg}{half}) {approx} 1 {neg} {half}y + (3/8)y{^2}, with y = {neg}x/",c2),cat("= (1/",c,")[1 + x/",(2*c2)," + 3x{^2}/",((8*c2)*c2),"]"),cat("= ",fr(1,c),termf(1,(2*Math.pow(c,3)),"x",false),termf(3,(8*Math.pow(c,5)),"x{^2}",false)),cat("(b)(i) Valid only for {bar}x{bar} < ",c2,";  x = ",f(x1,0)," is outside this, so must not be used"),cat("(ii) x = ",fr(sg,kd),": the smallest {bar}x{bar}, so later terms are smallest and the approximation is most accurate"),cat("Check: x = ",fr(sg,kd)," gives ",f(ap,5),";  true value 1/{sqrt}",n(rd((c2-x3),4))," = ",f((1/sqr((c2-x3))),5))));
+}
+
+function genquad(s) {
+  let a = 0, p = 0, q = 0, b = 0, c = 0, t = 0, sh = 0, e = 0, k = 0, xt = "";
+  a = clng(ri(1,3));
+  p = clng(pick(1,2,3,(-1),(-2),(-3)));
+  q = clng(ri(1,9));
+  b = clng(((2*a)*p));
+  c = clng((((a*p)*p)+q));
+  t = clng(pick(1,2,3,(-1),(-2),(-3)));
+  sh = clng(pick((-6),(-5),(-4),(-3),(-2),2,3,4,5));
+  e = clng(((c-(b*t))+sh));
+  k = clng((q*ri(2,5)));
+  xt = brx("x",t);
+  sett(s,"QText",cat("f(x) = ",terms(a,"x{^2}",true),terms(b,"x",false),terms(c,"",false),"|","(a) Write f(x) in the form a(x + b){^2} + c.   (b) Sketch y = f(x), showing where it meets the axes and its turning point.   (c)(i) Describe fully the transformation that maps y = f(x) onto y = g(x), where g(x) = ",iif((a==1),"",cstr(a)),xt,"{^2}",terms(b,"x",false),terms(e,"",false),".   (ii) Find the range of h(x) = ",k,"/(",terms(a,"x{^2}",true),terms(b,"x",false),terms(c,"",false),")."));
+  setsteps(s,array(cat("(a) f(x) = ",iif((a==1),"",cat(a,"[")),"x{^2}",terms((2*p),"x",false),iif((a==1),"","]")," + ",c," = ",iif((a==1),"",cstr(a)),brx("x",(-p)),"{^2} {neg} ",((a*p)*p)," + ",c),cat("= ",iif((a==1),"",cstr(a)),brx("x",(-p)),"{^2} + ",q,":   a = ",a,", b = ",f(p,0),", c = ",q),cat("(b) U-shaped; crosses the y-axis at (0, ",c,"); minimum point (",f((-p),0),", ",q,"); no x-intercepts since the minimum is above the x-axis"),cat("(c)(i) g(x) = ",iif((a==1),"",cstr(a)),xt,"{^2}",terms(b,"x",false),terms(((-b)*t),"",false),terms(c,"",false),terms(sh,"",false)," = f(x",terms((-t),"",false),")",terms(sh,"",false)),cat("A translation by ",f(t,0)," in the x-direction and ",f(sh,0)," in the y-direction  (vector (",f(t,0),", ",f(sh,0),"))"),cat("(ii) f(x) {ge} ",q," for all x, so 0 < h(x) {le} ",k,"/",q,":   0 < h(x) {le} ",fr(k,q))));
+}
+
+function gentrig(s) {
+  let a = 0, b = 0, c = 0, cs = 0, al = 0, best = 0;
+  D1: do {
+    a = clng(ri(2,9));
+    b = clng(ri(1,((2*a)-1)));
+  } while (!((gcd(b,(2*a))==1)));
+  c = clng(pick(10,15,20,25,30,35,40));
+  cs = sqr((b/((2*a))));
+  al = acosd(cs);
+  best = 0;
+  best = minpos(best,(c-180));
+  best = minpos(best,((c-180)+al));
+  best = minpos(best,(c-al));
+  best = minpos(best,c);
+  best = minpos(best,(c+al));
+  best = minpos(best,((c+180)-al));
+  best = minpos(best,(c+180));
+  sett(s,"QText",cat("(a) Solve, for {neg}180{deg} {le} {th} {le} 180{deg}, the equation  ",a," sin 2{th} = ",iif((b==1),"",cstr(b))," tan {th},  giving answers to one decimal place where necessary.|","(b) Deduce the smallest positive solution of  ",a," sin(2x {neg} ",(2*c),"{deg}) = ",iif((b==1),"",cstr(b))," tan(x {neg} ",c,"{deg})."));
+  setsteps(s,array(cat("(a) sin 2{th} = 2 sin {th} cos {th},  tan {th} = sin {th}/cos {th}:   ",(2*a)," sin {th} cos {th} = ",iif((b==1),"",cstr(b))," sin {th}/cos {th}"),cat("sin {th}(",(2*a)," cos{^2}{th} {neg} ",b,") = 0   (do not divide by sin {th})"),"sin {th} = 0:   {th} = {neg}180{deg}, 0{deg}, 180{deg}",cat("cos{^2}{th} = ",fr(b,(2*a)),":   cos {th} = {pm}",f(cs,4)),cat("{th} = {pm}",f(al,1),"{deg},  {pm}",f((180-al),1),"{deg}"),cat("(b) Put {th} = x {neg} ",c,"{deg}, so x = {th} + ",c,"{deg}"),cat("Smallest positive x = ",f(best,1),"{deg}")));
+}
+
+function genarea(s) {
+  let p = 0, q = 0, b1 = 0, c1 = 0, k = 0, d = 0, b0 = 0, b2 = 0;
+  p = clng(ri(1,3));
+  q = clng((p+ri(1,4)));
+  b1 = clng((((-2)*p)-(4*q)));
+  c1 = clng(((p*p)+((2*p)*q)));
+  k = clng((Math.pow(p,3)*((p+(2*q)))));
+  d = ((b1*b1)-(12*c1));
+  b0 = ((((-b1)-sqr(d)))/6);
+  b2 = ((((-b1)+sqr(d)))/6);
+  sett(s,"QText",cat("The curve y = x(x + ",p,")(x {neg} ",q,") crosses the x-axis at ",f((-p),0),", 0 and ",q,". R{sub1} is bounded by the curve and the negative x-axis. R{sub2} is bounded by the curve, the positive x-axis and the line x = b, where 0 < b < ",q,".|","(a) Show that the area of R{sub1} is ",fr(k,12),".   (b) Given that R{sub1} and R{sub2} have equal areas, show that (b + ",p,"){^2}(3b{^2}",terms(b1,"b",false),terms(c1,"",false),") = 0 and find b.   (c) Explain the significance of the other root, ",f(b2,3),"."));
+  setsteps(s,array(cat("(a) y = x{^3}",terms((p-q),"x{^2}",false),terms(((-p)*q),"x",false),":   {int} y dx = x{^4}/4",termf((p-q),3,"x{^3}",false),termf(((-p)*q),2,"x{^2}",false)),cat("R{sub1} = [ ] from ",f((-p),0)," to 0 = 0 {neg} (",fr((-k),12),") = ",fr(k,12)),cat("(b) R{sub2} is below the axis, so equal areas means {int} from ",f((-p),0)," to b of y dx = 0"),cat("Multiply by 12:   3b{^4}",terms((4*((p-q))),"b{^3}",false),terms((((-6)*p)*q),"b{^2}",false)," + ",k," = 0"),cat("b = ",f((-p),0)," is a double root:   (b + ",p,"){^2}(3b{^2}",terms(b1,"b",false),terms(c1,"",false),") = 0"),cat("3b{^2}",terms(b1,"b",false),terms(c1,"",false)," = 0:   b = ",f(b0,3)," (since 0 < b < ",q,")"),cat("(c) b = ",f(b2,3)," > ",q,": there the area above the axis from ",q," to b, added to R{sub1}, equals the area below the axis from 0 to ",q)));
+}
+
+function genrace(s) {
+  let nk = 0, m = 0, t = 0, pc = 0, r = 0, a6 = 0, sr = 0, tot = 0;
+  nk = clng(pick(15,20,21,25));
+  m = clng(ri(3,6));
+  t = pick(4,4.5,5,5.5,6,6.5);
+  pc = clng(ri(2,5));
+  r = (1+(pc/100));
+  a6 = (((m*t)+(t*r))+((t*r)*r));
+  sr = (((t*r)*((Math.pow(r,((nk-m)))-1)))/((r-1)));
+  tot = ((m*t)+sr);
+  sett(s,"QText",cat("A runner enters a ",nk," km race. Each of the first ",m," km takes ",n(t)," minutes. After that, each kilometre is modelled to take ",pc,"% longer than the one before.|","(a) Show that the first ",(m+2)," km take ",minsec(a6),".   (b) Show that kilometre k, for ",(m+1)," {le} k {le} ",nk,", takes ",n(t)," {x} ",n(r),"^(k {neg} ",m,") minutes.   (c) Estimate the total time for the race, in minutes and seconds."));
+  setsteps(s,array(cat("(a) First ",m," km: ",m," {x} ",n(t)," = ",n((m*t))," min"),cat("Next two: ",n(t)," {x} ",n(r)," + ",n(t)," {x} ",n(r),"{^2} = ",f(((t*r)+((t*r)*r)),4),";  total ",f(a6,4)," min = ",minsec(a6)),cat("(b) Kilometre ",(m+1)," takes ",n(t)," {x} ",n(r),", and each later one is {x} ",n(r),": kilometre k takes ",n(t)," {x} ",n(r),"^(k {neg} ",m,")"),cat("(c) The last ",(nk-m)," km form a geometric series:  a = ",f((t*r),3),",  r = ",n(r),",  n = ",(nk-m)),cat("S = ",f((t*r),3),"(",n(r),"^",(nk-m)," {neg} 1)/(",n(r)," {neg} 1) = ",f(sr,3)," min"),cat("Total = ",n((m*t))," + ",f(sr,3)," = ",f(tot,3)," min = ",minsec(tot))));
+}
+
+function genmix(s) {
+  let k = 0, v0 = 0, v1 = 0, ny = 0, p = 0, q = 0, h = 0, rem0 = 0, kk = 0, xt = 0, a = 0, b = 0, ra = 0, rb = 0, pp = 0, qq = 0, ka = 0, mb = 0;
+  k = clng(ri(3,9));
+  setq(s,"Q1",1,cat("a and b satisfy log a {neg} log b = log(a {neg} b). Show that a = b{^2}/(b {neg} 1) and find a when b = ",k,"."));
+  sett(s,"Ans1",cat("log(a/b) = log(a {neg} b):  a = ab {neg} b{^2},  a(b {neg} 1) = b{^2};  b = ",k,":  a = ",fr((k*k),(k-1))));
+  v0 = clng(rs(12000,30000,1000));
+  v1 = clng(rd((v0*rs(0.75,0.9,0.01)),(-2)));
+  ny = clng(ri(4,10));
+  setq(s,"Q2",2,cat("A car is worth ",gbp(v0)," new and ",gbp(v1)," after one year. Using V = Ap^t, estimate its value after ",ny," years."));
+  sett(s,"Ans2",cat("A = ",v0,", p = ",v1,"/",v0," = ",n(rd((v1/v0),4)),":  V = ",gbp((v0*Math.pow(((v1/v0)),ny)))));
+  p = clng(ri(1,4));
+  q = clng(ri((-6),6));
+  h = clng(pick((-3),(-2),(-1),1,2,3));
+  rem0 = clng(((((2*Math.pow(h,3))+((p*h)*h))+(q*h))-5));
+  setq(s,"Q3",3,cat("Find the remainder when f(x) = 2x{^3}",terms(p,"x{^2}",false),terms(q,"x",false)," {neg} 5 is divided by ",brx("x",h),"."));
+  sett(s,"Ans3",cat("Remainder = f(",f(h,0),") = ",f(rem0,0)));
+  kk = pick(0.2,0.25,0.4,0.5);
+  xt = atn((1/kk));
+  setq(s,"Q4",4,cat("y = 10e^({neg}",n(kk),"x) sin x. Show that turning points satisfy tan x = ",n(rd((1/kk),3))," and find the smallest positive x at a turning point."));
+  sett(s,"Ans4",cat("dy/dx = 10e^({neg}",n(kk),"x)(cos x {neg} ",n(kk)," sin x) = 0:  tan x = ",n(rd((1/kk),3)),",  x = ",f(xt,3)));
+  D1: do {
+    a = clng(ri((-5),5));
+    b = clng(ri((-5),5));
+    ra = clng(ri(1,5));
+    rb = clng(ri(1,5));
+  } while (!((((a!=0)&&(b!=0))&&((a+b)!=0))));
+  pp = clng((a+b));
+  qq = clng(((a*rb)-(b*ra)));
+  setq(s,"Q5",5,cat("Express (",terms(pp,"x",true),terms(qq,"",false),")/((x {neg} ",ra,")(x + ",rb,")) in partial fractions."));
+  sett(s,"Ans5",cat(f(a,0),"/(x {neg} ",ra,")",iif((b>0)," + "," {neg} "),abs(b),"/(x + ",rb,")"));
+  ka = clng(pick(2,3,4,5,6));
+  mb = clng(pick(2,3));
+  setq(s,"Q6",6,cat("A curve has equation x = ",ka," sin ",mb,"y,  {neg}{pi}/",(2*mb)," < y < {pi}/",(2*mb),". Show that dy/dx = 1/(",mb,"{sqrt}(",(ka*ka)," {neg} x{^2}))."));
+  sett(s,"Ans6",cat("dx/dy = ",(ka*mb)," cos ",mb,"y = ",(ka*mb),"{sqrt}(1 {neg} x{^2}/",(ka*ka),") = ",mb,"{sqrt}(",(ka*ka)," {neg} x{^2}), then invert"));
+}
+
+function genexit(s) {
+  let p = 0, r = 0, c = 0, h = 0, nu = 0, de = 0, a = 0, b = 0, al = 0, t = 0, pc = 0, nn = 0;
+  D1: do {
+    p = clng(ri(1,4));
+    r = ri((-6),6);
+    c = clng(ri(1,6));
+    h = clng(pick((-3),(-2),(-1),1,2,3));
+    nu = clng((-(((((p*h)*h)*h)+(r*h)))));
+    de = clng(((h*h)+c));
+  } while (!(((((r!=0)&&(nu!=0))&&(vmod(nu,de)==0))&&(abs(idiv(nu,de))<=12))));
+  setq(s,"Q1",1,cat(brx("x",h)," is a factor of ",terms(p,"x{^3}",true)," + ax{^2}",terms(r,"x",false),terms(c,"a",false),". Find a."));
+  sett(s,"Ans1",cat("f(",f(h,0),") = 0:  ",f(((((p*h)*h)*h)+(r*h)),0),terms(de,"a",false)," = 0,  a = ",f(idiv(nu,de),0)));
+  D2: do {
+    a = clng(ri(2,9));
+    b = clng(ri(1,((2*a)-1)));
+  } while (!((gcd(b,(2*a))==1)));
+  al = acosd(sqr((b/((2*a)))));
+  setq(s,"Q2",2,cat("Solve ",a," sin 2{th} = ",iif((b==1),"",cstr(b))," tan {th} for 0{deg} {le} {th} {le} 180{deg}."));
+  sett(s,"Ans2",cat("sin {th}(",(2*a)," cos{^2}{th} {neg} ",b,") = 0:  {th} = 0{deg}, ",f(al,1),"{deg}, ",f((180-al),1),"{deg}, 180{deg}"));
+  t = pick(4,5,6,7,8);
+  pc = clng(ri(2,6));
+  nn = clng(ri(10,20));
+  r = (1+(pc/100));
+  setq(s,"Q3",3,cat("The first kilometre of a run takes ",t," minutes and each kilometre after that takes ",pc,"% longer than the one before. Find the total time for ",nn," km."));
+  sett(s,"Ans3",cat("S = ",t,"(",n(r),"^",nn," {neg} 1)/(",n(r)," {neg} 1) = ",f(((t*((Math.pow(r,nn)-1)))/((r-1))),2)," min = ",minsec(((t*((Math.pow(r,nn)-1)))/((r-1))))));
+}
+
+function u(t) {
+  let p = 0, q = 0, tok = "", rep = "", __r = "";
+  t = replace(t,"|",vbcr);
+  p = clng(instr(1,t,"{"));
+  D1: while ((p>0)) {
+    q = clng(instr(p,t,"}"));
+    if ((q==0)) {
+      break D1;
+    }
+    tok = mid(t,(p+1),((q-p)-1));
+    rep = tok2(tok);
+    t = cat(left(t,(p-1)),rep,mid(t,(q+1)));
+    p = clng(instr((p+len(rep)),t,"{"));
+  }
+  __r = t;
+  return __r;
+}
+
+function tok2(tok) {
+  let _sc0 = undefined, __r = "";
+  if ((left(tok,1)=="^")) {
+    __r = sup(mid(tok,2));
+    return __r;
+  }
+  if ((((left(tok,3)=="sub")&&(len(tok)==4))&&(instr("0123456789",mid(tok,4,1))>0))) {
+    __r = chrw((8320+val(mid(tok,4))));
+    return __r;
+  }
+  _sc0 = tok;
+  if (false) {
+  } else if ((_sc0=="x")) {
+    __r = chrw(215);
+  } else if ((_sc0=="div")) {
+    __r = chrw(247);
+  } else if ((_sc0=="deg")) {
+    __r = chrw(176);
+  } else if ((_sc0=="th")) {
+    __r = chrw(952);
+  } else if ((_sc0=="neg")) {
+    __r = chrw(8722);
+  } else if ((_sc0=="half")) {
+    __r = chrw(189);
+  } else if ((_sc0=="arr")) {
+    __r = chrw(8594);
+  } else if ((_sc0=="ge")) {
+    __r = chrw(8805);
+  } else if ((_sc0=="le")) {
+    __r = chrw(8804);
+  } else if ((_sc0=="ne")) {
+    __r = chrw(8800);
+  } else if ((_sc0=="prop")) {
+    __r = chrw(8733);
+  } else if ((_sc0=="pm")) {
+    __r = chrw(177);
+  } else if ((_sc0=="alpha")) {
+    __r = chrw(945);
+  } else if ((_sc0=="beta")) {
+    __r = chrw(946);
+  } else if ((_sc0=="pi")) {
+    __r = chrw(960);
+  } else if ((_sc0=="delta")) {
+    __r = chrw(948);
+  } else if ((_sc0=="approx")) {
+    __r = chrw(8776);
+  } else if ((_sc0=="sqrt")) {
+    __r = chrw(8730);
+  } else if ((_sc0=="int")) {
+    __r = chrw(8747);
+  } else if ((_sc0=="inf")) {
+    __r = chrw(8734);
+  } else if ((_sc0=="Sig")) {
+    __r = chrw(931);
+  } else if ((_sc0=="equiv")) {
+    __r = chrw(8801);
+  } else if ((_sc0=="perp")) {
+    __r = chrw(8869);
+  } else if ((_sc0=="gbp")) {
+    __r = chrw(163);
+  } else if ((_sc0=="prime")) {
+    __r = chrw(8242);
+  } else if ((_sc0=="sub1")) {
+    __r = chrw(8321);
+  } else if ((_sc0=="sub2")) {
+    __r = chrw(8322);
+  } else if ((_sc0=="sub3")) {
+    __r = chrw(8323);
+  } else if ((_sc0=="subn")) {
+    __r = chrw(8345);
+  } else if ((_sc0=="subp")) {
+    __r = chrw(8330);
+  } else if ((_sc0=="subr")) {
+    __r = chrw(7523);
+  } else if ((_sc0=="ndash")) {
+    __r = chrw(8211);
+  } else if ((_sc0=="bar")) {
+    __r = "|";
+  } else {
+    __r = cat("{",tok,"}");
+  }
+  return __r;
+}
+
+function sup(e) {
+  let i = 0, c = "", r = "", _ef1 = undefined, _sc0 = undefined, __r = "";
+  F1: for (i = 1, _eF1 = len(e); i<=_eF1; i += 1) {
+    c = mid(e,i,1);
+    _sc0 = c;
+    if (false) {
+    } else if ((_sc0=="-")) {
+      r = cat(r,chrw(8315));
+    } else if ((_sc0=="+")) {
+      r = cat(r,chrw(8314));
+    } else if ((_sc0=="0")) {
+      r = cat(r,chrw(8304));
+    } else if ((_sc0=="1")) {
+      r = cat(r,chrw(185));
+    } else if ((_sc0=="2")) {
+      r = cat(r,chrw(178));
+    } else if ((_sc0=="3")) {
+      r = cat(r,chrw(179));
+    } else {
+      r = cat(r,chrw(((8308+val(c))-4)));
+    }
+  }
+  __r = r;
+  return __r;
+}
+
+function rd(x, dp) {
+  dp = clng(dp);
+  let __r = 0;
+  __r = ((sgn(x)*int(((abs(x)*Math.pow(10,dp))+0.5)))/Math.pow(10,dp));
+  return __r;
+}
+
+function f(x, dp) {
+  dp = clng(dp);
+  let v = 0, s = "", __r = "";
+  v = rd(x,dp);
+  if ((dp>0)) {
+    s = format(abs(v),cat("0.",string(dp,"0")));
+  } else {
+    s = format(abs(v),"0");
+  }
+  if ((v<0)) {
+    s = cat(chrw(8722),s);
+  }
+  __r = s;
+  return __r;
+}
+
+function n(x) {
+  let s = "", __r = "";
+  s = format(abs(x),"0.######");
+  if (((right(s,1)==".")||(right(s,1)==","))) {
+    s = left(s,(len(s)-1));
+  }
+  if ((x<0)) {
+    s = cat(chrw(8722),s);
+  }
+  __r = s;
+  return __r;
+}
+
+function gbp(x) {
+  let __r = "";
+  __r = cat(chrw(163),format(x,"#,##0"));
+  return __r;
+}
+
+function ri(a, b) {
+  a = clng(a);
+  b = clng(b);
+  let __r = 0;
+  __r = clng((int(((((b-a)+1))*rnd()))+a));
+  return __r;
+}
+
+function rs(a, b, st) {
+  let __r = 0;
+  __r = rd((a+(st*int((((int(((((b-a))/st)+0.5))+1))*rnd())))),6);
+  return __r;
+}
+
+function deg2rad(d) {
+  let __r = 0;
+  __r = ((d*pi_)/180);
+  return __r;
+}
+
+function asin(x) {
+  let __r = 0;
+  __r = atn((x/sqr((1-(x*x)))));
+  return __r;
+}
+
+function gcd(a, b) {
+  a = clng(a);
+  b = clng(b);
+  let t = 0, __r = 0;
+  a = clng(abs(a));
+  b = clng(abs(b));
+  D1: while ((b!=0)) {
+    t = clng(vmod(a,b));
+    a = clng(b);
+    b = clng(t);
+  }
+  if ((a==0)) {
+    a = clng(1);
+  }
+  __r = clng(a);
+  return __r;
+}
+
+function fr(nu, de) {
+  nu = clng(nu);
+  de = clng(de);
+  let g0 = 0, sg = "", __r = "";
+  if ((de<0)) {
+    nu = clng((-nu));
+    de = clng((-de));
+  }
+  g0 = clng(gcd(nu,de));
+  nu = clng(idiv(nu,g0));
+  de = clng(idiv(de,g0));
+  sg = "";
+  if ((nu<0)) {
+    sg = chrw(8722);
+  }
+  if ((de==1)) {
+    __r = cat(sg,cstr(abs(nu)));
+  } else {
+    __r = cat(sg,cstr(abs(nu)),"/",cstr(de));
+  }
+  return __r;
+}
+
+function coefs(nu, de) {
+  nu = clng(nu);
+  de = clng(de);
+  let t = "", __r = "";
+  t = fr(nu,de);
+  if ((t=="1")) {
+    __r = "";
+  } else if ((instr(t,"/")>0)) {
+    __r = cat("(",t,")");
+  } else {
+    __r = t;
+  }
+  return __r;
+}
+
+function termf(nu, de, v, first) {
+  nu = clng(nu);
+  de = clng(de);
+  let t = "", mag = "", __r = "";
+  if ((nu==0)) {
+    __r = "";
+    return __r;
+  }
+  if ((de<0)) {
+    nu = clng((-nu));
+    de = clng((-de));
+  }
+  t = fr(abs(nu),de);
+  if ((v=="")) {
+    mag = t;
+  } else if ((t=="1")) {
+    mag = v;
+  } else if ((instr(t,"/")>0)) {
+    mag = cat("(",t,")",v);
+  } else {
+    mag = cat(t,v);
+  }
+  if (first) {
+    if ((nu<0)) {
+      __r = cat(chrw(8722),mag);
+    } else {
+      __r = mag;
+    }
+  } else {
+    if ((nu<0)) {
+      __r = cat(" ",chrw(8722)," ",mag);
+    } else {
+      __r = cat(" + ",mag);
+    }
+  }
+  return __r;
+}
+
+function terms(c, v, first) {
+  c = clng(c);
+  let __r = "";
+  __r = termf(c,1,v,first);
+  return __r;
+}
+
+function surdq(n0) {
+  n0 = clng(n0);
+  let k = 0, best = 0, _ef1 = undefined, __r = "";
+  best = clng(1);
+  F1: for (k = 2, _eF1 = 200; k<=_eF1; k += 1) {
+    if (((k*k)>n0)) {
+      break F1;
+    }
+    if ((vmod(n0,((k*k)))==0)) {
+      best = clng(k);
+    }
+  }
+  n0 = clng(idiv(n0,((best*best))));
+  if ((n0==1)) {
+    __r = cstr(best);
+  } else if ((best==1)) {
+    __r = cat(chrw(8730),cstr(n0));
+  } else {
+    __r = cat(cstr(best),chrw(8730),cstr(n0));
+  }
+  return __r;
+}
+
+function brx(v, a) {
+  a = clng(a);
+  let __r = "";
+  if ((a==0)) {
+    __r = v;
+  } else {
+    __r = cat("(",v,terms((-a),"",false),")");
+  }
+  return __r;
+}
+
+function polyd(c3, c2, c1, c0) {
+  c3 = clng(c3);
+  c2 = clng(c2);
+  c1 = clng(c1);
+  c0 = clng(c0);
+  let t = "", __r = "";
+  t = terms(c3,"x{^3}",true);
+  t = cat(t,terms(c2,"x{^2}",(t=="")));
+  t = cat(t,terms(c1,"x",(t=="")));
+  t = cat(t,terms(c0,"",(t=="")));
+  if ((t=="")) {
+    t = "0";
+  }
+  __r = t;
+  return __r;
+}
+
+function times(t) {
+  let mins = 0, __r = "";
+  mins = clng(int(((t*60)+0.5)));
+  __r = cat(format(idiv(mins,60),"00"),":",format(vmod(mins,60),"00"));
+  return __r;
+}
+
+// hand-written randomised Do Now and numeric hinge questions (Mike: randomise as much as possible)
+const DN = (items) => ({ q: ["Answer in silence in your book. 5 minutes.", ...items.map((x, i) => (i + 1) + ". " + u(x[0]))], p: items.map((x, i) => [String.fromCharCode(65 + i), "Question " + (i + 1), [u(x[1])]]) });
+const HQ = (stem, opts, ci, why) => [u(stem), opts.map(o => u(String(o))), ci, u(why)];
+const RSj = (a, b, st) => rs(a, b, st), RIj = (a, b) => ri(a, b), PIc = Math.PI;
+// distinct numeric distractors in ascending order; returns [options, index of the right one]
+function NUMOPTS(right, wrongs, fmt) { const all = [right, ...wrongs].filter((v, i, a) => a.findIndex(w => fmt(w) === fmt(v)) === i).slice(0, 4); all.sort((a, b) => a - b); return [all.map(fmt), all.findIndex(v => fmt(v) === fmt(right))]; }
+
+function gendonow(s) {
+  // 1. remainder theorem
+  const b = RIj(-6, 6), c = RIj(-9, 9), d = RIj(-9, 9), k = pick(-3, -2, -1, 1, 2, 3);
+  const fx = "x{^3}" + terms(b, "x{^2}", false) + terms(c, "x", false) + terms(d, "", false);
+  const rem = k * k * k + b * k * k + c * k + d;
+  const q1 = ["Find the remainder when " + fx + " is divided by " + brx("x", k) + ".", "f(" + f(k, 0) + ") = " + f(rem, 0)];
+  // 2. small angle cos
+  const t = pick(0.1, 0.2, 0.3, 0.15, 0.05), ap = 1 - t * t / 2;
+  const q2 = ["Use cos {th} {approx} 1 {neg} {th}{^2}/2 to estimate cos " + t + ".", "cos " + t + " {approx} 1 {neg} " + n(rd(t * t / 2, 6)) + " = " + n(rd(ap, 6)) + "  (true value " + f(Math.cos(t), 5) + ")"];
+  // 3. completing the square
+  const p = pick(1, 2, 3, 4, 5, -1, -2, -3, -4), qv = RIj(-9, 12);
+  const q3 = ["Write x{^2}" + terms(2 * p, "x", false) + terms(p * p + qv, "", false) + " in the form (x + a){^2} + b.", brx("x", -p) + "{^2}" + terms(qv, "", false)];
+  // 4. geometric sum
+  const a = RIj(2, 5), r = pick(2, 3), nn = RIj(6, 10);
+  const q4 = ["Find the sum of the first " + nn + " terms of " + a + " + " + a * r + " + " + a * r * r + " + ...", "S = " + a + "(" + r + "{^" + nn + "} {neg} 1)/(" + r + " {neg} 1) = " + a * (Math.pow(r, nn) - 1) / (r - 1)];
+  // 5. product rule with e^kx
+  const kk = RIj(2, 5), fn = pick("sin", "cos");
+  const q5 = ["Differentiate y = e^(" + kk + "x) " + fn + " x.", "dy/dx = e^(" + kk + "x)(" + (fn === "sin" ? kk + " sin x + cos x" : kk + " cos x {neg} sin x") + ")"];
+  return DN([q1, q2, q3, q4, q5]);
+}
+function genh5(s) {
+  const k = pick(1, 2, 3, 4, 5) * pick(1, -1);
+  const fac = brx("x", -k);
+  const q1 = HQ(fac + " is a factor of f(x). Which of these must be true?", ["f(" + f(k, 0) + ") = 0", "f(" + f(-k, 0) + ") = 0", "f(0) = " + f(k, 0), "f(" + f(-k, 0) + ") = " + f(k, 0)], 1,
+    "(x {neg} a) is a factor exactly when f(a) = 0; here a = " + f(-k, 0));
+  const m = RIj(2, 6), m2 = m * m;
+  const fr = m2 % 2 === 0 ? (m2 / 2) + "x{^2}" : m2 + "x{^2}/2";
+  const q2 = HQ("For small x (in radians), cos " + m + "x {approx}", ["1 {neg} " + m + "x{^2}", "1 {neg} " + fr, "1 {neg} " + m + "x{^2}/2", "1 {neg} " + m2 + "x{^2}"], 1, "1 {neg} (" + m + "x){^2}/2 = 1 {neg} " + fr);
+  return [q1, q2];
+}
+function genh8(s) {
+  const c = pick(2, 3, 4), c2 = c * c;
+  const q1 = HQ("The binomial expansion of (" + c2 + " {neg} x)^({neg}{half}) is valid for", ["{bar}x{bar} < 1", "{bar}x{bar} < " + c2, "{bar}x{bar} < " + c, "{bar}x{bar} < 1/" + c2], 1,
+    "(" + c2 + " {neg} x)^({neg}{half}) = (1/" + c + ")(1 {neg} x/" + c2 + ")^({neg}{half}), valid for {bar}x/" + c2 + "{bar} < 1");
+  const a = RIj(2, 4), p = RIj(1, 5) * pick(1, -1), qv = RIj(1, 9) * pick(1, -1);
+  const q2 = HQ("f(x) = " + a + brx("x", -p) + "{^2}" + terms(qv, "", false) + ". The turning point of y = f(x) is",
+    ["(" + f(p, 0) + ", " + f(qv, 0) + ")", "(" + f(-p, 0) + ", " + f(qv, 0) + ")", "(" + f(-p, 0) + ", " + f(-qv, 0) + ")", "(" + f(-p, 0) + ", " + f(a * qv, 0) + ")"], 1,
+    "the turning point is where " + brx("x", -p).slice(1, -1) + " = 0, and then f = " + f(qv, 0));
+  return [q1, q2];
+}
+function genh11(s) {
+  const pc = pick(5, 10, 15, 20, 25, 30, 35), up = Math.random() < 0.3;
+  const right = up ? 1 + pc / 100 : 1 - pc / 100;
+  const opts = up ? [pc / 100, right, 1 - pc / 100, -pc / 100] : [pc / 100, right, 1 + pc / 100, -pc / 100];
+  const q1 = HQ("A painting's value " + (up ? "rises by " : "falls by ") + pc + "% each year. In the model V = Ap{^t}, p =", opts.map(v => n(rd(v, 2))), 1,
+    "each year the value is multiplied by " + n(rd(right, 2)));
+  const law = pick(0, 1);
+  const q2 = law === 0
+    ? HQ("log a {neg} log b is equal to", ["log(a {neg} b)", "log a {div} log b", "log(a/b)", "log(ab)"], 2, "the subtraction law of logarithms")
+    : HQ("log a + log b is equal to", ["log(a + b)", "log a {x} log b", "log(ab)", "log(a/b)"], 2, "the addition law of logarithms");
+  return [q1, q2];
+}
+
+const M={FACTOR:genfactor,SMALL:gensmall,QUOT:genquot,BINOM:genbinom,QUAD:genquad,TRIG:gentrig,AREA:genarea,RACE:genrace,MIX:genmix,EXIT:genexit,DONOW:gendonow,H5:genh5,H8:genh8,H11:genh11};return t=>{OUT={};const r=M[t](null);return r!==undefined?r:OUT}})();
+P['m19p2']=(()=>{let OUT={};function sett(s,nm,txt){OUT[nm]=u(vstr(txt))}function setq(s,nm,k,txt){OUT[nm]=u(vstr(txt))}function setsteps(s,a){a.forEach((x,i)=>sett(s,'Step'+(i+1),vstr(x)))}
+const pi_=Math.PI;
+function pows(a, rn) {
+  a = clng(a);
+  rn = clng(rn);
+  let k = 0, ip = "", __r = "";
+  k = clng(idiv(abs(rn),2));
+  if ((vmod(rn,2)==0)) {
+    if ((rn>0)) {
+      __r = cstr(Math.pow(a,k));
+    } else {
+      __r = cat("1/",(Math.pow(a,k)));
+    }
+    return __r;
+  }
+  if ((k==0)) {
+    ip = cat("{sqrt}",a);
+  } else {
+    ip = cat((Math.pow(a,k)),"{sqrt}",a);
+  }
+  if ((rn>0)) {
+    __r = ip;
+  } else if ((k==0)) {
+    __r = cat("1/",ip);
+  } else {
+    __r = cat("1/(",ip,")");
+  }
+  return __r;
+}
+
+function pis(nu, de) {
+  nu = clng(nu);
+  de = clng(de);
+  let t = "", __r = "";
+  t = fr(nu,de);
+  if ((t=="1")) {
+    __r = "{pi}";
+  } else if ((instr(t,"/")>0)) {
+    __r = cat("(",t,"){pi}");
+  } else {
+    __r = cat(t,"{pi}");
+  }
+  return __r;
+}
+
+function tand(x) {
+  let __r = 0;
+  __r = ((atn(x)*180)/pi_);
+  return __r;
+}
+
+function mon(x) {
+  let __r = "";
+  if ((abs((x-int(x)))<0.001)) {
+    __r = cat(chrw(163),format(x,"#,##0"));
+  } else {
+    __r = cat(chrw(163),format(x,"#,##0.00"));
+  }
+  return __r;
+}
+
+function genindex(s) {
+  let a = 0, m = 0, rn = 0, bb = 0;
+  a = clng(pick(2,2,3,5));
+  m = clng(pick(2,3));
+  if ((a==5)) {
+    m = clng(2);
+  }
+  if (((a==3)&&(m==3))) {
+    m = clng(2);
+  }
+  bb = clng(Math.pow(a,m));
+  D1: do {
+    rn = clng(ri((-5),5));
+  } while (!(((rn!=0)&&(abs(rn)!=4))));
+  sett(s,"QText",cat("Given that  ",a,"^x {x} ",bb,"^y = ",pows(a,rn),",  express y as a function of x."));
+  setsteps(s,array(cat(bb," = ",a,"{^",m,"}, so ",bb,"^y = ",a,"^(",m,"y)"),cat(pows(a,rn)," = ",a,"^(",fr(rn,2),")"),cat(a,"^(x + ",m,"y) = ",a,"^(",fr(rn,2),"):   x + ",m,"y = ",fr(rn,2)),cat("y = ",termf((-1),m,"x",true),termf(rn,(2*m),"",false))));
+}
+
+function gentrap(s) {
+  let h = 0, v0 = 0, v1 = 0, v2 = 0, v3 = 0, v4 = 0, v5 = 0, b1 = 0, c1 = 0, ok = false, a = 0, tt = "";
+  D1: do {
+    h = clng(pick(4,5,6));
+    v0 = clng(ri(0,4));
+    b1 = rs(0.2,1,0.1);
+    c1 = rs(0.05,0.25,0.01);
+    v1 = clng(rd(((v0+(b1*h))+((c1*h)*h)),0));
+    v2 = clng(rd(((v0+((2*b1)*h))+(((4*c1)*h)*h)),0));
+    v3 = clng(rd(((v0+((3*b1)*h))+(((9*c1)*h)*h)),0));
+    v4 = clng(rd(((v0+((4*b1)*h))+(((16*c1)*h)*h)),0));
+    v5 = clng(rd(((v0+((5*b1)*h))+(((25*c1)*h)*h)),0));
+    ok = (((((((v2-(2*v1))+v0)>0))&&((((v3-(2*v2))+v1)>0)))&&((((v4-(2*v3))+v2)>0)))&&((((v5-(2*v4))+v3)>0)));
+  } while (!((ok&&(v5<=90))));
+  a = ((h/2)*(((v0+v5)+(2*((((v1+v2)+v3)+v4))))));
+  tt = cat("Time (s): 0, ",h,", ",(2*h),", ",(3*h),", ",(4*h),", ",(5*h),"    Speed (m s{^-1}): ",v0,", ",v1,", ",v2,", ",v3,", ",v4,", ",v5);
+  sett(s,"QText",cat("A light aircraft's speed was recorded every ",h," seconds from when it turned onto the runway until it left the ground.|",tt,"|","(a) Use the trapezium rule with all of these values to estimate the length of runway used.   (b) The aircraft accelerated smoothly, with the speed-time graph curving upwards. Is your answer an underestimate or an overestimate? Explain."));
+  setsteps(s,array(cat("(a) Distance = area under the speed-time graph;  h = ",h,", six ordinates"),cat("Area {approx} ",h,"/2 [",v0," + ",v5," + 2(",v1," + ",v2," + ",v3," + ",v4,")]"),cat("= ",n((h/2))," {x} ",((v0+v5)+(2*((((v1+v2)+v3)+v4))))," = ",n(a)," m"),"(b) The graph is convex (curves upwards), so each trapezium's top lies above the curve: an overestimate"));
+}
+
+function genparam(s) {
+  let a = 0, b2 = 0, sn = 0, sd = 0, r2 = 0, ts = "", x2 = 0, y2 = 0, _sc0 = undefined;
+  D1: do {
+    a = clng(pick(4,6,8,10,12));
+    b2 = clng(pick(8,12,16,20,24,32,36));
+    _sc0 = ri(1,3);
+    if (false) {
+    } else if ((_sc0==1)) {
+      sn = clng(1);
+      sd = clng(4);
+      ts = "11{pi}/6";
+    } else if ((_sc0==2)) {
+      sn = clng(1);
+      sd = clng(2);
+      ts = "7{pi}/4";
+    } else {
+      sn = clng(3);
+      sd = clng(4);
+      ts = "5{pi}/3";
+    }
+  } while (!((b2<(a*a))));
+  r2 = ((a*a)-(((((a*a)-b2))*sn)/sd));
+  x2 = clng((((a*a)*((sd-sn)))/sd));
+  y2 = clng(((b2*sn)/sd));
+  sett(s,"QText",cat("The curve C{sub1} has parametric equations  x = ",a," cos t,  y = ",surdq(b2)," sin t,  0 {le} t < 2{pi}.  It meets the circle C{sub2}: x{^2} + y{^2} = ",n(r2)," at four points.|","One of these points, S, is in the fourth quadrant. Find the exact coordinates of S."));
+  setsteps(s,array(cat("Substitute into the circle:  ",(a*a)," cos{^2}t + ",b2," sin{^2}t = ",n(r2)),cat("cos{^2}t = 1 {neg} sin{^2}t:   ",(a*a)," {neg} ",((a*a)-b2)," sin{^2}t = ",n(r2)),cat("sin{^2}t = ",n(((a*a)-r2)),"/",((a*a)-b2)," = ",fr(sn,sd)),cat("Fourth quadrant: x > 0, y < 0, so cos t > 0 and sin t = {neg}",iif(((sn==1)&&(sd==4)),"1/2",iif((sd==2),"1/{sqrt}2","{sqrt}3/2")),":  t = ",ts),cat("x = ",a," cos t = ",surdq(x2),",   y = ",surdq(b2)," sin t = {neg}",surdq(y2)),cat("S = (",surdq(x2),", {neg}",surdq(y2),")")));
+}
+
+function genfunc(s) {
+  let p = 0, q = 0, m = 0, c = 0, d = 0, k = 0, g0 = 0, gg = 0, wn = 0, xr = "";
+  D1: do {
+    p = clng(ri(1,3));
+    q = clng(ri((-2),4));
+    m = clng(ri(2,5));
+    d = clng(ri(2,6));
+    c = clng(((m*p)-q));
+  } while (!((c!=0)));
+  k = clng((q+(d*d)));
+  g0 = clng(((p*p)+q));
+  if ((g0<=p)) {
+    gg = clng((Math.pow(((g0-p)),2)+q));
+  } else {
+    gg = clng(((m*g0)-c));
+  }
+  wn = clng(pick(1,3,5));
+  sett(s,"QText",cat("g(x) = (x {neg} ",p,"){^2}",terms(q,"",false)," for x {le} ",p,",   g(x) = ",m,"x",terms((-c),"",false)," for x > ",p,"|","(a) Find gg(0).   (b) Find all values of x for which g(x) = ",k,".   (c) h(x) = (x {neg} ",p,"){^2}",terms(q,"",false),", x {le} ",p,". Explain why h has an inverse but g does not.   (d) Solve h{^-1}(x) = ",fr(((2*p)-wn),2),"."));
+  setsteps(s,array(cat("(a) g(0) = (0 {neg} ",p,"){^2}",terms(q,"",false)," = ",g0),cat("gg(0) = g(",g0,") = ",iif((g0<=p),cat("(",g0," {neg} ",p,"){^2}",terms(q,"",false)),cat(m," {x} ",g0,terms((-c),"",false)))," = ",gg),cat("(b) x {le} ",p,":  (x {neg} ",p,"){^2} = ",(d*d),",  x = ",p," {neg} ",d," = ",f((p-d),0),"  (x = ",(p+d)," is not in this part)"),cat("x > ",p,":  ",m,"x = ",(k+c),",  x = ",fr((k+c),m)),cat("(c) h is one-to-one on x {le} ",p,". g is many-to-one (two x values give g(x) = ",k,"), so g has no inverse"),cat("(d) h{^-1}(x) = ",fr(((2*p)-wn),2),"  {arr}  x = h(",fr(((2*p)-wn),2),") = (",fr((-wn),2),"){^2}",terms(q,"",false)," = ",fr(((wn*wn)+(4*q)),4))));
+}
+
+function gensoap(s) {
+  let pr = 0, kc = 0, fc = 0, be = 0, n1 = 0, n2 = 0, p1 = 0, l2 = 0, least = 0;
+  D1: do {
+    pr = pick(1.5,2,2.5,3);
+    kc = rs(0.4,1.6,0.02);
+    fc = clng(rs(200,900,4));
+  } while (!((kc<(pr-0.3))));
+  be = (fc/((pr-kc)));
+  n2 = clng(((50*int((be/50)))-(50*ri(0,2))));
+  if ((n2<50)) {
+    n2 = clng(50);
+  }
+  n1 = clng((50*((int((be/50))+ri(3,9)))));
+  p1 = ((pr*n1)-((fc+(kc*n1))));
+  l2 = ((fc+(kc*n2))-(pr*n2));
+  least = clng((int(be)+1));
+  sett(s,"QText",cat("A workshop makes candles. The daily cost, {gbp}y, of making x candles is a fixed cost plus a cost proportional to x. Each candle sells for ",mon(pr),".|","(a) Write down a general equation for y.   (b) Making and selling ",n1," candles gives a profit of ",mon(p1),";  ",n2," candles gives a loss of ",mon(l2),". Show that y = ",n(kc),"x + ",fc,".   (c) Interpret ",n(kc),".   (d) Find the least number of candles for a profit."));
+  setsteps(s,array("(a) y = a + bx  (a = fixed cost, b = cost of each candle)",cat("(b) Profit = ",n(pr),"x {neg} y:   ",n((pr*n1))," {neg} (a + ",n1,"b) = ",n(p1),",   ",n((pr*n2))," {neg} (a + ",n2,"b) = {neg}",n(l2)),cat("a + ",n1,"b = ",n(((pr*n1)-p1)),",   a + ",n2,"b = ",n(((pr*n2)+l2))),cat("Subtract: ",(n1-n2),"b = ",n(((((pr*n1)-p1)-(pr*n2))-l2)),",  b = ",n(kc),",  a = ",fc),cat("(c) Each extra candle costs ",mon(kc),iif((kc<1),cat(" (",n((kc*100)),"p)"),"")," to make"),cat("(d) ",n(pr),"x > ",n(kc),"x + ",fc,":   x > ",fc,"/",n((pr-kc))," = ",f(be,2),",  so at least ",least," candles")));
+}
+
+function genseries(s) {
+  let a = 0, m = 0, st = 0, bs = 0, kp = 0, nn = 0;
+  D1: do {
+    a = clng(pick(12,16,18,20,24,27,36,40,48,54,64,81));
+    m = clng(pick(2,3,4));
+    st = clng(ri(2,5));
+  } while (!(((vmod(a,(Math.pow(m,((st-1)))))==0)||(ri(1,4)==1))));
+  D2: do {
+    bs = clng(pick(2,3,4,5,6,7));
+    kp = clng(pick(2,3,4));
+    nn = clng(((2*Math.pow(bs,kp))-2));
+  } while (!(((nn<=300)&&(nn>=10))));
+  sett(s,"QText",cat("(i) Find the value of  {Sig} from r = ",st," to {inf} of ",a," {x} (1/",m,")^r.|","(ii) Show that  {Sig} from n = 1 to ",nn," of log{sub",bs,"}((n + 2)/(n + 1)) = ",kp,"."));
+  setsteps(s,array(cat("(i) Geometric: first term (r = ",st,") = ",a," {x} (1/",m,"){^",st,"} = ",fr(a,Math.pow(m,st)),",  common ratio 1/",m),cat("S{inf} = a/(1 {neg} r) = (",fr(a,Math.pow(m,st)),") {div} (",fr((m-1),m),") = ",fr(a,(Math.pow(m,((st-1)))*((m-1))))),"(ii) Each term is log(n + 2) {neg} log(n + 1): the terms telescope",cat("Sum = [log 3 {neg} log 2] + [log 4 {neg} log 3] + ... + [log ",(nn+2)," {neg} log ",(nn+1),"] = log ",(nn+2)," {neg} log 2"),cat("= log(",(nn+2),"/2) = log ",(((nn+2))/2)," = log(",bs,"{^",kp,"}) = ",kp,"   (logs base ",bs,")")));
+}
+
+function genbrake(s) {
+  let ci = 0, kk = 0, nt = 0, v0 = 0, d0 = 0, nf = 0, vd = 0, rt = 0, dr = 0, db = 0, dp = 0;
+  ci = rs((-1.95),(-1.55),0.01);
+  kk = rd(Math.pow(10,ci),3);
+  nt = rs(1.9,2.2,0.01);
+  v0 = clng(pick(20,25,30,35,40));
+  d0 = clng(rd((kk*Math.pow(v0,nt)),0));
+  nf = rd((log((d0/kk))/log(v0)),2);
+  vd = clng(pick(50,60,70,80));
+  rt = rs(0.6,1.2,0.1);
+  dr = ((vd/3.6)*rt);
+  db = (kk*Math.pow(vd,nf));
+  dp = clng(rd(((dr+db)+ri((-8),8)),0));
+  if ((abs((dp-((dr+db))))<1)) {
+    dp = clng((dp+3));
+  }
+  sett(s,"QText",cat("The braking distance, d m, of a car in wet conditions from a speed of V km/h is studied. A graph of log{sub1}{sub0}d against log{sub1}{sub0}V is a straight line with intercept (0, ",f(ci,2),"), and the point (",v0,", ",d0,") lies on the curve of d against V.|","(a) Explain why d = kV^n, with k {approx} ",n(kk),".   (b) Find n to 3 s.f.   (c) A driver at ",vd," km/h sees an obstacle ",dp," m ahead and reacts after ",n(rt)," s. Can the car stop in time?"));
+  setsteps(s,array("(a) Straight line: log d = log k + n log V, so d = kV^n (gradient n, intercept log k)",cat("log k = ",f(ci,2),":   k = 10^(",f(ci,2),") = ",f(Math.pow(10,ci),4)," {approx} ",n(kk)),cat("(b) ",d0," = ",n(kk)," {x} ",v0,"^n:   n = log(",d0,"/",n(kk),") / log ",v0," = ",n(nf),",  so d = ",n(kk),"V^",n(nf)),cat("(c) Reaction distance: ",vd," km/h = ",f((vd/3.6),2)," m/s;  ",f((vd/3.6),2)," {x} ",n(rt)," = ",f(dr,1)," m"),cat("Braking distance: ",n(kk)," {x} ",vd,"^",n(nf)," = ",f(db,1)," m"),cat("Total ",f((dr+db),1)," m ",iif(((dr+db)<dp),cat("< ",dp," m: the car stops in time"),cat("> ",dp," m: the car does not stop in time")))));
+}
+
+function gentank(s) {
+  let v = 0, r = 0, sm = 0;
+  v = clng(ri(3,20));
+  r = Math.pow((((3*v)/((5*pi_)))),((1/3)));
+  sm = (((2*v)/r)+((((5/3)*pi_)*r)*r));
+  sett(s,"QText",cat("A storage tank is a hollow cylinder (radius r m, height h m) closed at one end, with a hemisphere of radius r m on the other end. The walls have negligible thickness and the volume is ",v," m{^3}.|","(a) Show that the surface area is S = ",fr((2*v),1),"/r + (5/3){pi}r{^2}.   (b) Use calculus to find the radius that minimises S.   (c) Find the minimum surface area to the nearest m{^2}.   [Sphere: V = (4/3){pi}r{^3}, A = 4{pi}r{^2}]"));
+  setsteps(s,array(cat("(a) Volume: {pi}r{^2}h + (2/3){pi}r{^3} = ",v,"  {arr}  {pi}r{^2}h = ",v," {neg} (2/3){pi}r{^3}"),"S = {pi}r{^2} (base) + 2{pi}rh (side) + 2{pi}r{^2} (hemisphere) = 3{pi}r{^2} + 2{pi}rh",cat("2{pi}rh = (2/r)({pi}r{^2}h) = ",(2*v),"/r {neg} (4/3){pi}r{^2},  so S = ",(2*v),"/r + (5/3){pi}r{^2}"),cat("(b) dS/dr = {neg}",(2*v),"/r{^2} + (10/3){pi}r = 0  {arr}  r{^3} = ",iif((vmod((3*v),5)==0),cat(idiv(((3*v)),5),"/{pi}"),cat((3*v),"/(5{pi})"))),cat("r = ",f(r,3)," m;   d{^2}S/dr{^2} = ",(4*v),"/r{^3} + 10{pi}/3 > 0, so a minimum"),cat("(c) S = ",(2*v),"/",f(r,3)," + (5/3){pi}(",f(r,3),"){^2} = ",f(sm,2)," {approx} ",f(sm,0)," m{^2}")));
+}
+
+function genmix(s) {
+  let rr = 0, th = 0, mq = 0, nq = 0, kq = 0, al = 0, a1 = 0, a2 = 0, cc = 0, x1 = 0, x2 = 0, x3 = 0, kv = 0, cv = 0;
+  rr = clng(ri(3,12));
+  th = clng(pick(20,30,40,45,50,60,72,80,100,120,135,150));
+  setq(s,"Q1",1,cat("A sector has radius ",rr," cm and angle ",th,"{deg}. Find its exact area."));
+  sett(s,"Ans1",cat("Angle in radians: ",pis(th,180),";  A = {half}r{^2}{th} = {half} {x} ",(rr*rr)," {x} ",pis(th,180)," = ",pis(((rr*rr)*th),360)," cm{^2}"));
+  mq = clng(ri(1,4));
+  nq = clng((mq+ri(1,4)));
+  setq(s,"Q2",2,cat("Find  lim (as {delta}x {arr} 0) of {Sig} from x = ",(mq*mq)," to ",(nq*nq)," of {sqrt}x {delta}x."));
+  sett(s,"Ans2",cat("= {int} from ",(mq*mq)," to ",(nq*nq)," of x^({half}) dx = (2/3)[x^(3/2)] = (2/3)(",Math.pow(nq,3)," {neg} ",Math.pow(mq,3),") = ",fr((2*((Math.pow(nq,3)-Math.pow(mq,3)))),3)));
+  kq = clng(pick(1,3,4,5,6,8));
+  al = tand((2/kq));
+  setq(s,"Q3",3,cat("Given cos 3{th}/sin {th} + sin 3{th}/cos {th} {equiv} 2 cot 2{th}, solve cos 3{th}/sin {th} + sin 3{th}/cos {th} = ",kq," for 0{deg} < {th} < 180{deg}."));
+  sett(s,"Ans3",cat("tan 2{th} = ",fr(2,kq),":  2{th} = ",f(al,2),"{deg}, ",f((al+180),2),"{deg};  {th} = ",f((al/2),1),"{deg}, ",f(((al/2)+90),1),"{deg}"));
+  cc = pick(2,3);
+  x1 = pick(1.5,1.6,1.7);
+  if ((cc==3)) {
+    x1 = pick(1.8,1.9);
+  }
+  x2 = (cc*Math.pow(x1,((1-x1))));
+  x3 = (cc*Math.pow(x2,((1-x2))));
+  setq(s,"Q4",4,cat("Using x{subn}{subp}{sub1} = ",cc,"x{subn}^(1 {neg} x{subn}) with x{sub1} = ",n(x1),", find x{sub2} and x{sub3} to 3 decimal places."));
+  sett(s,"Ans4",cat("x{sub2} = ",cc," {x} ",n(x1),"^(",n((1-x1)),") = ",f(x2,3),",   x{sub3} = ",f(x3,3)));
+  kv = clng(ri(2,4));
+  setq(s,"Q5",5,cat("OA = a, OB = b, M is the midpoint of AB and OC = ",kv,"a. Find CM in terms of a and b."));
+  sett(s,"Ans5",cat("CM = OM {neg} OC = {half}(a + b) {neg} ",kv,"a = ",termf((1-(2*kv)),2,"a",true)," + {half}b"));
+  cv = pick(0.5,1.5,2,2.5,3);
+  setq(s,"Q6",6,cat("y = x^x, x > 0. Find dy/dx by first taking logarithms, and find the gradient at x = ",n(cv),"."));
+  sett(s,"Ans6",cat("ln y = x ln x:  (1/y) dy/dx = ln x + 1,  dy/dx = x^x(ln x + 1) = ",f((Math.pow(cv,cv)*((log(cv)+1))),3)));
+}
+
+function genexit(s) {
+  let a = 0, m = 0, rn = 0, a1 = 0, mm = 0, st = 0, pr = 0, kc = 0, fc = 0;
+  a = clng(pick(2,3));
+  m = clng(2);
+  D1: do {
+    rn = clng(ri((-5),5));
+  } while (!(((rn!=0)&&(abs(rn)!=4))));
+  setq(s,"Q1",1,cat(a,"^x {x} ",(a*a),"^y = ",pows(a,rn),". Express y as a function of x."));
+  sett(s,"Ans1",cat("x + 2y = ",fr(rn,2),":   y = ",termf((-1),2,"x",true),termf(rn,4,"",false)));
+  a1 = clng(pick(12,18,24,36,48,54));
+  mm = clng(pick(2,3));
+  st = clng(ri(1,3));
+  setq(s,"Q2",2,cat("Find {Sig} from r = ",st," to {inf} of ",a1," {x} (1/",mm,")^r."));
+  sett(s,"Ans2",cat("a = ",fr(a1,Math.pow(mm,st)),", ratio 1/",mm,":  S{inf} = ",fr(a1,(Math.pow(mm,((st-1)))*((mm-1))))));
+  pr = pick(1.5,2,2.5,3);
+  kc = rs(0.4,1.2,0.02);
+  fc = clng(rs(200,900,4));
+  setq(s,"Q3",3,cat("Daily cost y = ",n(kc),"x + ",fc," for x items, each sold for ",mon(pr),". Find the least x that gives a profit."));
+  sett(s,"Ans3",cat(n(pr),"x > ",n(kc),"x + ",fc,":  x > ",f((fc/((pr-kc))),2),",  so ",(int((fc/((pr-kc))))+1)));
+}
+
+function u(t) {
+  let p = 0, q = 0, tok = "", rep = "", __r = "";
+  t = replace(t,"|",vbcr);
+  p = clng(instr(1,t,"{"));
+  D1: while ((p>0)) {
+    q = clng(instr(p,t,"}"));
+    if ((q==0)) {
+      break D1;
+    }
+    tok = mid(t,(p+1),((q-p)-1));
+    rep = tok2(tok);
+    t = cat(left(t,(p-1)),rep,mid(t,(q+1)));
+    p = clng(instr((p+len(rep)),t,"{"));
+  }
+  __r = t;
+  return __r;
+}
+
+function tok2(tok) {
+  let _sc0 = undefined, __r = "";
+  if ((left(tok,1)=="^")) {
+    __r = sup(mid(tok,2));
+    return __r;
+  }
+  if ((((left(tok,3)=="sub")&&(len(tok)==4))&&(instr("0123456789",mid(tok,4,1))>0))) {
+    __r = chrw((8320+val(mid(tok,4))));
+    return __r;
+  }
+  _sc0 = tok;
+  if (false) {
+  } else if ((_sc0=="x")) {
+    __r = chrw(215);
+  } else if ((_sc0=="div")) {
+    __r = chrw(247);
+  } else if ((_sc0=="deg")) {
+    __r = chrw(176);
+  } else if ((_sc0=="th")) {
+    __r = chrw(952);
+  } else if ((_sc0=="neg")) {
+    __r = chrw(8722);
+  } else if ((_sc0=="half")) {
+    __r = chrw(189);
+  } else if ((_sc0=="arr")) {
+    __r = chrw(8594);
+  } else if ((_sc0=="ge")) {
+    __r = chrw(8805);
+  } else if ((_sc0=="le")) {
+    __r = chrw(8804);
+  } else if ((_sc0=="ne")) {
+    __r = chrw(8800);
+  } else if ((_sc0=="prop")) {
+    __r = chrw(8733);
+  } else if ((_sc0=="pm")) {
+    __r = chrw(177);
+  } else if ((_sc0=="alpha")) {
+    __r = chrw(945);
+  } else if ((_sc0=="beta")) {
+    __r = chrw(946);
+  } else if ((_sc0=="pi")) {
+    __r = chrw(960);
+  } else if ((_sc0=="delta")) {
+    __r = chrw(948);
+  } else if ((_sc0=="approx")) {
+    __r = chrw(8776);
+  } else if ((_sc0=="sqrt")) {
+    __r = chrw(8730);
+  } else if ((_sc0=="int")) {
+    __r = chrw(8747);
+  } else if ((_sc0=="inf")) {
+    __r = chrw(8734);
+  } else if ((_sc0=="Sig")) {
+    __r = chrw(931);
+  } else if ((_sc0=="equiv")) {
+    __r = chrw(8801);
+  } else if ((_sc0=="perp")) {
+    __r = chrw(8869);
+  } else if ((_sc0=="gbp")) {
+    __r = chrw(163);
+  } else if ((_sc0=="prime")) {
+    __r = chrw(8242);
+  } else if ((_sc0=="sub1")) {
+    __r = chrw(8321);
+  } else if ((_sc0=="sub2")) {
+    __r = chrw(8322);
+  } else if ((_sc0=="sub3")) {
+    __r = chrw(8323);
+  } else if ((_sc0=="subn")) {
+    __r = chrw(8345);
+  } else if ((_sc0=="subp")) {
+    __r = chrw(8330);
+  } else if ((_sc0=="subr")) {
+    __r = chrw(7523);
+  } else if ((_sc0=="ndash")) {
+    __r = chrw(8211);
+  } else if ((_sc0=="bar")) {
+    __r = "|";
+  } else {
+    __r = cat("{",tok,"}");
+  }
+  return __r;
+}
+
+function sup(e) {
+  let i = 0, c = "", r = "", _ef1 = undefined, _sc0 = undefined, __r = "";
+  F1: for (i = 1, _eF1 = len(e); i<=_eF1; i += 1) {
+    c = mid(e,i,1);
+    _sc0 = c;
+    if (false) {
+    } else if ((_sc0=="-")) {
+      r = cat(r,chrw(8315));
+    } else if ((_sc0=="+")) {
+      r = cat(r,chrw(8314));
+    } else if ((_sc0=="0")) {
+      r = cat(r,chrw(8304));
+    } else if ((_sc0=="1")) {
+      r = cat(r,chrw(185));
+    } else if ((_sc0=="2")) {
+      r = cat(r,chrw(178));
+    } else if ((_sc0=="3")) {
+      r = cat(r,chrw(179));
+    } else {
+      r = cat(r,chrw(((8308+val(c))-4)));
+    }
+  }
+  __r = r;
+  return __r;
+}
+
+function rd(x, dp) {
+  dp = clng(dp);
+  let __r = 0;
+  __r = ((sgn(x)*int(((abs(x)*Math.pow(10,dp))+0.5)))/Math.pow(10,dp));
+  return __r;
+}
+
+function f(x, dp) {
+  dp = clng(dp);
+  let v = 0, s = "", __r = "";
+  v = rd(x,dp);
+  if ((dp>0)) {
+    s = format(abs(v),cat("0.",string(dp,"0")));
+  } else {
+    s = format(abs(v),"0");
+  }
+  if ((v<0)) {
+    s = cat(chrw(8722),s);
+  }
+  __r = s;
+  return __r;
+}
+
+function n(x) {
+  let s = "", __r = "";
+  s = format(abs(x),"0.######");
+  if (((right(s,1)==".")||(right(s,1)==","))) {
+    s = left(s,(len(s)-1));
+  }
+  if ((x<0)) {
+    s = cat(chrw(8722),s);
+  }
+  __r = s;
+  return __r;
+}
+
+function gbp(x) {
+  let __r = "";
+  __r = cat(chrw(163),format(x,"#,##0"));
+  return __r;
+}
+
+function ri(a, b) {
+  a = clng(a);
+  b = clng(b);
+  let __r = 0;
+  __r = clng((int(((((b-a)+1))*rnd()))+a));
+  return __r;
+}
+
+function rs(a, b, st) {
+  let __r = 0;
+  __r = rd((a+(st*int((((int(((((b-a))/st)+0.5))+1))*rnd())))),6);
+  return __r;
+}
+
+function deg2rad(d) {
+  let __r = 0;
+  __r = ((d*pi_)/180);
+  return __r;
+}
+
+function asin(x) {
+  let __r = 0;
+  __r = atn((x/sqr((1-(x*x)))));
+  return __r;
+}
+
+function gcd(a, b) {
+  a = clng(a);
+  b = clng(b);
+  let t = 0, __r = 0;
+  a = clng(abs(a));
+  b = clng(abs(b));
+  D1: while ((b!=0)) {
+    t = clng(vmod(a,b));
+    a = clng(b);
+    b = clng(t);
+  }
+  if ((a==0)) {
+    a = clng(1);
+  }
+  __r = clng(a);
+  return __r;
+}
+
+function fr(nu, de) {
+  nu = clng(nu);
+  de = clng(de);
+  let g0 = 0, sg = "", __r = "";
+  if ((de<0)) {
+    nu = clng((-nu));
+    de = clng((-de));
+  }
+  g0 = clng(gcd(nu,de));
+  nu = clng(idiv(nu,g0));
+  de = clng(idiv(de,g0));
+  sg = "";
+  if ((nu<0)) {
+    sg = chrw(8722);
+  }
+  if ((de==1)) {
+    __r = cat(sg,cstr(abs(nu)));
+  } else {
+    __r = cat(sg,cstr(abs(nu)),"/",cstr(de));
+  }
+  return __r;
+}
+
+function coefs(nu, de) {
+  nu = clng(nu);
+  de = clng(de);
+  let t = "", __r = "";
+  t = fr(nu,de);
+  if ((t=="1")) {
+    __r = "";
+  } else if ((instr(t,"/")>0)) {
+    __r = cat("(",t,")");
+  } else {
+    __r = t;
+  }
+  return __r;
+}
+
+function termf(nu, de, v, first) {
+  nu = clng(nu);
+  de = clng(de);
+  let t = "", mag = "", __r = "";
+  if ((nu==0)) {
+    __r = "";
+    return __r;
+  }
+  if ((de<0)) {
+    nu = clng((-nu));
+    de = clng((-de));
+  }
+  t = fr(abs(nu),de);
+  if ((v=="")) {
+    mag = t;
+  } else if ((t=="1")) {
+    mag = v;
+  } else if ((instr(t,"/")>0)) {
+    mag = cat("(",t,")",v);
+  } else {
+    mag = cat(t,v);
+  }
+  if (first) {
+    if ((nu<0)) {
+      __r = cat(chrw(8722),mag);
+    } else {
+      __r = mag;
+    }
+  } else {
+    if ((nu<0)) {
+      __r = cat(" ",chrw(8722)," ",mag);
+    } else {
+      __r = cat(" + ",mag);
+    }
+  }
+  return __r;
+}
+
+function terms(c, v, first) {
+  c = clng(c);
+  let __r = "";
+  __r = termf(c,1,v,first);
+  return __r;
+}
+
+function surdq(n0) {
+  n0 = clng(n0);
+  let k = 0, best = 0, _ef1 = undefined, __r = "";
+  best = clng(1);
+  F1: for (k = 2, _eF1 = 200; k<=_eF1; k += 1) {
+    if (((k*k)>n0)) {
+      break F1;
+    }
+    if ((vmod(n0,((k*k)))==0)) {
+      best = clng(k);
+    }
+  }
+  n0 = clng(idiv(n0,((best*best))));
+  if ((n0==1)) {
+    __r = cstr(best);
+  } else if ((best==1)) {
+    __r = cat(chrw(8730),cstr(n0));
+  } else {
+    __r = cat(cstr(best),chrw(8730),cstr(n0));
+  }
+  return __r;
+}
+
+function brx(v, a) {
+  a = clng(a);
+  let __r = "";
+  if ((a==0)) {
+    __r = v;
+  } else {
+    __r = cat("(",v,terms((-a),"",false),")");
+  }
+  return __r;
+}
+
+function polyd(c3, c2, c1, c0) {
+  c3 = clng(c3);
+  c2 = clng(c2);
+  c1 = clng(c1);
+  c0 = clng(c0);
+  let t = "", __r = "";
+  t = terms(c3,"x{^3}",true);
+  t = cat(t,terms(c2,"x{^2}",(t=="")));
+  t = cat(t,terms(c1,"x",(t=="")));
+  t = cat(t,terms(c0,"",(t=="")));
+  if ((t=="")) {
+    t = "0";
+  }
+  __r = t;
+  return __r;
+}
+
+function times(t) {
+  let mins = 0, __r = "";
+  mins = clng(int(((t*60)+0.5)));
+  __r = cat(format(idiv(mins,60),"00"),":",format(vmod(mins,60),"00"));
+  return __r;
+}
+
+// hand-written randomised Do Now and numeric hinge questions (Mike: randomise as much as possible)
+const DN = (items) => ({ q: ["Answer in silence in your book. 5 minutes.", ...items.map((x, i) => (i + 1) + ". " + u(x[0]))], p: items.map((x, i) => [String.fromCharCode(65 + i), "Question " + (i + 1), [u(x[1])]]) });
+const HQ = (stem, opts, ci, why) => [u(stem), opts.map(o => u(String(o))), ci, u(why)];
+const RSj = (a, b, st) => rs(a, b, st), RIj = (a, b) => ri(a, b), PIc = Math.PI;
+// distinct numeric distractors in ascending order; returns [options, index of the right one]
+function NUMOPTS(right, wrongs, fmt) { const all = [right, ...wrongs].filter((v, i, a) => a.findIndex(w => fmt(w) === fmt(v)) === i).slice(0, 4); all.sort((a, b) => a - b); return [all.map(fmt), all.findIndex(v => fmt(v) === fmt(right))]; }
+
+function gendonow(s) {
+  // 1. fractional index
+  const [b, root, base] = pick([8, 3, 2], [27, 3, 3], [64, 3, 4], [125, 3, 5], [16, 4, 2], [81, 4, 3], [32, 5, 2]);
+  const pwr = base === 2 ? pick(2, 3, 4, 5) : pick(2, 3);
+  const q1 = ["Write " + b + "^(" + pwr + "/" + root + ") as an integer.", b + "^(" + pwr + "/" + root + ") = " + base + "{^" + pwr + "} = " + Math.pow(base, pwr)];
+  // 2. degrees to radians
+  const dg = pick(30, 45, 60, 72, 120, 135, 150, 210, 225, 240, 270, 300, 315);
+  const g = gcd(dg, 180), nu = dg / g, de = 180 / g;
+  const q2 = ["Convert " + dg + "{deg} to radians.", dg + " {x} {pi}/180 = " + (nu === 1 ? "" : nu) + "{pi}" + (de === 1 ? "" : "/" + de)];
+  // 3. integral of root x between squares
+  const m = RIj(0, 3), k = m + RIj(1, 3);
+  const q3 = ["Find {int} from " + m * m + " to " + k * k + " of {sqrt}x dx.", "[(2/3)x^(3/2)] = (2/3)(" + k * k * k + " {neg} " + m * m * m + ") = " + fr(2 * (k * k * k - m * m * m), 3)];
+  // 4. sum to infinity
+  const a = pick(12, 18, 24, 30, 36, 48, 60), r = pick(2, 3, 4);
+  const q4 = ["Find the sum to infinity of " + a + " + " + n(a / r) + " + " + n(rd(a / r / r, 4)) + " + ...", "a = " + a + ", r = 1/" + r + ":  S{inf} = " + a + "/(1 {neg} 1/" + r + ") = " + fr(a * r, r - 1)];
+  // 5. solve a log equation
+  const lb = pick(2, 3, 5, 10), ex = RIj(2, 5);
+  const q5 = ["Solve log" + String(lb).split("").map(c => "{sub" + c + "}").join("") + " x = " + ex + ".", "x = " + lb + "{^" + ex + "} = " + Math.pow(lb, ex)];
+  return DN([q1, q2, q3, q4, q5]);
+}
+function genh5(s) {
+  const r = RIj(3, 9), dg = pick(20, 30, 40, 50, 60, 80, 100, 120), g = gcd(dg, 180);
+  const rad = (dg / g === 1 ? "" : dg / g) + "{pi}/" + 180 / g;
+  const q1 = HQ("A sector has radius " + r + " cm and angle " + dg + "{deg}. Its area is", ["{half} {x} " + r + "{^2} {x} " + dg, "{half} {x} " + r + "{^2} {x} (" + rad + ")", "{half} {x} " + r + " {x} " + dg, "(" + dg + "/360) {x} 2{pi} {x} " + r], 1,
+    "{half}r{^2}{th} needs {th} in radians, and " + dg + "{deg} = " + rad);
+  const a = RIj(0, 3), b = a + RIj(2, 5), fn = pick(["x{^2}", "2x"], ["x{^3}", "3x{^2}"], ["{sqrt}x", "1/(2{sqrt}x)"]);
+  const q2 = HQ("As {delta}x {arr} 0, {Sig} from x = " + a + " to " + b + " of " + fn[0] + " {delta}x tends to", ["{int} from " + a + " to " + b + " of " + fn[0] + " dx", "{Sig} from x = " + a + " to " + b + " of " + fn[0], b + "{^2} {neg} " + a + "{^2}", "{int} from " + a + " to " + b + " of " + fn[1] + " dx"], 0,
+    "the limit of the sum of thin strips is the integral");
+  return [q1, q2];
+}
+function genh8(s) {
+  const p = RIj(1, 4), q = RIj(-3, 5);
+  const q1 = HQ("Why does g(x) = (x {neg} " + p + "){^2}" + terms(q, "", false) + ", x ∈ ℝ, have no inverse?", ["it is not continuous", "it is many-to-one", "its range is all real numbers", "it has no x-intercepts"], 1,
+    "only one-to-one functions have inverses");
+  const kc = n(rs(0.3, 1.5, 0.01)), fc = RIj(150, 900);
+  const which = pick(0, 1);
+  const q2 = which === 0
+    ? HQ("Daily cost y = " + kc + "x + " + fc + " for x items. The " + fc + " is", ["the cost of each item", "the fixed daily cost", "the daily profit", "the selling price"], 1, "it is the cost when x = 0")
+    : HQ("Daily cost y = " + kc + "x + " + fc + " for x items. The " + kc + " is", ["the fixed daily cost", "the cost of making each extra item", "the profit on each item", "the number of items made"], 1, "y rises by " + kc + " for each extra item");
+  return [q1, q2];
+}
+function genh11(s) {
+  const q1 = pick(
+    HQ("A graph of log d against log V is a straight line. The model is", ["d = kV{^n}", "d = k {x} n^V", "d = k + nV", "d = ke^(nV)"], 0, "log d = log k + n log V"),
+    HQ("A graph of log y against x is a straight line. The model is", ["y = kx{^n}", "y = kb^x", "y = k + bx", "y = k log x"], 1, "log y = log k + x log b"));
+  const q2 = pick(
+    HQ("Taking natural logs of y = x^x gives", ["ln y = x ln x", "ln y = ln x", "ln y = x + ln x", "ln y = (ln x)^x"], 0, "ln(x^x) = x ln x"),
+    HQ("Taking natural logs of y = 2^x gives", ["ln y = x ln 2", "ln y = 2 ln x", "ln y = ln 2 + ln x", "ln y = 2x"], 0, "ln(2^x) = x ln 2"));
+  return [q1, q2];
+}
+
+const M={INDEX:genindex,TRAP:gentrap,PARAM:genparam,FUNC:genfunc,SOAP:gensoap,SERIES:genseries,BRAKE:genbrake,TANK:gentank,MIX:genmix,EXIT:genexit,DONOW:gendonow,H5:genh5,H8:genh8,H11:genh11};return t=>{OUT={};const r=M[t](null);return r!==undefined?r:OUT}})();
 return P})();
 // maths past-paper pages: the part label "(a)" is on the FIRST step of each part
 function mpq(o){
@@ -23601,7 +25001,7 @@ const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv
   ["Year 13 June 2024 P1", ["p_ep24p1_donow", "p_ep24p1_lift", "p_ep24p1_bus", "p_ep24p1_h5", "p_ep24p1_train", "p_ep24p1_curve", "p_ep24p1_h8", "p_ep24p1_nscable", "p_ep24p1_bulb", "p_ep24p1_h11", "p_ep24p1_alpha", "p_ep24p1_anti", "p_ep24p1_mix", "p_ep24p1_x15", "p_ep24p1_x16", "p_ep24p1_x17", "p_ep24p1_x18", "p_ep24p1_exit"]],
   ["Year 13 June 2024 P2", ["p_ep24p2_donow", "p_ep24p2_bmmd", "p_ep24p2_string", "p_ep24p2_h5", "p_ep24p2_lens", "p_ep24p2_star", "p_ep24p2_h8", "p_ep24p2_balloon", "p_ep24p2_rms", "p_ep24p2_h11", "p_ep24p2_halpha", "p_ep24p2_decay", "p_ep24p2_mix", "p_ep24p2_x15", "p_ep24p2_x16", "p_ep24p2_x17", "p_ep24p2_x18", "p_ep24p2_exit"]],
   ["Year 13 June 2024 P3", ["p_ep24p3_donow", "p_ep24p3_pend", "p_ep24p3_jump", "p_ep24p3_h5", "p_ep24p3_yld", "p_ep24p3_coin", "p_ep24p3_h8", "p_ep24p3_helium", "p_ep24p3_chladni", "p_ep24p3_h11", "p_ep24p3_radon", "p_ep24p3_choc", "p_ep24p3_melt", "p_ep24p3_mix", "p_ep24p3_x16", "p_ep24p3_x17", "p_ep24p3_x18", "p_ep24p3_x19", "p_ep24p3_exit"]]]; // physics exam papers: [paper, [topic ids in page order]]
-const MEXAMS=[["Year 13 June 2018 P1", ["p_mp18p1_donow", "p_mp18p1_small", "p_mp18p1_stat", "p_mp18p1_h5", "p_mp18p1_circle", "p_mp18p1_logint", "p_mp18p1_h8", "p_mp18p1_harbour", "p_mp18p1_implicit", "p_mp18p1_h11", "p_mp18p1_binom", "p_mp18p1_car", "p_mp18p1_mix", "p_mp18p1_x15", "p_mp18p1_x16", "p_mp18p1_x17", "p_mp18p1_x18", "p_mp18p1_exit"]], ["Year 13 June 2018 P2", ["p_mp18p2_donow", "p_mp18p2_func", "p_mp18p2_vect", "p_mp18p2_h5", "p_mp18p2_series", "p_mp18p2_nr", "p_mp18p2_h8", "p_mp18p2_trig", "p_mp18p2_rugby", "p_mp18p2_h11", "p_mp18p2_mint", "p_mp18p2_partial", "p_mp18p2_mix", "p_mp18p2_x15", "p_mp18p2_x16", "p_mp18p2_x17", "p_mp18p2_x18", "p_mp18p2_exit"]]]; // maths past-paper lessons: [paper, [topic ids in page order]]
+const MEXAMS=[["Year 13 June 2018 P1", ["p_mp18p1_donow", "p_mp18p1_small", "p_mp18p1_stat", "p_mp18p1_h5", "p_mp18p1_circle", "p_mp18p1_logint", "p_mp18p1_h8", "p_mp18p1_harbour", "p_mp18p1_implicit", "p_mp18p1_h11", "p_mp18p1_binom", "p_mp18p1_car", "p_mp18p1_mix", "p_mp18p1_x15", "p_mp18p1_x16", "p_mp18p1_x17", "p_mp18p1_x18", "p_mp18p1_exit"]], ["Year 13 June 2018 P2", ["p_mp18p2_donow", "p_mp18p2_func", "p_mp18p2_vect", "p_mp18p2_h5", "p_mp18p2_series", "p_mp18p2_nr", "p_mp18p2_h8", "p_mp18p2_trig", "p_mp18p2_rugby", "p_mp18p2_h11", "p_mp18p2_mint", "p_mp18p2_partial", "p_mp18p2_mix", "p_mp18p2_x15", "p_mp18p2_x16", "p_mp18p2_x17", "p_mp18p2_x18", "p_mp18p2_exit"]], ["Year 13 June 2019 P1", ["p_mp19p1_donow", "p_mp19p1_factor", "p_mp19p1_small", "p_mp19p1_h5", "p_mp19p1_quot", "p_mp19p1_binom", "p_mp19p1_h8", "p_mp19p1_quad", "p_mp19p1_trig", "p_mp19p1_h11", "p_mp19p1_area", "p_mp19p1_race", "p_mp19p1_mix", "p_mp19p1_x15", "p_mp19p1_x16", "p_mp19p1_x17", "p_mp19p1_x18", "p_mp19p1_exit"]], ["Year 13 June 2019 P2", ["p_mp19p2_donow", "p_mp19p2_index", "p_mp19p2_trap", "p_mp19p2_h5", "p_mp19p2_param", "p_mp19p2_func", "p_mp19p2_h8", "p_mp19p2_soap", "p_mp19p2_series", "p_mp19p2_h11", "p_mp19p2_brake", "p_mp19p2_tank", "p_mp19p2_mix", "p_mp19p2_x15", "p_mp19p2_x16", "p_mp19p2_x17", "p_mp19p2_x18", "p_mp19p2_exit"]]]; // maths past-paper lessons: [paper, [topic ids in page order]]
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year 11'};
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
