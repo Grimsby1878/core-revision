@@ -1,4 +1,4 @@
 {id:'p_mp18p1_x15',subj:'maths',name:"Year 13 June 2018 P1: The quotient rule (Q5 (5 marks))",sub:'Extended answer with model answer',gen(){
-  return{q:["June 2018 · Q5 (5 marks). Write your full solution, then self-assess against the model answer.", "Given that  y = 3 sin θ / (2 sin θ + 2 cos θ),   −π/4 < θ < 3π/4,", "show that  dy/dθ = A / (1 + sin 2θ),   −π/4 < θ < 3π/4,", "where A is a rational constant to be found.  (5)"],
+  return{q:["Based on June 2018 · Q5 (5 marks). Write a full solution, then mark it against the model answer.", "For −π/4 < θ < 3π/4, a function is defined by  y = 3 sin θ / (2 sin θ + 2 cos θ).", "Use the quotient rule to show that dy/dθ can be written in the form A / (1 + sin 2θ), and find the rational constant A.  (5)"],
   p:[['A','Model answer',["u = 3 sin θ, u′ = 3 cos θ;  v = 2 sin θ + 2 cos θ, v′ = 2 cos θ − 2 sin θ", "dy/dθ = [(2 sin θ + 2 cos θ)3 cos θ − 3 sin θ(2 cos θ − 2 sin θ)] / (2 sin θ + 2 cos θ)²", "Numerator = 6 sin θ cos θ + 6 cos²θ − 6 sin θ cos θ + 6 sin²θ = 6", "Denominator = 4(sin²θ + 2 sin θ cos θ + cos²θ) = 4(1 + sin 2θ)", "dy/dθ = 6 / 4(1 + sin 2θ) = (3/2)/(1 + sin 2θ), so A = 3/2"]]]};
 }}
