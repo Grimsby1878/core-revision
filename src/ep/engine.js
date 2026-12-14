@@ -9432,7 +9432,7 @@ function epq(o,kind,cue){
   if(kind==='mix'){const q=cue?[cue]:[],p=[];
     for(let i=1;i<=8;i++){if(!o['Q'+i])continue;const t=o['Q'+i].trim();q.push(/^\d+\./.test(t)?t:i+'. '+t);p.push([String.fromCharCode(64+i),'Question '+i,L(o['Ans'+i])])}
     return{q,p}}
-  const q=L(o.QText),steps=[];for(let i=1;i<=15;i++)if(o['Step'+i])steps.push(...L(o['Step'+i]));
+  const q=L(o.QText).flatMap(x=>x.split(/\s{2,}(?=\([a-h]\)|\((?:i|ii|iii)\)\s)/)),steps=[];for(let i=1;i<=15;i++)if(o['Step'+i])steps.push(...L(o['Step'+i]));
   const qs=q.join(' '),heads={};let m;const re=/\(([a-h])\)\s*(.*?)(?=\s+\([a-h]\)\s|$)/g;while((m=re.exec(qs)))heads[m[1]]=m[2].trim();
   const p=[];let cur=[];
   for(const s of steps){cur.push(s);const k=s.match(/^\(([a-h])\)/);if(k){p.push([k[1].toUpperCase(),heads[k[1]]||'',cur]);cur=[]}}
