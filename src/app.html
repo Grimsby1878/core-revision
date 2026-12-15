@@ -118,6 +118,16 @@ button.g67{border-color:#990099}button.g67[aria-pressed=true]{background:#990099
 #slide .tx{position:absolute;white-space:pre-wrap;font-family:Arial,Helvetica,sans-serif;line-height:1.12;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
 #slide .tx.nw{white-space:pre}
 #slide .tx.hid>span{visibility:hidden}
+#slide.bst{aspect-ratio:784/468;width:min(100%,calc((100vh - 280px)*1.675))}
+#slide .bl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#slide .bt{position:absolute;white-space:pre-wrap;font-family:Arial,Helvetica,sans-serif;line-height:1.15;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}
+#slide .bt.ov{overflow:visible}
+#slide .bt.nw{white-space:pre}
+#slide .bt p{margin:0}
+#slide .bt p.hid{visibility:hidden}
+#slide .bt sup,#slide .bt sub{font-size:.7em;line-height:0}
+#slide table.btb{position:absolute;border-collapse:collapse;table-layout:fixed;font-family:Arial,Helvetica,sans-serif;line-height:1.1}
+#slide table.btb td{border:1px solid #000;padding:0 .4cqw;overflow:hidden}
 @media(max-width:600px){#slide{border-radius:0}}
 #intro{text-align:center;padding:64px 20px 40px;background:#fff6dd;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:28px;min-height:52vh}#intro h2{font-size:clamp(24px,3.4vw,40px);line-height:1.25;max-width:22em;margin:0;color:#1b4b5a}#intro .go{font-size:22px;padding:16px 40px;border-radius:10px;border:0;background:#1b4b5a;color:#fff;cursor:pointer;font-weight:700}#intro .go:hover{background:#0f3642}#intro .ilist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;width:100%;max-width:1100px;text-align:left}#intro .ilist a{display:block;padding:10px 12px;background:#fff;border:1px solid #e6d9a8;border-radius:8px;color:#1b4b5a;text-decoration:none;font-size:15px}#intro .ilist a:hover{border-color:#1b4b5a}#intro .ilist b{display:inline-block;min-width:1.8em;color:#8a6d00}#intro .gl{font-size:16px!important;font-weight:700;margin-top:auto;font-size:14px;color:#555}
 .motto{text-align:center;font-weight:700;text-decoration:underline;margin:0 0 14px}
@@ -162,6 +172,8 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;p
 <button class="go" id="new">New question</button>
 <button id="all">Show all</button>
 <button id="ans" hidden aria-pressed="false">Answers</button>
+<button id="bsa" hidden>Next step (left)</button>
+<button id="bsb" hidden>Next step (right)</button>
 <button id="lm" hidden>Lesson menu</button>
 <button id="rq" hidden>Random question</button>
 <button id="gm" hidden>Game</button>
@@ -253,10 +265,14 @@ const T=[
 /*TOPICS*/
 ];
 /*Y11_ENGINE*/
+/*Y11B_ENGINE*/
 const Y11NAMES=['Indices & surds','Standard form','Rounding & bounds','Fractions & recurring decimals','HCF, LCM & recurring decimals','Percentages 1','Percentages 2','Ratio','Proportion','Compound measures','Expanding & factorising','Equations & quadratics','Formulae & proof','Simultaneous equations','Inequalities','Sequences & functions','Straight-line graphs','Pythagoras & trigonometry','Transformations & similarity','Angles, polygons & scale','Averages & probability','Problem solving 1','Problem solving 2','Problem solving 3','Problem solving 4','Problem solving 5','Problem solving 6','Problem solving 7','Problem solving 8','Problem solving 9'];
 T.push({id:'y11s_intro',subj:'y11',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 11',menu0:true,game0:'y11s_game',gen(){return{q:[],p:[]}}});
 T.push({id:'y11s_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y11',deck:true,gen(){return{q:[],p:[]}}});
 Y11NAMES.forEach((n,i)=>T.push({id:'y11s_'+String(i+1).padStart(2,'0'),subj:'y11',name:n,sub:i<21?'Grade 4/5 and grade 6/7 questions side by side':'One grade 4/5 and one grade 6/7 problem, worked one step at a time',split:true,deck:true,ps:i>=21,page:i+1,gen(){return Y11.page(this.page)}}));
+T.push({id:'y11b_intro',subj:'y11',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 11',menu0:true,game0:'y11b_game',gen(){return{q:[],p:[]}}});
+T.push({id:'y11b_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y11b',deck:true,gen(){return{q:[],p:[]}}});
+Y11B.names.forEach(n=>T.push({id:'y11b_'+n.toLowerCase(),subj:'y11',name:Y11BP.pages[n].name,sub:Y11BP.pages[n].steps?'Two harder problems, worked one step at a time':'Four grade 6/7 questions with fresh numbers and worked answers',boost:n,deck:true,gen(){return{q:[],p:[],...Y11B.gen(this.boost)}}}));
 /*Y10R_ENGINE*/
 /*EP_ENGINE*/
 /*MP_ENGINE*/
@@ -377,7 +393,7 @@ const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv
   ["Year 13 June 2024 P3", ["p_ep24p3_donow", "p_ep24p3_pend", "p_ep24p3_jump", "p_ep24p3_h5", "p_ep24p3_yld", "p_ep24p3_coin", "p_ep24p3_h8", "p_ep24p3_helium", "p_ep24p3_chladni", "p_ep24p3_h11", "p_ep24p3_radon", "p_ep24p3_choc", "p_ep24p3_melt", "p_ep24p3_mix", "p_ep24p3_x16", "p_ep24p3_x17", "p_ep24p3_x18", "p_ep24p3_x19", "p_ep24p3_exit"]]]; // physics exam papers: [paper, [topic ids in page order]]
 const MEXAMS=[["Year 13 June 2018 P1", ["p_mp18p1_donow", "p_mp18p1_small", "p_mp18p1_stat", "p_mp18p1_h5", "p_mp18p1_circle", "p_mp18p1_logint", "p_mp18p1_h8", "p_mp18p1_harbour", "p_mp18p1_implicit", "p_mp18p1_h11", "p_mp18p1_binom", "p_mp18p1_car", "p_mp18p1_mix", "p_mp18p1_x15", "p_mp18p1_x16", "p_mp18p1_x17", "p_mp18p1_x18", "p_mp18p1_exit"]], ["Year 13 June 2018 P2", ["p_mp18p2_donow", "p_mp18p2_func", "p_mp18p2_vect", "p_mp18p2_h5", "p_mp18p2_series", "p_mp18p2_nr", "p_mp18p2_h8", "p_mp18p2_trig", "p_mp18p2_rugby", "p_mp18p2_h11", "p_mp18p2_mint", "p_mp18p2_partial", "p_mp18p2_mix", "p_mp18p2_x15", "p_mp18p2_x16", "p_mp18p2_x17", "p_mp18p2_x18", "p_mp18p2_exit"]], ["Year 13 June 2019 P1", ["p_mp19p1_donow", "p_mp19p1_factor", "p_mp19p1_small", "p_mp19p1_h5", "p_mp19p1_quot", "p_mp19p1_binom", "p_mp19p1_h8", "p_mp19p1_quad", "p_mp19p1_trig", "p_mp19p1_h11", "p_mp19p1_area", "p_mp19p1_race", "p_mp19p1_mix", "p_mp19p1_x15", "p_mp19p1_x16", "p_mp19p1_x17", "p_mp19p1_x18", "p_mp19p1_exit"]], ["Year 13 June 2019 P2", ["p_mp19p2_donow", "p_mp19p2_index", "p_mp19p2_trap", "p_mp19p2_h5", "p_mp19p2_param", "p_mp19p2_func", "p_mp19p2_h8", "p_mp19p2_soap", "p_mp19p2_series", "p_mp19p2_h11", "p_mp19p2_brake", "p_mp19p2_tank", "p_mp19p2_mix", "p_mp19p2_x15", "p_mp19p2_x16", "p_mp19p2_x17", "p_mp19p2_x18", "p_mp19p2_exit"]]]; // maths past-paper lessons: [paper, [topic ids in page order]]
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year 11'};
-const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]]];
+const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
 const TAGS={M:'maths classes only',P:'physics classes only','':'maths or physics classes'};
 for(const t of T)t.subj=t.subj||'maths';
@@ -468,10 +484,10 @@ function render(){
   if(!t){document.title="Mr Allen's Revision Pages";closeDD();return}
   document.title=t.name+" · Mr Allen's Revision Pages";
   $('title').innerHTML=`${t.name}<span>${t.sub} · ${label(t)}</span>`;
-  const sp=!!t.split,gm=!!t.game,y11=t.subj==='y11',sl=!!t.slide,dk=!!t.deck,it=!!t.intro;
+  const sp=!!t.split,gm=!!t.game,y11=t.subj==='y11',bs=!!t.boost,sl=!!t.slide||bs,dk=!!t.deck,it=!!t.intro;
   document.querySelector('#view .grid').hidden=sp||gm||sl||it;$('intro').hidden=!it;$('split').hidden=!sp;$('game').hidden=!gm;$('slide').hidden=!sl;$('sbtn').hidden=!sp;$('motto').hidden=!y11;$('ans').hidden=!sl;
-  $('all').hidden=dk;$('foot').innerHTML=y11?FOOTY11:t.recap?FOOTY10R:FOOT0;$('new').hidden=gm;$('rq').hidden=!dk;$('gm').hidden=!dk||gm;$('lm').hidden=!((t.recap&&t.subj==='y10')||(t.subj==='y11'&&!t.intro));$('new').textContent=dk?'New questions':'New question';
-  if(it){$('new').hidden=true;$('all').hidden=true;$('intro').innerHTML=`<h2>Random Lesson for ${t.intro} based on topics completed in Mr Allen's lesson</h2><button class="go" id="igo">Random question</button>${t.menu0?`<div class="ilist">${paperOf(t).items.filter(x=>x.slide||x.split).map((x,i)=>`<a href="#${x.id}"><b>${i+1}</b> ${x.name}</a>`).join('')}</div>`:''}<a class="gl" href="#${t.game0}">Play the team game</a>`;$('igo').onclick=randomQ}else if(sp){drawSplit(t)}else if(gm){gUse(t.game);drawGame()}else if(sl){drawSlide(t)}else{
+  $('all').hidden=dk;$('slide').classList.toggle('bst',bs);$('bsa').hidden=$('bsb').hidden=!(bs&&Y11BP.pages[t.boost].steps);$('foot').innerHTML=t.id.startsWith('y11b_')?FOOTY11B:y11?FOOTY11:t.recap?FOOTY10R:FOOT0;$('new').hidden=gm;$('rq').hidden=!dk;$('gm').hidden=!dk||gm;$('lm').hidden=!((t.recap&&t.subj==='y10')||(t.subj==='y11'&&!t.intro));$('new').textContent=dk?'New questions':'New question';
+  if(it){$('new').hidden=true;$('all').hidden=true;$('intro').innerHTML=`<h2>Random Lesson for ${t.intro} based on topics completed in Mr Allen's lesson</h2><button class="go" id="igo">Random question</button>${t.menu0?`<div class="ilist">${paperOf(t).items.filter(x=>x.slide||x.split||x.boost).map((x,i)=>`<a href="#${x.id}"><b>${i+1}</b> ${x.name}</a>`).join('')}</div>`:''}<a class="gl" href="#${t.game0}">Play the team game</a>`;$('igo').onclick=randomQ}else if(sp){drawSplit(t)}else if(gm){gUse(t.game);drawGame()}else if(bs){drawBoost(t)}else if(sl){drawSlide(t)}else{
   $('q').innerHTML=st.q.q.map(line).join('');
   $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}"><h3>Part ${k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'} ${k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
   $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';}
@@ -479,6 +495,7 @@ function render(){
   $('nav2').innerHTML=(pv?`<a class="pv" href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}">${nx.name} →</a>`:'');
 }
 const FOOTY10R='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
+const FOOTY11B='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>1</kbd> <kbd>2</kbd> next step left or right, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
 const FOOT0=$('foot').innerHTML,FOOTY11='Keys: <kbd>N</kbd> new questions, <kbd>4</kbd> answers 4/5, <kbd>6</kbd> answers 6/7, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
 function fresh(){if(!topic())return;st.q=topic().gen();st.open=[];st.steps={A:0,B:0};render()}
 // ---- Year 11 split pages
@@ -517,15 +534,89 @@ function drawSlide(t){
   requestAnimationFrame(()=>{for(const d of $('slide').querySelectorAll('.tx')){let fs=parseFloat(d.style.fontSize),k=0;
     while(k++<25&&(d.scrollHeight>d.clientHeight+1||d.scrollWidth>d.clientWidth+1)){fs*=.92;d.style.fontSize=fs.toFixed(3)+'cqw'}}})
 }
-function slideAns(){if(!topic()?.slide)return;st.open=st.open.includes('A')?[]:['A'];render()}
+function slideAns(){if(!(topic()?.slide||topic()?.boost))return;if(st.open.includes('A')){st.open=[];st.steps={A:0,B:0}}else st.open=['A'];render()}
+// ---- Year 11 Boost: every shape drawn from the PowerPoint's own layout (SVG lines and shapes, HTML text)
+const bfmt=s=>esc(s).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>');
+const bnum=x=>+x.toFixed(2);
+function bGeo(s,b){
+  const [x,y,w,h]=b,L=s.ln,sw=L?L.w:0;
+  const stroke=L?`stroke="${L.c}" stroke-width="${sw}"${L.d?` stroke-dasharray="${bnum(sw*4)} ${bnum(sw*3)}"`:''}`:'stroke="none"',fill=`fill="${s.f||'none'}"`;
+  let g='';
+  if(s.g==='rect')g=`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${fill} ${stroke}/>`;
+  else if(s.g==='roundRect')g=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${bnum(Math.min(w,h)*((s.av?.adj??16667)/100000))}" ${fill} ${stroke}/>`;
+  else if(s.g==='ellipse')g=`<ellipse cx="${bnum(x+w/2)}" cy="${bnum(y+h/2)}" rx="${bnum(w/2)}" ry="${bnum(h/2)}" ${fill} ${stroke}/>`;
+  else if(s.g==='hexagon'){const a=Math.min(w,h)*((s.av?.adj??25000)/100000);
+    g=`<polygon points="${[[a,0],[w-a,0],[w,h/2],[w-a,h],[a,h],[0,h/2]].map(([p,q])=>bnum(x+p)+','+bnum(y+q)).join(' ')}" ${fill} ${stroke}/>`}
+  else if(s.g==='pie'){const rx=w/2,ry=h/2,cx=x+rx,cy=y+ry,d2r=Math.PI/180;
+    const a1=(s.av?.adj1??0)/60000*d2r,a2=(s.av?.adj2??16200000)/60000*d2r;
+    const pt=a=>{const t=Math.atan2(rx*Math.sin(a),ry*Math.cos(a));return bnum(cx+rx*Math.cos(t))+' '+bnum(cy+ry*Math.sin(t))};
+    let sw2=a2-a1;if(sw2<=0)sw2+=2*Math.PI;
+    g=`<path d="M${bnum(cx)} ${bnum(cy)}L${pt(a1)}A${bnum(rx)} ${bnum(ry)} 0 ${sw2>Math.PI?1:0} 1 ${pt(a2)}Z" ${fill} ${stroke} stroke-linejoin="round"/>`}
+  else if(s.g==='cust'){
+    g=s.path.map(p=>{let i=0;const d=p.d.replace(/-?\d+(?:\.\d+)?/g,v=>{const r=i++%2?bnum(y+(s.fv?1-v:+v)*h):bnum(x+(s.fh?1-v:+v)*w);return r});
+      return`<path d="${d}" ${p.nf?'fill="none"':fill} ${p.ns?'stroke="none"':stroke} stroke-linejoin="round"/>`}).join('')}
+  else if(s.g==='line'){let [x1,y1,x2,y2]=[x,y,x+w,y+h];if(s.fh)[x1,x2]=[x2,x1];if(s.fv)[y1,y2]=[y2,y1];
+    g=`<line x1="${bnum(x1)}" y1="${bnum(y1)}" x2="${bnum(x2)}" y2="${bnum(y2)}" ${stroke} stroke-linecap="round"/>`;
+    const head=(ax,ay,bx,by)=>{const l=Math.hypot(bx-ax,by-ay)||1,ux=(bx-ax)/l,uy=(by-ay)/l,k=Math.max(sw*3,5),hw=k/2;
+      return`<polygon points="${bnum(bx)},${bnum(by)} ${bnum(bx-ux*k-uy*hw)},${bnum(by-uy*k+ux*hw)} ${bnum(bx-ux*k+uy*hw)},${bnum(by-uy*k-ux*hw)}" fill="${L.c}"/>`};
+    if(L&&L.t)g+=head(x1,y1,x2,y2);if(L&&L.h)g+=head(x2,y2,x1,y1)}
+  if(g&&s.rot)g=`<g transform="rotate(${s.rot} ${bnum(x+w/2)} ${bnum(y+h/2)})">${g}</g>`;
+  return g}
+function bRuns(rs,d){return rs.map(r=>{if(r.t==='\n')return'<br>';let st='';
+  if(r.sz&&r.sz!==d.sz)st+=`font-size:${bnum(r.sz/d.sz)}em;`;if((r.b||0)!==(d.b||0))st+=`font-weight:${r.b?700:400};`;if(r.i&&!d.i)st+='font-style:italic;';
+  if(r.u&&!d.u)st+='text-decoration:underline;';if(r.c&&r.c!==d.c)st+=`color:${r.c};`;
+  const t=esc(r.t);const x=st?`<span style="${st}">${t}</span>`:t;return r.bl>0?`<sup>${x}</sup>`:r.bl<0?`<sub>${x}</sub>`:x}).join('')}
+function bText(s,b,W,H,dyn,red,shown){
+  const T=s.tx,d=T.d,i=T.ins,al={l:'left',c:'center',r:'right'};
+  let ps;
+  if(dyn!==undefined)ps=dyn.split(/\r\n|\r|\n/).map(l=>`<p style="text-align:${al[T.al]}">${bfmt(l)||'&nbsp;'}</p>`);
+  else{ps=T.p.map(p=>`<p style="text-align:${al[p.al]}">${bRuns(p.r,d)||'&nbsp;'}</p>`);
+    while(ps.length>1&&ps[ps.length-1].endsWith('>&nbsp;</p>'))ps.pop()}
+  if(shown!==undefined)ps=ps.map((p,k)=>k<shown?p:p.replace('<p ','<p class="hid" '));
+  const txt=dyn!==undefined?dyn:T.p.map(p=>p.r.map(r=>r.t).join('')).join('\n');
+  if(!txt.trim())return'';
+  const big=txt.length>24||/\n|\r/.test(txt.trim());
+  let st=`left:${pc(b[0],W)};top:${pc(b[1],H)};width:${pc(b[2],W)};height:${pc(b[3],H)};font-size:${(d.sz/W*100).toFixed(3)}cqw;padding:${i.map(v=>(v/W*100).toFixed(3)+'cqw').join(' ')};justify-content:${T.an==='ctr'?'center':T.an==='b'?'flex-end':'flex-start'};color:${red?'#ff0000':d.c||'#000'};`;
+  if(d.b)st+='font-weight:700;';if(d.i)st+='font-style:italic;';if(d.u)st+='text-decoration:underline;';
+  if(s.rot)st+=`transform:rotate(${s.rot}deg);`;
+  return`<div class="bt${big?' fit':' ov'}${T.nw?' nw':''}" style="${st}">${ps.join('')}</div>`}
+function bTable(s,b,W,H,cells){
+  const tb=s.tbl,tw=tb.cols.reduce((a,c)=>a+c,0),al={l:'left',c:'center',r:'right'};
+  let h=`<table class="btb" style="left:${pc(b[0],W)};top:${pc(b[1],H)};width:${pc(tw,W)}"><colgroup>${tb.cols.map(c=>`<col style="width:${(c/tw*100).toFixed(2)}%">`).join('')}</colgroup>`;
+  tb.rows.forEach((r,ri)=>{h+=`<tr style="height:${(r.h/W*100).toFixed(3)}cqw">`;r.c.forEach((c,ci)=>{const T=c.tx,d=T.d,k=s.n+'|'+(ri+1)+'|'+(ci+1);
+    const inner=cells[k]!==undefined?esc(cells[k]):T.p.map(p=>bRuns(p.r,d)).join('<br>');
+    h+=`<td style="font-size:${(d.sz/W*100).toFixed(3)}cqw;text-align:${al[T.al]};${c.f?'background:'+c.f+';':''}${d.b?'font-weight:700;':''}vertical-align:${c.an==='ctr'?'middle':c.an==='b'?'bottom':'top'}">${inner}</td>`});h+='</tr>'});
+  return h+'</table>'}
+function drawBoost(t){
+  const P=Y11BP.pages[t.boost],C=Y11BP.crop,W=C[2],H=C[3],o=st.q,A=st.open.includes('A'),stp=st.steps||{A:0,B:0};
+  const vis=s=>{const n=s.n;for(const p in o.grp){const pre='g'+p;if(n.startsWith(pre))return n.startsWith(pre+o.grp[p]+'_')}
+    if(n.startsWith('Ans'))return A||(n==='AnsA'&&stp.A>0)||(n==='AnsB'&&stp.B>0);return!s.h};
+  let h='',svg='';const flush=()=>{if(svg)h+=`<svg class="bl" viewBox="0 0 ${W} ${H}" aria-hidden="true">${svg}</svg>`;svg=''};
+  for(const s of P.shapes){if(!vis(s))continue;
+    const b=[...s.b],p=o.pos[s.n];
+    if(p){if(p[2]>=0)b[2]=p[2];if(p[3]>=0)b[3]=p[3];if(p[0]>=0)b[0]=p[0]-C[0];if(p[1]>=0)b[1]=p[1]-C[1]}
+    if(s.g==='tbl'){flush();h+=bTable(s,b,W,H,o.cell);continue}
+    if(s.g)svg+=bGeo(s,b);
+    if(s.tx){const ans=s.n.startsWith('Ans'),step=!A&&ans&&P.steps&&(s.n==='AnsA'||s.n==='AnsB')?stp[s.n.slice(3)]:undefined;
+      const tx=bText(s,b,W,H,o.text[s.n],ans,step);if(tx){flush();h+=tx}}}
+  flush();
+  $('slide').innerHTML=h;$('ans').setAttribute('aria-pressed',A);$('ans').textContent=A?'Hide answers':'Answers';
+  requestAnimationFrame(()=>{for(const d of $('slide').querySelectorAll('.bt.fit')){let fs=parseFloat(d.style.fontSize),k=0;
+    while(k++<25&&(d.scrollHeight>d.clientHeight+1||d.scrollWidth>d.clientWidth+1)){fs*=.93;d.style.fontSize=fs.toFixed(3)+'cqw'}}})
+}
+function bStep(k){const t=topic();if(!t?.boost||!Y11BP.pages[t.boost].steps)return;const n=(st.q.text['Ans'+k]||'').split('\r').length;
+  st.steps[k]=Math.min(n,(st.steps[k]||0)+1);render()}
+$('bsa').addEventListener('click',()=>bStep('A'));$('bsb').addEventListener('click',()=>bStep('B'));
+
 $('ans').addEventListener('click',slideAns);
-function randomQ(){const c=topic(),S=T.filter(x=>x.subj===c.subj&&(x.split||x.slide));let t;do{t=S[R(S.length)]}while(S.length>1&&t.id===st.topic);location.hash=t.id}
+function randomQ(){const c=topic(),P=c.paper&&paperOf(c),S=(P?P.items:T.filter(x=>x.subj===c.subj)).filter(x=>x.split||x.slide||x.boost);let t;do{t=S[R(S.length)]}while(S.length>1&&t.id===st.topic);location.hash=t.id}
 $('a45').addEventListener('click',()=>side('L'));$('a67').addEventListener('click',()=>side('R'));
 $('s45').addEventListener('click',()=>step('A'));$('s67').addEventListener('click',()=>step('B'));
-$('rq').addEventListener('click',randomQ);const gameOf=()=>topic()?.subj==='y10'?'y10r_game':'y11s_game';
-$('gm').addEventListener('click',()=>{location.hash=gameOf()});$('lm').addEventListener('click',()=>{location.hash=topic()?.subj==='y11'?'y11s_intro':'y10r_intro'});
+$('rq').addEventListener('click',randomQ);const gameOf=()=>paperOf(topic())?.items.find(x=>x.game)?.id||(topic()?.subj==='y10'?'y10r_game':'y11s_game');
+$('gm').addEventListener('click',()=>{location.hash=gameOf()});$('lm').addEventListener('click',()=>{location.hash=paperOf(topic())?.items.find(x=>x.intro)?.id||(topic()?.subj==='y11'?'y11s_intro':'y10r_intro')});
 // ---- team game (8 teams, 15 hexagons)
 const GCFG={y11:{key:'y11-game',opts:['0','10','20','30','40','50','60','70','80','90','100','1k','5k','10k','x2','x5','D','*','K','-','++','St']},
+  y11b:{key:'y11b-game',opts:['0','10','20','30','40','50','60','70','80','90','100','1k','5k','x2','D','*','K','-','++','St']},
   y10r:{key:'y10r-game',opts:['0','10','20','30','40','50','60','70','80','90','100','1k','5k','x2','D','*','K','-','++','St']}};
 let GK='y11',GOPTS=GCFG.y11.opts;
 const COVERS=['🐘','🦊','🐼','🐸','🦁','🐶','🐱','🐨','🐯','🐵','🐰','🐻','🐷','🐙','🦉'];
@@ -587,6 +678,7 @@ addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!topic()||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toUpperCase();
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('nav2').querySelector(e.key==='ArrowLeft'?'a.pv':'a.nx');if(a)location.hash=a.getAttribute('href').slice(1);return}
   if(topic().recap){if(k==='N'&&topic().slide)fresh();else if(k==='A')slideAns();else if(k==='R')randomQ();else if(k==='G')location.hash='y10r_game';else if(k==='L')location.hash='y10r_intro';else if(k==='M')location.hash='menu';return}
+  if(topic().id.startsWith('y11b_')){if(k==='N'&&topic().boost)fresh();else if(k==='A')slideAns();else if(k==='1')bStep('A');else if(k==='2')bStep('B');else if(k==='R')randomQ();else if(k==='G')location.hash='y11b_game';else if(k==='L')location.hash='y11b_intro';else if(k==='M')location.hash='menu';return}
   if(topic().subj==='y11'){if(k==='N'&&topic().split)fresh();else if(k==='4')side('L');else if(k==='6')side('R');else if(k==='R')randomQ();else if(k==='G')location.hash='y11s_game';else if(k==='L')location.hash='y11s_intro';else if(k==='M')location.hash='menu';return}
   if(k==='N')fresh();else if(/^[A-F]$/.test(k))toggle(k);else if(k==='S')$('all').click();else if(k==='M')location.hash='menu'});
 function start(d){
