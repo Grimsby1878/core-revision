@@ -813,6 +813,136 @@ const T=[
    ['C','Why the integral is zero',[
     `The region from $0$ to $${p}$ is above the $x$-axis and the region from $${p}$ to $${q}$ is below it. They have the same area, so the positive and negative parts cancel and the integral is $0$.`]]]};
 }},
+{id:'dirt13_q1',subj:'maths',name:'Year 13 Test DIRT: Small angle approximations (Q1)',sub:'Use cos θ ≈ 1 − θ²/2, sin θ ≈ θ, tan θ ≈ θ',gen(){
+  const a=[2,3,4,6][R(4)],b=R(4)+1,v=R(2),f=x=>x[1]===1?`${x[0]}`:`\\frac{${x[0]}}{${x[1]}}`;
+  const tb=v?'\\sin':'\\tan',K=frc(a*a,2*b),num=`1 - \\cos ${a}\\theta`,den=`\\theta ${tb} ${b===1?'':b}\\theta`;
+  return{q:[{t:`Given that $\\theta$ is small and measured in radians, use small angle approximations to show that $$\\frac{${num}}{${den}} \\approx ${f(K)}$$`,m:3}],
+  p:[['A','Small angle approximations',[
+    `$$\\cos ${a}\\theta \\approx 1 - \\frac{(${a}\\theta)^2}{2} = 1 - ${f(frc(a*a,2))}\\theta^2$$`,
+    `$$${tb} ${b===1?'':b}\\theta \\approx ${b===1?'':b}\\theta$$`,
+    `$$\\frac{${num}}{${den}} \\approx \\frac{1 - \\left(1 - ${f(frc(a*a,2))}\\theta^2\\right)}{\\theta \\times ${b===1?'':b}\\theta} = \\frac{${f(frc(a*a,2))}\\theta^2}{${b===1?'':b}\\theta^2} = ${f(K)}$$`]]]};
+}},
+{id:'dirt13_q2',subj:'maths',name:'Year 13 Test DIRT: Binomial expansion, fractional power (Q2)',sub:'Expand (c ± dx)ⁿ for a fractional or negative n and state when it is valid',gen(){
+  const f=x=>x[1]===1?`${x[0]}`:`${x[0]<0?'-':''}\\frac{${ab(x[0])}}{${x[1]}}`,mul=(...xs)=>xs.reduce((p,q)=>frc(p[0]*q[0],p[1]*q[1]),[1,1]);
+  let n,sg,k,c,d,s;
+  do{n=R(2)+2;sg=R(3)?1:-1;k=R(2)+2;c=k**n;d=R(6)+1;s=R(2)?-1:1}while(gcd(d,c)!==1||c>27);
+  const P=[sg,n],root=sg>0?(n===2?`\\sqrt{${c} ${s<0?'-':'+'} ${d===1?'':d}x}`:`\\sqrt[3]{${c} ${s<0?'-':'+'} ${d===1?'':d}x}`):(n===2?`\\frac{1}{\\sqrt{${c} ${s<0?'-':'+'} ${d===1?'':d}x}}`:`\\frac{1}{\\sqrt[3]{${c} ${s<0?'-':'+'} ${d===1?'':d}x}}`);
+  const pre=sg>0?[k,1]:[1,k],u=[s*d,c]; // (c + s d x)^P = pre (1 + u x)^P
+  const t1=mul(pre,P,u),t2=mul(pre,P,[P[0]-P[1],P[1]],[1,2],u,u);
+  const pw=`${sg<0?'-':''}\\frac{1}{${n}}`;
+  return{q:[{t:`a) Find the binomial expansion of $${root}$ in ascending powers of $x$, up to and including the term in $x^2$, giving each coefficient as a simplified fraction.`,m:4},
+    {t:'b) State the range of values of $x$ for which the expansion is valid.',m:1}],
+  p:[['A','Expansion',[
+    `Write it as a power and take out $${c}^{${pw}} = ${f(pre)}$:`,
+    `$$(${c} ${s<0?'-':'+'} ${d===1?'':d}x)^{${pw}} = ${f(pre)}\\left(1 ${s<0?'-':'+'} \\frac{${d===1?'':d}x}{${c}}\\right)^{${pw}}$$`,
+    `$$= ${f(pre)}\\left[1 + \\left(${pw}\\right)\\left(${f(u)}x\\right) + \\frac{\\left(${pw}\\right)\\left(${f([P[0]-P[1],P[1]])}\\right)}{2!}\\left(${f(u)}x\\right)^2 + \\dots\\right]$$`,
+    `$$= ${poly([[pre,''],[t1,'x'],[t2,'x^2']])} + \\dots$$`]],
+   ['B','Validity',[
+    `Valid when $\\left|${f(u)}x\\right| < 1$`,`$$|x| < ${f(frc(c,d))}$$`]]]};
+}},
+{id:'dirt13_q3',subj:'maths',name:'Year 13 Test DIRT: Partial fractions and integration (Q3)',sub:'Split into partial fractions, then integrate to a single logarithm',gen(){
+  let A,B,p,b,m,k;
+  do{A=R(3)+1;B=R(3)+1;p=R(3)+1;b=R(2)+2;m=2*A+B;k=B*p-A}while(k===0);
+  const f=x=>x[1]===1?`${x[0]}`:`\\frac{${x[0]}}{${x[1]}}`,num=poly([[m,'x'],[k,'']]),den=`(x + ${p})(2x - 1)`;
+  const X=frc(b+p,1+p),Y=2*b-1,h=Math.floor(B/2);
+  const Rr=frc(X[0]**A*Y**h,X[1]**A),odd=B%2===1;
+  const inside=odd?(Rr[1]===1?`${Rr[0]===1?'':Rr[0]}\\sqrt{${Y}}`:`\\frac{${Rr[0]===1?'':Rr[0]}\\sqrt{${Y}}}{${Rr[1]}}`):f(Rr);
+  const half=B===1?'\\frac{1}{2}':`\\frac{${B}}{2}`;
+  return{q:[{t:`a) Express $\\dfrac{${num}}{${den}}$ in partial fractions.`,m:3},
+    {t:`b) Hence show that $\\displaystyle\\int_1^{${b}} \\frac{${num}}{${den}}\\,dx = \\ln\\left(${inside}\\right)$`,m:4}],
+  p:[['A','Partial fractions',[
+    `$$\\frac{${num}}{${den}} \\equiv \\frac{A}{x + ${p}} + \\frac{B}{2x - 1}$$`,
+    `$$${num} \\equiv A(2x - 1) + B(x + ${p})$$`,
+    `$x = -${p}$: $${-m*p+k} = ${-2*p-1}A$, so $A = ${A}$`,
+    `$x = \\tfrac{1}{2}$: $${f(frc(m+2*k,2))} = ${f(frc(2*p+1,2))}B$, so $B = ${B}$`,
+    `$$\\frac{${num}}{${den}} = \\frac{${A}}{x + ${p}} + \\frac{${B}}{2x - 1}$$`]],
+   ['B','Integrate',[
+    `$$\\int_1^{${b}} \\frac{${A}}{x + ${p}} + \\frac{${B}}{2x - 1}\\,dx = \\left[${A===1?'':A}\\ln|x + ${p}| + ${half}\\ln|2x - 1|\\right]_1^{${b}}$$`,
+    `$$= \\left(${A===1?'':A}\\ln ${b+p} + ${half}\\ln ${Y}\\right) - \\left(${A===1?'':A}\\ln ${1+p} + ${half}\\ln 1\\right)$$`,
+    `$$= ${A===1?'':A}\\ln\\frac{${b+p}}{${1+p}} + ${half}\\ln ${Y}$$`,
+    `$$= \\ln\\left(${A===1?f(X):`\\left(${f(X)}\\right)^{${A}}`}\\right) + \\ln\\left(${Y}^{${half}}\\right) = \\ln\\left(${inside}\\right)$$`]]]};
+}},
+{id:'dirt13_q4',subj:'maths',name:'Year 13 Test DIRT: Trigonometric equation (Q4)',sub:'Use a double angle formula to make a quadratic, then solve for 0° ≤ x < 360°',gen(){
+  const RS=[[1,2],[-1,2],[1,3],[-1,3],[2,3],[-2,3],[1,4],[-1,4],[3,4],[-3,4],[2,5],[-2,5],[3,2],[-3,2],[2,1],[-2,1]];
+  let r1,r2,a,b,c,useSin;
+  do{r1=RS[R(12)];r2=RS[R(RS.length)];useSin=R(2)===1;
+    a=r1[1]*r2[1]/2;b=-(r1[1]*r2[0]+r2[1]*r1[0]);c=r1[0]*r2[0]}while(r1===r2||!Number.isInteger(a)||a>6||ab(r1[0]*r2[1]-r2[0]*r1[1])===0||b===0);
+  // cos: 2a C^2 + bC + (c' - a)=0 with a cos2x + b cos x + c' = 0 => c' = c + a ; sin: -2a S^2 + b S + (c'+a) = 0 => multiply by -1: 2aS^2 - bS -(c'+a)=0 so b'=-b, c'=-c-a
+  const T=useSin?'\\sin':'\\cos',B=useSin?-b:b,Cc=useSin?-c-a:c+a;
+  const eq=`${a===1?'':a}\\cos 2x ${B<0?'-':'+'} ${ab(B)===1?'':ab(B)}${T} x ${Cc<0?'-':'+'} ${ab(Cc)} = 0`;
+  const f=x=>x[1]===1?`${x[0]}`:`${x[0]<0?'-':''}\\frac{${ab(x[0])}}{${x[1]}}`,dg=v=>{const r=Math.round(v*10)/10;return Number.isInteger(r)?`${r}`:r.toFixed(1)};
+  const sols=[],lines=[];
+  for(const r of [r1,r2]){const v=r[0]/r[1];if(ab(v)>1){lines.push(`$${T} x = ${f(r)}$ has no solutions (it is outside $-1 \\le ${T} x \\le 1$)`);continue}
+    const al=(useSin?Math.asin(v):Math.acos(v))*180/Math.PI;let xs;
+    if(useSin){xs=[al<0?al+360:al,180-al]}else{xs=[al,360-al]}
+    xs=[...new Set(xs.map(x=>Math.round(((x%360)+360)%360*10)/10))].filter(x=>x<360);
+    lines.push(`$${T} x = ${f(r)}$: $x = ${xs.map(dg).join('^\\circ,\\ ')}^\\circ$`);sols.push(...xs)}
+  sols.sort((x,y)=>x-y);
+  const id=useSin?'\\cos 2x = 1 - 2\\sin^2 x':'\\cos 2x = 2\\cos^2 x - 1';
+  const quad=useSin?`${2*a}\\sin^2 x ${b<0?'-':'+'} ${ab(b)===1?'':ab(b)}\\sin x ${c<0?'-':'+'} ${ab(c)} = 0`:`${2*a}\\cos^2 x ${b<0?'-':'+'} ${ab(b)===1?'':ab(b)}\\cos x ${c<0?'-':'+'} ${ab(c)} = 0`;
+  const fac=r=>`(${r[1]===1?'':r[1]}${T} x ${r[0]<0?'+':'-'} ${ab(r[0])})`;
+  return{q:[{t:`Solve, for $0^\\circ \\le x < 360^\\circ$, $$${eq}$$ giving your answers to one decimal place where appropriate.`,m:5}],
+  p:[['A','Make a quadratic and solve',[
+    `Use $${id}$:`,
+    `$$${a===1?'':a}(${useSin?'1 - 2\\sin^2 x':'2\\cos^2 x - 1'}) ${B<0?'-':'+'} ${ab(B)===1?'':ab(B)}${T} x ${Cc<0?'-':'+'} ${ab(Cc)} = 0$$`,
+    ...(useSin?['Multiply by $-1$ and collect terms:']:[]),
+    `$$${quad}$$`,`$$${fac(r1)}${fac(r2)} = 0$$`,...lines,
+    `$$x = ${sols.map(dg).join('^\\circ,\\ ')}^\\circ$$`]]]};
+}},
+{id:'dirt13_q5',subj:'maths',name:'Year 13 Test DIRT: Implicit differentiation, normal (Q5)',sub:'Differentiate implicitly, then find the normal as ax + by + c = 0',gen(){
+  let k,p,q,form,N,num,den;
+  do{k=R(3)+1;p=(R(3)+1)*(R(2)?1:-1);q=R(3)+1;form=R(2);
+    if(form===0){N=q**3+k*p*p*q;num=-2*k*p*q;den=3*q*q+k*p*p}else{N=p**3+k*p*q*q;num=-(3*p*p+k*q*q);den=2*k*p*q}}while(den===0||N===0||ab(N)>150);
+  const eq=form===0?`y^3 + ${k===1?'':k}x^2y = ${N}`:`x^3 + ${k===1?'':k}xy^2 = ${N}`;
+  const g0=frc(num,den),f=x=>x[1]===1?`${x[0]}`:`${x[0]<0?'-':''}\\frac{${ab(x[0])}}{${x[1]}}`;
+  // normal gradient -den/num: line: num(y - q) = -den(x - p)  ->  den x + num y - (den p + num q) = 0
+  let A=den,Bv=num,C=-(den*p+num*q);const g=gcd(gcd(ab(A),ab(Bv)),ab(C)||ab(A));A/=g;Bv/=g;C/=g;if(A<0){A=-A;Bv=-Bv;C=-C}
+  const diff=form===0?[`$$3y^2\\frac{dy}{dx} + ${k===1?'':k}\\left(2xy + x^2\\frac{dy}{dx}\\right) = 0$$`,`$$\\frac{dy}{dx} = \\frac{-${2*k===1?'':2*k}xy}{3y^2 + ${k===1?'':k}x^2}$$`]
+    :[`$$3x^2 + ${k===1?'':k}\\left(y^2 + 2xy\\frac{dy}{dx}\\right) = 0$$`,`$$\\frac{dy}{dx} = -\\frac{3x^2 + ${k===1?'':k}y^2}{${2*k}xy}$$`];
+  return{q:['A curve has equation',`$$${eq}$$`,{t:`Find the equation of the normal to the curve at the point $(${p},\\ ${q})$, giving your answer in the form $ax + by + c = 0$ where $a$, $b$ and $c$ are integers.`,m:5}],
+  p:[['A','Differentiate implicitly',[...diff,
+    `At $(${p},\\ ${q})$: $\\dfrac{dy}{dx} = ${f(g0)}$`]],
+   ['B','Normal',[
+    `Gradient of the normal $= -\\dfrac{1}{${f(g0)}} = ${f(frc(-den,num))}$`,
+    `$$y - ${q} = ${f(frc(-den,num)).replace(/^(-?)1$/,'$1')}(x ${p<0?'+':'-'} ${ab(p)})$$`,
+    `$$${poly([[A,'x'],[Bv,'y'],[C,'']])} = 0$$`]]]};
+}},
+{id:'dirt13_q6',subj:'maths',name:'Year 13 Test DIRT: Integration by parts and substitution (Q6)',sub:'∫ x cos kx dx by parts, then a definite integral with u = eˣ + c',gen(){
+  const k=R(4)+2,sn=R(2)===1,f=x=>x[1]===1?`${x[0]}`:`${x[0]<0?'-':''}\\frac{${ab(x[0])}}{${x[1]}}`;
+  let a,c;do{a=R(8)+2;c=R(3)+1}while(a===c);
+  const fn=sn?'\\sin':'\\cos',gn=sn?'\\cos':'\\sin';
+  const v=sn?`-\\frac{1}{${k}}\\cos ${k}x`:`\\frac{1}{${k}}\\sin ${k}x`;
+  const ans=sn?`-\\frac{1}{${k}}x\\cos ${k}x + \\frac{1}{${k*k}}\\sin ${k}x + C`:`\\frac{1}{${k}}x\\sin ${k}x + \\frac{1}{${k*k}}\\cos ${k}x + C`;
+  const lo=1+c,hi=a+c,val=frc(hi-lo,lo*hi);
+  return{q:[{t:`a) Find $\\displaystyle\\int x ${fn} ${k}x\\,dx$`,m:3},
+    {t:`b) Use the substitution $u = e^x + ${c}$ to find the exact value of $$\\int_0^{\\ln ${a}} \\frac{e^x}{(e^x + ${c})^2}\\,dx$$`,m:4}],
+  p:[['A','Integration by parts',[
+    `$u = x$, $\\dfrac{dv}{dx} = ${fn} ${k}x$, so $\\dfrac{du}{dx} = 1$, $v = ${v}$`,
+    `$$\\int x ${fn} ${k}x\\,dx = ${sn?`-\\frac{1}{${k}}x\\cos ${k}x + \\int \\frac{1}{${k}}\\cos ${k}x\\,dx`:`\\frac{1}{${k}}x\\sin ${k}x - \\int \\frac{1}{${k}}\\sin ${k}x\\,dx`}$$`,
+    `$$= ${ans}$$`]],
+   ['B','Substitution',[
+    `$u = e^x + ${c}$, so $\\dfrac{du}{dx} = e^x$ and $e^x\\,dx = du$`,
+    `Limits: $x = 0 \\Rightarrow u = ${lo}$; $\\ x = \\ln ${a} \\Rightarrow u = ${hi}$`,
+    `$$\\int_{${lo}}^{${hi}} \\frac{1}{u^2}\\,du = \\left[-\\frac{1}{u}\\right]_{${lo}}^{${hi}}$$`,
+    `$$= -\\frac{1}{${hi}} + \\frac{1}{${lo}} = ${f(val)}$$`]]]};
+}},
+{id:'dirt13_q7',subj:'maths',name:'Year 13 Test DIRT: Geometric series (Q7)',sub:'Second term and sum to infinity give two possible ratios',gen(){
+  let m,k,S,T;
+  do{m=[3,4,5,6,8,10][R(6)];k=R(Math.ceil(m/2)-1)+1;S=m*(R(12)+1);T=S*k*(m-k)/(m*m)}while(gcd(k,m)!==1||!Number.isInteger(T)||!Number.isInteger(S*k/m)||S>200);
+  const f=x=>x[1]===1?`${x[0]}`:`\\frac{${x[0]}}{${x[1]}}`,r1=frc(k,m),r2=frc(m-k,m),g=gcd(gcd(S,S),T);
+  const A=S/g,C=T/g;
+  return{q:[{t:`The second term of a geometric series is ${T} and the sum to infinity of the series is ${S}. Find the two possible values of the common ratio, and the corresponding values of the first term.`,m:5}],
+  p:[['A','Set up and solve',[
+    `$$ar = ${T}\\qquad \\frac{a}{1 - r} = ${S}$$`,
+    `So $a = ${S}(1 - r)$, and $${S}(1 - r)r = ${T}$`,
+    `$$${S}r^2 - ${S}r + ${T} = 0$$`,
+    ...(g>1?[`$$${A}r^2 - ${A}r + ${C} = 0$$`]:[]),
+    `$$r = ${f(r1)}\\quad\\text{or}\\quad r = ${f(r2)}$$`,
+    `Both satisfy $|r| < 1$, so both are possible.`]],
+   ['B','First terms',[
+    `$r = ${f(r1)}$: $a = ${S}\\left(1 - ${f(r1)}\\right) = ${S*(m-k)/m}$`,
+    `$r = ${f(r2)}$: $a = ${S}\\left(1 - ${f(r2)}\\right) = ${S*k/m}$`]]]};
+}},
 {id:'eq1',name:'Equations 1',sub:'Line through two points',gen(){
   let a1,a2,a3,a4,b1,b2;
   do{a1=R(6)+2;a2=R(4)+5;a3=R(4)+5;a4=R(6)+2;b1=-a4-a2;b2=a3+a1}while(ab(b1)===ab(b2));
@@ -12477,7 +12607,6 @@ const Y11NAMES=['Indices & surds','Standard form','Rounding & bounds','Fractions
 T.push({id:'y11s_intro',subj:'y11',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 11',menu0:true,game0:'y11s_game',gen(){return{q:[],p:[]}}});
 T.push({id:'y11s_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y11',deck:true,gen(){return{q:[],p:[]}}});
 Y11NAMES.forEach((n,i)=>T.push({id:'y11s_'+String(i+1).padStart(2,'0'),subj:'y11',name:n,sub:i<21?'Grade 4/5 and grade 6/7 questions side by side':'One grade 4/5 and one grade 6/7 problem, worked one step at a time',split:true,deck:true,ps:i>=21,page:i+1,gen(){return Y11.page(this.page)}}));
-T.push({id:'dirt13_soon',subj:'maths',name:'Year 13 Test DIRT: coming soon',sub:'Opens once everyone has sat the Year 13 Christmas test',gen(){return{q:['These practice questions will open once everyone in Year 13 has sat the Christmas test. Check back soon.'],p:[]}}});
 T.push({id:'y11b_intro',subj:'y11',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 11',menu0:true,game0:'y11b_game',gen(){return{q:[],p:[]}}});
 T.push({id:'y11b_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y11b',deck:true,gen(){return{q:[],p:[]}}});
 Y11B.names.forEach(n=>T.push({id:'y11b_'+n.toLowerCase(),subj:'y11',name:Y11BP.pages[n].name,sub:Y11BP.pages[n].steps?'Two harder problems, worked one step at a time':'Four grade 6/7 questions with fresh numbers and worked answers',boost:n,deck:true,gen(){return{q:[],p:[],...Y11B.gen(this.boost)}}}));
@@ -27463,7 +27592,7 @@ const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv
   ["Year 13 June 2024 P2", ["p_ep24p2_donow", "p_ep24p2_bmmd", "p_ep24p2_string", "p_ep24p2_h5", "p_ep24p2_lens", "p_ep24p2_star", "p_ep24p2_h8", "p_ep24p2_balloon", "p_ep24p2_rms", "p_ep24p2_h11", "p_ep24p2_halpha", "p_ep24p2_decay", "p_ep24p2_mix", "p_ep24p2_x15", "p_ep24p2_x16", "p_ep24p2_x17", "p_ep24p2_x18", "p_ep24p2_exit"]],
   ["Year 13 June 2024 P3", ["p_ep24p3_donow", "p_ep24p3_pend", "p_ep24p3_jump", "p_ep24p3_h5", "p_ep24p3_yld", "p_ep24p3_coin", "p_ep24p3_h8", "p_ep24p3_helium", "p_ep24p3_chladni", "p_ep24p3_h11", "p_ep24p3_radon", "p_ep24p3_choc", "p_ep24p3_melt", "p_ep24p3_mix", "p_ep24p3_x16", "p_ep24p3_x17", "p_ep24p3_x18", "p_ep24p3_x19", "p_ep24p3_exit"]]]; // physics exam papers: [paper, [topic ids in page order]]
 const MEXAMS=[["Year 13 June 2018 P1", ["p_mp18p1_donow", "p_mp18p1_small", "p_mp18p1_stat", "p_mp18p1_h5", "p_mp18p1_circle", "p_mp18p1_logint", "p_mp18p1_h8", "p_mp18p1_harbour", "p_mp18p1_implicit", "p_mp18p1_h11", "p_mp18p1_binom", "p_mp18p1_car", "p_mp18p1_mix", "p_mp18p1_x15", "p_mp18p1_x16", "p_mp18p1_x17", "p_mp18p1_x18", "p_mp18p1_exit"]], ["Year 13 June 2018 P2", ["p_mp18p2_donow", "p_mp18p2_func", "p_mp18p2_vect", "p_mp18p2_h5", "p_mp18p2_series", "p_mp18p2_nr", "p_mp18p2_h8", "p_mp18p2_trig", "p_mp18p2_rugby", "p_mp18p2_h11", "p_mp18p2_mint", "p_mp18p2_partial", "p_mp18p2_mix", "p_mp18p2_x15", "p_mp18p2_x16", "p_mp18p2_x17", "p_mp18p2_x18", "p_mp18p2_exit"]], ["Year 13 June 2019 P1", ["p_mp19p1_donow", "p_mp19p1_factor", "p_mp19p1_small", "p_mp19p1_h5", "p_mp19p1_quot", "p_mp19p1_binom", "p_mp19p1_h8", "p_mp19p1_quad", "p_mp19p1_trig", "p_mp19p1_h11", "p_mp19p1_area", "p_mp19p1_race", "p_mp19p1_mix", "p_mp19p1_x15", "p_mp19p1_x16", "p_mp19p1_x17", "p_mp19p1_x18", "p_mp19p1_exit"]], ["Year 13 June 2019 P2", ["p_mp19p2_donow", "p_mp19p2_index", "p_mp19p2_trap", "p_mp19p2_h5", "p_mp19p2_param", "p_mp19p2_func", "p_mp19p2_h8", "p_mp19p2_soap", "p_mp19p2_series", "p_mp19p2_h11", "p_mp19p2_brake", "p_mp19p2_tank", "p_mp19p2_mix", "p_mp19p2_x15", "p_mp19p2_x16", "p_mp19p2_x17", "p_mp19p2_x18", "p_mp19p2_exit"]]]; // maths past-paper lessons: [paper, [topic ids in page order]]
-const DEXAMS=[['Year 12 Test DIRT',['dirt12_q1','dirt12_q2','dirt12_q3','dirt12_q4','dirt12_q5','dirt12_q6','dirt12_q7']],['Year 13 Test DIRT',typeof DIRT13!=='undefined'?DIRT13:['dirt13_soon']]]; // DIRT: practice on the Christmas tests
+const DEXAMS=[['Year 12 Test DIRT',['dirt12_q1','dirt12_q2','dirt12_q3','dirt12_q4','dirt12_q5','dirt12_q6','dirt12_q7']],['Year 13 Test DIRT',['dirt13_q1','dirt13_q2','dirt13_q3','dirt13_q4','dirt13_q5','dirt13_q6','dirt13_q7']]]; // DIRT: practice on the Christmas tests
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year 11'};
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
