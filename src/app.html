@@ -254,7 +254,7 @@ const T=[
 ];
 /*Y11_ENGINE*/
 const Y11NAMES=['Indices & surds','Standard form','Rounding & bounds','Fractions & recurring decimals','HCF, LCM & recurring decimals','Percentages 1','Percentages 2','Ratio','Proportion','Compound measures','Expanding & factorising','Equations & quadratics','Formulae & proof','Simultaneous equations','Inequalities','Sequences & functions','Straight-line graphs','Pythagoras & trigonometry','Transformations & similarity','Angles, polygons & scale','Averages & probability','Problem solving 1','Problem solving 2','Problem solving 3','Problem solving 4','Problem solving 5','Problem solving 6','Problem solving 7','Problem solving 8','Problem solving 9'];
-T.push({id:'y11s_intro',subj:'y11',name:'Start',sub:'Random lesson',intro:'Year 11',game0:'y11s_game',gen(){return{q:[],p:[]}}});
+T.push({id:'y11s_intro',subj:'y11',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 11',menu0:true,game0:'y11s_game',gen(){return{q:[],p:[]}}});
 T.push({id:'y11s_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y11',deck:true,gen(){return{q:[],p:[]}}});
 Y11NAMES.forEach((n,i)=>T.push({id:'y11s_'+String(i+1).padStart(2,'0'),subj:'y11',name:n,sub:i<21?'Grade 4/5 and grade 6/7 questions side by side':'One grade 4/5 and one grade 6/7 problem, worked one step at a time',split:true,deck:true,ps:i>=21,page:i+1,gen(){return Y11.page(this.page)}}));
 /*Y10R_ENGINE*/
@@ -470,8 +470,8 @@ function render(){
   $('title').innerHTML=`${t.name}<span>${t.sub} · ${label(t)}</span>`;
   const sp=!!t.split,gm=!!t.game,y11=t.subj==='y11',sl=!!t.slide,dk=!!t.deck,it=!!t.intro;
   document.querySelector('#view .grid').hidden=sp||gm||sl||it;$('intro').hidden=!it;$('split').hidden=!sp;$('game').hidden=!gm;$('slide').hidden=!sl;$('sbtn').hidden=!sp;$('motto').hidden=!y11;$('ans').hidden=!sl;
-  $('all').hidden=dk;$('foot').innerHTML=y11?FOOTY11:t.recap?FOOTY10R:FOOT0;$('new').hidden=gm;$('rq').hidden=!dk;$('gm').hidden=!dk||gm;$('lm').hidden=!(t.recap&&t.subj==='y10');$('new').textContent=dk?'New questions':'New question';
-  if(it){$('new').hidden=true;$('all').hidden=true;$('intro').innerHTML=`<h2>Random Lesson for ${t.intro} based on topics completed in Mr Allen's lesson</h2><button class="go" id="igo">Random question</button>${t.menu0?`<div class="ilist">${paperOf(t).items.filter(x=>x.slide).map((x,i)=>`<a href="#${x.id}"><b>${i+1}</b> ${x.name}</a>`).join('')}</div>`:''}<a class="gl" href="#${t.game0}">Play the team game</a>`;$('igo').onclick=randomQ}else if(sp){drawSplit(t)}else if(gm){gUse(t.game);drawGame()}else if(sl){drawSlide(t)}else{
+  $('all').hidden=dk;$('foot').innerHTML=y11?FOOTY11:t.recap?FOOTY10R:FOOT0;$('new').hidden=gm;$('rq').hidden=!dk;$('gm').hidden=!dk||gm;$('lm').hidden=!((t.recap&&t.subj==='y10')||(t.subj==='y11'&&!t.intro));$('new').textContent=dk?'New questions':'New question';
+  if(it){$('new').hidden=true;$('all').hidden=true;$('intro').innerHTML=`<h2>Random Lesson for ${t.intro} based on topics completed in Mr Allen's lesson</h2><button class="go" id="igo">Random question</button>${t.menu0?`<div class="ilist">${paperOf(t).items.filter(x=>x.slide||x.split).map((x,i)=>`<a href="#${x.id}"><b>${i+1}</b> ${x.name}</a>`).join('')}</div>`:''}<a class="gl" href="#${t.game0}">Play the team game</a>`;$('igo').onclick=randomQ}else if(sp){drawSplit(t)}else if(gm){gUse(t.game);drawGame()}else if(sl){drawSlide(t)}else{
   $('q').innerHTML=st.q.q.map(line).join('');
   $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}"><h3>Part ${k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'} ${k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
   $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';}
@@ -479,7 +479,7 @@ function render(){
   $('nav2').innerHTML=(pv?`<a class="pv" href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}">${nx.name} →</a>`:'');
 }
 const FOOTY10R='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
-const FOOT0=$('foot').innerHTML,FOOTY11='Keys: <kbd>N</kbd> new questions, <kbd>4</kbd> answers 4/5, <kbd>6</kbd> answers 6/7, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
+const FOOT0=$('foot').innerHTML,FOOTY11='Keys: <kbd>N</kbd> new questions, <kbd>4</kbd> answers 4/5, <kbd>6</kbd> answers 6/7, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
 function fresh(){if(!topic())return;st.q=topic().gen();st.open=[];st.steps={A:0,B:0};render()}
 // ---- Year 11 split pages
 const sfmt=s=>esc(s).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>');
@@ -523,7 +523,7 @@ function randomQ(){const c=topic(),S=T.filter(x=>x.subj===c.subj&&(x.split||x.sl
 $('a45').addEventListener('click',()=>side('L'));$('a67').addEventListener('click',()=>side('R'));
 $('s45').addEventListener('click',()=>step('A'));$('s67').addEventListener('click',()=>step('B'));
 $('rq').addEventListener('click',randomQ);const gameOf=()=>topic()?.subj==='y10'?'y10r_game':'y11s_game';
-$('gm').addEventListener('click',()=>{location.hash=gameOf()});$('lm').addEventListener('click',()=>{location.hash='y10r_intro'});
+$('gm').addEventListener('click',()=>{location.hash=gameOf()});$('lm').addEventListener('click',()=>{location.hash=topic()?.subj==='y11'?'y11s_intro':'y10r_intro'});
 // ---- team game (8 teams, 15 hexagons)
 const GCFG={y11:{key:'y11-game',opts:['0','10','20','30','40','50','60','70','80','90','100','1k','5k','10k','x2','x5','D','*','K','-','++','St']},
   y10r:{key:'y10r-game',opts:['0','10','20','30','40','50','60','70','80','90','100','1k','5k','x2','D','*','K','-','++','St']}};
@@ -587,7 +587,7 @@ addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!topic()||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toUpperCase();
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('nav2').querySelector(e.key==='ArrowLeft'?'a.pv':'a.nx');if(a)location.hash=a.getAttribute('href').slice(1);return}
   if(topic().recap){if(k==='N'&&topic().slide)fresh();else if(k==='A')slideAns();else if(k==='R')randomQ();else if(k==='G')location.hash='y10r_game';else if(k==='L')location.hash='y10r_intro';else if(k==='M')location.hash='menu';return}
-  if(topic().subj==='y11'){if(k==='N'&&topic().split)fresh();else if(k==='4')side('L');else if(k==='6')side('R');else if(k==='R')randomQ();else if(k==='G')location.hash='y11s_game';else if(k==='M')location.hash='menu';return}
+  if(topic().subj==='y11'){if(k==='N'&&topic().split)fresh();else if(k==='4')side('L');else if(k==='6')side('R');else if(k==='R')randomQ();else if(k==='G')location.hash='y11s_game';else if(k==='L')location.hash='y11s_intro';else if(k==='M')location.hash='menu';return}
   if(k==='N')fresh();else if(/^[A-F]$/.test(k))toggle(k);else if(k==='S')$('all').click();else if(k==='M')location.hash='menu'});
 function start(d){
   if(d&&d.q&&T.some(t=>t.id===d.topic)&&location.hash.slice(1)===d.topic){st=d;render()}else route();
