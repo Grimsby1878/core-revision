@@ -122,7 +122,7 @@ button.g67{border-color:#990099}button.g67[aria-pressed=true]{background:#990099
 #slide .tx.nw{white-space:pre}
 #slide .tx.hid>span{visibility:hidden}
 @media(max-width:600px){#slide{border-radius:0}}
-#intro{text-align:center;padding:64px 20px 40px;background:#fff6dd;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:28px;min-height:52vh}#intro h2{font-size:clamp(24px,3.4vw,40px);line-height:1.25;max-width:22em;margin:0;color:#1b4b5a}#intro .go{font-size:22px;padding:16px 40px;border-radius:10px;border:0;background:#1b4b5a;color:#fff;cursor:pointer;font-weight:700}#intro .go:hover{background:#0f3642}#intro .gl{margin-top:auto;font-size:14px;color:#555}
+#intro{text-align:center;padding:64px 20px 40px;background:#fff6dd;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:28px;min-height:52vh}#intro h2{font-size:clamp(24px,3.4vw,40px);line-height:1.25;max-width:22em;margin:0;color:#1b4b5a}#intro .go{font-size:22px;padding:16px 40px;border-radius:10px;border:0;background:#1b4b5a;color:#fff;cursor:pointer;font-weight:700}#intro .go:hover{background:#0f3642}#intro .ilist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;width:100%;max-width:1100px;text-align:left}#intro .ilist a{display:block;padding:10px 12px;background:#fff;border:1px solid #e6d9a8;border-radius:8px;color:#1b4b5a;text-decoration:none;font-size:15px}#intro .ilist a:hover{border-color:#1b4b5a}#intro .ilist b{display:inline-block;min-width:1.8em;color:#8a6d00}#intro .gl{font-size:16px!important;font-weight:700;margin-top:auto;font-size:14px;color:#555}
 .motto{text-align:center;font-weight:700;text-decoration:underline;margin:0 0 14px}
 /* team game */
 .gwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -165,6 +165,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;p
 <button class="go" id="new">New question</button>
 <button id="all">Show all</button>
 <button id="ans" hidden aria-pressed="false">Answers</button>
+<button id="lm" hidden>Lesson menu</button>
 <button id="rq" hidden>Random question</button>
 <button id="gm" hidden>Game</button>
 </div>
@@ -24892,7 +24893,7 @@ function mpq(o){
 
 const Y10RIMG={}; /*Y10R_IMG*/
 const Y10RNAMES={2:'Compound interest & depreciation',3:'Cones: curved surface area',4:'Spheres & hemispheres',5:'Fractions, reciprocals & parallelograms',6:'Trigonometry & Venn diagrams',7:'Pyramids & prisms',8:'Cones & frustums',9:'Simultaneous equations',10:'Changing the subject 1',11:'Trigonometry & changing the subject',12:'Trigonometry & Pythagoras',13:'Two right-angled triangles',14:'Trigonometry in context',15:'Line from gradient & a point',16:'Line from two points & parallel lines',17:'Tangents to circles',18:'Venn diagrams & set notation',19:'Venn diagrams & probability',20:'Trigonometry problems',21:'Elevation & bearings',22:'Simultaneous equations in context 1',23:'Simultaneous equations in context 2',24:'Real-life graphs',25:'Conversion & filling graphs',26:'Loci',27:'Scale & maps',28:'3D trigonometry',29:'Cylinders & volume',30:'Tree diagrams'};
-T.push({id:'y10r_intro',subj:'y10',name:'Start',sub:'Random lesson',intro:'Year 10',game0:'y10r_game',gen(){return{q:[],p:[]}}});
+T.push({id:'y10r_intro',subj:'y10',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 10',menu0:true,game0:'y10r_game',gen(){return{q:[],p:[]}}});
 T.push({id:'y10r_game',subj:'y10',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y10r',deck:true,recap:true,gen(){return{q:[],p:[]}}});
 Y10R.pages.forEach(n=>T.push({id:'y10r_'+String(n-1).padStart(2,'0'),subj:'y10',name:Y10RNAMES[n],sub:'Questions with fresh numbers and worked answers',slide:n,deck:true,recap:true,gen(){const r=Y10R.gen(this.slide);return{q:[],p:[],...r}}}));
 // general graph sketch in pixel space: o={x:[x0,x1],y:[y0,y1],fns:[f..],shade:[lo,hi,xa,xb],pts:[[x,y,label,dx,dy,anchor]],txt:[[x,y,text,anchor]]}
@@ -25100,15 +25101,15 @@ function render(){
   $('title').innerHTML=`${t.name}<span>${t.sub} · ${label(t)}</span>`;
   const sp=!!t.split,gm=!!t.game,y11=t.subj==='y11',sl=!!t.slide,dk=!!t.deck,it=!!t.intro;
   document.querySelector('#view .grid').hidden=sp||gm||sl||it;$('intro').hidden=!it;$('split').hidden=!sp;$('game').hidden=!gm;$('slide').hidden=!sl;$('sbtn').hidden=!sp;$('motto').hidden=!y11;$('ans').hidden=!sl;
-  $('all').hidden=dk;$('foot').innerHTML=y11?FOOTY11:t.recap?FOOTY10R:FOOT0;$('new').hidden=gm;$('rq').hidden=!dk;$('gm').hidden=!dk||gm;$('new').textContent=dk?'New questions':'New question';
-  if(it){$('new').hidden=true;$('all').hidden=true;$('intro').innerHTML=`<h2>Random Lesson for ${t.intro} based on topics completed in Mr Allen's lesson</h2><button class="go" id="igo">Random question</button><a class="gl" href="#${t.game0}">Play the team game</a>`;$('igo').onclick=randomQ}else if(sp){drawSplit(t)}else if(gm){gUse(t.game);drawGame()}else if(sl){drawSlide(t)}else{
+  $('all').hidden=dk;$('foot').innerHTML=y11?FOOTY11:t.recap?FOOTY10R:FOOT0;$('new').hidden=gm;$('rq').hidden=!dk;$('gm').hidden=!dk||gm;$('lm').hidden=!(t.recap&&t.subj==='y10');$('new').textContent=dk?'New questions':'New question';
+  if(it){$('new').hidden=true;$('all').hidden=true;$('intro').innerHTML=`<h2>Random Lesson for ${t.intro} based on topics completed in Mr Allen's lesson</h2><button class="go" id="igo">Random question</button>${t.menu0?`<div class="ilist">${paperOf(t).items.filter(x=>x.slide).map((x,i)=>`<a href="#${x.id}"><b>${i+1}</b> ${x.name}</a>`).join('')}</div>`:''}<a class="gl" href="#${t.game0}">Play the team game</a>`;$('igo').onclick=randomQ}else if(sp){drawSplit(t)}else if(gm){gUse(t.game);drawGame()}else if(sl){drawSlide(t)}else{
   $('q').innerHTML=st.q.q.map(line).join('');
   $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}"><h3>Part ${k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'} ${k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
   $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';}
   const S=t.paper?paperOf(t).items:T.filter(x=>x.subj===t.subj&&!x.paper),i=S.indexOf(t),pv=S[i-1],nx=S[i+1];
   $('nav2').innerHTML=(pv?`<a class="pv" href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}">${nx.name} →</a>`:'');
 }
-const FOOTY10R='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
+const FOOTY10R='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
 const FOOT0=$('foot').innerHTML,FOOTY11='Keys: <kbd>N</kbd> new questions, <kbd>4</kbd> answers 4/5, <kbd>6</kbd> answers 6/7, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
 function fresh(){if(!topic())return;st.q=topic().gen();st.open=[];st.steps={A:0,B:0};render()}
 // ---- Year 11 split pages
@@ -25153,7 +25154,7 @@ function randomQ(){const c=topic(),S=T.filter(x=>x.subj===c.subj&&(x.split||x.sl
 $('a45').addEventListener('click',()=>side('L'));$('a67').addEventListener('click',()=>side('R'));
 $('s45').addEventListener('click',()=>step('A'));$('s67').addEventListener('click',()=>step('B'));
 $('rq').addEventListener('click',randomQ);const gameOf=()=>topic()?.subj==='y10'?'y10r_game':'y11s_game';
-$('gm').addEventListener('click',()=>{location.hash=gameOf()});
+$('gm').addEventListener('click',()=>{location.hash=gameOf()});$('lm').addEventListener('click',()=>{location.hash='y10r_intro'});
 // ---- team game (8 teams, 15 hexagons)
 const GCFG={y11:{key:'y11-game',opts:['0','10','20','30','40','50','60','70','80','90','100','1k','5k','10k','x2','x5','D','*','K','-','++','St']},
   y10r:{key:'y10r-game',opts:['0','10','20','30','40','50','60','70','80','90','100','1k','5k','x2','D','*','K','-','++','St']}};
@@ -25216,7 +25217,7 @@ $('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-p]
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!topic()||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toUpperCase();
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('nav2').querySelector(e.key==='ArrowLeft'?'a.pv':'a.nx');if(a)location.hash=a.getAttribute('href').slice(1);return}
-  if(topic().recap){if(k==='N'&&topic().slide)fresh();else if(k==='A')slideAns();else if(k==='R')randomQ();else if(k==='G')location.hash='y10r_game';else if(k==='M')location.hash='menu';return}
+  if(topic().recap){if(k==='N'&&topic().slide)fresh();else if(k==='A')slideAns();else if(k==='R')randomQ();else if(k==='G')location.hash='y10r_game';else if(k==='L')location.hash='y10r_intro';else if(k==='M')location.hash='menu';return}
   if(topic().subj==='y11'){if(k==='N'&&topic().split)fresh();else if(k==='4')side('L');else if(k==='6')side('R');else if(k==='R')randomQ();else if(k==='G')location.hash='y11s_game';else if(k==='M')location.hash='menu';return}
   if(k==='N')fresh();else if(/^[A-F]$/.test(k))toggle(k);else if(k==='S')$('all').click();else if(k==='M')location.hash='menu'});
 function start(d){
