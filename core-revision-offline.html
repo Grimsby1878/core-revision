@@ -217,6 +217,7 @@ function poly(ts){let s='';for(const [c,v] of ts){
   let body=d!==1?`\\frac{${m}}{${d}}`:(m===1&&v?'':`${m}`);
   s+=(s?` ${sg} `:sg)+body+v;}
   return s||'0';}
+const frc=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]}; // reduced fraction [num,den]
 
 function svgWrap(vb,body){return`<svg class="fig" viewBox="${vb.join(' ')}" role="img" aria-label="Sketch">${body}</svg>`}
 function circSvg(cx,cy,r,px,py){ // maths coords, y up
@@ -670,6 +671,147 @@ const T=[
   return{q:[`Find the particular solution to the differential equation, with boundary condition $y = ${b1}$ at $x = ${b2}$, giving your answer in the form $y = f(x)$.`,{t:`$$(${a2} - x^2)\\frac{dy}{dx} = y(x + ${a1})$$`,m:8}],
   p:[['A','Particular solution',[`$$\\frac{1}{y}\\,dy = \\frac{x + ${a1}}{${a2} - x^2}\\,dx$$`,`$$\\frac{1}{y}\\,dy = \\frac{x + ${a1}}{(x + ${a1})(${a1} - x)}\\,dx$$`,`$$\\int \\frac{1}{y}\\,dy = \\int \\frac{1}{${a1} - x}\\,dx$$`,
     `$$\\ln y = -\\ln(${a1} - x) + c$$`,`$$\\ln ${b1} = -\\ln(${a1} - ${b2}) + c = -\\ln 1 + c$$`,`$$c = \\ln ${b1}$$`,`$$\\ln y = -\\ln(${a1} - x) + \\ln ${b1} = \\ln\\frac{${b1}}{${a1} - x}$$`,`$$y = \\frac{${b1}}{${a1} - x}$$`]]]};
+}},
+{id:'dirt12_q1',subj:'maths',name:'Year 12 Test DIRT: Rationalising surds (Q1)',sub:'Express a fraction with a surd denominator in the form a + b√n',gen(){
+  let n,a,b,c,d,D,P,Q;
+  do{n=[2,3,5,6,7][R(5)];c=R(6)+1;d=R(3)+1;a=R(8)+1;b=(R(4)+1)*(R(2)?1:-1);D=c*c-n*d*d;
+    P=a*c+b*d*n;Q=a*d+b*c}while(D===0||P%D||Q%D||Math.abs(D)>4||P===0||Q===0);
+  const sb=b<0?'-':'+',num=`${a} ${sb} ${ab(b)===1?'':ab(b)}\\sqrt{${n}}`,den=`${c} - ${d===1?'':d}\\sqrt{${n}}`,conj=`${c} + ${d===1?'':d}\\sqrt{${n}}`;
+  const A=P/D,B=Q/D,ans=`${A} ${B<0?'-':'+'} ${ab(B)===1?'':ab(B)}\\sqrt{${n}}`;
+  const k=v=>v===1?'':v;
+  return{q:[{t:`Express $\\dfrac{${num}}{${den}}$ in the form $a + b\\sqrt{${n}}$, where $a$ and $b$ are integers.`,m:3}],
+  p:[['A','Rationalise the denominator',[
+    `Multiply top and bottom by $${conj}$:`,
+    `$$\\frac{(${num})(${conj})}{(${den})(${conj})}$$`,
+    `Top: $${a*c} + ${a*d===1?'':a*d}\\sqrt{${n}} ${b<0?'-':'+'} ${ab(b*c)===1?'':ab(b*c)}\\sqrt{${n}} ${b<0?'-':'+'} ${ab(b*d*n)} = ${P} ${Q<0?'-':'+'} ${ab(Q)===1?'':ab(Q)}\\sqrt{${n}}$`,
+    `Bottom: $${c*c} - ${d*d*n} = ${D}$`,
+    `$$\\frac{${P} ${Q<0?'-':'+'} ${k(ab(Q))}\\sqrt{${n}}}{${D}} = ${ans}$$`,
+    `So $a = ${A}$ and $b = ${B}$`]]]};
+}},
+{id:'dirt12_q2',subj:'maths',name:'Year 12 Test DIRT: Binomial expansion (Q2)',sub:'First three terms of (p ± x/q)ⁿ, then a coefficient in a product',gen(){
+  const C=(n,r)=>{let x=1;for(let i=1;i<=r;i++)x=x*(n-r+i)/i;return x};
+  let p,q,n,s,r,t1,t2,t0;
+  do{p=R(2)+2;q=[2,3,4,5,6,8][R(6)];n=R(5)+5;s=R(2)?-1:1;r=(R(4)+1)*(R(2)?1:-1);
+    t0=p**n;t1=C(n,1)*p**(n-1)*s/q;t2=C(n,2)*p**(n-2)/(q*q)}while(!Number.isInteger(t1)||!Number.isInteger(t2)||t0>20000||gcd(p,q)===p);
+  const br=`\\left(${p} ${s<0?'-':'+'} \\frac{x}{${q}}\\right)^{${n}}`,c2=t2+r*t1;
+  return{q:[{t:`a) Find the first three terms, in ascending powers of $x$, of the binomial expansion of $${br}$. Give each term in its simplest form.`,m:3},
+    {t:`b) Hence find the coefficient of $x^2$ in the expansion of $(1 ${r<0?'-':'+'} ${ab(r)===1?'':ab(r)}x)${br}$.`,m:2}],
+  p:[['A','First three terms',[
+    `$$${p}^{${n}} + \\binom{${n}}{1}${p}^{${n-1}}\\left(${s<0?'-':''}\\frac{x}{${q}}\\right) + \\binom{${n}}{2}${p}^{${n-2}}\\left(${s<0?'-':''}\\frac{x}{${q}}\\right)^2$$`,
+    `$$= ${t0} + ${n}\\times ${p**(n-1)}\\times\\left(${s<0?'-':''}\\frac{x}{${q}}\\right) + ${C(n,2)}\\times ${p**(n-2)}\\times\\frac{x^2}{${q*q}}$$`,
+    `$$= ${poly([[t0,''],[t1,'x'],[t2,'x^2']])} + \\dots$$`]],
+   ['B','Coefficient of x²',[
+    `$x^2$ terms come from $1\\times ${t2}x^2$ and $${poly([[r,'x']])}\\times ${poly([[t1,'x']])}$:`,
+    `$$${t2} + ${neg(r)}\\times ${neg(t1)} = ${t2} ${r*t1<0?'-':'+'} ${ab(r*t1)} = ${c2}$$`,
+    `The coefficient of $x^2$ is $${c2}$`]]]};
+}},
+{id:'dirt12_q3',subj:'maths',name:'Year 12 Test DIRT: Simultaneous equations (Q3)',sub:'One linear and one quadratic equation, solved by substitution',gen(){
+  let m,c,a,b,A,x1,s,k;
+  do{m=R(4)+1;a=R(2)+1;b=R(2)+1;A=a+b*m;x1=(R(4)+1)*(R(2)?1:-1);s=(R(5)+1)*(R(2)?1:-1);
+    // (x - x1)(A x - s) = A x^2 - (s + A x1) x + s x1 ; equation a x^2 + b x (m x + c) = k  ->  A x^2 + b c x - k = 0
+    c=-(s+A*x1)/b;k=-s*x1}while(!Number.isInteger(c)||c===0||gcd(ab(s),A)!==1||ab(s)%A===0||k===0||ab(c)>12);
+  const x2=[s,A],y1=m*x1+c,y2=frc(m*s+c*A,A);
+  const lin=poly([[m,'x'],[c,'']]),q2=poly([[a,'x^2'],[b,'xy']]);
+  const f=v=>Array.isArray(v)?(v[1]===1?`${v[0]}`:`${v[0]<0?'-':''}\\frac{${ab(v[0])}}{${v[1]}}`):`${v}`;
+  return{q:['Solve the simultaneous equations',`$$y = ${lin}$$`,`$$${q2} = ${k}$$`,{t:'',m:5}],
+  p:[['A','Substitute and solve',[
+    `Substitute $y = ${lin}$ into the second equation:`,
+    `$$${a===1?'':a}x^2 + ${b===1?'':b}x(${lin}) = ${k}$$`,
+    `$$${poly([[a,'x^2'],[b*m,'x^2'],[b*c,'x']])} = ${k}$$`,
+    `$$${poly([[A,'x^2'],[b*c,'x'],[-k,'']])} = 0$$`,
+    `$$(x ${x1<0?'+':'-'} ${ab(x1)})(${A}x ${s<0?'+':'-'} ${ab(s)}) = 0$$`,
+    `$$x = ${x1}\\quad\\text{or}\\quad x = ${f(frc(s,A))}$$`,
+    `Find $y$ from $y = ${lin}$:`,
+    `$$x = ${x1}:\\ y = ${y1}\\qquad x = ${f(frc(s,A))}:\\ y = ${f(y2)}$$`,
+    `Solutions: $(${x1},\\ ${y1})$ and $\\left(${f(frc(s,A))},\\ ${f(y2)}\\right)$`]]]};
+}},
+{id:'dirt12_q4',subj:'maths',name:'Year 12 Test DIRT: Discriminant inequality (Q4)',sub:'Use b² − 4ac to find the set of values of k',gen(){
+  const P=[[-1,4],[-4,1],[-1,9],[-9,1],[-2,8],[-8,2],[-1,16],[-16,1],[-3,12],[-12,3],[-2,18],[-18,2],[-4,9],[-9,4],[-1,25],[-25,1]];
+  const [r1,r2]=P[R(P.length)],b=2*Math.sqrt(-r1*r2),c=-(r1+r2),dist=R(3)>0;
+  const ineq=dist?'<':'>',qx=`kx^2 + ${b}x + (k ${c<0?'-':'+'} ${ab(c)}) = 0`;
+  const kq=poly([[1,'k^2'],[c,'k'],[r1*r2,'']]);
+  const set=dist?`\\{k : ${r1} < k < ${r2},\\ k \\ne 0\\}`:`\\{k : k < ${r1}\\} \\cup \\{k : k > ${r2}\\}`;
+  return{q:[`The equation $${qx}$, where $k$ is a constant, ${dist?'has two distinct real roots':'has no real roots'}.`,
+    {t:`a) Show that $${kq} ${ineq} 0$.`,m:2},{t:'b) Hence find the set of possible values of $k$.',m:3}],
+  p:[['A','Use the discriminant',[
+    dist?'Two distinct real roots: $b^2 - 4ac > 0$':'No real roots: $b^2 - 4ac < 0$',
+    `$$${b}^2 - 4k(k ${c<0?'-':'+'} ${ab(c)}) ${dist?'>':'<'} 0$$`,
+    `$$${b*b} - 4k^2 ${-4*c<0?'-':'+'} ${ab(4*c)}k ${dist?'>':'<'} 0$$`,
+    'Divide by $-4$ and reverse the inequality:',
+    `$$${kq} ${ineq} 0$$`]],
+   ['B','Solve the quadratic inequality',[
+    `$$(k ${r1<0?'+':'-'} ${ab(r1)})(k ${r2<0?'+':'-'} ${ab(r2)}) ${ineq} 0$$`,
+    `Critical values $k = ${r1}$ and $k = ${r2}$`,
+    dist?'The graph is U-shaped, so it is below zero between the roots.':'The graph is U-shaped, so it is above zero outside the roots.',
+    dist?`$$${r1} < k < ${r2}$$`:`$$k < ${r1}\\quad\\text{or}\\quad k > ${r2}$$`,
+    ...(dist?['Also $k \\ne 0$, or the equation would not be a quadratic (it would have only one root).']:[]),
+    `$$${set}$$`]]]};
+}},
+{id:'dirt12_q5',subj:'maths',name:'Year 12 Test DIRT: Circle and line (Q5)',sub:'Where a line meets a circle, and whether the chord is a diameter',gen(){
+  const RR=[5,10,13,25],ok=[];
+  for(const r of RR){const pts=[];for(let u=-r;u<=r;u++){const v=Math.sqrt(r*r-u*u);if(Number.isInteger(v)){pts.push([u,v]);if(v)pts.push([u,-v])}}
+    for(const P1 of pts)for(const P2 of pts){if(P1[0]>=P2[0])continue;const m=(P2[1]-P1[1])/(P2[0]-P1[0]);
+      if(![1,-1,2,-2,3,-3].includes(m))continue;if(P1[0]===-P2[0]&&P1[1]===-P2[1])continue;ok.push([r,P1,P2,m])}}
+  const [r,P1,P2,m]=ok[R(ok.length)];let a,b;do{a=R(9)-4;b=R(9)-4}while(!a||!b);
+  const A=[a+P1[0],b+P1[1]],B=[a+P2[0],b+P2[1]],c=A[1]-m*A[0];
+  const sq=(v,s)=>`(${v} ${s<0?'+':'-'} ${ab(s)})^2`,line=poly([[m,'x'],[c,'']]);
+  // (x-a)^2 + (mx + c - b)^2 = r^2
+  const k=c-b,qa=1+m*m,qb=-2*a+2*m*k,qc=a*a+k*k-r*r,g=gcd(gcd(qa,ab(qb)),ab(qc));
+  const mid=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+  return{q:[`The circle $C$ has equation $${sq('x',a)} + ${sq('y',b)} = ${r*r}$. The line $l$ has equation $y = ${line}$. The line $l$ meets $C$ at the points $A$ and $B$.`,
+    {t:'a) Find the coordinates of $A$ and $B$.',m:4},{t:'b) Show that $AB$ is not a diameter of $C$.',m:2}],
+  p:[['A','Substitute the line into the circle',[
+    `$$${sq('x',a)} + (${poly([[m,'x'],[k,'']])})^2 = ${r*r}$$`,
+    `$$${poly([[qa,'x^2'],[qb,'x'],[qc,'']])} = 0$$`,
+    ...(g>1?[`$$${poly([[qa/g,'x^2'],[qb/g,'x'],[qc/g,'']])} = 0$$`]:[]),
+    `$$x = ${A[0]}\\quad\\text{or}\\quad x = ${B[0]}$$`,
+    `Using $y = ${line}$: $A(${A[0]},\\ ${A[1]})$ and $B(${B[0]},\\ ${B[1]})$`]],
+   ['B','Not a diameter',[
+    `The centre of $C$ is $(${a},\\ ${b})$.`,
+    `If $AB$ were a diameter, the centre would lie on $l$. At $x = ${a}$: $y = ${m*a+c} \\ne ${b}$, so the centre is not on $l$.`,
+    `(Or: the midpoint of $AB$ is $(${mid[0]},\\ ${mid[1]})$, which is not the centre; or $AB = \\sqrt{${(B[0]-A[0])**2+(B[1]-A[1])**2}} \\ne ${2*r}$.)`,
+    'So $AB$ is not a diameter.']]]};
+}},
+{id:'dirt12_q6',subj:'maths',name:'Year 12 Test DIRT: Stationary points (Q6)',sub:'Find and classify the stationary points of a cubic',gen(){
+  let a,p,q,b,c,d;
+  do{a=R(2)+1;p=R(7)-3;q=p+R(4)+1;b=-3*a*(p+q)/2;c=3*a*p*q;d=R(11)-5}while(!Number.isInteger(b)||ab(b)>30||ab(c)>40);
+  const y=x=>a*x**3+b*x*x+c*x+d,f2=x=>6*a*x+2*b,cub=poly([[a,'x^3'],[b,'x^2'],[c,'x'],[d,'']]);
+  const d1=poly([[3*a,'x^2'],[2*b,'x'],[c,'']]),cl=v=>v>0?'minimum':'maximum';
+  const br=v=>`(x ${v<0?'+':'-'} ${ab(v)})`.replace('(x - 0)','x');
+  return{q:[`A curve has equation $y = ${cub}$.`,{t:'a) Find the coordinates of the stationary points of the curve.',m:4},
+    {t:'b) Determine the nature of each stationary point, justifying your answer.',m:2}],
+  p:[['A','Stationary points',[
+    `$$\\frac{dy}{dx} = ${d1}$$`,'At a stationary point $\\dfrac{dy}{dx} = 0$:',
+    `$$${d1} = ${3*a}${br(p)}${br(q)} = 0$$`,
+    `$$x = ${p}\\quad\\text{or}\\quad x = ${q}$$`,
+    `$$y(${p}) = ${y(p)},\\qquad y(${q}) = ${y(q)}$$`,
+    `Stationary points: $(${p},\\ ${y(p)})$ and $(${q},\\ ${y(q)})$`]],
+   ['B','Nature',[
+    `$$\\frac{d^2y}{dx^2} = ${poly([[6*a,'x'],[2*b,'']])}$$`,
+    `At $x = ${p}$: $\\dfrac{d^2y}{dx^2} = ${f2(p)} ${f2(p)>0?'> 0':'< 0'}$, so $(${p},\\ ${y(p)})$ is a ${cl(f2(p))}.`,
+    `At $x = ${q}$: $\\dfrac{d^2y}{dx^2} = ${f2(q)} ${f2(q)>0?'> 0':'< 0'}$, so $(${q},\\ ${y(q)})$ is a ${cl(f2(q))}.`]]]};
+}},
+{id:'dirt12_q7',subj:'maths',name:'Year 12 Test DIRT: Area under a curve (Q7)',sub:'Definite integrals, area above and below the x-axis',gen(){
+  const p=R(4)+1,a=[1,1,2,3][R(4)],q=2*p;
+  const c=[a,-3*a*p,2*a*p*p],cub=poly([[c[0],'x^3'],[c[1],'x^2'],[c[2],'x']]);
+  const F=x=>frc(a*x**4,4),I1=F(p)[0]===0?[0,1]:frc(a*p**4,4),f=v=>v[1]===1?`${v[0]}`:`\\frac{${v[0]}}{${v[1]}}`;
+  const tot=frc(a*p**4,2);
+  const anti=poly([[[c[0],4],'x^4'],[[c[1],3],'x^3'],[[c[2],2],'x^2']]);
+  const sub=x=>`${poly([[[c[0]*x**4,4],''],[[c[1]*x**3,3],''],[[c[2]*x*x,2],'']]).replace(/ /g,'\\,')}`;
+  return{q:[`The curve $C$ has equation $y = ${cub}$. $C$ crosses the $x$-axis at the origin and at $x = ${p}$ and $x = ${q}$.`,
+    {t:`a) Find the exact value of $\\displaystyle\\int_0^{${p}} (${cub})\\,dx$.`,m:3},
+    {t:`b) Find the total area of the regions enclosed by $C$ and the $x$-axis between $x = 0$ and $x = ${q}$.`,m:3},
+    {t:`c) Explain why $\\displaystyle\\int_0^{${q}} (${cub})\\,dx = 0$.`,m:1}],
+  p:[['A','Definite integral',[
+    `$$\\int_0^{${p}} (${cub})\\,dx = \\left[${anti}\\right]_0^{${p}}$$`,
+    `$$= \\left(${sub(p)}\\right) - 0 = ${f(I1)}$$`]],
+   ['B','Total area',[
+    `$$\\int_{${p}}^{${q}} (${cub})\\,dx = \\left[${anti}\\right]_{${p}}^{${q}} $$`,
+    `$$= (${f(frc(a*q**4/4-a*p*q**3+a*p*p*q*q,1))}) - \\left(${f(I1)}\\right) = -${f(I1)}$$`,
+    `This region is below the $x$-axis, so its area is $${f(I1)}$.`,
+    `Total area $= ${f(I1)} + ${f(I1)} = ${f(tot)}$`]],
+   ['C','Why the integral is zero',[
+    `The region from $0$ to $${p}$ is above the $x$-axis and the region from $${p}$ to $${q}$ is below it. They have the same area, so the positive and negative parts cancel and the integral is $0$.`]]]};
 }},
 {id:'eq1',name:'Equations 1',sub:'Line through two points',gen(){
   let a1,a2,a3,a4,b1,b2;
@@ -12335,6 +12477,7 @@ const Y11NAMES=['Indices & surds','Standard form','Rounding & bounds','Fractions
 T.push({id:'y11s_intro',subj:'y11',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 11',menu0:true,game0:'y11s_game',gen(){return{q:[],p:[]}}});
 T.push({id:'y11s_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y11',deck:true,gen(){return{q:[],p:[]}}});
 Y11NAMES.forEach((n,i)=>T.push({id:'y11s_'+String(i+1).padStart(2,'0'),subj:'y11',name:n,sub:i<21?'Grade 4/5 and grade 6/7 questions side by side':'One grade 4/5 and one grade 6/7 problem, worked one step at a time',split:true,deck:true,ps:i>=21,page:i+1,gen(){return Y11.page(this.page)}}));
+T.push({id:'dirt13_soon',subj:'maths',name:'Year 13 Test DIRT: coming soon',sub:'Opens once everyone has sat the Year 13 Christmas test',gen(){return{q:['These practice questions will open once everyone in Year 13 has sat the Christmas test. Check back soon.'],p:[]}}});
 T.push({id:'y11b_intro',subj:'y11',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 11',menu0:true,game0:'y11b_game',gen(){return{q:[],p:[]}}});
 T.push({id:'y11b_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y11b',deck:true,gen(){return{q:[],p:[]}}});
 Y11B.names.forEach(n=>T.push({id:'y11b_'+n.toLowerCase(),subj:'y11',name:Y11BP.pages[n].name,sub:Y11BP.pages[n].steps?'Two harder problems, worked one step at a time':'Four grade 6/7 questions with fresh numbers and worked answers',boost:n,deck:true,gen(){return{q:[],p:[],...Y11B.gen(this.boost)}}}));
@@ -27320,6 +27463,7 @@ const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv
   ["Year 13 June 2024 P2", ["p_ep24p2_donow", "p_ep24p2_bmmd", "p_ep24p2_string", "p_ep24p2_h5", "p_ep24p2_lens", "p_ep24p2_star", "p_ep24p2_h8", "p_ep24p2_balloon", "p_ep24p2_rms", "p_ep24p2_h11", "p_ep24p2_halpha", "p_ep24p2_decay", "p_ep24p2_mix", "p_ep24p2_x15", "p_ep24p2_x16", "p_ep24p2_x17", "p_ep24p2_x18", "p_ep24p2_exit"]],
   ["Year 13 June 2024 P3", ["p_ep24p3_donow", "p_ep24p3_pend", "p_ep24p3_jump", "p_ep24p3_h5", "p_ep24p3_yld", "p_ep24p3_coin", "p_ep24p3_h8", "p_ep24p3_helium", "p_ep24p3_chladni", "p_ep24p3_h11", "p_ep24p3_radon", "p_ep24p3_choc", "p_ep24p3_melt", "p_ep24p3_mix", "p_ep24p3_x16", "p_ep24p3_x17", "p_ep24p3_x18", "p_ep24p3_x19", "p_ep24p3_exit"]]]; // physics exam papers: [paper, [topic ids in page order]]
 const MEXAMS=[["Year 13 June 2018 P1", ["p_mp18p1_donow", "p_mp18p1_small", "p_mp18p1_stat", "p_mp18p1_h5", "p_mp18p1_circle", "p_mp18p1_logint", "p_mp18p1_h8", "p_mp18p1_harbour", "p_mp18p1_implicit", "p_mp18p1_h11", "p_mp18p1_binom", "p_mp18p1_car", "p_mp18p1_mix", "p_mp18p1_x15", "p_mp18p1_x16", "p_mp18p1_x17", "p_mp18p1_x18", "p_mp18p1_exit"]], ["Year 13 June 2018 P2", ["p_mp18p2_donow", "p_mp18p2_func", "p_mp18p2_vect", "p_mp18p2_h5", "p_mp18p2_series", "p_mp18p2_nr", "p_mp18p2_h8", "p_mp18p2_trig", "p_mp18p2_rugby", "p_mp18p2_h11", "p_mp18p2_mint", "p_mp18p2_partial", "p_mp18p2_mix", "p_mp18p2_x15", "p_mp18p2_x16", "p_mp18p2_x17", "p_mp18p2_x18", "p_mp18p2_exit"]], ["Year 13 June 2019 P1", ["p_mp19p1_donow", "p_mp19p1_factor", "p_mp19p1_small", "p_mp19p1_h5", "p_mp19p1_quot", "p_mp19p1_binom", "p_mp19p1_h8", "p_mp19p1_quad", "p_mp19p1_trig", "p_mp19p1_h11", "p_mp19p1_area", "p_mp19p1_race", "p_mp19p1_mix", "p_mp19p1_x15", "p_mp19p1_x16", "p_mp19p1_x17", "p_mp19p1_x18", "p_mp19p1_exit"]], ["Year 13 June 2019 P2", ["p_mp19p2_donow", "p_mp19p2_index", "p_mp19p2_trap", "p_mp19p2_h5", "p_mp19p2_param", "p_mp19p2_func", "p_mp19p2_h8", "p_mp19p2_soap", "p_mp19p2_series", "p_mp19p2_h11", "p_mp19p2_brake", "p_mp19p2_tank", "p_mp19p2_mix", "p_mp19p2_x15", "p_mp19p2_x16", "p_mp19p2_x17", "p_mp19p2_x18", "p_mp19p2_exit"]]]; // maths past-paper lessons: [paper, [topic ids in page order]]
+const DEXAMS=[['Year 12 Test DIRT',['dirt12_q1','dirt12_q2','dirt12_q3','dirt12_q4','dirt12_q5','dirt12_q6','dirt12_q7']],['Year 13 Test DIRT',typeof DIRT13!=='undefined'?DIRT13:['dirt13_soon']]]; // DIRT: practice on the Christmas tests
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year 11'};
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
@@ -27329,6 +27473,7 @@ const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t])
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
 // menu areas: {subj, label, group, items:[topics]}
 const MENU=[...AREAS.map(([y,label,p,ns])=>({subj:'maths',label,group:y,items:ns.map(n=>byName[p+' '+n]).filter(Boolean)})),
+  ...DEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'dirt',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...MEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'pp',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...Y10AREAS.map(([label,ids,ex])=>({subj:'y10',exam:!!ex,label,items:ids.map(id=>{const t=byId[id];if(t&&ex)t.paper=label;return t}).filter(Boolean)})),
   ...Y11AREAS.map(([label,ids])=>({subj:'y11',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
@@ -27351,9 +27496,9 @@ function math(s){
 const line=l=>typeof l==='string'?(l.startsWith('<div class="scroll">')?l:`<p class="ln">${math(l)}</p>`):l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
 const $=id=>document.getElementById(id);
 
-let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:(g=>g==='rl'||g==='pp'?g:+g)(localStorage.getItem('cr-year')||'12'),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
+let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:(g=>g==='rl'||g==='pp'||g==='dirt'?g:+g)(localStorage.getItem('cr-year')||'12'),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
 if(!T.some(t=>t.subj===mSubj))mSubj='maths';
-const GROUPS={maths:[[12,'Year 12'],[13,'Year 13'],['pp','Past papers'],['rl','Revision lessons']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[],y11:[]};
+const GROUPS={maths:[[12,'Year 12'],[13,'Year 13'],['pp','Past papers'],['rl','Revision lessons'],['dirt','DIRT']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[],y11:[]};
 const shows=(a,t)=>a.subj==='maths'?a.group===mGroup.maths:a.subj==='phys'?(mGroup.phys==='exam'?!!a.exam:!a.exam&&(mGroup.phys==='all'||!t.tag||t.tag===mGroup.phys)):true;
 const topicsOf=a=>a.items.filter(t=>shows(a,t));
 function showCard(id){mSel=id;const t=byId[id];const c=$('card');
@@ -27372,6 +27517,7 @@ function drawMenu(){
   const rlOn=mSubj==='maths'&&mGroup.maths==='rl';$('rl').hidden=!rlOn;$('areas').hidden=rlOn;
   if(rlOn){drawRL();$('count').textContent='Download the revision PowerPoints and student notes. The PowerPoints use macros: open one, click Enable Content if PowerPoint asks, then start the slide show to use the question buttons.';return}
   const n=T.filter(t=>t.subj===mSubj&&!t.paper).length;
+  if(mSubj==='maths'&&mGroup.maths==='dirt'){$('count').textContent='DIRT (Directed Improvement and Reflection Time): practise the questions from your test with new numbers each time. Choose your test, then use the arrows at the bottom of each page (or the ← and → keys) to move through the questions.';return}
   if(mSubj==='maths'&&mGroup.maths==='pp'){const k=MENU.filter(a=>a.subj==='maths'&&a.exam).length;$('count').textContent=`${k} past paper lesson${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
   if(mSubj==='y11'){$('count').textContent='Grade 5 / 7 Split Retrieval opens on the team game. Use Random question to jump to a page, or the arrows (and the ← and → keys) to move through the 30 pages. Each page has grade 4/5 questions on the left and grade 6/7 on the right, with fresh numbers every time.';return}
   if(mSubj==='y10'){$('count').textContent='Year 10 Christmas Test Revision has '+MENU.find(a=>a.subj==='y10'&&!a.exam).items.length+' randomised question types. Year 10 Recap opens on the team game; use Random question to jump to a page, or the arrows (and the ← and → keys) to move through its pages.';return}

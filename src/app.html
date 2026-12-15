@@ -215,6 +215,7 @@ function poly(ts){let s='';for(const [c,v] of ts){
   let body=d!==1?`\\frac{${m}}{${d}}`:(m===1&&v?'':`${m}`);
   s+=(s?` ${sg} `:sg)+body+v;}
   return s||'0';}
+const frc=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]}; // reduced fraction [num,den]
 
 function svgWrap(vb,body){return`<svg class="fig" viewBox="${vb.join(' ')}" role="img" aria-label="Sketch">${body}</svg>`}
 function circSvg(cx,cy,r,px,py){ // maths coords, y up
@@ -270,6 +271,7 @@ const Y11NAMES=['Indices & surds','Standard form','Rounding & bounds','Fractions
 T.push({id:'y11s_intro',subj:'y11',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 11',menu0:true,game0:'y11s_game',gen(){return{q:[],p:[]}}});
 T.push({id:'y11s_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y11',deck:true,gen(){return{q:[],p:[]}}});
 Y11NAMES.forEach((n,i)=>T.push({id:'y11s_'+String(i+1).padStart(2,'0'),subj:'y11',name:n,sub:i<21?'Grade 4/5 and grade 6/7 questions side by side':'One grade 4/5 and one grade 6/7 problem, worked one step at a time',split:true,deck:true,ps:i>=21,page:i+1,gen(){return Y11.page(this.page)}}));
+T.push({id:'dirt13_soon',subj:'maths',name:'Year 13 Test DIRT: coming soon',sub:'Opens once everyone has sat the Year 13 Christmas test',gen(){return{q:['These practice questions will open once everyone in Year 13 has sat the Christmas test. Check back soon.'],p:[]}}});
 T.push({id:'y11b_intro',subj:'y11',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 11',menu0:true,game0:'y11b_game',gen(){return{q:[],p:[]}}});
 T.push({id:'y11b_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y11b',deck:true,gen(){return{q:[],p:[]}}});
 Y11B.names.forEach(n=>T.push({id:'y11b_'+n.toLowerCase(),subj:'y11',name:Y11BP.pages[n].name,sub:Y11BP.pages[n].steps?'Two harder problems, worked one step at a time':'Four grade 6/7 questions with fresh numbers and worked answers',boost:n,deck:true,gen(){return{q:[],p:[],...Y11B.gen(this.boost)}}}));
@@ -392,6 +394,7 @@ const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv
   ["Year 13 June 2024 P2", ["p_ep24p2_donow", "p_ep24p2_bmmd", "p_ep24p2_string", "p_ep24p2_h5", "p_ep24p2_lens", "p_ep24p2_star", "p_ep24p2_h8", "p_ep24p2_balloon", "p_ep24p2_rms", "p_ep24p2_h11", "p_ep24p2_halpha", "p_ep24p2_decay", "p_ep24p2_mix", "p_ep24p2_x15", "p_ep24p2_x16", "p_ep24p2_x17", "p_ep24p2_x18", "p_ep24p2_exit"]],
   ["Year 13 June 2024 P3", ["p_ep24p3_donow", "p_ep24p3_pend", "p_ep24p3_jump", "p_ep24p3_h5", "p_ep24p3_yld", "p_ep24p3_coin", "p_ep24p3_h8", "p_ep24p3_helium", "p_ep24p3_chladni", "p_ep24p3_h11", "p_ep24p3_radon", "p_ep24p3_choc", "p_ep24p3_melt", "p_ep24p3_mix", "p_ep24p3_x16", "p_ep24p3_x17", "p_ep24p3_x18", "p_ep24p3_x19", "p_ep24p3_exit"]]]; // physics exam papers: [paper, [topic ids in page order]]
 const MEXAMS=[["Year 13 June 2018 P1", ["p_mp18p1_donow", "p_mp18p1_small", "p_mp18p1_stat", "p_mp18p1_h5", "p_mp18p1_circle", "p_mp18p1_logint", "p_mp18p1_h8", "p_mp18p1_harbour", "p_mp18p1_implicit", "p_mp18p1_h11", "p_mp18p1_binom", "p_mp18p1_car", "p_mp18p1_mix", "p_mp18p1_x15", "p_mp18p1_x16", "p_mp18p1_x17", "p_mp18p1_x18", "p_mp18p1_exit"]], ["Year 13 June 2018 P2", ["p_mp18p2_donow", "p_mp18p2_func", "p_mp18p2_vect", "p_mp18p2_h5", "p_mp18p2_series", "p_mp18p2_nr", "p_mp18p2_h8", "p_mp18p2_trig", "p_mp18p2_rugby", "p_mp18p2_h11", "p_mp18p2_mint", "p_mp18p2_partial", "p_mp18p2_mix", "p_mp18p2_x15", "p_mp18p2_x16", "p_mp18p2_x17", "p_mp18p2_x18", "p_mp18p2_exit"]], ["Year 13 June 2019 P1", ["p_mp19p1_donow", "p_mp19p1_factor", "p_mp19p1_small", "p_mp19p1_h5", "p_mp19p1_quot", "p_mp19p1_binom", "p_mp19p1_h8", "p_mp19p1_quad", "p_mp19p1_trig", "p_mp19p1_h11", "p_mp19p1_area", "p_mp19p1_race", "p_mp19p1_mix", "p_mp19p1_x15", "p_mp19p1_x16", "p_mp19p1_x17", "p_mp19p1_x18", "p_mp19p1_exit"]], ["Year 13 June 2019 P2", ["p_mp19p2_donow", "p_mp19p2_index", "p_mp19p2_trap", "p_mp19p2_h5", "p_mp19p2_param", "p_mp19p2_func", "p_mp19p2_h8", "p_mp19p2_soap", "p_mp19p2_series", "p_mp19p2_h11", "p_mp19p2_brake", "p_mp19p2_tank", "p_mp19p2_mix", "p_mp19p2_x15", "p_mp19p2_x16", "p_mp19p2_x17", "p_mp19p2_x18", "p_mp19p2_exit"]]]; // maths past-paper lessons: [paper, [topic ids in page order]]
+const DEXAMS=[['Year 12 Test DIRT',['dirt12_q1','dirt12_q2','dirt12_q3','dirt12_q4','dirt12_q5','dirt12_q6','dirt12_q7']],['Year 13 Test DIRT',typeof DIRT13!=='undefined'?DIRT13:['dirt13_soon']]]; // DIRT: practice on the Christmas tests
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year 11'};
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
@@ -401,6 +404,7 @@ const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t])
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
 // menu areas: {subj, label, group, items:[topics]}
 const MENU=[...AREAS.map(([y,label,p,ns])=>({subj:'maths',label,group:y,items:ns.map(n=>byName[p+' '+n]).filter(Boolean)})),
+  ...DEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'dirt',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...MEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'pp',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...Y10AREAS.map(([label,ids,ex])=>({subj:'y10',exam:!!ex,label,items:ids.map(id=>{const t=byId[id];if(t&&ex)t.paper=label;return t}).filter(Boolean)})),
   ...Y11AREAS.map(([label,ids])=>({subj:'y11',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
@@ -423,9 +427,9 @@ function math(s){
 const line=l=>typeof l==='string'?(l.startsWith('<div class="scroll">')?l:`<p class="ln">${math(l)}</p>`):l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
 const $=id=>document.getElementById(id);
 
-let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:(g=>g==='rl'||g==='pp'?g:+g)(localStorage.getItem('cr-year')||'12'),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
+let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:(g=>g==='rl'||g==='pp'||g==='dirt'?g:+g)(localStorage.getItem('cr-year')||'12'),phys:localStorage.getItem('cr-pf')||'all'},mArea=null,mSel=null,lastTouch=false;
 if(!T.some(t=>t.subj===mSubj))mSubj='maths';
-const GROUPS={maths:[[12,'Year 12'],[13,'Year 13'],['pp','Past papers'],['rl','Revision lessons']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[],y11:[]};
+const GROUPS={maths:[[12,'Year 12'],[13,'Year 13'],['pp','Past papers'],['rl','Revision lessons'],['dirt','DIRT']],phys:[['all','All questions'],['exam','Exam papers'],['M','For maths classes'],['P','For physics classes']],y10:[],y11:[]};
 const shows=(a,t)=>a.subj==='maths'?a.group===mGroup.maths:a.subj==='phys'?(mGroup.phys==='exam'?!!a.exam:!a.exam&&(mGroup.phys==='all'||!t.tag||t.tag===mGroup.phys)):true;
 const topicsOf=a=>a.items.filter(t=>shows(a,t));
 function showCard(id){mSel=id;const t=byId[id];const c=$('card');
@@ -444,6 +448,7 @@ function drawMenu(){
   const rlOn=mSubj==='maths'&&mGroup.maths==='rl';$('rl').hidden=!rlOn;$('areas').hidden=rlOn;
   if(rlOn){drawRL();$('count').textContent='Download the revision PowerPoints and student notes. The PowerPoints use macros: open one, click Enable Content if PowerPoint asks, then start the slide show to use the question buttons.';return}
   const n=T.filter(t=>t.subj===mSubj&&!t.paper).length;
+  if(mSubj==='maths'&&mGroup.maths==='dirt'){$('count').textContent='DIRT (Directed Improvement and Reflection Time): practise the questions from your test with new numbers each time. Choose your test, then use the arrows at the bottom of each page (or the ← and → keys) to move through the questions.';return}
   if(mSubj==='maths'&&mGroup.maths==='pp'){const k=MENU.filter(a=>a.subj==='maths'&&a.exam).length;$('count').textContent=`${k} past paper lesson${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
   if(mSubj==='y11'){$('count').textContent='Grade 5 / 7 Split Retrieval opens on the team game. Use Random question to jump to a page, or the arrows (and the ← and → keys) to move through the 30 pages. Each page has grade 4/5 questions on the left and grade 6/7 on the right, with fresh numbers every time.';return}
   if(mSubj==='y10'){$('count').textContent='Year 10 Christmas Test Revision has '+MENU.find(a=>a.subj==='y10'&&!a.exam).items.length+' randomised question types. Year 10 Recap opens on the team game; use Random question to jump to a page, or the arrows (and the ← and → keys) to move through its pages.';return}
