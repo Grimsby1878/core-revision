@@ -83,7 +83,7 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 .part h3 span{color:var(--soft);font-weight:400;font-size:14px;margin-right:auto}
 .part .body{color:var(--red);margin-top:10px}
 .part .body p{margin:0 0 6px}
-.part.mis{border-color:#e0a030}.part.mis h3 span{color:#b06a00;font-weight:600}
+.part.mis{border-color:#e0a030}#misx{margin-top:16px;display:block}.part.mis h3 span{color:#b06a00;font-weight:600}
 .part.hid .body{display:none}
 .part.hid{border-style:dashed}
 .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
@@ -195,6 +195,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;p
 <section id="game" hidden aria-label="Team game"></section>
 <section id="slide" hidden aria-label="Questions"></section>
 <section id="intro" hidden aria-label="Start"></section>
+<section class="parts" id="misx" hidden aria-label="Mistakes and misconceptions"></section>
 <div class="grid">
 <section class="q" id="q" aria-label="Question"></section>
 <section class="parts" id="parts" aria-label="Answers"></section>
@@ -202,7 +203,7 @@ kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:4px;p
 <div class="nav2" id="nav2"></div>
 </section>
 </main>
-<footer id="foot">Keys on a question: <kbd>N</kbd> new question, <kbd>A</kbd> to <kbd>F</kbd> reveal a part, <kbd>S</kbd> show or hide all, <kbd>M</kbd> menu. Each new question picks fresh numbers with the same rules as the spreadsheet.</footer>
+<footer id="foot">Keys on a question: <kbd>N</kbd> new question, <kbd>A</kbd> to <kbd>F</kbd> reveal a part, <kbd>X</kbd> mistakes and misconceptions, <kbd>S</kbd> show or hide all, <kbd>M</kbd> menu. Each new question picks fresh numbers with the same rules as the spreadsheet.</footer>
 <script>
 /*KATEX_JS*/
 </script>
@@ -553,14 +554,19 @@ function render(){
   $('q').innerHTML=st.q.q.map(line).join('');
   $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}${k==='X'?' mis':''}"><h3>${k==='X'?'':'Part '+k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'}${k==='X'?'':' '+k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
   $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';}
+  drawMis();
   const S=t.paper?paperOf(t).items:T.filter(x=>x.subj===t.subj&&!x.paper),i=S.indexOf(t),pv=S[i-1],nx=S[i+1];
   $('nav2').innerHTML=(pv?`<a class="pv" href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}">${nx.name} →</a>`:'');
 }
-const FOOTY10R='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
-const FOOTY11B='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>1</kbd> <kbd>2</kbd> next step left or right, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
-const FOOTC='Keys: <kbd>N</kbd> new question, <kbd>A</kbd> to <kbd>D</kbd> reveal a part, <kbd>S</kbd> show or hide all, <kbd>R</kbd> random question, <kbd>L</kbd> question menu, <kbd>←</kbd> <kbd>→</kbd> previous or next question, <kbd>M</kbd> menu.';
-const FOOT0=$('foot').innerHTML,FOOTY11='Keys: <kbd>N</kbd> new questions, <kbd>4</kbd> answers 4/5, <kbd>6</kbd> answers 6/7, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
-function fresh(){if(!topic())return;st.q=topic().gen();st.open=[];st.steps={A:0,B:0};render()}
+const FOOTY10R='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>X</kbd> mistakes and misconceptions, <kbd>M</kbd> menu.';
+const FOOTY11B='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>1</kbd> <kbd>2</kbd> next step left or right, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>X</kbd> mistakes and misconceptions, <kbd>M</kbd> menu.';
+const FOOTC='Keys: <kbd>N</kbd> new question, <kbd>A</kbd> to <kbd>D</kbd> reveal a part, <kbd>S</kbd> show or hide all, <kbd>R</kbd> random question, <kbd>L</kbd> question menu, <kbd>←</kbd> <kbd>→</kbd> previous or next question, <kbd>X</kbd> mistakes and misconceptions, <kbd>M</kbd> menu.';
+const FOOT0=$('foot').innerHTML,FOOTY11='Keys: <kbd>N</kbd> new questions, <kbd>4</kbd> answers 4/5, <kbd>6</kbd> answers 6/7, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>X</kbd> mistakes and misconceptions, <kbd>M</kbd> menu.';
+const MIS=/*MIS*/;
+function drawMis(){const t=topic(),m=t&&(t.split||t.slide||t.boost)&&MIS[t.id];$('misx').hidden=!m;if(!m){$('misx').innerHTML='';return}const o=!!st.misOpen;$('misx').innerHTML=`<div class="part mis${o?'':' hid'}"><h3> <span>Mistakes and misconceptions</span><button data-x="1" aria-pressed="${o}">${o?'Hide':'Reveal'}</button></h3><div class="body">${o?m.map(line).join(''):''}</div></div>`}
+function misT(){st.misOpen=!st.misOpen;drawMis()}
+$('misx').addEventListener('click',e=>{if(e.target.closest('button'))misT()});
+function fresh(){if(!topic())return;st.misOpen=false;st.q=topic().gen();{const m=MIS[topic().id];if(m&&st.q.p&&!st.q.p.some(x=>x[0]==='X'))st.q.p.push(['X','Mistakes and misconceptions',m])}st.open=[];st.steps={A:0,B:0};render()}
 // ---- Year 11 split pages
 const sfmt=s=>esc(s).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/_\{([^}]*)\}/g,'<sub>$1</sub>');
 function drawSplit(t){
@@ -749,10 +755,10 @@ if(GC_CODE&&location.protocol.startsWith('http')&&!/^(localhost|127\.)/.test(loc
 }
 addEventListener('keydown',e=>{if(!topic()||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toUpperCase();
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('nav2').querySelector(e.key==='ArrowLeft'?'a.pv':'a.nx');if(a)location.hash=a.getAttribute('href').slice(1);return}
-  if(topic().recap){if(k==='N'&&topic().slide)fresh();else if(k==='A')slideAns();else if(k==='R')randomQ();else if(k==='G')location.hash='y10r_game';else if(k==='L')location.hash='y10r_intro';else if(k==='M')location.hash='menu';return}
-  if(topic().id.startsWith('y11b_')){if(k==='N'&&topic().boost)fresh();else if(k==='A')slideAns();else if(k==='1')bStep('A');else if(k==='2')bStep('B');else if(k==='R')randomQ();else if(k==='G')location.hash='y11b_game';else if(k==='L')location.hash='y11b_intro';else if(k==='M')location.hash='menu';return}
+  if(topic().recap){if(k==='N'&&topic().slide)fresh();else if(k==='A')slideAns();else if(k==='R')randomQ();else if(k==='G')location.hash='y10r_game';else if(k==='L')location.hash='y10r_intro';else if(k==='X')misT();else if(k==='M')location.hash='menu';return}
+  if(topic().id.startsWith('y11b_')){if(k==='N'&&topic().boost)fresh();else if(k==='A')slideAns();else if(k==='1')bStep('A');else if(k==='2')bStep('B');else if(k==='R')randomQ();else if(k==='G')location.hash='y11b_game';else if(k==='L')location.hash='y11b_intro';else if(k==='X')misT();else if(k==='M')location.hash='menu';return}
   if(topic().cls){if(k==='R'){randomQ();return}if(k==='L'){location.hash=paperOf(topic()).items[0].id;return}if(topic().intro&&k==='N')return}
-  else if(topic().subj==='y11'){if(k==='N'&&topic().split)fresh();else if(k==='4')side('L');else if(k==='6')side('R');else if(k==='R')randomQ();else if(k==='G')location.hash='y11s_game';else if(k==='L')location.hash='y11s_intro';else if(k==='M')location.hash='menu';return}
+  else if(topic().subj==='y11'){if(k==='N'&&topic().split)fresh();else if(k==='4')side('L');else if(k==='6')side('R');else if(k==='R')randomQ();else if(k==='G')location.hash='y11s_game';else if(k==='L')location.hash='y11s_intro';else if(k==='X')misT();else if(k==='M')location.hash='menu';return}
   if(k==='N')fresh();else if(/^[A-FX]$/.test(k))toggle(k);else if(k==='S')$('all').click();else if(k==='M')location.hash='menu'});
 // ---- MKA: Mr Allen's private tab. Its contents are encrypted (AES-GCM, key from the password by PBKDF2) and only decrypted in the browser.
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
