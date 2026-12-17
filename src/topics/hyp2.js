@@ -21,6 +21,7 @@
   const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
   const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
   const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
 
   const [what,q,u,mu0,sr]=Pick(['bottles filled by a machine','volume','ml',500,[3,8,0.5]],['loaves made by a bakery','mass','g',800,[10,25,1]],['the reaction times of drivers','reaction time','ms',700,[40,90,5]],['steel rods made by a factory','length','mm',120,[1,3,0.2]]);
   const sd=RS(...sr),n=RS(16,64,4),se=sd/Math.sqrt(n),al=Pick(0.05,0.10,0.01),zc=invN(1-al/2),lo=mu0-zc*se,hi=mu0+zc*se,xb=RDv(mu0+Pick(1,-1)*RS(0.5,3,0.05)*se,2),rej=xb<lo||xb>hi;

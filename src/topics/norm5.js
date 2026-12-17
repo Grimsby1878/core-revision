@@ -21,6 +21,7 @@
   const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
   const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
   const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
 
   const [ctx,X,u,mr,sr,dp]=Pick(['the masses of eggs from a farm','E','g',[55,65,1],[3,6,0.5],1],['the times taken by runners to finish a 5 km race','T','minutes',[25,35,1],[3,6,0.5],1],['the lengths of a type of fish','L','cm',[30,50,1],[4,8,0.5],1]);
   const mu=RS(...mr),sd=RS(...sr),f=x=>F(x,dp),b=RDv(mu+RS(-0.8,0.5,0.1)*sd,dp),a=RDv(b+RS(0.6,1.5,0.1)*sd,dp),c=RDv(b+RS(0.3,1.0,0.1)*sd,dp),
