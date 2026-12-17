@@ -18,7 +18,7 @@ assert 'fonts/' not in css
 js = open(kdir + 'katex.min.js').read()
 topics = ',\n'.join(open(f).read().strip().rstrip(',') for f in sorted(glob.glob(os.path.join(src, 'topics', '*.js'))))
 h = open(os.path.join(src, 'app.html')).read()
-h = h.replace('/*TOPICS*/', topics).replace('/*Y11_ENGINE*/', open(os.path.join(src, 'y11', 'split.js')).read()).replace('/*Y11B_ENGINE*/', open(os.path.join(src, 'y11', 'boost.js')).read()).replace('/*Y10R_ENGINE*/', open(os.path.join(src, 'y10r', 'recap.js')).read()).replace('/*EP_ENGINE*/', open(os.path.join(src, 'ep', 'engine.js')).read()).replace('/*MP_ENGINE*/', open(os.path.join(src, 'mp', 'engine.js')).read()).replace('/*KATEX_CSS*/', css).replace('/*KATEX_JS*/', js)
+h = h.replace('/*TOPICS*/', topics).replace('/*MKA_DATA*/', open(os.path.join(src, 'mka', 'payload.js')).read()).replace('/*Y11_ENGINE*/', open(os.path.join(src, 'y11', 'split.js')).read()).replace('/*Y11B_ENGINE*/', open(os.path.join(src, 'y11', 'boost.js')).read()).replace('/*Y10R_ENGINE*/', open(os.path.join(src, 'y10r', 'recap.js')).read()).replace('/*EP_ENGINE*/', open(os.path.join(src, 'ep', 'engine.js')).read()).replace('/*MP_ENGINE*/', open(os.path.join(src, 'mp', 'engine.js')).read()).replace('/*KATEX_CSS*/', css).replace('/*KATEX_JS*/', js)
 h = h.replace('<style>', '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">\n<style>', 1)
 rlroot = os.path.join(root, 'revision-lessons')
 rl = []
