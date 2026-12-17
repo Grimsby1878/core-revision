@@ -35410,6 +35410,15 @@ $('new').addEventListener('click',fresh);
 $('all').addEventListener('click',()=>{st.open=st.open.length===st.q.p.length?[]:st.q.p.map(p=>p[0]);render()});
 $('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)toggle(b.dataset.p)});
 addEventListener('hashchange',route);
+// ---- visitor counter (GoatCounter: no cookies, no personal data). Only runs on the live site, not the offline file.
+const GC_CODE='';
+if(GC_CODE&&location.protocol.startsWith('http')&&!/^(localhost|127\.)/.test(location.hostname)){
+  const gcPath=()=>location.pathname+(location.hash||'');
+  window.goatcounter={no_onload:true};
+  const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter=`https://${GC_CODE}.goatcounter.com/count`;
+  s.onload=()=>{try{window.goatcounter.count({path:gcPath()})}catch(e){}};document.head.appendChild(s);
+  addEventListener('hashchange',()=>{try{window.goatcounter.count&&window.goatcounter.count({path:gcPath()})}catch(e){}});
+}
 addEventListener('keydown',e=>{if(!topic()||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toUpperCase();
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('nav2').querySelector(e.key==='ArrowLeft'?'a.pv':'a.nx');if(a)location.hash=a.getAttribute('href').slice(1);return}
   if(topic().recap){if(k==='N'&&topic().slide)fresh();else if(k==='A')slideAns();else if(k==='R')randomQ();else if(k==='G')location.hash='y10r_game';else if(k==='L')location.hash='y10r_intro';else if(k==='M')location.hash='menu';return}
