@@ -93,6 +93,7 @@ table.gm td{border:1.5px solid currentColor;padding:6px 12px;text-align:center}
 table.gm tr:first-child td,table.gm td:first-child{font-weight:700}
 table.gm.tx td{text-align:left;font-weight:400;vertical-align:top;font-size:15px;min-width:110px}
 .scroll{overflow-x:auto}
+.mcq{display:flex;flex-wrap:wrap;gap:10px 14px;margin:12px 0}.mcq>span{border:1.5px solid currentColor;border-radius:8px;padding:8px 14px;display:inline-flex;align-items:center;gap:10px}.mcq>span>b{opacity:.65}table.gm .katex{white-space:nowrap}
 .terms{display:flex;flex-wrap:wrap;gap:8px 20px;margin:6px 0 10px}
 svg.fig{display:block;width:100%;max-width:320px;height:auto;margin:6px auto 10px;overflow:visible}
 svg.fig text{fill:currentColor;font-family:inherit}
@@ -283,12 +284,18 @@ function quadSvg(a1,a2,c1,b3,roots,a3=1){
   roots.forEach((r,i)=>{b+=dot(r,0,`(${r}, 0)`,0,b3<0||roots.length===1?-8:16,'middle')});
   return svgWrap([-10,-10,W+20,H+20],b);
 }
+// multiple choice and small tables for In Class papers (class names from .mcq / table.gm)
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const mcRow=o=>`<div class="mcq">${o.map((x,i)=>`<span><b>${'ABCD'[i]}</b>${math(x)}</span>`).join('')}</div>`;
+function mcq(right,wrong){const o=shuf([right,...wrong]);return{html:mcRow(o),l:'ABCD'[o.indexOf(right)]}}
+const tbl=rows=>'<div class="scroll"><table class="gm">'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+math(String(c))+'</td>').join('')+'</tr>').join('')+'</table></div>';
 const T=[
 /*TOPICS*/
 ];
 /*Y11_ENGINE*/
 /*Y11B_ENGINE*/
 const Y11NAMES=['Indices & surds','Standard form','Rounding & bounds','Fractions & recurring decimals','HCF, LCM & recurring decimals','Percentages 1','Percentages 2','Ratio','Proportion','Compound measures','Expanding & factorising','Equations & quadratics','Formulae & proof','Simultaneous equations','Inequalities','Sequences & functions','Straight-line graphs','Pythagoras & trigonometry','Transformations & similarity','Angles, polygons & scale','Averages & probability','Problem solving 1','Problem solving 2','Problem solving 3','Problem solving 4','Problem solving 5','Problem solving 6','Problem solving 7','Problem solving 8','Problem solving 9'];
+T.push({id:'n22h1_menu',subj:'y11',cls:true,name:'Question menu',sub:'Choose a question or let the page pick one',intro:'Year 11',lead:'Nov 2022 Paper 1H (non-calculator): practice with fresh numbers',menu0:true,gen(){return{q:[],p:[]}}});
 T.push({id:'y11s_intro',subj:'y11',name:'Lesson menu',sub:'Choose a question page, a random question or the team game',intro:'Year 11',menu0:true,game0:'y11s_game',gen(){return{q:[],p:[]}}});
 T.push({id:'y11s_game',subj:'y11',name:'Team game',sub:'Hexagon prize board for up to 8 teams',game:'y11',deck:true,gen(){return{q:[],p:[]}}});
 Y11NAMES.forEach((n,i)=>T.push({id:'y11s_'+String(i+1).padStart(2,'0'),subj:'y11',name:n,sub:i<21?'Grade 4/5 and grade 6/7 questions side by side':'One grade 4/5 and one grade 6/7 problem, worked one step at a time',split:true,deck:true,ps:i>=21,page:i+1,gen(){return Y11.page(this.page)}}));
@@ -441,7 +448,8 @@ const DEXAMS=[['Year 12 Test DIRT',['dirt12_q1','dirt12_q2','dirt12_q3','dirt12_
 /*MKA_DATA*/
 const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year 11',mka:'MKA'};
 const MKA={open:false,note:''}; // private tab state (see MKA section below)
-const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
+const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]],
+  ['Nov 2022 1H',['n22h1_menu','n22h1_01','n22h1_02','n22h1_03','n22h1_04','n22h1_05','n22h1_06','n22h1_07','n22h1_08','n22h1_09','n22h1_10','n22h1_11','n22h1_12','n22h1_13','n22h1_15','n22h1_17','n22h1_18','n22h1_19','n22h1_20','n22h1_21'],'class']]; // third item 'class' puts an area under In Class
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
 const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy','Particle Physics','Space']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
@@ -452,7 +460,7 @@ const MENU=[...AREAS.map(([y,label,p,ns,sect])=>({subj:'maths',label,group:y,sec
   ...DEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'dirt',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...MEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'pp',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...Y10AREAS.map(([label,ids,ex])=>({subj:'y10',exam:!!ex,label,items:ids.map(id=>{const t=byId[id];if(t&&ex)t.paper=label;return t}).filter(Boolean)})),
-  ...Y11AREAS.map(([label,ids])=>({subj:'y11',exam:true,group:'rev',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
+  ...Y11AREAS.map(([label,ids,grp])=>({subj:'y11',exam:true,group:grp||'rev',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...EXAMS.map(([label,ids])=>({subj:'phys',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t){t.paper=label;t.tag='P'}return t}).filter(Boolean)})),
   ...PAREAS.map(([label,its])=>({subj:'phys',label,group:PYEAR13.includes(label)?13:12,items:its.map(([id,tag])=>{const t=byId[id];if(t&&t.tag===undefined)t.tag=tag;return t}).filter(Boolean)}))];
 for(const a of MENU)for(const t of a.items)if(a.group&&!t.year)t.year=a.group;
@@ -498,7 +506,7 @@ function drawMenu(){
   const n=T.filter(t=>t.subj===mSubj&&!t.paper).length;
   if(mSubj==='maths'&&mGroup.maths==='dirt'){$('count').textContent='DIRT (Directed Improvement and Reflection Time): practise the questions from your test with new numbers each time. Choose your test, then use the arrows at the bottom of each page (or the ← and → keys) to move through the questions.';return}
   if(mSubj==='maths'&&mGroup.maths==='pp'){const k=MENU.filter(a=>a.subj==='maths'&&a.exam).length;$('count').textContent=`${k} past paper lesson${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
-  if(mSubj==='y11'&&mGroup.y11==='class'){$('count').textContent=MENU.some(a=>a.subj==='y11'&&a.group==='class')?'In Class: choose a lesson below.':'In Class lessons are coming soon.';return}
+  if(mSubj==='y11'&&mGroup.y11==='class'){$('count').textContent=MENU.some(a=>a.subj==='y11'&&a.group==='class')?'In Class: practise the papers we do in lessons. Choose a paper, then pick a question. Every question has new numbers each time and worked answers.':'In Class lessons are coming soon.';return}
   if(mSubj==='y11'){$('count').textContent='Grade 5 / 7 Split Retrieval opens on the team game. Use Random question to jump to a page, or the arrows (and the ← and → keys) to move through the 30 pages. Each page has grade 4/5 questions on the left and grade 6/7 on the right, with fresh numbers every time.';return}
   if(mSubj==='y10'){$('count').textContent='Year 10 Christmas Test Revision has '+MENU.find(a=>a.subj==='y10'&&!a.exam).items.length+' randomised question types. Year 10 Recap opens on the team game; use Random question to jump to a page, or the arrows (and the ← and → keys) to move through its pages.';return}
   if(mSubj==='phys'&&mGroup.phys==='exam'){const k=MENU.filter(a=>a.subj==='phys'&&a.exam).length;$('count').textContent=`${k} exam paper${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
@@ -538,10 +546,10 @@ function render(){
   if(!t){document.title="Mr Allen's Revision Pages";closeDD();return}
   document.title=t.name+" · Mr Allen's Revision Pages";
   $('title').innerHTML=`${t.name}<span>${t.sub} · ${label(t)}</span>`;
-  const sp=!!t.split,gm=!!t.game,y11=t.subj==='y11',bs=!!t.boost,sl=!!t.slide||bs,dk=!!t.deck,it=!!t.intro;
-  document.querySelector('#view .grid').hidden=sp||gm||sl||it;$('intro').hidden=!it;$('split').hidden=!sp;$('game').hidden=!gm;$('slide').hidden=!sl;$('sbtn').hidden=!sp;$('motto').hidden=!y11;$('ans').hidden=!sl;
-  $('all').hidden=dk;$('slide').classList.toggle('bst',bs);$('bsa').hidden=$('bsb').hidden=!(bs&&Y11BP.pages[t.boost].steps);$('foot').innerHTML=t.id.startsWith('y11b_')?FOOTY11B:y11?FOOTY11:t.recap?FOOTY10R:FOOT0;$('new').hidden=gm;$('rq').hidden=!dk;$('gm').hidden=!dk||gm;$('lm').hidden=!((t.recap&&t.subj==='y10')||(t.subj==='y11'&&!t.intro));$('new').textContent=dk?'New questions':'New question';
-  if(it){$('new').hidden=true;$('all').hidden=true;$('intro').innerHTML=`<h2>Random Lesson for ${t.intro} based on topics completed in Mr Allen's lesson</h2><button class="go" id="igo">Random question</button>${t.menu0?`<div class="ilist">${paperOf(t).items.filter(x=>x.slide||x.split||x.boost).map((x,i)=>`<a href="#${x.id}"><b>${i+1}</b> ${x.name}</a>`).join('')}</div>`:''}<a class="gl" href="#${t.game0}">Play the team game</a>`;$('igo').onclick=randomQ}else if(sp){drawSplit(t)}else if(gm){gUse(t.game);drawGame()}else if(bs){drawBoost(t)}else if(sl){drawSlide(t)}else{
+  const sp=!!t.split,gm=!!t.game,y11=t.subj==='y11'&&!t.cls,bs=!!t.boost,sl=!!t.slide||bs,dk=!!t.deck,it=!!t.intro;
+  document.querySelector('#view .grid').hidden=sp||gm||sl||it;$('intro').hidden=!it;$('split').hidden=!sp;$('game').hidden=!gm;$('slide').hidden=!sl;$('sbtn').hidden=!sp;$('motto').hidden=t.subj!=='y11';$('ans').hidden=!sl;
+  $('all').hidden=dk;$('slide').classList.toggle('bst',bs);$('bsa').hidden=$('bsb').hidden=!(bs&&Y11BP.pages[t.boost].steps);$('foot').innerHTML=t.id.startsWith('y11b_')?FOOTY11B:y11?FOOTY11:t.recap?FOOTY10R:t.cls?FOOTC:FOOT0;$('new').hidden=gm;$('rq').hidden=!dk&&!(t.cls&&!it);$('gm').hidden=!dk||gm;$('lm').hidden=!((t.recap&&t.subj==='y10')||(t.subj==='y11'&&!t.intro));$('new').textContent=dk?'New questions':'New question';
+  if(it){$('new').hidden=true;$('all').hidden=true;$('intro').innerHTML=`<h2>${t.lead||`Random Lesson for ${t.intro} based on topics completed in Mr Allen's lesson`}</h2><button class="go" id="igo">Random question</button>${t.menu0?`<div class="ilist">${paperOf(t).items.filter(x=>x.slide||x.split||x.boost||x.qn).map((x,i)=>`<a href="#${x.id}"><b>${x.qn||i+1}</b> ${x.name.replace(/^Q\d+: /,'')}</a>`).join('')}</div>`:''}${t.game0?`<a class="gl" href="#${t.game0}">Play the team game</a>`:''}`;$('igo').onclick=randomQ}else if(sp){drawSplit(t)}else if(gm){gUse(t.game);drawGame()}else if(bs){drawBoost(t)}else if(sl){drawSlide(t)}else{
   $('q').innerHTML=st.q.q.map(line).join('');
   $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}${k==='X'?' mis':''}"><h3>${k==='X'?'':'Part '+k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'}${k==='X'?'':' '+k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
   $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';}
@@ -550,6 +558,7 @@ function render(){
 }
 const FOOTY10R='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
 const FOOTY11B='Keys: <kbd>N</kbd> new questions, <kbd>A</kbd> show or hide answers, <kbd>1</kbd> <kbd>2</kbd> next step left or right, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
+const FOOTC='Keys: <kbd>N</kbd> new question, <kbd>A</kbd> to <kbd>D</kbd> reveal a part, <kbd>S</kbd> show or hide all, <kbd>R</kbd> random question, <kbd>L</kbd> question menu, <kbd>←</kbd> <kbd>→</kbd> previous or next question, <kbd>M</kbd> menu.';
 const FOOT0=$('foot').innerHTML,FOOTY11='Keys: <kbd>N</kbd> new questions, <kbd>4</kbd> answers 4/5, <kbd>6</kbd> answers 6/7, <kbd>R</kbd> random question, <kbd>G</kbd> game, <kbd>L</kbd> lesson menu, <kbd>←</kbd> <kbd>→</kbd> previous or next page, <kbd>M</kbd> menu.';
 function fresh(){if(!topic())return;st.q=topic().gen();st.open=[];st.steps={A:0,B:0};render()}
 // ---- Year 11 split pages
@@ -663,7 +672,7 @@ function bStep(k){const t=topic();if(!t?.boost||!Y11BP.pages[t.boost].steps)retu
 $('bsa').addEventListener('click',()=>bStep('A'));$('bsb').addEventListener('click',()=>bStep('B'));
 
 $('ans').addEventListener('click',slideAns);
-function randomQ(){const c=topic(),P=c.paper&&paperOf(c),S=(P?P.items:T.filter(x=>x.subj===c.subj)).filter(x=>x.split||x.slide||x.boost);let t;do{t=S[R(S.length)]}while(S.length>1&&t.id===st.topic);location.hash=t.id}
+function randomQ(){const c=topic(),P=c.paper&&paperOf(c),S=(P?P.items:T.filter(x=>x.subj===c.subj)).filter(x=>x.split||x.slide||x.boost||x.qn);let t;do{t=S[R(S.length)]}while(S.length>1&&t.id===st.topic);location.hash=t.id}
 $('a45').addEventListener('click',()=>side('L'));$('a67').addEventListener('click',()=>side('R'));
 $('s45').addEventListener('click',()=>step('A'));$('s67').addEventListener('click',()=>step('B'));
 $('rq').addEventListener('click',randomQ);const gameOf=()=>paperOf(topic())?.items.find(x=>x.game)?.id||(topic()?.subj==='y10'?'y10r_game':'y11s_game');
@@ -724,7 +733,7 @@ $('game').addEventListener('click',e=>{const h=e.target.closest('[data-h]'),tm=e
 function toggle(k){if(!st.q||!st.q.p.some(p=>p[0]===k))return;st.open=st.open.includes(k)?st.open.filter(x=>x!==k):[...st.open,k];render()}
 function route(){const id=location.hash.slice(1),t=T.find(x=>x.id===id);
   if(!t){st.topic=null;render();return}
-  if(id!==st.topic){st.topic=id;mSubj=t.subj;fresh();scrollTo(0,0)}}
+  if(id!==st.topic){st.topic=id;mSubj=t.subj;if(t.subj==='y11')mGroup.y11=t.cls?'class':'rev';fresh();scrollTo(0,0)}}
 $('new').addEventListener('click',fresh);
 $('all').addEventListener('click',()=>{st.open=st.open.length===st.q.p.length?[]:st.q.p.map(p=>p[0]);render()});
 $('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)toggle(b.dataset.p)});
@@ -733,7 +742,8 @@ addEventListener('keydown',e=>{if(!topic()||e.ctrlKey||e.metaKey||e.altKey||/INP
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=$('nav2').querySelector(e.key==='ArrowLeft'?'a.pv':'a.nx');if(a)location.hash=a.getAttribute('href').slice(1);return}
   if(topic().recap){if(k==='N'&&topic().slide)fresh();else if(k==='A')slideAns();else if(k==='R')randomQ();else if(k==='G')location.hash='y10r_game';else if(k==='L')location.hash='y10r_intro';else if(k==='M')location.hash='menu';return}
   if(topic().id.startsWith('y11b_')){if(k==='N'&&topic().boost)fresh();else if(k==='A')slideAns();else if(k==='1')bStep('A');else if(k==='2')bStep('B');else if(k==='R')randomQ();else if(k==='G')location.hash='y11b_game';else if(k==='L')location.hash='y11b_intro';else if(k==='M')location.hash='menu';return}
-  if(topic().subj==='y11'){if(k==='N'&&topic().split)fresh();else if(k==='4')side('L');else if(k==='6')side('R');else if(k==='R')randomQ();else if(k==='G')location.hash='y11s_game';else if(k==='L')location.hash='y11s_intro';else if(k==='M')location.hash='menu';return}
+  if(topic().cls){if(k==='R'){randomQ();return}if(k==='L'){location.hash=paperOf(topic()).items[0].id;return}if(topic().intro&&k==='N')return}
+  else if(topic().subj==='y11'){if(k==='N'&&topic().split)fresh();else if(k==='4')side('L');else if(k==='6')side('R');else if(k==='R')randomQ();else if(k==='G')location.hash='y11s_game';else if(k==='L')location.hash='y11s_intro';else if(k==='M')location.hash='menu';return}
   if(k==='N')fresh();else if(/^[A-FX]$/.test(k))toggle(k);else if(k==='S')$('all').click();else if(k==='M')location.hash='menu'});
 // ---- MKA: Mr Allen's private tab. Its contents are encrypted (AES-GCM, key from the password by PBKDF2) and only decrypted in the browser.
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));

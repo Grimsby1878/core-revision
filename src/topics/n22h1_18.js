@@ -1,0 +1,9 @@
+{id:'n22h1_18',subj:'y11',cls:true,qn:18,name:'Q18: Combining ratios',sub:'Two linked ratios, then one part as a fraction of the whole (3 marks)',gen(){
+  let p,q,r,s,L;do{p=R(8)+1;q=R(7)+2;r=R(7)+2;s=R(8)+1;L=q*r/gcd(q,r)}while(gcd(p,q)>1||gcd(r,s)>1||q===r||p===q||r===s||L>45||L===q&&L===r);
+  const A=p*L/q,B=L,C=s*L/r,n=A+B+C,[x,y,z]=[['D','E','F'],['A','B','C'],['P','Q','R'],['X','Y','Z']][R(4)],i=[0,0,2,1][R(4)],nm=[x,y,z][i],val=[A,B,C][i];
+  const [t1,t2,t3]=[['A walk has three sections','The lengths',`What fraction of the walk is section ${nm}?`],['A box contains counters of three types','The numbers of counters of types',`What fraction of the counters are type ${nm}?`],['A drink is made from three juices','The amounts',`What fraction of the drink is juice ${nm}?`],['Three charities share some money','The amounts given to charities',`What fraction of the money goes to charity ${nm}?`]][R(4)];
+  const m1=L/q,m2=L/r;
+  return{q:[`${t1}: ${x}, ${y} and ${z}.`,`${t2}${t2.endsWith('types')||t2.endsWith('charities')?'':' of'} ${x}, ${y} and ${z} are in the ratios`,`$$\\text{${x}} : \\text{${y}} = ${p} : ${q} \\qquad \\text{${y}} : \\text{${z}} = ${r} : ${s}$$`,{t:t3,m:3}],
+  p:[['A','Answer',[`${y} is in both ratios. Make it the same number: the LCM of ${q} and ${r} is ${L}. M1`,`${x} : ${y} $= ${A} : ${B}$${m1>1?` (multiply by ${m1})`:''} and ${y} : ${z} $= ${B} : ${C}$${m2>1?` (multiply by ${m2})`:''}`,`${x} : ${y} : ${z} $= ${A} : ${B} : ${C}$, total $${A} + ${B} + ${C} = ${n}$ M1`,`Fraction $= \\dfrac{${val}}{${n}}${gcd(val,n)>1?` = ${fr(val,n)}`:''}$ A1`]],
+     ['X','Mistakes and misconceptions',[`Writing ${p} : ${q} : ${s}, or adding all four numbers. ${y} has to be the same number in both ratios first.`,`Multiplying only one side of a ratio.`,`Using ${val} over the sum of the other parts. The denominator is the total, ${n}.`]]]};
+}}
