@@ -3137,6 +3137,129 @@ const T=[
      ['C','Ideal meters',['A voltmeter is in parallel: a high resistance draws very little current, so it barely changes the circuit (1)','An ammeter is in series: a low resistance means it barely changes the current (1)']],
      ['X','Mistakes and misconceptions',['Assuming meters never change the circuit. Real meters do, especially with high-resistance circuits.','Connecting a voltmeter in series or an ammeter in parallel.','Forgetting that the voltmeter and the resistor it is across form a parallel combination.']]]};
 }},
+{id:'p_elev1',subj:'phys',name:'Energy Levels 1',sub:'Hydrogen transitions: photon energy and wavelength',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const h=6.63e-34,c=3e8,n1=RI(1,3),n2=n1+RI(1,3),E1=-13.6/(n1*n1),E2=-13.6/(n2*n2),dE=E2-E1,lam=h*c/(dE*QE),reg=lam<380e-9?'ultraviolet':lam<750e-9?'visible':'infrared';
+  return{q:[`The energy levels of hydrogen are given by Eₙ = −13.6/n² eV. An electron drops from level n = ${n2} to level n = ${n1}. (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Calculate the energies of the two levels.',m:1},
+   {t:'b) Calculate the energy of the emitted photon in eV and in J.',m:2},
+   {t:'c) Calculate its wavelength and state the region of the spectrum.',m:2},
+   {t:'d) Explain why the energy levels are negative.',m:1}],
+  p:[['A','Levels',[`$E_{${n2}} = ${F(E2,2)}$ eV, $E_{${n1}} = ${F(E1,2)}$ eV (1)`]],
+     ['B','Photon energy',[`$\\Delta E = ${F(E2,2)} - (${F(E1,2)}) = ${F(dE,2)}\\text{ eV}$ (1)`,`$= ${L(dE*QE,3)}\\text{ J}$ (1)`]],
+     ['C','Wavelength',[`$\\lambda = \\dfrac{hc}{\\Delta E} = ${L(lam,3)}\\text{ m}$ (1)`,`${reg} (1)`]],
+     ['D','Negative',['Zero energy is defined as the electron being free (ionised); a bound electron needs energy to escape, so it has less than zero (1)']],
+     ['X','Mistakes and misconceptions',['Subtracting the wrong way and getting a negative photon energy.','Thinking electrons can have energies between the levels while bound.','Using E = 13.6/n² without the minus sign.']]]};
+}},
+{id:'p_elev2',subj:'phys',name:'Energy Levels 2',sub:'Counting spectral lines from an energy level diagram',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const h=6.63e-34,c=3e8,E1=-RS(10,15,0.1),E2=RDv(E1+RS(5,8,0.1),1),E3=RDv(E2+RS(1.5,3,0.1),1),E4=RDv(E3+RS(0.5,1.2,0.1),1),Es=[E1,E2,E3,E4],dmin=E4-E3,lmax=h*c/(dmin*QE),dmax=E4-E1,lmin=h*c/(dmax*QE);
+  return{q:[`An atom has four energy levels: ${Es.map(e=>F(e,1)).join(' eV, ')} eV. Electrons are excited to the highest level and then fall back.`,
+   {t:'a) State the number of different photon energies that can be emitted.',m:1},
+   {t:'b) Calculate the longest wavelength emitted.',m:2},
+   {t:'c) Calculate the shortest wavelength emitted.',m:2},
+   {t:'d) State the ionisation energy of the atom from its ground state.',m:1}],
+  p:[['A','Number of lines',['From 4 levels there are 4 × 3 ÷ 2 = 6 possible transitions (1)']],
+     ['B','Longest wavelength',[`Smallest energy gap: $${F(E4,1)} - (${F(E3,1)}) = ${F(dmin,1)}$ eV (1)`,`$\\lambda = \\dfrac{hc}{E} = ${L(lmax,3)}\\text{ m}$ (1)`]],
+     ['C','Shortest wavelength',[`Largest gap: $${F(dmax,1)}$ eV (1)`,`$\\lambda = ${L(lmin,3)}\\text{ m}$ (1)`]],
+     ['D','Ionisation energy',[`${F(-E1,1)} eV (1)`]],
+     ['X','Mistakes and misconceptions',['Picking the largest energy gap for the longest wavelength. Longest wavelength means smallest energy.','Counting only transitions down to the ground state.']]]};
+}},
+{id:'p_elev3',subj:'phys',name:'Energy Levels 3',sub:'Excitation by electron collision',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Es=[-13.6,-3.40,-1.51,-0.85],K=RS(10.5,13.5,0.1),ex=Es.filter(e=>e-Es[0]<=K),top=ex[ex.length-1],left=K-(top-Es[0]);
+  return{q:[`Hydrogen atoms in the ground state (−13.6 eV) are bombarded by electrons with kinetic energy ${F(K,1)} eV. Other levels: −3.40 eV, −1.51 eV, −0.85 eV.`,
+   {t:'a) Determine the highest level to which a hydrogen atom can be excited.',m:2},
+   {t:'b) Calculate the minimum kinetic energy the electron has left after exciting the atom to this level.',m:1},
+   {t:'c) Explain why an electron can excite an atom with part of its energy, but a photon cannot.',m:2}],
+  p:[['A','Highest level',[`Energy needed to reach each level: ${Es.slice(1).map(e=>F(e-Es[0],2)).join(', ')} eV (1)`,`Highest reachable: ${F(top,2)} eV (1)`]],
+     ['B','Energy left',[`$${F(K,1)} - ${F(top-Es[0],2)} = ${F(left,2)}\\text{ eV}$ (1)`]],
+     ['C','Electron vs photon',['An electron can give up any part of its kinetic energy in a collision and keep the rest (1)','A photon is absorbed whole, so its energy must exactly match an energy gap (1)']],
+     ['X','Mistakes and misconceptions',['Using the level energy (e.g. 3.40 eV) instead of the gap from the ground state.','Thinking photons with slightly more energy than a gap are absorbed.']]]};
+}},
+{id:'p_elev4',subj:'phys',name:'Energy Levels 4',sub:'Absorption lines in a star\'s spectrum',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const h=6.63e-34,c=3e8,lines=Pick([656.3,'hydrogen',1.89],[486.1,'hydrogen',2.55],[589.0,'sodium',2.10],[396.8,'calcium',3.13]),[lam,el,gap]=lines,E=h*c/(lam*1e-9)/QE;
+  return{q:[`The continuous spectrum of a star has a dark line at ${lam} nm. (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Calculate the photon energy at this wavelength in eV.',m:2},
+   {t:`b) An element has two levels ${F(gap,2)} eV apart. Explain whether it could cause this line.`,m:1},
+   {t:'c) Explain how dark absorption lines are formed.',m:2},
+   {t:'d) Explain why the absorbed light does not simply reappear in the same direction.',m:1}],
+  p:[['A','Photon energy',[`$E = \\dfrac{hc}{\\lambda} = ${L(E*QE,3)}\\text{ J}$ (1)`,`$= ${F(E,2)}\\text{ eV}$ (1)`]],
+     ['B','Match',[`Yes: ${F(E,2)} eV matches the ${F(gap,2)} eV gap (the line is due to ${el}) (1)`]],
+     ['C','Absorption lines',['Cooler gas in the star\'s outer layers absorbs photons whose energy exactly matches a gap between its energy levels (1)','So those wavelengths are missing from the continuous spectrum (1)']],
+     ['D','Re-emission',['The excited atoms re-emit the photons in random directions (and possibly by several smaller steps), so less reaches us along the original direction (1)']],
+     ['X','Mistakes and misconceptions',['Thinking dark lines show elements missing from the star. They show elements present in the cooler outer gas.','Thinking the absorbed energy is destroyed.']]]};
+}},
+{id:'p_elev5',subj:'phys',name:'Energy Levels 5',sub:'Fluorescent lamp: ultraviolet to visible',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const h=6.63e-34,c=3e8,Euv=Pick(4.89,6.70),lam=h*c/(Euv*QE),vis=Pick(430,545,610)*1e-9,Ev=h*c/vis/QE,lost=Euv-Ev;
+  return{q:[`In a fluorescent tube, mercury atoms emit photons of energy ${Euv} eV. The coating on the tube absorbs these and emits visible light of wavelength ${F(vis*1e9,0)} nm. (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Calculate the wavelength of the mercury photons and state the region of the spectrum.',m:2},
+   {t:'b) Calculate the energy of a visible photon in eV.',m:1},
+   {t:'c) Explain how the coating can emit lower-energy photons, and what happens to the rest of the energy.',m:2},
+   {t:'d) Explain how the mercury atoms are excited in the first place.',m:1}],
+  p:[['A','Mercury photons',[`$\\lambda = \\dfrac{hc}{E} = ${L(lam,3)}\\text{ m}$ (1)`,'Ultraviolet (1)']],
+     ['B','Visible photon',[`$E = ${F(Ev,2)}\\text{ eV}$ (1)`]],
+     ['C','Coating',['The coating atoms are excited to a high level and fall back in several smaller steps, one of which gives the visible photon (1)',`The remaining ${F(lost,2)} eV is emitted as other (e.g. infrared) photons or heats the coating (1)`]],
+     ['D','Excitation',['Electrons accelerated through the gas collide with mercury atoms, giving them energy to excite their electrons (1)']],
+     ['X','Mistakes and misconceptions',['Thinking the coating "slows down" UV light into visible light.','Thinking one UV photon makes several visible photons each with the full energy.']]]};
+}},
 {id:'p_emf1',subj:'phys',name:'EMF and Internal Resistance 1',sub:'Terminal p.d., lost volts and wasted power',gen(){
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
@@ -4869,6 +4992,167 @@ const T=[
   p:[['A','Model answer',["(a)(i) Intensity follows an inverse square law,", "so equal distance steps don't give equal intensity steps;", "use smaller steps closer to the lamp (or a wider range).", "(b) Photons free more electrons (into the conduction band);", "the number of charge carriers per unit volume increases;", "I = nqvA, so the current increases."]]]};
 }},
 {id:'p_ep24p3_yld',subj:'phys',name:"Year 13 June 2024 P3: Strain: was the line stretched too far? (Q1(c))",sub:"Strain",gen(){return epq(EPV['24p3']('YLD'),'gen')}},
+{id:'p_fluid1',subj:'phys',name:'Fluids 1',sub:'Density by displacement',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [mat,rho]=Pick(['aluminium',2.70],['titanium',4.51],['steel',7.85],['lead',11.3]),V=RS(16,40,1),m=RDv(rho*V,1),V1=RS(40,60,2),V2=V1+V,den=m/V,pc=2/V*100;
+  return{q:[`A student finds the density of a small irregular metal object. Its mass on a top-pan balance is ${F(m,1)} g. When it is lowered into a measuring cylinder of water, the level rises from ${V1} cm³ to ${V2} cm³. Each reading of the cylinder has an uncertainty of ±1 cm³.`,
+   TB(['Metal','aluminium','titanium','steel','lead'],[['Density / g cm⁻³','2.70','4.51','7.85','11.3']]),
+   {t:'a) Calculate the volume of the object.',m:1},
+   {t:'b) Calculate the density of the object in g cm⁻³ and in kg m⁻³.',m:2},
+   {t:'c) Calculate the percentage uncertainty in the volume.',m:2},
+   {t:'d) Use the table to identify the metal.',m:1},
+   {t:'e) Suggest one way to reduce the uncertainty in the volume.',m:1}],
+  p:[['A','Volume',[`$V = ${V2} - ${V1} = ${V}\\text{ cm}^3$ (1)`]],
+     ['B','Density',[`$\\rho = \\dfrac{m}{V} = \\dfrac{${F(m,1)}}{${V}} = ${Sig(den,3)}\\text{ g cm}^{-3}$ (1)`,`$= ${Sig(den*1000,3)}\\text{ kg m}^{-3}$ (multiply by 1000) (1)`]],
+     ['C','Uncertainty',['Two readings, so the uncertainty in the volume is ±2 cm³ (1)',`$\\dfrac{2}{${V}}\\times 100 = ${F(pc,1)}\\%$ (1)`]],
+     ['D','Identify',[`${mat}: the value is closest to ${Sig(rho,3)} g cm⁻³ and well within the uncertainty (1)`]],
+     ['E','Improvement',['Use a narrower measuring cylinder with a finer scale, or a larger object so the volume change is bigger. Read the bottom of the meniscus at eye level. (1)']],
+     ['X','Mistakes and misconceptions',['Using the final water level as the volume of the object.','Forgetting that 1 g cm⁻³ = 1000 kg m⁻³ (not 100 or 10⁶).','Counting the ±1 cm³ only once when the volume comes from two readings.']]]};
+}},
+{id:'p_fluid2',subj:'phys',name:'Fluids 2',sub:'Upthrust from newtonmeter readings',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const rs=Pick(2700,4500,7850,8900),Vc=RS(60,200,10),W=RDv(rs*Vc*1e-6*g,2),U=RDv(1000*Vc*1e-6*g,2),W2=RDv(W-U,2),U2=W-W2,Vm=U2/(1000*g),ro=W/(g*Vm),rl=Pick(800,850,920),W3=W-rl*Vm*g;
+  return{q:[`A metal block hangs from a newtonmeter. The reading is ${F(W,2)} N in air and ${F(W2,2)} N when the block is completely under water. (density of water = 1000 kg m⁻³, g = 9.81 N kg⁻¹)`,
+   {t:'a) Explain why the reading is lower in water.',m:2},
+   {t:'b) Calculate the upthrust on the block.',m:1},
+   {t:'c) Calculate the volume of the block.',m:2},
+   {t:'d) Calculate the density of the metal.',m:2},
+   {t:`e) Calculate the newtonmeter reading when the block is fully under oil of density ${rl} kg m⁻³.`,m:2}],
+  p:[['A','Why lower',['The water pressure increases with depth, so the upward force on the bottom of the block is bigger than the downward force on the top (1)','This resultant upward force (upthrust) supports part of the weight, so the newtonmeter pulls less (1)']],
+     ['B','Upthrust',[`$U = ${F(W,2)} - ${F(W2,2)} = ${F(U2,2)}\\text{ N}$ (1)`]],
+     ['C','Volume',['Upthrust = weight of water displaced: $U = \\rho V g$ (1)',`$V = \\dfrac{${F(U2,2)}}{1000\\times 9.81} = ${L(Vm,3)}\\text{ m}^3$ (1)`]],
+     ['D','Density',[`$m = \\dfrac{${F(W,2)}}{9.81} = ${Sig(W/g,3)}\\text{ kg}$ (1)`,`$\\rho = \\dfrac{m}{V} = ${Sig(ro,3)}\\text{ kg m}^{-3}$ (1)`]],
+     ['E','In oil',[`$U = ${rl}\\times ${L(Vm,3)}\\times 9.81 = ${Sig(rl*Vm*g,3)}\\text{ N}$ (1)`,`reading $= ${F(W,2)} - ${Sig(rl*Vm*g,3)} = ${F(W3,2)}\\text{ N}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Thinking upthrust depends on the density of the object. It depends on the density of the fluid and the volume displaced.','Thinking upthrust grows the deeper the block goes. Once it is fully under, the upthrust stays the same.','Using the mass of water displaced instead of its weight.']]]};
+}},
+{id:'p_fluid3',subj:'phys',name:'Fluids 3',sub:'Floating objects',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const rw=RS(500,800,20),a=RS(8,20,1),as=a/100,V=as**3,fr=rw/1000,h=fr*a,h2=rw/1030*a,mx=(1000-rw)*V;
+  return{q:[`A solid wooden cube of side ${a} cm and density ${rw} kg m⁻³ floats upright in fresh water of density 1000 kg m⁻³.`,
+   {t:'a) State the condition for an object to float.',m:1},
+   {t:'b) Show that the fraction of the cube below the surface equals the ratio of the densities, and calculate the depth of cube below the water.',m:3},
+   {t:'c) The cube is moved to sea water of density 1030 kg m⁻³. Calculate the new depth below the surface.',m:1},
+   {t:'d) Calculate the smallest mass that must be placed on top of the cube to make it float with its top level with the water surface.',m:2}],
+  p:[['A','Condition',['Upthrust = weight of the object (it displaces its own weight of fluid) (1)']],
+     ['B','Fraction submerged',['$\\rho_{water}V_{sub}g = \\rho_{wood}Vg$ (1)',`$\\dfrac{V_{sub}}{V} = \\dfrac{${rw}}{1000} = ${F(fr,2)}$ (1)`,`depth $= ${F(fr,2)}\\times ${a} = ${Sig(h,3)}\\text{ cm}$ (1)`]],
+     ['C','Sea water',[`depth $= \\dfrac{${rw}}{1030}\\times ${a} = ${Sig(h2,3)}\\text{ cm}$ (floats higher) (1)`]],
+     ['D','Extra mass',['Fully submerged: $(m_{cube} + m)g = 1000\\,Vg$ (1)',`$m = (1000 - ${rw})\\times ${L(V,3)} = ${Sig(mx,3)}\\text{ kg}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Thinking objects float because they are light. It is density compared with the fluid that matters.','Forgetting to convert cm to m before cubing.','Thinking the upthrust on a floating object is bigger than its weight. It is equal.']]]};
+}},
+{id:'p_fluid4',subj:'phys',name:'Fluids 4',sub:'Falling-ball viscometer (core practical)',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const rs=7800,rf=RS(860,960,10),eta=RS(0.4,1.4,0.1),r=RS(1.0,2.5,0.25)*1e-3,v0=2*r*r*(rs-rf)*g/(9*eta),d=RS(20,40,5),t=RDv(d/100/v0,2),v=d/100/t,et=2*r*r*(rs-rf)*g/(9*v);
+  return{q:[`A steel ball of radius ${F(r*1000,2)} mm and density ${rs} kg m⁻³ is released in a tall tube of oil of density ${rf} kg m⁻³. Once it has reached terminal velocity, it takes ${F(t,2)} s to fall between two rubber bands ${d} cm apart.`,
+   {t:'a) Name the three forces on the ball and write an equation linking them at terminal velocity.',m:2},
+   {t:'b) Calculate the terminal velocity.',m:1},
+   {t:'c) Show that the viscosity of the oil is given by $\\eta = \\dfrac{2r^2(\\rho_s - \\rho_f)g}{9v}$ and calculate its value.',m:3},
+   {t:'d) Explain why the top band is placed well below the surface of the oil.',m:1},
+   {t:'e) State one condition needed for Stokes’ law to apply.',m:1}],
+  p:[['A','Forces',['Weight down; upthrust and viscous drag up (1)','$W = U + F_d$ (1)']],
+     ['B','Terminal velocity',[`$v = \\dfrac{${F(d/100,2)}}{${F(t,2)}} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','Viscosity',['$\\tfrac43\\pi r^3\\rho_s g = \\tfrac43\\pi r^3\\rho_f g + 6\\pi\\eta r v$ (1)','Rearranging: $\\eta = \\dfrac{2r^2(\\rho_s-\\rho_f)g}{9v}$ (1)',`$\\eta = \\dfrac{2\\times (${L(r,3)})^2\\times ${rs-rf}\\times 9.81}{9\\times ${L(v,3)}} = ${Sig(et,2)}\\text{ Pa s}$ (1)`]],
+     ['D','Band position',['So the ball has reached terminal velocity before timing starts (1)']],
+     ['E','Stokes’ law',['Laminar (streamline) flow around a small sphere, with the tube wide enough that the walls do not affect the flow (1)']],
+     ['X','Mistakes and misconceptions',['Using the diameter instead of the radius.','Forgetting the upthrust, so using $\\rho_s$ instead of $\\rho_s - \\rho_f$.','Thinking viscosity is the same as density. Viscosity is about resistance to flow.','Forgetting that viscosity of oil falls a lot as temperature rises, so temperature must be controlled.']]]};
+}},
+{id:'p_fluid5',subj:'phys',name:'Fluids 5',sub:'Laminar and turbulent flow, viscosity and temperature',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [liq,e1,e2]=Pick(['engine oil',0.25,0.08],['golden syrup',9.0,2.5],['glycerol',1.4,0.45],['olive oil',0.084,0.040]),T1=Pick(15,20),T2=Pick(40,50),t1=RS(4,12,0.2),t2=t1*e2/e1,k=e1/e2;
+  return{q:[`A ball falls at terminal velocity through ${liq}. At ${T1} °C it takes ${F(t1,1)} s to fall between two marks. The viscosity of ${liq} is ${e1} Pa s at ${T1} °C and ${e2} Pa s at ${T2} °C.`,
+   {t:'a) Describe the difference between laminar and turbulent flow.',m:2},
+   {t:'b) Sketch or describe the streamlines around the ball when the flow is laminar.',m:1},
+   {t:`c) The ${liq} is heated to ${T2} °C. Assuming the flow stays laminar and the densities stay the same, calculate the new time.`,m:2},
+   {t:'d) State how the viscosity of a liquid and of a gas change as temperature rises.',m:2},
+   {t:'e) Suggest why the ball might not follow Stokes’ law if it were dropped from a large height into water.',m:1}],
+  p:[['A','Laminar vs turbulent',['Laminar: layers of fluid slide smoothly past each other; velocity at each point stays constant; streamlines do not cross (1)','Turbulent: the fluid mixes with eddies and swirls; velocity at a point changes in size and direction (1)']],
+     ['B','Streamlines',['Smooth, continuous lines that curve around the ball and close up behind it, never crossing (1)']],
+     ['C','New time',[`$v \\propto \\dfrac{1}{\\eta}$, so $t \\propto \\eta$ (1)`,`$t = ${F(t1,1)}\\times\\dfrac{${e2}}{${e1}} = ${Sig(t2,2)}\\text{ s}$ (${Sig(k,2)} times faster) (1)`]],
+     ['D','Temperature',['Liquids: viscosity decreases as temperature rises (1)','Gases: viscosity increases as temperature rises (1)']],
+     ['E','Stokes’ law',['The ball would be moving fast and water has low viscosity, so the flow would be turbulent and Stokes’ law only applies to laminar flow (1)']],
+     ['X','Mistakes and misconceptions',['Thinking turbulent flow just means fast flow. It is about the pattern: eddies and mixing.','Thinking all fluids get runnier when hot. Gases become more viscous.','Thinking a lower viscosity means a lower terminal velocity. It means a higher one.']]]};
+}},
+{id:'p_fluid6',subj:'phys',name:'Fluids 6',sub:'Helium balloon upthrust',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const r=RS(0.8,1.5,0.1),V=4/3*Math.PI*r**3,ra=1.29,rh=0.18,me=RS(0.3,1.0,0.1),U=ra*V*g,mh=rh*V,ml=ra*V-mh-me,mL=RDv(ml/2,2),mt=mh+me+mL,acc=(U-mt*g)/mt;
+  return{q:[`A spherical weather balloon of radius ${F(r,1)} m is filled with helium. The empty balloon has a mass of ${F(me,1)} kg. (density of air = 1.29 kg m⁻³, density of helium = 0.18 kg m⁻³)`,
+   {t:'a) Calculate the volume of the balloon.',m:1},
+   {t:'b) Calculate the upthrust on the balloon.',m:2},
+   {t:'c) Calculate the largest mass of equipment the balloon can lift.',m:2},
+   {t:`d) A load of ${F(mL,2)} kg is attached. Calculate the initial upward acceleration, ignoring air resistance.`,m:2},
+   {t:'e) Explain why the acceleration falls as the balloon rises.',m:2}],
+  p:[['A','Volume',[`$V = \\tfrac43\\pi (${F(r,1)})^3 = ${Sig(V,3)}\\text{ m}^3$ (1)`]],
+     ['B','Upthrust',['Upthrust = weight of air displaced (1)',`$U = 1.29\\times ${Sig(V,3)}\\times 9.81 = ${Sig(U,3)}\\text{ N}$ (1)`]],
+     ['C','Largest load',[`mass of helium $= 0.18\\times ${Sig(V,3)} = ${Sig(mh,3)}\\text{ kg}$ (1)`,`mass of air displaced $= 1.29\\times ${Sig(V,3)} = ${Sig(ra*V,3)}\\text{ kg}$, so load $= ${Sig(ra*V,3)} - ${Sig(mh,3)} - ${F(me,1)} = ${Sig(ml,3)}\\text{ kg}$ (1)`]],
+     ['D','Acceleration',[`total mass $= ${Sig(mt,3)}\\text{ kg}$, resultant force $= ${Sig(U,3)} - ${Sig(mt*g,3)} = ${Sig(U-mt*g,3)}\\text{ N}$ (1)`,`$a = \\dfrac{${Sig(U-mt*g,3)}}{${Sig(mt,3)}} = ${Sig(acc,2)}\\text{ m s}^{-2}$ (1)`]],
+     ['E','Acceleration falls',['As it speeds up, air resistance (drag) increases (1)','Higher up the air is less dense, so the upthrust is smaller (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting the weight of the helium itself.','Using the density of helium for the upthrust. Upthrust uses the fluid displaced, which is air.','Thinking a balloon rises because helium "pulls up". It is the pressure difference in the air around it.']]]};
+}},
 {id:'p_forces1',subj:'phys',name:'Forces 1',sub:'Rock climber on a rope: free body diagram, tension, energy in the rope',gen(){
   const a1=R(20)+45,a2=R(10)+15,a3=(R(10)+20)/10,r=a2*Math.PI/180,b4=a1*9.81/Math.cos(r),b5=rd(b4,2),b6=Math.floor(b4+0.5),c1=nf(a3/100),c3=rd(0.5*b6*c1,1);
   const L=150,cx=190-L*Math.sin(r),cy=20+L*Math.cos(r);
@@ -6168,6 +6452,111 @@ const T=[
      ['C','Graph and gradient',[`v² / m² s⁻²: ${vs.map(q=>F(q,2)).join(', ')}`,{html:gpic},'The points lie close to a straight line through the origin. Find the gradient Δm ÷ Δ(v²) from a large triangle on the best-fit line.',`$$\\text{gradient} \\approx ${S(gr,3)}\\text{ kg m}^{-2}\\text{ s}^2\\text{ (allow about }\\pm 5\\%)$$`]],
      ['D','Value of C',['Comparing $m = \\left(\\dfrac{\\pi\\rho D^2C}{8g}\\right)v^2$ with y = mx:','$$C = \\frac{8g\\times\\text{gradient}}{\\pi\\rho D^2}$$',`$$C = \\frac{8\\times 9.81\\times${S(gr,3)}}{\\pi\\times${rf}\\times(${S(dd,2)})^2} = ${F(b1,2)}$$`]]]};
 }},
+{id:'p_mat6',subj:'phys',name:'Materials 6',sub:'Springs in series and parallel',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const k1=RS(20,80,5),k2=RS(20,80,5),W=RS(2,8,0.5),kp=k1+k2,ks=k1*k2/(k1+k2),xp=W/kp,xs=W/ks,Es=0.5*W*xs;
+  return{q:[`Two springs obey Hooke’s law. Spring A has stiffness ${k1} N m⁻¹ and spring B has stiffness ${k2} N m⁻¹. A weight of ${F(W,1)} N is hung from them.`,
+   {t:'a) The springs are joined side by side (in parallel) and share the load. Calculate the combined stiffness and the extension.',m:2},
+   {t:'b) The springs are joined end to end (in series). Calculate the combined stiffness and the total extension.',m:3},
+   {t:'c) Calculate the elastic potential energy stored in the series arrangement.',m:2},
+   {t:'d) State the extension of spring A alone in the series arrangement.',m:1}],
+  p:[['A','Parallel',[`$k = ${k1} + ${k2} = ${kp}\\text{ N m}^{-1}$ (1)`,`$x = \\dfrac{${F(W,1)}}{${kp}} = ${Sig(xp,3)}\\text{ m}$ (1)`]],
+     ['B','Series',['Each spring carries the full load, so extensions add (1)',`$\\dfrac1k = \\dfrac1{${k1}} + \\dfrac1{${k2}}$, $k = ${Sig(ks,3)}\\text{ N m}^{-1}$ (1)`,`$x = \\dfrac{${F(W,1)}}{${Sig(ks,3)}} = ${Sig(xs,3)}\\text{ m}$ (1)`]],
+     ['C','Energy',['$E = \\tfrac12 Fx$ (1)',`$E = 0.5\\times ${F(W,1)}\\times ${Sig(xs,3)} = ${Sig(Es,3)}\\text{ J}$ (1)`]],
+     ['D','Spring A',[`$x_A = \\dfrac{${F(W,1)}}{${k1}} = ${Sig(W/k1,3)}\\text{ m}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Swapping the rules: stiffnesses add in parallel, not in series (the opposite of resistors).','Halving the load in series. Each spring in series carries the whole load.','Using $E = Fx$ instead of $\\tfrac12 Fx$.']]]};
+}},
+{id:'p_mat7',subj:'phys',name:'Materials 7',sub:'Elastic strain energy and a catapult',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Fm=RS(20,60,2),x=RS(0.10,0.25,0.01),m=RS(20,60,5),k=Fm/x,E=0.5*Fm*x,v=Math.sqrt(2*E/(m/1000)),ef=RS(55,80,5),va=v*Math.sqrt(ef/100),vm=RDv(va,1),eff=0.5*(m/1000)*vm*vm/E*100;
+  return{q:[`A catapult band obeys Hooke’s law. A force of ${Fm} N stretches it by ${Sig(x*100,2)} cm. It fires a stone of mass ${m} g.`,
+   {t:'a) Calculate the stiffness of the band.',m:1},
+   {t:'b) Calculate the elastic strain energy stored at this extension.',m:2},
+   {t:'c) Calculate the launch speed of the stone if all the stored energy becomes kinetic energy of the stone.',m:2},
+   {t:`d) The actual launch speed is ${F(vm,1)} m s⁻¹. Calculate the efficiency of the catapult.`,m:2},
+   {t:'e) Explain why the band warms up after many shots.',m:1}],
+  p:[['A','Stiffness',[`$k = \\dfrac{F}{x} = \\dfrac{${Fm}}{${F(x,2)}} = ${Sig(k,3)}\\text{ N m}^{-1}$ (1)`]],
+     ['B','Energy',['Area under the force–extension graph: $E = \\tfrac12 Fx$ (1)',`$E = 0.5\\times ${Fm}\\times ${F(x,2)} = ${Sig(E,3)}\\text{ J}$ (1)`]],
+     ['C','Speed',[`$\\tfrac12 mv^2 = ${Sig(E,3)}$ (1)`,`$v = \\sqrt{\\dfrac{2\\times ${Sig(E,3)}}{${F(m/1000,3)}}} = ${Sig(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Efficiency',[`$E_k = 0.5\\times ${F(m/1000,3)}\\times ${F(vm,1)}^2 = ${Sig(0.5*(m/1000)*vm*vm,3)}\\text{ J}$ (1)`,`efficiency $= ${Sig(eff,2)}\\%$ (1)`]],
+     ['E','Warming',['Rubber shows hysteresis: less energy is returned on unloading than was stored on loading, and the difference becomes internal (thermal) energy (1)']],
+     ['X','Mistakes and misconceptions',['Using $E = Fx$, which doubles the energy.','Leaving the mass in grams.','Assuming the band and the air take no energy, then being surprised the measured speed is lower.']]]};
+}},
+{id:'p_mat8',subj:'phys',name:'Materials 8',sub:'Young modulus of a wire (core practical)',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [met,Ey]=Pick(['copper',1.2e11],['steel',2.0e11],['brass',1.0e11]),Lw=RS(1.5,2.5,0.1),d=RS(0.28,0.45,0.01)*1e-3,A=Math.PI*d*d/4,st=Pick(5,10),loads=[1,2,3,4,5].map(i=>i*st),ext=loads.map(f=>RDv(f*Lw/(Ey*A)*1000*(1+(Math.random()-0.5)*0.04),2)),kk=loads[4]/(ext[4]/1000),Em=kk*Lw/A;
+  return{q:[`A student measures the Young modulus of a ${met} wire. The length from the clamp to the marker is ${F(Lw,1)} m. The mean diameter, measured with a micrometer, is ${F(d*1000,2)} mm. The table shows the extension for each load.`,
+   TB(['Load / N',...loads.map(String)],[['Extension / mm',...ext.map(e=>F(e,2))]]),
+   {t:'a) Calculate the cross-sectional area of the wire.',m:1},
+   {t:'b) Use the largest load to find the gradient of a graph of force against extension.',m:1},
+   {t:'c) Calculate the Young modulus of the wire.',m:2},
+   {t:'d) Describe how the student should measure the diameter to get an accurate mean value.',m:2},
+   {t:'e) Explain why a long, thin wire is used.',m:1}],
+  p:[['A','Area',[`$A = \\dfrac{\\pi d^2}{4} = \\dfrac{\\pi\\times(${L(d,3)})^2}{4} = ${L(A,3)}\\text{ m}^2$ (1)`]],
+     ['B','Gradient',[`$\\dfrac{F}{x} = \\dfrac{${loads[4]}}{${L(ext[4]/1000,3)}} = ${L(kk,3)}\\text{ N m}^{-1}$ (1)`]],
+     ['C','Young modulus',['$E = \\dfrac{\\text{stress}}{\\text{strain}} = \\dfrac{F}{x}\\times\\dfrac{l}{A}$ (1)',`$E = ${L(kk,3)}\\times\\dfrac{${F(Lw,1)}}{${L(A,3)}} = ${L(Em,2)}\\text{ Pa}$ (1)`]],
+     ['D','Diameter',['Measure at several points along the wire, and at each point in two directions at right angles (1)','Check and correct for zero error on the micrometer, then take the mean (1)']],
+     ['E','Long thin wire',['Gives a larger extension for a given load, so the percentage uncertainty in the extension is smaller (1)']],
+     ['X','Mistakes and misconceptions',['Using the diameter as the radius in $\\pi r^2$.','Leaving the extension in mm or the diameter in mm.','Using the whole length of the wire instead of the length from clamp to marker.','Thinking the Young modulus depends on the size of the wire. It is a property of the material.']]]};
+}},
+{id:'p_mat9',subj:'phys',name:'Materials 9',sub:'Loading and unloading: plastic deformation',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Fe=RS(20,40,2),xe=RS(1.0,2.0,0.1),Fx=Fe+RS(4,10,1),xm=xe+RS(2.0,5.0,0.5),k=Fe/(xe/1000),Wl=0.5*Fe*xe/1000+0.5*(Fe+Fx)*(xm-xe)/1000,xr=Fx/k*1000,xp=xm-xr,Er=0.5*Fx*xr/1000,Ed=Wl-Er;
+  return{q:[`A metal wire is loaded. The force–extension graph is a straight line from the origin to ${Fe} N at ${F(xe,1)} mm (the elastic limit), then a straight line to ${Fx} N at ${F(xm,1)} mm. The load is then removed. The unloading line is parallel to the first part of the loading line.`,
+   {t:'a) Calculate the work done on the wire during loading.',m:2},
+   {t:'b) Calculate the permanent extension once the load is removed.',m:2},
+   {t:'c) Calculate the energy returned on unloading and the energy dissipated.',m:2},
+   {t:'d) A rubber band is loaded and unloaded and returns to its original length. Describe how its graph differs from that of the wire, and what the area between the curves shows.',m:2}],
+  p:[['A','Work done',[`elastic part: $\\tfrac12\\times ${Fe}\\times ${L(xe/1000,2)} = ${Sig(0.5*Fe*xe/1000,3)}\\text{ J}$ (1)`,`plastic part (trapezium) $= \\tfrac12(${Fe}+${Fx})\\times ${L((xm-xe)/1000,2)}$; total $= ${Sig(Wl,3)}\\text{ J}$ (1)`]],
+     ['B','Permanent extension',[`$k = \\dfrac{${Fe}}{${L(xe/1000,2)}} = ${L(k,3)}\\text{ N m}^{-1}$; elastic recovery $= \\dfrac{${Fx}}{k} = ${F(xr,2)}\\text{ mm}$ (1)`,`permanent extension $= ${F(xm,1)} - ${F(xr,2)} = ${F(xp,2)}\\text{ mm}$ (1)`]],
+     ['C','Energy',[`returned $= \\tfrac12\\times ${Fx}\\times ${L(xr/1000,3)} = ${Sig(Er,3)}\\text{ J}$ (1)`,`dissipated $= ${Sig(Wl,3)} - ${Sig(Er,3)} = ${Sig(Ed,3)}\\text{ J}$ (1)`]],
+     ['D','Rubber',['The unloading curve lies below the loading curve and returns to the origin (no permanent extension) (1)','The area between the curves is the energy dissipated as internal energy each cycle (hysteresis) (1)']],
+     ['X','Mistakes and misconceptions',['Thinking the wire goes back along the loading line. Beyond the elastic limit it unloads along a parallel line.','Confusing elastic limit with limit of proportionality.','Thinking hysteresis means permanent stretching. Rubber returns to its length but still loses energy.']]]};
+}},
 {id:'p_moments1',subj:'phys',name:'Moments 1',sub:'Resultant moment of two forces about a point',gen(){
   let a1,a2;do{a1=R(50)+40;a2=R(30)+20}while(a1===a2);a1/=10;a2/=10;
   const a3=(R(60)+60)/10,a4=R(10)+20;let a5=R(10)+30;if(a5===a4)a5=45;
@@ -7018,6 +7407,129 @@ const T=[
      ['B','Maximum speed',[`$$E = \\frac{hc}{\\lambda} = \\frac{6.63\\times 10^{-34} \\times 3.00\\times 10^8}{${sci(lw*1e-9,3)}} = ${sci(ep,3)}\\text{ J}$$`,`$$\\phi = ${M[1]} \\times 1.60\\times 10^{-19} = ${sci(wj,3)}\\text{ J}$$`,`$$hf = \\phi + \\tfrac12 mv_{max}^2 \\;\\Rightarrow\\; \\tfrac12 mv_{max}^2 = ${sci(ep,3)} - ${sci(wj,3)} = ${sci(ek,3)}\\text{ J}$$`,`$$v_{max} = \\sqrt{\\frac{2 \\times ${sci(ek,3)}}{9.11\\times 10^{-31}}} = ${sci(vm,3)}\\text{ m s}^{-1}$$`]],
      ['C','Threshold wavelength',['At the threshold, photon energy = work function: $\\dfrac{hc}{\\lambda_0} = \\phi$',`$$\\lambda_0 = \\frac{hc}{\\phi} = \\frac{6.63\\times 10^{-34} \\times 3.00\\times 10^8}{${sci(wj,3)}} = ${sci(l0,3)}\\text{ m}\\;(${Math.round(l0*1e9)}\\text{ nm})$$`]],
      ['D','Why intensity does not help',[`${l2} nm is longer than the threshold wavelength, so each photon has less energy (E = hc/λ) than the work function.`,'One photon is absorbed by one electron (a one-to-one interaction), so no electron gains enough energy to escape.','Increasing the intensity only increases the number of photons per second, not the energy of each photon.','So still no photoelectrons are emitted and there is no current.']]]};
+}},
+{id:'p_photo2',subj:'phys',name:'Photoelectric Effect 2',sub:'Graph of maximum kinetic energy against frequency',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const h=6.63e-34,[met,phi]=Pick(['sodium',2.28],['potassium',2.30],['calcium',2.87],['zinc',4.30],['caesium',2.10]),f1=RS(0.7,1.0,0.05)*1e15*(phi>4?1.3:1),f2=f1+RS(0.3,0.6,0.05)*1e15,K1=P((h*f1-phi*QE)/QE,3),K2=P((h*f2-phi*QE)/QE,3),hc=(K2-K1)*QE/(f2-f1),phic=hc*f1/QE-K1,f0=phic*QE/hc;
+  return{q:[`Light of different frequencies falls on a ${met} surface. At ${Sci(f1,3)} Hz the maximum kinetic energy of the photoelectrons is ${K1} eV; at ${Sci(f2,3)} Hz it is ${K2} eV. (e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Use the two points to find the gradient of a graph of maximum kinetic energy (in J) against frequency, and state what it represents.',m:3},
+   {t:'b) Calculate the work function in eV.',m:2},
+   {t:'c) Calculate the threshold frequency.',m:1},
+   {t:'d) State the effect on the graph of using a metal with a larger work function.',m:1}],
+  p:[['A','Gradient',[`$\\Delta E_k = (${K2} - ${K1})\\times 1.60\\times 10^{-19} = ${L((K2-K1)*QE,3)}\\text{ J}$ (1)`,`gradient $= \\dfrac{${L((K2-K1)*QE,3)}}{${L(f2-f1,3)}} = ${L(hc,3)}\\text{ J s}$ (1)`,'This is the Planck constant h, from $E_{k\\,max} = hf - \\phi$ (1)']],
+     ['B','Work function',[`$\\phi = hf - E_{k\\,max} = \\dfrac{${L(hc,3)}\\times ${L(f1,3)}}{1.60\\times 10^{-19}} - ${K1}$ (1)`,`$\\phi = ${F(phic,2)}\\text{ eV}$ (1)`]],
+     ['C','Threshold frequency',[`$f_0 = \\dfrac{\\phi}{h} = ${L(f0,3)}\\text{ Hz}$ (1)`]],
+     ['D','Larger work function',['A parallel line (same gradient h) shifted to the right: larger threshold frequency (1)']],
+     ['X','Mistakes and misconceptions',['Mixing eV and J in the same calculation.','Thinking the gradient depends on the metal. It is always h.','Thinking brighter light gives faster photoelectrons. Intensity changes the number, not the maximum energy.']]]};
+}},
+{id:'p_photo3',subj:'phys',name:'Photoelectric Effect 3',sub:'Stopping potential',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const h=6.63e-34,c=3e8,[met,phi]=Pick(['sodium',2.28],['potassium',2.30],['calcium',2.87],['caesium',2.10],['lithium',2.90]),lam=RS(200,400,10)*1e-9,E=h*c/lam/QE,K=E-phi;
+  return{q:[`Ultraviolet light of wavelength ${F(lam*1e9,0)} nm falls on ${met}, which has a work function of ${phi} eV. (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Calculate the photon energy in eV.',m:2},
+   {t:'b) Calculate the maximum kinetic energy of the photoelectrons.',m:1},
+   {t:'c) Calculate the stopping potential.',m:1},
+   {t:'d) The intensity of the light is doubled. State the effect on the stopping potential and on the photocurrent.',m:2}],
+  p:[['A','Photon energy',[`$E = \\dfrac{hc}{\\lambda} = \\dfrac{6.63\\times 10^{-34}\\times 3.00\\times 10^{8}}{${L(lam,3)}} = ${L(E*QE,3)}\\text{ J}$ (1)`,`$= ${F(E,2)}\\text{ eV}$ (1)`]],
+     ['B','Max kinetic energy',[`$E_{k\\,max} = ${F(E,2)} - ${phi} = ${F(K,2)}\\text{ eV}$ (1)`]],
+     ['C','Stopping potential',[`$eV_s = E_{k\\,max}$, so $V_s = ${F(K,2)}\\text{ V}$ (1)`]],
+     ['D','Doubling intensity',['Stopping potential unchanged: each photon still has the same energy (1)','Photocurrent doubles: twice as many photons per second release twice as many electrons (1)']],
+     ['X','Mistakes and misconceptions',['Thinking more intense light gives a larger stopping potential.','Forgetting that a stopping potential in volts equals the kinetic energy in eV (for one electron).','Using λ in nm without converting.']]]};
+}},
+{id:'p_photo4',subj:'phys',name:'Photoelectric Effect 4',sub:'Photons per second and photocurrent',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const h=6.63e-34,c=3e8,Pw=Pick(1,2,5,10,50)*1e-3,lam=Pick(405,450,532,650)*1e-9,Eph=h*c/lam,N=Pw/Eph,eff=Pick(0.5,1,2,5)/100,I=N*eff*QE;
+  return{q:[`A ${Pw*1000} mW laser emits light of wavelength ${F(lam*1e9,0)} nm onto a photocell. ${eff*100}% of the photons release an electron. (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Calculate the energy of one photon.',m:1},
+   {t:'b) Calculate the number of photons emitted per second.',m:2},
+   {t:'c) Calculate the maximum photocurrent.',m:2},
+   {t:'d) Explain why the photocurrent is proportional to the intensity of the light.',m:1}],
+  p:[['A','Photon energy',[`$E = \\dfrac{hc}{\\lambda} = ${L(Eph,3)}\\text{ J}$ (1)`]],
+     ['B','Photons per second',['$N = \\dfrac{P}{E}$ (1)',`$N = \\dfrac{${L(Pw,2)}}{${L(Eph,3)}} = ${L(N,3)}\\text{ s}^{-1}$ (1)`]],
+     ['C','Photocurrent',[`Electrons per second $= ${eff}\\times ${L(N,3)} = ${L(N*eff,3)}$ (1)`,`$I = ${L(N*eff,3)}\\times 1.60\\times 10^{-19} = ${L(I,3)}\\text{ A}$ (1)`]],
+     ['D','Proportional',['Intensity is proportional to the number of photons per second, and each photon releases at most one electron (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting mW = 10⁻³ W.','Thinking one photon can release several electrons.']]]};
+}},
+{id:'p_photo5',subj:'phys',name:'Photoelectric Effect 5',sub:'Why the wave model fails',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const h=6.63e-34,c=3e8,[met,phi]=Pick(['zinc',4.30],['copper',4.70],['sodium',2.28],['potassium',2.30]),lam=Pick(250,350,450,550,650)*1e-9,E=h*c/lam/QE,yes=E>phi;
+  return{q:[`A clean ${met} plate (work function ${phi} eV) is illuminated with light of wavelength ${F(lam*1e9,0)} nm. (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Determine whether photoelectrons are emitted.',m:2},
+   {t:'b) The light is made much brighter. State what happens and explain using the photon model.',m:2},
+   {t:'c) Give two observations of the photoelectric effect that the wave model of light cannot explain.',m:2}],
+  p:[['A','Emission?',[`$E = \\dfrac{hc}{\\lambda} = ${F(E,2)}\\text{ eV}$ (1)`,yes?`This is more than the work function, so photoelectrons are emitted (1)`:`This is less than the work function, so no photoelectrons are emitted (1)`]],
+     ['B','Brighter light',[yes?'More photons per second, so more electrons per second; their maximum kinetic energy does not change (1)':'Still no emission: each photon still has too little energy (1)','Each electron absorbs one photon; brightness changes the number of photons, not their energy (1)']],
+     ['C','Wave model fails',['There is a threshold frequency below which no electrons are emitted, however bright the light (1)','Emission is instantaneous, even in dim light; and the maximum kinetic energy depends on frequency, not intensity (1)']],
+     ['X','Mistakes and misconceptions',['Thinking enough dim light, given time, will eventually release electrons.','Thinking an electron can absorb energy from several photons.']]]};
+}},
+{id:'p_photo6',subj:'phys',name:'Photoelectric Effect 6',sub:'Photon energies across the spectrum in J and eV',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const h=6.63e-34,c=3e8,[reg,lam]=Pick(['radio',RS(1,100,1)],['microwave',RS(1,30,1)*1e-3],['infrared',RS(1,50,1)*1e-6],['visible',RS(400,700,10)*1e-9],['ultraviolet',RS(10,380,10)*1e-9],['X-ray',RS(0.01,10,0.01)*1e-9]),f=c/lam,E=h*f,eV=E/QE;
+  return{q:[`${/^[uiX]/.test(reg)?"An":"A"} ${reg} photon has wavelength ${Sci(lam,2)} m. (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Calculate its frequency.',m:1},
+   {t:'b) Calculate its energy in joules and in electronvolts.',m:2},
+   {t:'c) Define the electronvolt.',m:1},
+   {t:'d) State, with a reason, whether this photon could ionise an atom (ionisation energies are a few eV or more).',m:1}],
+  p:[['A','Frequency',[`$f = \\dfrac c\\lambda = ${L(f,3)}\\text{ Hz}$ (1)`]],
+     ['B','Energy',[`$E = hf = ${L(E,3)}\\text{ J}$ (1)`,`$= \\dfrac{${L(E,3)}}{1.60\\times 10^{-19}} = ${L(eV,3)}\\text{ eV}$ (1)`]],
+     ['C','Electronvolt',['The energy gained by an electron moving through a p.d. of 1 V: 1.60 × 10⁻¹⁹ J (1)']],
+     ['D','Ionising?',[eV>5?'Yes: its energy is more than typical ionisation energies (1)':'No: its energy is far less than a few eV (1)']],
+     ['X','Mistakes and misconceptions',['Thinking the electronvolt is a unit of voltage. It is a unit of energy.','Thinking a high-intensity radio beam can ionise atoms. Each photon has too little energy.']]]};
 }},
 {id:'p_power8',subj:'phys',name:'Work and Power 8',sub:'Efficiency of a motor lifting a block',gen(){
   let aa1,aa2,aa3,aa4,b2,b3,b4;
@@ -8458,6 +8970,226 @@ const T=[
      ['C','Actual temperature',[`$\\Delta\\theta = ${eff/100}\\times ${F(dT,1)} = ${F(dT*eff/100,1)}$ K, so $\\theta = ${F(T1+dT*eff/100,1)}\\text{ °C}$ (1)`]],
      ['D','Energy and cost',[`$E = Pt = ${Pw}\\times ${t*60} = ${L(Pw*t*60,3)}\\text{ J}$ (1)`,`$= ${Pw/1000}\\times\\dfrac{${t}}{60} = ${F(Pw/1000*t/60,3)}$ kW h, costing ${F(Pw/1000*t/60*28,1)}p (1)`]],
      ['X','Mistakes and misconceptions',['Using kg per minute as if it were kg per second.','Giving the temperature rise as the outlet temperature (forgetting to add the inlet temperature).','Using kW instead of W in E = Pt when the answer is wanted in joules.']]]};
+}},
+{id:'p_unit1',subj:'phys',name:'Units and Uncertainties 1',sub:'SI base units and homogeneity',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Q=[['force','kg m s⁻²'],['energy','kg m² s⁻²'],['power','kg m² s⁻³'],['pressure','kg m⁻¹ s⁻²'],['charge','A s'],['potential difference','kg m² s⁻³ A⁻¹'],['resistance','kg m² s⁻³ A⁻²'],['momentum','kg m s⁻¹']].sort(()=>Math.random()-0.5).slice(0,3),
+   [eq,wk]=Pick(['$p = \\rho g h$','left: Pa = kg m⁻¹ s⁻²; right: kg m⁻³ × m s⁻² × m = kg m⁻¹ s⁻²'],['$v^2 = u^2 + 2as$','left: m² s⁻²; right: m² s⁻² + m s⁻² × m = m² s⁻²'],['$E_k = \\tfrac12 mv^2$','left: J = kg m² s⁻²; right: kg × (m s⁻¹)² = kg m² s⁻²'],['$P = Fv$','left: W = kg m² s⁻³; right: kg m s⁻² × m s⁻¹ = kg m² s⁻³']),
+   [cq,cf,cu]=Pick(['the viscosity η','$F = 6\\pi\\eta r v$','η = F/(6πrv): kg m s⁻² ÷ (m × m s⁻¹) = kg m⁻¹ s⁻¹'],['the gravitational constant G','$F = \\dfrac{Gm_1m_2}{r^2}$','G = Fr²/(m₁m₂): kg m s⁻² × m² ÷ kg² = kg⁻¹ m³ s⁻²'],['the stiffness k','$F = kx$','k = F/x: kg m s⁻² ÷ m = kg s⁻²'],['the Planck constant h','$E = hf$','h = E/f: kg m² s⁻² ÷ s⁻¹ = kg m² s⁻¹']);
+  return{q:['The SI base units include kg, m, s, A, K and mol.',
+   {t:`a) Express the units of ${Q.map(x=>x[0]).join(', ')} in SI base units.`,m:3},
+   {t:`b) Show that the equation ${eq} is homogeneous.`,m:2},
+   {t:`c) Use the equation ${cf} to find the SI base units of ${cq}.`,m:2},
+   {t:'d) Explain why an equation that is homogeneous may still be wrong.',m:1}],
+  p:[['A','Base units',Q.map(x=>`${x[0]}: ${x[1]} (1)`)],
+     ['B','Homogeneity',[wk+' (1)','Both sides have the same base units, so it is homogeneous (1)']],
+     ['C','Units of the constant',[`Rearrange: ${cu.split(':')[0]} (1)`,`${cu.split(':')[1].trim()} (1)`]],
+     ['D','Still wrong',['Base units cannot check dimensionless numbers such as ½ or 2π, so a missing or wrong constant would not show (1)']],
+     ['X','Mistakes and misconceptions',['Treating N, J, W, Pa, C and V as base units. They are derived.','Writing "kg m/s²" correctly but forgetting the negative powers when dividing.','Thinking a homogeneous equation must be correct.']]]};
+}},
+{id:'p_unit2',subj:'phys',name:'Units and Uncertainties 2',sub:'Prefixes and conversions',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const it=[[RS(400,700,10),'nm','m',1e-9],[RS(1.2,9.5,0.1),'MW','W',1e6],[RS(10,470,10),'µF','F',1e-6],[RS(2,90,1),'mA','A',1e-3],[RS(1.5,5.0,0.1),'GHz','Hz',1e9],[RS(10,900,10),'pF','F',1e-12],[RS(2,50,1),'cm²','m²',1e-4],[RS(20,500,10),'cm³','m³',1e-6],[RS(2,50,1),'kΩ','Ω',1e3]].sort(()=>Math.random()-0.5).slice(0,4),
+   C=RS(100,470,10),V=RS(6,24,1),Q=C*1e-6*V,Pw=RS(2,9,0.5),tm=RS(2,10,1),E=Pw*1e-3*tm*60;
+  return{q:['Convert each value to the SI unit shown, giving your answer in standard form.',
+   {t:'a) '+it.map(x=>`${Sig(x[0],3)} ${x[1]} to ${x[2]}`).join('; ')+'.',m:4},
+   {t:`b) A ${C} µF capacitor is charged to ${V} V. Calculate the charge stored, in C.`,m:1},
+   {t:`c) A ${F(Pw,1)} mW laser is on for ${tm} minutes. Calculate the energy it transfers, in J.`,m:2},
+   {t:'d) Explain why 1 cm³ is not equal to 10⁻² m³.',m:1}],
+  p:[['A','Conversions',it.map(x=>`${Sig(x[0],3)} ${x[1]} = $${Sci(x[0]*x[3],3).replace(" × 10","\\times 10^{").replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+$/,s=>s.split("").map(c=>"-0123456789"["⁻⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)]).join("")+"}")}$ ${x[2]} (1)`)],
+     ['B','Charge',[`$Q = CV = ${C}\\times 10^{-6}\\times ${V} = ${L(Q,3)}\\text{ C}$ (1)`]],
+     ['C','Energy',[`$P = ${L(Pw*1e-3,2)}\\text{ W}$, $t = ${tm*60}\\text{ s}$ (1)`,`$E = Pt = ${Sig(E,3)}\\text{ J}$ (1)`]],
+     ['D','Volume units',['1 cm = 10⁻² m, so 1 cm³ = (10⁻² m)³ = 10⁻⁶ m³: the prefix is cubed too (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting to square or cube the prefix for areas and volumes.','Mixing up m (milli, 10⁻³) and M (mega, 10⁶).','Mixing up p (pico, 10⁻¹²) and n (nano, 10⁻⁹).','Leaving time in minutes when using $E = Pt$.']]]};
+}},
+{id:'p_unit3',subj:'phys',name:'Units and Uncertainties 3',sub:'Combining uncertainties: density of a cylinder',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [mat,rt]=Pick(['aluminium',2700],['brass',8500],['steel',7850],['copper',8960]),l=RS(30,60,1),dmm=RS(12.0,25.0,0.1),V=Math.PI*(dmm/2000)**2*(l/1000),m=RDv(rt*V*1000*(1+(Math.random()-0.5)*0.05),1),ul=0.5,ud=0.02,um=0.1,pl=ul/l*100,pd=ud/dmm*100,pm=um/m*100,pt=pm+pl+2*pd,ro=m/1000/V;
+  return{q:[`A student measures a ${mat} cylinder. Length = ${l}.0 ± ${ul} mm (ruler), diameter = ${F(dmm,2)} ± ${ud} mm (vernier calipers), mass = ${F(m,1)} ± ${um} g (balance).`,
+   {t:'a) Calculate the density of the cylinder in kg m⁻³.',m:3},
+   {t:'b) Calculate the percentage uncertainty in each measurement.',m:2},
+   {t:'c) Calculate the percentage uncertainty in the density, and hence the absolute uncertainty.',m:2},
+   {t:`d) The accepted value for ${mat} is ${rt} kg m⁻³. State whether the result agrees with it.`,m:1}],
+  p:[['A','Density',[`$V = \\pi\\left(\\dfrac{${L(dmm/1000,3)}}{2}\\right)^2\\times ${L(l/1000,2)} = ${L(V,3)}\\text{ m}^3$ (1)`,`$m = ${L(m/1000,3)}\\text{ kg}$ (1)`,`$\\rho = \\dfrac{m}{V} = ${Sig(ro,3)}\\text{ kg m}^{-3}$ (1)`]],
+     ['B','Percentages',[`length ${F(pl,2)}%, diameter ${F(pd,2)}% (1)`,`mass ${F(pm,2)}% (1)`]],
+     ['C','Density uncertainty',[`diameter is squared so its percentage doubles: ${F(pm,2)} + ${F(pl,2)} + 2 × ${F(pd,2)} = ${F(pt,1)}% (1)`,`$\\Delta\\rho = ${F(pt/100,3)}\\times ${Sig(ro,3)} = \\pm ${Sig(pt/100*ro,2)}\\text{ kg m}^{-3}$ (1)`]],
+     ['D','Agreement',[Math.abs(ro-rt)<=pt/100*ro?`Yes: ${rt} lies within ${Sig(ro,3)} ± ${Sig(pt/100*ro,2)} (1)`:`No: ${rt} lies outside ${Sig(ro,3)} ± ${Sig(pt/100*ro,2)} (1)`]],
+     ['X','Mistakes and misconceptions',['Adding absolute uncertainties when quantities are multiplied or divided. Add percentages instead.','Forgetting to double the percentage uncertainty for a squared quantity.','Using the radius uncertainty as the diameter uncertainty without halving both.']]]};
+}},
+{id:'p_unit4',subj:'phys',name:'Units and Uncertainties 4',sub:'Repeat readings and half range',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const T=RS(1.2,2.0,0.01),b=10*T,r=[0,1,2,3,4].map(()=>RDv(b+(Math.random()-0.5)*0.4,2)),ia=Math.floor(Math.random()*5),sg=Pick(1,-1);r[ia]=RDv(r[ia]+sg*T,2);
+  const gd=r.filter((x,i)=>i!==ia),mean=gd.reduce((a,c)=>a+c,0)/4,hr=(Math.max(...gd)-Math.min(...gd))/2,pc=hr/mean*100;
+  return{q:['A student times 10 oscillations of a pendulum five times with a stopwatch.',
+   TB(['Reading','1','2','3','4','5'],[['Time for 10 oscillations / s',...r.map(x=>F(x,2))]]),
+   {t:'a) Identify the anomalous reading and suggest a cause.',m:2},
+   {t:'b) Calculate the mean time for 10 oscillations, leaving out the anomaly.',m:1},
+   {t:'c) Calculate the uncertainty in the mean using half the range, and the percentage uncertainty.',m:2},
+   {t:'d) Calculate the period with its absolute uncertainty.',m:2},
+   {t:'e) Explain why 10 oscillations are timed rather than one.',m:1}],
+  p:[['A','Anomaly',[`Reading ${ia+1} (${F(r[ia],2)} s) is about one period away from the others (1)`,`The student probably counted ${sg>0?'one oscillation too many':'one oscillation too few'} (1)`]],
+     ['B','Mean',[`mean $= ${Sig(mean,4)}\\text{ s}$ (1)`]],
+     ['C','Uncertainty',[`half range $= \\dfrac{${F(Math.max(...gd),2)} - ${F(Math.min(...gd),2)}}{2} = ${F(hr,2)}\\text{ s}$ (1)`,`percentage $= ${F(pc,1)}\\%$ (1)`]],
+     ['D','Period',[`$T = ${F(mean/10,3)}\\text{ s}$ (1)`,`uncertainty $= \\pm ${F(hr/10,3)}\\text{ s}$ (same percentage) (1)`]],
+     ['E','Ten oscillations',['The reaction-time uncertainty is spread over 10 periods, so the percentage uncertainty in the period is 10 times smaller (1)']],
+     ['X','Mistakes and misconceptions',['Including the anomaly in the mean.','Using the full range instead of half the range.','Thinking more repeats remove systematic errors such as a slow reaction at the start and end.']]]};
+}},
+{id:'p_unit5',subj:'phys',name:'Units and Uncertainties 5',sub:'Zero error, precision and accuracy',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const z=Pick(0.02,0.03,0.04,-0.02,-0.03),dt=RS(0.30,0.60,0.01),r=[0,1,2,3,4].map(()=>RDv(dt+z+Pick(-0.01,0,0,0.01),2)),mean=r.reduce((a,c)=>a+c,0)/5,cor=mean-z,pc=0.01/cor*100;
+  return{q:[`When the jaws of a micrometer are closed it reads ${z>0?'+':mn}${F(Math.abs(z),2)} mm. A student then measures the diameter of a wire at five points.`,
+   TB(['Reading','1','2','3','4','5'],[['Diameter / mm',...r.map(x=>F(x,2))]]),
+   {t:'a) State what kind of error a zero error is, and explain why repeating readings does not reduce it.',m:2},
+   {t:'b) Calculate the corrected mean diameter.',m:2},
+   {t:'c) The readings are described as precise but not accurate. Explain what this means.',m:2},
+   {t:'d) The micrometer has a resolution of 0.01 mm. Calculate the percentage uncertainty in the corrected diameter.',m:1}],
+  p:[['A','Zero error',['A systematic error (1)','Every reading is shifted by the same amount, so the mean is shifted too; repeats only reduce random error (1)']],
+     ['B','Corrected mean',[`raw mean $= ${F(mean,3)}\\text{ mm}$ (1)`,`corrected $= ${F(mean,3)} ${z>0?'-':'+'} ${F(Math.abs(z),2)} = ${F(cor,3)}\\text{ mm}$ (1)`]],
+     ['C','Precise vs accurate',['Precise: the readings are close to each other (little scatter) (1)','Not accurate: they are all offset from the true value by the zero error (1)']],
+     ['D','Percentage',[`$\\dfrac{0.01}{${F(cor,3)}}\\times 100 = ${F(pc,1)}\\%$ (1)`]],
+     ['X','Mistakes and misconceptions',[z>0?'Adding a positive zero error instead of subtracting it.':'Subtracting a negative zero error the wrong way: a negative zero error is added on.','Using "accurate" and "precise" as if they mean the same.','Thinking a reading with more decimal places is more accurate.']]]};
+}},
+{id:'p_unit6',subj:'phys',name:'Units and Uncertainties 6',sub:'Linearising data: pendulum and g',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const ls=[0.20,0.40,0.60,0.80,1.00].map(x=>RDv(x+RS(-0.04,0.04,0.02),2)),Ts=ls.map(l=>RDv(2*Math.PI*Math.sqrt(l/g)*(1+(Math.random()-0.5)*0.012),2)),T2=Ts.map(t=>t*t),
+   gr=ls.reduce((a,l,i)=>a+l*T2[i],0)/ls.reduce((a,l)=>a+l*l,0),gv=4*Math.PI*Math.PI/gr,pd=Math.abs(gv-g)/g*100;
+  return{q:['A student measures the period T of a simple pendulum for five lengths l. Theory gives $T = 2\\pi\\sqrt{\\dfrac{l}{g}}$.',
+   TB(['l / m',...ls.map(x=>F(x,2))],[['T / s',...Ts.map(x=>F(x,2))]]),
+   {t:'a) Explain why a graph of T² against l should be a straight line through the origin, and state the gradient.',m:2},
+   {t:'b) Calculate the values of T² for the table.',m:1},
+   {t:'c) The gradient of the best-fit line is about '+F(gr,2)+' s² m⁻¹. Calculate g.',m:2},
+   {t:'d) Calculate the percentage difference from 9.81 m s⁻².',m:1},
+   {t:'e) Give one advantage of plotting T² against l rather than T against l.',m:1}],
+  p:[['A','Straight line',['Squaring: $T^2 = \\dfrac{4\\pi^2}{g}\\,l$, which has the form $y = mx$ (1)','gradient $= \\dfrac{4\\pi^2}{g}$ (1)']],
+     ['B','T² values',[T2.map(x=>F(x,2)).join(', ')+' s² (1)']],
+     ['C','g',[`$g = \\dfrac{4\\pi^2}{\\text{gradient}}$ (1)`,`$g = \\dfrac{4\\pi^2}{${F(gr,2)}} = ${F(4*Math.PI*Math.PI/RDv(gr,2),2)}\\text{ m s}^{-2}$ (1)`]],
+     ['D','Percentage difference',[`$\\dfrac{|${F(4*Math.PI*Math.PI/RDv(gr,2),2)} - 9.81|}{9.81}\\times 100 = ${F(Math.abs(4*Math.PI*Math.PI/RDv(gr,2)-g)/g*100,1)}\\%$ (1)`]],
+     ['E','Advantage',['A straight line makes it easy to spot anomalies and to check the relationship; g comes from the gradient using all the data (1)']],
+     ['X','Mistakes and misconceptions',['Using $g = \\text{gradient}$ or $g = \\dfrac{\\text{gradient}}{4\\pi^2}$.','Measuring l to the top of the bob instead of to its centre.','Using large swings, where the formula no longer holds (keep the angle small).']]]};
+}},
+{id:'p_unit7',subj:'phys',name:'Units and Uncertainties 7',sub:'Estimation',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E=[['the kinetic energy of a sprinter at top speed','m ≈ 70 kg, v ≈ 10 m s⁻¹','½ × 70 × 10² ≈ 3500 J (accept 2000–6000 J)'],
+   ['the power of a student running up a flight of stairs','m ≈ 60 kg, height ≈ 3 m, time ≈ 4 s','60 × 9.81 × 3 ÷ 4 ≈ 450 W (accept 200–1000 W)'],
+   ['the mass of air in a classroom','room ≈ 8 m × 6 m × 3 m = 144 m³, density of air ≈ 1.3 kg m⁻³','144 × 1.3 ≈ 190 kg (accept 100–300 kg)'],
+   ['the pressure under a person standing on one foot','weight ≈ 700 N, area of a foot ≈ 0.015 m²','700 ÷ 0.015 ≈ 5 × 10⁴ Pa (accept 2 × 10⁴ – 10⁵ Pa)'],
+   ['the energy needed to boil a full kettle of water from room temperature','m ≈ 1.5 kg, ΔT ≈ 80 K, c = 4200 J kg⁻¹ K⁻¹','1.5 × 4200 × 80 ≈ 5 × 10⁵ J (accept 2 × 10⁵ – 10⁶ J)'],
+   ['the momentum of a car on a motorway','m ≈ 1200 kg, v ≈ 30 m s⁻¹','1200 × 30 ≈ 4 × 10⁴ kg m s⁻¹ (accept 2 × 10⁴ – 6 × 10⁴)'],
+   ['the gravitational potential energy gained by a person climbing to the top floor of a 4-storey building','m ≈ 70 kg, height ≈ 12 m','70 × 9.81 × 12 ≈ 8 × 10³ J (accept 5 × 10³ – 1.5 × 10⁴ J)'],
+   ['the number of times a heart beats in a lifetime','about 70 beats per minute, lifetime ≈ 80 years','70 × 60 × 24 × 365 × 80 ≈ 3 × 10⁹ (accept 10⁹ – 5 × 10⁹)']].sort(()=>Math.random()-0.5).slice(0,3);
+  return{q:['Make a sensible estimate of each quantity. State the values you assume.',
+   ...E.map((e,i)=>({t:`${'abc'[i]}) Estimate ${e[0]}.`,m:2})),
+   {t:'d) Explain why an estimate is usually given to only one significant figure.',m:1}],
+  p:[...E.map((e,i)=>['ABC'[i],'Estimate',[`Assume ${e[1]} (1)`,e[2]+' (1)']]),
+     ['D','One significant figure',['The assumed values are only rough, so more figures would suggest a precision the estimate does not have; the order of magnitude is what matters (1)']],
+     ['X','Mistakes and misconceptions',['Not stating the assumed values, so the examiner cannot give credit for the method.','Using unrealistic values, such as a 10 kg adult or a 100 m s⁻¹ car.','Giving the answer to many significant figures.']]]};
+}},
+{id:'p_unit8',subj:'phys',name:'Units and Uncertainties 8',sub:'Log graphs to find a power law',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const c=Pick(0,1,2);let lab,xs,k,n,xn,yn,xu,yu,ku;
+  if(c===0){lab='the time t for a ball to fall from rest through a height h';xs=[0.20,0.40,0.60,0.80,1.00];n=0.5;k=Math.sqrt(2/g);xn='h';yn='t';xu='m';yu='s';ku='\\text{ s m}^{-0.5}';}
+  else if(c===1){const Pw=RS(4,12,1);lab=`the intensity I of light at a distance d from a ${Pw} W lamp`;xs=[0.20,0.30,0.40,0.50,0.60];n=-2;k=Pw/(4*Math.PI);xn='d';yn='I';xu='m';yu='W m⁻²';ku='\\text{ W}';}
+  else{const Ls=RS(0.6,1.0,0.1),mu=Pick(1.0e-3,2.0e-3,4.0e-3);lab=`the frequency f of the fundamental of a string of length ${F(Ls,1)} m against its tension T`;xs=[4,8,12,16,20];n=0.5;k=1/(2*Ls*Math.sqrt(mu));xn='T';yn='f';xu='N';yu='Hz';ku='\\text{ Hz N}^{-0.5}';}
+  const ys=xs.map(x=>P(k*x**n,3)),lx=xs.map(x=>Math.log10(x)),ly=ys.map(y=>Math.log10(y)),Fm=(x,d)=>F(x,d).replace(mn,'-'),gr=(ly[4]-ly[0])/(lx[4]-lx[0]),ic=RDv(ly[0],3)-RDv(gr,2)*RDv(lx[0],3);
+  return{q:[`A student investigates ${lab}. Theory suggests $${yn} = k${xn}^n$.`,
+   TB([`${xn} / ${xu}`,...xs.map(x=>String(x))],[[`${yn} / ${yu}`,...ys.map(y=>Sig(y,3))]]),
+   {t:`a) Show that a graph of lg ${yn} against lg ${xn} should be a straight line, and state what the gradient and intercept give.`,m:2},
+   {t:`b) Calculate lg ${xn} and lg ${yn} for the first and last points.`,m:1},
+   {t:'c) Use these two points to find n.',m:2},
+   {t:'d) Find k.',m:2}],
+  p:[['A','Straight line',[`$\\lg ${yn} = n\\lg ${xn} + \\lg k$, the form $y = mx + c$ (1)`,'gradient = n, intercept = lg k (1)']],
+     ['B','Logs',[`$(${Fm(lx[0],3)},\\ ${Fm(ly[0],3)})$ and $(${Fm(lx[4],3)},\\ ${Fm(ly[4],3)})$ (1)`]],
+     ['C','n',[`$n = \\dfrac{${Fm(ly[4],3)} - (${Fm(ly[0],3)})}{${Fm(lx[4],3)} - (${Fm(lx[0],3)})}$ (1)`,`$n = ${Fm(gr,2)}$ (so n = ${n<0?mn:''}${Math.abs(n)}) (1)`]],
+     ['D','k',[`$\\lg k = ${Fm(ly[0],3)} - (${Fm(gr,2)})(${Fm(lx[0],3)}) = ${Fm(ic,3)}$ (1)`,`$k = 10^{${Fm(ic,3)}} = ${Sig(10**ic,3)}${ku}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Taking k as the intercept itself instead of $10^{\\text{intercept}}$.','Reading the intercept off a graph whose axis does not start at lg x = 0.','Using ln on one axis and lg on the other.']]]};
 }},
 {id:'p_var1',subj:'phys',name:'Variable Acceleration 1',sub:'v as a quadratic in t: at rest, acceleration, total distance',gen(){
   let a1,a2,a3,a4,b1=0,b4=0;
@@ -31760,7 +32492,8 @@ const PAREAS=[
  ["Projectiles",[['p_project0',''],['p_project1','P'],['p_project2',''],['p_project3','P'],['p_project4',''],['p_project5',''],['p_project6',''],['p_project7',''],['p_project8',''],['p_project9','P'],['p_project10',''],['p_project12','P'],['p_project13',''],['p_project14','']]],
  ["Work and Power",[['p_work1',''],['p_work2',''],['p_work3',''],['p_work4',''],['p_work5',''],['p_work6',''],['p_work7',''],['p_power8',''],['p_work9',''],['p_work10','P']]],
  ["Youngs",[['p_youngs0','P'],['p_young1','P'],['p_young2','P'],['p_youngs3','P'],['p_youngs4','P'],['p_youngs5','P'],['p_youngs6','P'],['p_youngs7','P'],['p_youngs8','P'],['p_youngs9','P'],['p_youngs10','P']]],
- ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P']]],
+ ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P'],['p_mat6','P'],['p_mat7','P'],['p_mat8','P'],['p_mat9','P']]],
+ ["Fluids",[['p_fluid1','P'],['p_fluid2','P'],['p_fluid3','P'],['p_fluid4','P'],['p_fluid5','P'],['p_fluid6','P']]],
  ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P'],['p_circular6','P'],['p_circular7','P'],['p_circular8','P'],['p_circular9','P']]],
  ["SHM",[['p_shm1','P'],['p_shm2','P'],['p_shm3','P'],['p_shm4','P'],['p_shm5','P'],['p_shm6','P'],['p_shm7','P'],['p_shm8','P'],['p_shm9','P']]],
  ["Friction",[['p_friction1',''],['p_friction2',''],['p_friction3',''],['p_friction4',''],['p_friction5',''],['p_pp12q3friction',''],['p_friction7',''],['p_friction8',''],['p_friction9','']]],
@@ -31771,7 +32504,9 @@ const PAREAS=[
  ["Superposition and Standing Waves",[['p_stand1','P'],['p_stand2','P'],['p_stand3','P'],['p_stand4','P'],['p_stand5','P'],['p_stand6','P']]],
  ["Refraction and Lenses",[['p_lens1','P'],['p_lens2','P'],['p_lens3','P'],['p_lens4','P'],['p_lens5','P'],['p_lens6','P'],['p_lens7','P']]],
  ["Diffraction",[['p_grat1','P'],['p_grat2','P'],['p_grat3','P'],['p_grat4','P'],['p_grat5','P'],['p_grat6','P']]],
- ["Photoelectric Effect",[['p_photo1','P']]],
+ ["Photoelectric Effect",[['p_photo1','P'],['p_photo2','P'],['p_photo3','P'],['p_photo4','P'],['p_photo5','P'],['p_photo6','P']]],
+ ["Energy Levels",[['p_elev1','P'],['p_elev2','P'],['p_elev3','P'],['p_elev4','P'],['p_elev5','P']]],
+ ["Units and Uncertainties",[['p_unit1','P'],['p_unit2','P'],['p_unit3','P'],['p_unit4','P'],['p_unit5','P'],['p_unit6','P'],['p_unit7','P'],['p_unit8','P']]],
  ["Capacitors",[['p_cap1','P'],['p_cap2','P'],['p_cap3','P'],['p_cap4','P'],['p_cap5','P'],['p_cap6','P'],['p_cap7','P'],['p_cap8','P']]],
  ["Electric Fields",[['p_efield1','P'],['p_efield2','P'],['p_efield3','P'],['p_efield4','P'],['p_efield5','P'],['p_efield6','P'],['p_efield7','P'],['p_efield8','P']]],
  ["Magnetic Fields and Induction",[['p_mag1','P'],['p_mag2','P'],['p_mag3','P'],['p_mag4','P'],['p_mag5','P'],['p_mag6','P'],['p_mag7','P'],['p_mag8','P']]],
