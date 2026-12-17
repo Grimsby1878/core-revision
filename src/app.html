@@ -38,6 +38,8 @@ main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 .alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .alist button{display:flex;align-items:center;gap:8px;text-align:left;font-size:16px;padding:8px 14px}
 .alist button small{font-weight:400;color:var(--soft);margin-left:auto}
+.alist h4{grid-column:1/-1;margin:10px 0 0;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.alist h4:first-child{margin-top:0}
 .alist button[aria-expanded=true]{background:var(--band);border-color:var(--band);color:#fff}
 .alist button[aria-expanded=true] small{color:#fff}
 .dd{position:absolute;z-index:5;display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:2px solid var(--edge);border-radius:14px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);width:min(580px,100%)}
@@ -366,7 +368,8 @@ const AREAS=[
  [13,'Integration','Integration',[5,6,7,8,9,10,11,12,13,14,20,23,24,25,26,27,29,30]],
  [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20,24,25,26]],[13,'Differential Equations','Differential Equations',[1,2,3,4,5,6]],
  [13,'Functions','Functions',[1,2,3,4,5,6,7,8,9,10,11]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8,9,10]],[13,'Numerical Methods','Numerical',[1,2,3,4,5,6]],
- [13,'Arcs and Sectors','Arcs and Sectors',[1,2,3,4,5,6,7,8,9,10]],[13,'Parametric Equations','Parametric Equations',[1,2,3,4,5,6]],[13,'Binomial','Binomial',[4,5,6,7,8,9,10]]];
+ [13,'Arcs and Sectors','Arcs and Sectors',[1,2,3,4,5,6,7,8,9,10]],[13,'Parametric Equations','Parametric Equations',[1,2,3,4,5,6]],[13,'Binomial','Binomial',[4,5,6,7,8,9,10]],
+ [13,'Regression and Correlation','Regression',[1,2,3,4,5],'Statistics'],[13,'Probability','Probability',[1,2,3,4,5],'Statistics'],[13,'Normal Distribution','Normal Distribution',[1,2,3,4,5,6],'Statistics'],[13,'Hypothesis Testing','Hypothesis Testing',[1,2,3,4],'Statistics']];
 const PAREAS=[
  ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P']]],
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
@@ -442,7 +445,7 @@ for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
 // menu areas: {subj, label, group, items:[topics]}
-const MENU=[...AREAS.map(([y,label,p,ns])=>({subj:'maths',label,group:y,items:ns.map(n=>byName[p+' '+n]).filter(Boolean)})),
+const MENU=[...AREAS.map(([y,label,p,ns,sect])=>({subj:'maths',label,group:y,sect:sect||'Pure',items:ns.map(n=>byName[p+' '+n]).filter(Boolean)})),
   ...DEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'dirt',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...MEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'pp',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...Y10AREAS.map(([label,ids,ex])=>({subj:'y10',exam:!!ex,label,items:ids.map(id=>{const t=byId[id];if(t&&ex)t.paper=label;return t}).filter(Boolean)})),
@@ -483,7 +486,8 @@ function openDD(list,anchor){const dd=$('dd');if(!list){dd.hidden=true;return}
 function drawMenu(){
   $('subj').innerHTML=Object.entries(SUBJ).map(([k,v])=>{const n=T.filter(t=>t.subj===k).length+(k==='mka');return`<button type="button" data-s="${k}" class="${k===mSubj?'on':''}"${n?'':' disabled'}>${v}${k==='mka'&&!MKA.open?' 🔒':''}${n?'':' <small>coming soon</small>'}</button>`}).join('');
   $('yrs').innerHTML=GROUPS[mSubj].map(([g,l])=>`<button type="button" data-y="${g}" aria-pressed="${g===mGroup[mSubj]}">${l}</button>`).join('');
-  $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;return n?`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.label}<small>${n}</small></button>`:''}).join('');
+  const secOn=mSubj==='maths'&&MENU.some(a=>a.subj==='maths'&&a.group===mGroup.maths&&a.sect&&a.sect!=='Pure');let lastSec=null;
+  $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;let h='';if(n&&secOn&&a.sect!==lastSec){lastSec=a.sect;h=`<h4>${a.sect}</h4>`}return n?h+`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.label}<small>${n}</small></button>`:''}).join('');
   $('mka').hidden=mSubj!=='mka';
   if(mSubj==='mka'){drawMKA();if(!MKA.open){$('areas').innerHTML='';$('count').textContent='';return}$('count').textContent=MKA.note||'';return}
   const rlOn=mSubj==='maths'&&mGroup.maths==='rl';$('rl').hidden=!rlOn;$('areas').hidden=rlOn;
