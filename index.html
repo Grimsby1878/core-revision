@@ -2985,6 +2985,302 @@ const T=[
      ['C','Vout at '+tc[ic]+' °C',[`At ${tc[ic]} °C, R(thermistor) = ${rt[ic]} Ω`,`$$V_{out} = \\frac{${vs} \\times ${rt[ic]}}{${rt[ic]} + ${rc}} = ${F(v20,2)}\\text{ V}$$`,on?`This is above ${vt} V, so the heater is ON (it is colder than ${tc[it]} °C).`:`This is below ${vt} V, so the heater is OFF (it is warmer than ${tc[it]} °C).`]],
      ['D','Checking the circuit',['Put the thermistor (in a sealed bag) in a beaker of water with a thermometer, and connect a voltmeter across the thermistor.','Cool the water slowly by adding ice (or warm it), stirring so the temperature is uniform.',`Record Vout and the temperature at intervals; check that Vout reaches ${vt} V at ${tc[it]} °C (or read the temperature when Vout = ${vt} V).`]]]};
 }},
+{id:'p_elec3',subj:'phys',name:'Circuits 3',sub:'Charge, current and drift velocity',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const I=RS(0.5,10,0.5),t=RS(10,300,10),d=RS(0.5,2.0,0.1),A=Math.PI*(d/2e3)**2,n=8.5e28,Q=I*t,N=Q/QE,v=I/(n*QE*A),d2=Pick(2,3);
+  return{q:[`A copper wire of diameter ${F(d,1)} mm carries a steady current of ${F(I,1)} A for ${t} s. Copper has 8.5 × 10²⁸ free electrons per m³. (e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Calculate the charge that flows.',m:1},
+   {t:'b) Calculate the number of electrons that pass a point in the wire.',m:1},
+   {t:'c) Calculate the drift velocity of the electrons.',m:3},
+   {t:`d) The same current flows through a section of wire with ${d2} times the diameter. State the effect on the drift velocity.`,m:1},
+   {t:'e) The drift velocity is very small, yet a lamp comes on almost instantly. Explain why.',m:1}],
+  p:[['A','Charge',[`$Q = It = ${F(I,1)}\\times ${t} = ${L(Q,3)}\\text{ C}$ (1)`]],
+     ['B','Electrons',[`$N = \\dfrac{${L(Q,3)}}{1.60\\times 10^{-19}} = ${L(N,3)}$ (1)`]],
+     ['C','Drift velocity',[`$A = \\pi r^2 = \\pi(${L(d/2e3,3)})^2 = ${L(A,3)}\\text{ m}^2$ (1)`,'$I = nqvA$, so $v = \\dfrac{I}{nqA}$ (1)',`$v = \\dfrac{${F(I,1)}}{8.5\\times 10^{28}\\times 1.60\\times 10^{-19}\\times ${L(A,3)}} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Wider wire',[`Area is ${d2*d2} times larger, so the drift velocity is ${d2*d2} times smaller (1)`]],
+     ['E','Instant lamp',['The wire is already full of free electrons; the electric field travels through the circuit at nearly the speed of light, so electrons everywhere start drifting at once (1)']],
+     ['X','Mistakes and misconceptions',['Using the diameter instead of the radius, or forgetting to convert mm to m.','Thinking current is "used up" in a lamp. The same current flows in and out; energy is transferred.','Thinking electrons travel from the battery to the lamp at high speed. They drift slowly.']]]};
+}},
+{id:'p_elec4',subj:'phys',name:'Circuits 4',sub:'Power, energy and cost of an appliance',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [ap,Pw]=Pick(['kettle',Pick(2000,2200,2500,2800)],['toaster',Pick(800,1000,1200)],['hair dryer',Pick(1200,1600,2000)],['heater',Pick(1000,1500,2000)]),V=230,I=Pw/V,R=V*V/Pw,t=RS(2,20,1),fz=[3,5,13].find(f=>f>I),pr=Pick(24,28,30,34);
+  return{q:[`A ${ap} is rated at ${Pw} W, 230 V. It is used for ${t} minutes each day.`,
+   {t:'a) Calculate the current in the appliance.',m:1},
+   {t:'b) Calculate the resistance of its heating element.',m:2},
+   {t:`c) Calculate the energy transferred each day in joules and in kW h, and the cost per year at ${pr}p per kW h.`,m:3},
+   {t:'d) Fuses of 3 A, 5 A and 13 A are available. State which should be used.',m:1},
+   {t:'e) The supply falls to 220 V. Calculate the new power, assuming the resistance is constant.',m:1}],
+  p:[['A','Current',[`$I = \\dfrac{P}{V} = \\dfrac{${Pw}}{230} = ${L(I,3)}\\text{ A}$ (1)`]],
+     ['B','Resistance',['$R = \\dfrac{V}{I}$ or $\\dfrac{V^2}{P}$ (1)',`$R = \\dfrac{230^2}{${Pw}} = ${L(R,3)}\\ \\Omega$ (1)`]],
+     ['C','Energy and cost',[`$E = Pt = ${Pw}\\times ${t*60} = ${L(Pw*t*60,3)}\\text{ J}$ (1)`,`$= ${Pw/1000}\\text{ kW}\\times\\dfrac{${t}}{60}\\text{ h} = ${F(Pw/1000*t/60,3)}\\text{ kW h}$ (1)`,`Cost per year $= ${F(Pw/1000*t/60,3)}\\times 365\\times ${pr} = ${F(Pw/1000*t/60*365*pr/100,2)}$ pounds (1)`]],
+     ['D','Fuse',[`${fz} A: the smallest rating above the normal current of ${Sig(I,3)} A (1)`]],
+     ['E','New power',[`$P = \\dfrac{220^2}{${L(R,3)}} = ${L(220*220/R,3)}\\text{ W}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Using minutes instead of seconds (or hours for kW h).','Thinking the kW h is a unit of power. It is a unit of energy.','Choosing a fuse just below the working current. It would blow in normal use.','Assuming power is the same at a lower voltage. For a fixed resistance, power ∝ V².']]]};
+}},
+{id:'p_elec5',subj:'phys',name:'Circuits 5',sub:'Series and parallel: currents and p.d.s in a network',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E=Pick(6,9,12,24),R1=Pick(2,4,5,10,12,15,20),R2=Pick(10,20,30,40,60),R3=Pick(10,20,30,40,60),Rp=R2*R3/(R2+R3),Rt=R1+Rp,I=E/Rt,V1=I*R1,Vp=I*Rp,I2=Vp/R2,I3=Vp/R3;
+  return{q:[`A ${E} V battery of negligible internal resistance is connected to a ${R1} Ω resistor in series with a parallel pair of resistors, ${R2} Ω and ${R3} Ω.`,
+   {t:'a) Calculate the total resistance of the circuit.',m:2},
+   {t:'b) Calculate the current from the battery.',m:1},
+   {t:`c) Calculate the p.d. across the ${R1} Ω resistor and across the parallel pair.`,m:2},
+   {t:'d) Calculate the current in each resistor of the parallel pair.',m:2},
+   {t:`e) The ${R3} Ω resistor is removed. State and explain what happens to the p.d. across the ${R1} Ω resistor.`,m:2}],
+  p:[['A','Total resistance',[`Parallel: $\\dfrac{1}{R} = \\dfrac{1}{${R2}} + \\dfrac{1}{${R3}}$, so $R = ${L(Rp,3)}\\ \\Omega$ (1)`,`$R_{total} = ${R1} + ${L(Rp,3)} = ${L(Rt,3)}\\ \\Omega$ (1)`]],
+     ['B','Current',[`$I = \\dfrac{${E}}{${L(Rt,3)}} = ${L(I,3)}\\text{ A}$ (1)`]],
+     ['C','p.d.s',[`$V_1 = ${L(I,3)}\\times ${R1} = ${L(V1,3)}\\text{ V}$ (1)`,`$V_{parallel} = ${E} - ${L(V1,3)} = ${L(Vp,3)}\\text{ V}$ (1)`]],
+     ['D','Branch currents',[`$I_{${R2}} = \\dfrac{${L(Vp,3)}}{${R2}} = ${L(I2,3)}\\text{ A}$ (1)`,`$I_{${R3}} = \\dfrac{${L(Vp,3)}}{${R3}} = ${L(I3,3)}\\text{ A}$ (they add to ${Sig(I,3)} A) (1)`]],
+     ['E','Removing a resistor',['The total resistance increases, so the current from the battery decreases (1)',`So the p.d. across the ${R1} Ω resistor decreases (and the p.d. across the ${R2} Ω resistor increases) (1)`]],
+     ['X','Mistakes and misconceptions',['Adding parallel resistances directly. The combined resistance is less than the smallest one.','Thinking the current is the same in both parallel branches. It splits in inverse proportion to the resistances.','Thinking the p.d. across each component equals the battery e.m.f. in a series circuit.']]]};
+}},
+{id:'p_elec6',subj:'phys',name:'Circuits 6',sub:"Kirchhoff's laws: two batteries and a shared resistor",gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E1=Pick(6,9,12),E2=Pick(3,4.5,6,9),R1=Pick(2,4,5,10),R2=Pick(2,4,5,10),R3=Pick(5,10,20),Vn=(E1/R1+E2/R2)/(1/R1+1/R2+1/R3),I1=(E1-Vn)/R1,I2=(E2-Vn)/R2,I3=Vn/R3;
+  return{q:[`Two batteries of negligible internal resistance are connected in parallel to a shared resistor. Battery A (${E1} V) is in series with a ${R1} Ω resistor; battery B (${E2} V) is in series with a ${R2} Ω resistor. Both branches connect, with positive terminals on the same side, across a ${R3} Ω resistor.`,
+   {t:'a) State Kirchhoff\'s first and second laws, and the conservation law behind each.',m:2},
+   {t:`b) Let V be the p.d. across the ${R3} Ω resistor. Write expressions for the currents from A and B, and use Kirchhoff's first law to find V.`,m:3},
+   {t:'c) Calculate the current in each branch, and state whether either battery is being charged.',m:2}],
+  p:[['A','Laws',['First law: the sum of currents into a junction equals the sum out (conservation of charge) (1)','Second law: around any closed loop the sum of e.m.f.s equals the sum of p.d.s (conservation of energy) (1)']],
+     ['B','Find V',[`$I_A = \\dfrac{${E1} - V}{${R1}}$, $I_B = \\dfrac{${E2} - V}{${R2}}$, $I_3 = \\dfrac{V}{${R3}}$ (1)`,'$I_A + I_B = I_3$ (1)',`$V = ${L(Vn,3)}\\text{ V}$ (1)`]],
+     ['C','Currents',[`$I_A = ${L(I1,3)}\\text{ A}$, $I_B = ${L(I2,3)}\\text{ A}$, $I_3 = ${L(I3,3)}\\text{ A}$ (1)`,I2<0?'I_B is negative: current is driven backwards through battery B, so B is being charged (1)':I1<0?'I_A is negative: current is driven backwards through battery A, so A is being charged (1)':'Both currents are positive, so both batteries supply current; neither is being charged (1)']],
+     ['X','Mistakes and misconceptions',['Getting signs wrong around a loop: choose a direction and stick to it; a negative answer just means the current flows the other way.','Thinking the larger battery always pushes current through the smaller one. It depends on the resistances too.','Forgetting that the current through the shared resistor is the sum of the branch currents.']]]};
+}},
+{id:'p_elec7',subj:'phys',name:'Circuits 7',sub:'I–V characteristics: filament lamp and LED',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const V1=RS(0.5,1.5,0.1),I1=RS(0.10,0.25,0.01),V2=RS(6,12,1),I2=RS(0.30,0.60,0.05),R1=V1/I1,R2=V2/I2,Vs=Pick(5,6,9,12),Vf=Pick(1.8,2.0,2.2,3.2),Il=Pick(10,15,20,25)/1000,Rs=(Vs-Vf)/Il;
+  return{q:[`A filament lamp carries ${F(I1,2)} A at ${F(V1,1)} V and ${F(I2,2)} A at ${V2} V. An LED needs ${Il*1000} mA and has ${F(Vf,1)} V across it when lit.`,
+   {t:'a) Calculate the resistance of the lamp at each p.d.',m:2},
+   {t:'b) Explain why the resistance of the lamp changes.',m:2},
+   {t:`c) Calculate the resistance needed in series with the LED so that it works correctly from a ${Vs} V supply.`,m:2},
+   {t:'d) Describe the I–V graph of a diode, and how it differs from a fixed resistor.',m:2}],
+  p:[['A','Lamp resistance',[`$R = \\dfrac{${F(V1,1)}}{${F(I1,2)}} = ${L(R1,3)}\\ \\Omega$ (1)`,`$R = \\dfrac{${V2}}{${F(I2,2)}} = ${L(R2,3)}\\ \\Omega$ (1)`]],
+     ['B','Why it changes',['A larger current heats the filament, so the metal ions vibrate more (1)','The electrons collide with the ions more often, so the resistance increases (1)']],
+     ['C','Series resistor',[`p.d. across the resistor $= ${Vs} - ${F(Vf,1)} = ${F(Vs-Vf,1)}\\text{ V}$ (1)`,`$R = \\dfrac{${F(Vs-Vf,1)}}{${Il}} = ${L(Rs,3)}\\ \\Omega$ (1)`]],
+     ['D','Diode graph',['Almost no current in reverse bias, and almost none forward until a threshold p.d. (about 0.6 V for silicon, more for LEDs) (1)','Then the current rises steeply; a fixed resistor gives a straight line through the origin (1)']],
+     ['X','Mistakes and misconceptions',['Finding resistance from the gradient of an I–V graph. R = V/I at that point, not 1/gradient (unless the graph is a straight line through the origin).','Thinking a lamp is ohmic. Its resistance rises with temperature.','Connecting an LED without a series resistor: the current would be far too large.']]]};
+}},
+{id:'p_elec8',subj:'phys',name:'Circuits 8',sub:'Voltmeter resistance: why meters affect readings',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E=Pick(6,9,12),R=Pick(10,20,47,100)*1e3,Rv=Pick(100,200,470,1000)*1e3,Rp=R*Rv/(R+Rv),Vr=E*Rp/(R+Rp),Vt=E/2;
+  return{q:[`Two ${Sig(R/1000,3)} kΩ resistors are in series with a ${E} V supply of negligible internal resistance. A voltmeter of resistance ${Sig(Rv/1000,3)} kΩ is connected across one of the resistors.`,
+   {t:'a) State the p.d. across each resistor before the voltmeter is connected.',m:1},
+   {t:'b) Calculate the reading on the voltmeter.',m:3},
+   {t:'c) Explain why a voltmeter should have a very high resistance and an ammeter a very low resistance.',m:2}],
+  p:[['A','Before',[`Equal resistors share the p.d. equally: ${Vt} V each (1)`]],
+     ['B','Reading',[`Resistor and voltmeter in parallel: $R = \\dfrac{${Sig(R/1000,3)}\\times ${Sig(Rv/1000,3)}}{${Sig(R/1000,3)} + ${Sig(Rv/1000,3)}} = ${L(Rp/1000,3)}\\text{ k}\\Omega$ (1)`,`$V = ${E}\\times\\dfrac{${L(Rp/1000,3)}}{${Sig(R/1000,3)} + ${L(Rp/1000,3)}}$ (1)`,`$V = ${L(Vr,3)}\\text{ V}$ (1)`]],
+     ['C','Ideal meters',['A voltmeter is in parallel: a high resistance draws very little current, so it barely changes the circuit (1)','An ammeter is in series: a low resistance means it barely changes the current (1)']],
+     ['X','Mistakes and misconceptions',['Assuming meters never change the circuit. Real meters do, especially with high-resistance circuits.','Connecting a voltmeter in series or an ammeter in parallel.','Forgetting that the voltmeter and the resistor it is across form a parallel combination.']]]};
+}},
+{id:'p_emf1',subj:'phys',name:'EMF and Internal Resistance 1',sub:'Terminal p.d., lost volts and wasted power',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E=Pick(1.5,3,4.5,6,9,12),r=RS(0.2,2.0,0.1),R=RS(2,20,1),I=E/(R+r),V=I*R,lv=I*r,Pw=I*I*r;
+  return{q:[`A battery of e.m.f. ${E} V and internal resistance ${F(r,1)} Ω is connected to a ${R} Ω resistor.`,
+   {t:'a) Calculate the current.',m:2},
+   {t:'b) Calculate the terminal p.d. and the "lost volts".',m:2},
+   {t:'c) Calculate the power wasted inside the battery.',m:1},
+   {t:'d) Explain the difference between e.m.f. and terminal p.d.',m:2}],
+  p:[['A','Current',['$\\varepsilon = I(R + r)$ (1)',`$I = \\dfrac{${E}}{${R} + ${F(r,1)}} = ${L(I,3)}\\text{ A}$ (1)`]],
+     ['B','Terminal p.d.',[`$V = IR = ${L(V,3)}\\text{ V}$ (1)`,`Lost volts $= Ir = ${L(lv,3)}\\text{ V}$ (1)`]],
+     ['C','Wasted power',[`$P = I^2r = ${L(Pw,3)}\\text{ W}$ (1)`]],
+     ['D','e.m.f. vs p.d.',['e.m.f. is the energy transferred to each coulomb of charge by the source (1)','Terminal p.d. is the energy per coulomb transferred to the external circuit; it is less because some energy is transferred in the internal resistance (1)']],
+     ['X','Mistakes and misconceptions',['Thinking the terminal p.d. always equals the e.m.f. It only does when no current flows.','Using V = IR with only the external resistance to find the current.','Thinking e.m.f. is a force. It is energy per unit charge, measured in volts.']]]};
+}},
+{id:'p_emf2',subj:'phys',name:'EMF and Internal Resistance 2',sub:'Core practical: e.m.f. and r from a V–I graph',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E=RS(1.2,1.6,0.05),r=RS(0.5,3.0,0.1),sc=Pick(1,0.5),Is=[0.1,0.2,0.3,0.4,0.5].map(i=>i*sc),Vs=Is.map(i=>RDv(E-i*r,2)),gr=(Vs[4]-Vs[0])/(Is[4]-Is[0]),rc=-gr,Ec=Vs[0]+rc*Is[0];
+  return{q:[`A student varies the resistance connected to a cell and records the terminal p.d. V and the current I.`,TB(['I / A',...Is.map(x=>String(+x.toFixed(3)))],[['V / V',...Vs.map(v=>v.toFixed(2))]]),
+   {t:'a) Explain why a graph of V against I is a straight line with a negative gradient.',m:2},
+   {t:'b) Use the first and last readings to determine the internal resistance.',m:2},
+   {t:'c) Determine the e.m.f. of the cell.',m:2},
+   {t:'d) Explain why the student should not leave the circuit switched on for long periods.',m:1}],
+  p:[['A','Straight line',['$V = \\varepsilon - Ir$ (1)','Compared with $y = mx + c$: gradient $= -r$ and intercept $= \\varepsilon$, both constant (1)']],
+     ['B','Internal resistance',[`gradient $= \\dfrac{${Vs[4].toFixed(2)} - ${Vs[0].toFixed(2)}}{${+Is[4].toFixed(3)} - ${+Is[0].toFixed(3)}} = ${L(gr,3)}\\ \\Omega$ (1)`,`$r = ${L(rc,3)}\\ \\Omega$ (1)`]],
+     ['C','e.m.f.',['Intercept on the V axis (or $\\varepsilon = V + Ir$) (1)',`$\\varepsilon = ${Vs[0].toFixed(2)} + ${+Is[0].toFixed(3)}\\times ${L(rc,3)} = ${L(Ec,3)}\\text{ V}$ (1)`]],
+     ['D','Short times',['The cell heats up and its e.m.f. and internal resistance change (and it runs down) (1)']],
+     ['X','Mistakes and misconceptions',['Taking r as the gradient without the minus sign (r must be positive).','Reading the e.m.f. at the first data point instead of the intercept (I = 0).','Thinking internal resistance is a separate component you could remove.']]]};
+}},
+{id:'p_emf3',subj:'phys',name:'EMF and Internal Resistance 3',sub:'Car battery: why lights dim when the starter motor runs',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E=12.0+Pick(0,0.2,0.4,0.6),r=RS(0.010,0.050,0.005),Il=RS(5,15,1),Is=RS(100,250,10),V1=E-Il*r,V2=E-(Il+Is)*r,Rl=V1/Il,Pl1=V1*V1/Rl,Pl2=V2*V2/Rl;
+  return{q:[`A car battery has an e.m.f. of ${F(E,1)} V and an internal resistance of ${F(r,3)} Ω. The headlights draw ${Il} A. When the engine is started, the starter motor draws an extra ${Is} A.`,
+   {t:'a) Calculate the terminal p.d. with only the headlights on.',m:1},
+   {t:'b) Calculate the terminal p.d. while the starter motor is running.',m:2},
+   {t:'c) Calculate the power of the headlights in each case (assume constant resistance), and explain why they dim.',m:3},
+   {t:'d) Explain why a car battery must have a very low internal resistance.',m:1}],
+  p:[['A','Lights only',[`$V = ${F(E,1)} - ${Il}\\times ${F(r,3)} = ${L(V1,3)}\\text{ V}$ (1)`]],
+     ['B','With starter',[`Total current $= ${Il+Is}$ A (1)`,`$V = ${F(E,1)} - ${Il+Is}\\times ${F(r,3)} = ${L(V2,3)}\\text{ V}$ (1)`]],
+     ['C','Headlight power',[`$R = \\dfrac{${L(V1,3)}}{${Il}} = ${L(Rl,3)}\\ \\Omega$; $P = ${L(Pl1,3)}$ W (1)`,`With starter: $P = \\dfrac{${L(V2,3)}^2}{${L(Rl,3)}} = ${L(Pl2,3)}$ W (1)`,'The large current gives large lost volts, so the terminal p.d. across the lights falls (1)']],
+     ['D','Low r',['So that it can supply a very large current to the starter motor without a large loss of p.d. (and without overheating) (1)']],
+     ['X','Mistakes and misconceptions',['Using only the starter current when finding lost volts. The headlight current flows through the battery too.','Thinking the e.m.f. falls when the starter runs. The e.m.f. is the same; the lost volts increase.']]]};
+}},
+{id:'p_emf4',subj:'phys',name:'EMF and Internal Resistance 4',sub:'Cells in series and in parallel',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E=Pick(1.2,1.5,2.0),r=RS(0.2,1.0,0.1),n=RI(2,4),R=RS(2,12,1),Is=n*E/(R+n*r),Ip=E/(R+r/n);
+  return{q:[`${n} identical cells, each with e.m.f. ${F(E,1)} V and internal resistance ${F(r,1)} Ω, are used to power a ${R} Ω resistor.`,
+   {t:'a) Calculate the current when the cells are connected in series.',m:2},
+   {t:'b) Calculate the current when the cells are connected in parallel.',m:2},
+   {t:'c) Suggest one advantage of connecting cells in parallel.',m:1}],
+  p:[['A','Series',[`$\\varepsilon = ${n}\\times ${F(E,1)} = ${F(n*E,1)}\\text{ V}$, $r = ${n}\\times ${F(r,1)} = ${F(n*r,1)}\\ \\Omega$ (1)`,`$I = \\dfrac{${F(n*E,1)}}{${R} + ${F(n*r,1)}} = ${L(Is,3)}\\text{ A}$ (1)`]],
+     ['B','Parallel',[`$\\varepsilon = ${F(E,1)}\\text{ V}$, $r = \\dfrac{${F(r,1)}}{${n}} = ${L(r/n,3)}\\ \\Omega$ (1)`,`$I = \\dfrac{${F(E,1)}}{${R} + ${L(r/n,3)}} = ${L(Ip,3)}\\text{ A}$ (1)`]],
+     ['C','Advantage',['Each cell supplies only part of the current, so they last longer (and less energy is wasted in the lower internal resistance) (1)']],
+     ['X','Mistakes and misconceptions',['Adding e.m.f.s for cells in parallel. Identical cells in parallel give the e.m.f. of one cell.','Forgetting that internal resistances add in series too.']]]};
+}},
+{id:'p_emf5',subj:'phys',name:'EMF and Internal Resistance 5',sub:'Efficiency and the load that gets most power',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E=Pick(6,9,12),r=RS(0.5,4.0,0.5),R=RS(1,20,1),I=E/(R+r),eff=R/(R+r),Pmax=E*E/(4*r),tgt=Pick(75,80,90),Rt=tgt/(100-tgt)*r;
+  return{q:[`A supply of e.m.f. ${E} V and internal resistance ${F(r,1)} Ω is connected to a load of resistance R.`,
+   {t:`a) Calculate the efficiency (useful power ÷ total power) when R = ${R} Ω.`,m:2},
+   {t:`b) Calculate the value of R that gives an efficiency of ${tgt}%.`,m:2},
+   {t:'c) The power in the load is greatest when R = r. Calculate this maximum power, and the efficiency then.',m:2}],
+  p:[['A','Efficiency',['Same current through R and r, so efficiency $= \\dfrac{I^2R}{I^2(R + r)} = \\dfrac{R}{R + r}$ (1)',`$= \\dfrac{${R}}{${R} + ${F(r,1)}} = ${F(eff*100,1)}\\%$ (1)`]],
+     ['B','R for '+tgt+'%',[`$\\dfrac{R}{R + ${F(r,1)}} = ${tgt/100}$ (1)`,`$R = ${L(Rt,3)}\\ \\Omega$ (1)`]],
+     ['C','Maximum power',[`$I = \\dfrac{${E}}{2\\times ${F(r,1)}}$, $P = I^2r = \\dfrac{\\varepsilon^2}{4r} = ${L(Pmax,3)}\\text{ W}$ (1)`,'Efficiency is then only 50% (1)']],
+     ['X','Mistakes and misconceptions',['Thinking maximum power means maximum efficiency. At maximum power, half the energy is wasted.','Using the e.m.f. as the p.d. across the load.']]]};
+}},
+{id:'p_emf6',subj:'phys',name:'EMF and Internal Resistance 6',sub:'Solar cell: finding e.m.f. and r from two loads',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E=RS(0.5,0.7,0.02),r=RS(2,10,0.5),R1=Pick(5,10,15),R2=Pick(30,50,100),V1=RDv(E*R1/(R1+r),3),V2=RDv(E*R2/(R2+r),3),I1=V1/R1,I2=V2/R2,rc=(V2-V1)/(I1-I2),Ec=V1+I1*rc;
+  return{q:[`A solar cell in steady light gives a p.d. of ${V1.toFixed(3)} V across a ${R1} Ω resistor and ${V2.toFixed(3)} V across a ${R2} Ω resistor.`,
+   {t:'a) Calculate the current in each case.',m:2},
+   {t:'b) Write two equations using ε = V + Ir and solve them to find r and ε.',m:3},
+   {t:'c) Explain why the terminal p.d. is higher with the larger resistor.',m:1}],
+  p:[['A','Currents',[`$I_1 = \\dfrac{${V1.toFixed(3)}}{${R1}} = ${L(I1,3)}\\text{ A}$ (1)`,`$I_2 = \\dfrac{${V2.toFixed(3)}}{${R2}} = ${L(I2,3)}\\text{ A}$ (1)`]],
+     ['B','Solve',[`$\\varepsilon = ${V1.toFixed(3)} + ${L(I1,3)}r$ and $\\varepsilon = ${V2.toFixed(3)} + ${L(I2,3)}r$ (1)`,`$r = \\dfrac{${V2.toFixed(3)} - ${V1.toFixed(3)}}{${L(I1,3)} - ${L(I2,3)}} = ${L(rc,3)}\\ \\Omega$ (1)`,`$\\varepsilon = ${L(Ec,3)}\\text{ V}$ (1)`]],
+     ['C','Why higher',['A larger load means a smaller current, so fewer "lost volts" (Ir) across the internal resistance (1)']],
+     ['X','Mistakes and misconceptions',['Setting ε equal to one of the measured p.d.s.','Subtracting the equations in a muddled order: subtract like terms on each side.']]]};
+}},
 {id:'p_energy1',subj:'phys',name:'Energy 1',sub:'Bullet embedded in a hanging block',gen(){
   const aa1=(R(15)+15)/100,aa2=R(30)+40,aa3=(R(20)+15)/10,aa4=+nf(aa1+aa3),b1=+nf(aa1*aa2),b2=rd(b1/aa4,3),b4=rd(b2*b2/19.6,3);
   const pic=svgWrap([0,0,300,150],`<line x1="120" y1="10" x2="250" y2="10" stroke="currentColor" stroke-width="2"/><line x1="150" y1="10" x2="150" y2="70" stroke="currentColor"/><line x1="220" y1="10" x2="220" y2="70" stroke="currentColor"/><rect x="145" y="70" width="80" height="60" fill="none" stroke="currentColor" stroke-width="2"/><text x="185" y="105" text-anchor="middle">${aa3} kg</text>
@@ -6834,6 +7130,171 @@ const T=[
      ['C','Later activity',[`$A = ${L(A,3)}\\times(\\tfrac12)^{${yrs}/432} = ${L(Af,3)}\\text{ Bq}$ (1)`,`Only ${F((1-Af/A)*100,1)}% lower, so the source does not need replacing (1)`]],
      ['D','Why alpha',['Alpha is strongly ionising, so it ionises the air to make a current that smoke interrupts (1)','It has a very short range (a few cm in air) and is stopped by the casing, so it does not reach people (1)']],
      ['X','Mistakes and misconceptions',['Thinking alpha is the most dangerous everywhere. It is most harmful inside the body, but cannot pass through skin.','Forgetting to convert years to seconds.','Thinking a long half-life means a high activity. Long half-life means few decays per second for the same number of nuclei.']]]};
+}},
+{id:'p_res1',subj:'phys',name:'Resistivity 1',sub:'Core practical: resistivity of a wire',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [met,rho]=Pick(['constantan',4.9e-7],['nichrome',1.1e-6],['copper',1.7e-8]),d=met==='copper'?RS(0.10,0.20,0.01):RS(0.20,0.50,0.02),Lm=RS(0.50,1.00,0.05),A=Math.PI*(d/2e3)**2,R=P(rho*Lm/A,3),rc=R*A/Lm;
+  return{q:[`A student measures the resistance of a ${F(Lm,2)} m length of wire as ${Sig(R,3)} Ω. The mean diameter of the wire is ${F(d,2)} mm.`,
+   {t:'a) Calculate the cross-sectional area of the wire.',m:2},
+   {t:'b) Calculate the resistivity of the metal.',m:2},
+   {t:'c) Use the table to suggest the metal: copper 1.7 × 10⁻⁸ Ω m, constantan 4.9 × 10⁻⁷ Ω m, nichrome 1.1 × 10⁻⁶ Ω m.',m:1},
+   {t:'d) Explain why the diameter is measured several times, at different places and orientations along the wire.',m:1},
+   {t:'e) Explain why a small current should be used.',m:1}],
+  p:[['A','Area',[`$r = ${F(d/2,3)}\\text{ mm} = ${L(d/2e3,3)}\\text{ m}$ (1)`,`$A = \\pi r^2 = ${L(A,3)}\\text{ m}^2$ (1)`]],
+     ['B','Resistivity',['$\\rho = \\dfrac{RA}{L}$ (1)',`$\\rho = \\dfrac{${Sig(R,3)}\\times ${L(A,3)}}{${F(Lm,2)}} = ${L(rc,3)}\\ \\Omega\\text{ m}$ (1)`]],
+     ['C','Metal',[`${met} (1)`]],
+     ['D','Repeat diameters',['The wire may not be uniform or perfectly round; a mean reduces the effect of random variation (and the area depends on d², so errors double) (1)']],
+     ['E','Small current',['To stop the wire heating up, which would increase its resistance (1)']],
+     ['X','Mistakes and misconceptions',['Using the diameter instead of the radius in πr², or forgetting mm → m (× 10⁻³, so area × 10⁻⁶).','Thinking resistivity depends on the length of the wire. Resistance does; resistivity is a property of the material.','Units: resistivity is in Ω m, not Ω per m.']]]};
+}},
+{id:'p_res2',subj:'phys',name:'Resistivity 2',sub:'Designing a heating element',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const rho=1.1e-6,Pw=Pick(500,750,1000,1500,2000),V=230,d=RS(0.3,0.8,0.1),R=V*V/Pw,A=Math.PI*(d/2e3)**2,Lm=R*A/rho;
+  return{q:[`A heating element is to be made from nichrome wire (resistivity 1.1 × 10⁻⁶ Ω m) of diameter ${F(d,1)} mm. It must have a power of ${Pw} W on the 230 V mains.`,
+   {t:'a) Calculate the resistance needed.',m:2},
+   {t:'b) Calculate the length of wire needed.',m:3},
+   {t:'c) State the effect on the power of using wire with twice the diameter but the same length.',m:2}],
+  p:[['A','Resistance',['$P = \\dfrac{V^2}{R}$ (1)',`$R = \\dfrac{230^2}{${Pw}} = ${L(R,3)}\\ \\Omega$ (1)`]],
+     ['B','Length',[`$A = \\pi(${L(d/2e3,3)})^2 = ${L(A,3)}\\text{ m}^2$ (1)`,'$L = \\dfrac{RA}{\\rho}$ (1)',`$L = \\dfrac{${L(R,3)}\\times ${L(A,3)}}{1.1\\times 10^{-6}} = ${L(Lm,3)}\\text{ m}$ (1)`]],
+     ['C','Thicker wire',['Area × 4, so the resistance is quartered (1)','P = V²/R, so the power is 4 times larger (1)']],
+     ['X','Mistakes and misconceptions',['Thinking a larger resistance gives more power on a fixed supply. P = V²/R, so a smaller resistance gives more power.','Doubling the diameter and doubling the area: the area goes up by 4.','Forgetting to convert the diameter to m before finding the area.']]]};
+}},
+{id:'p_res3',subj:'phys',name:'Resistivity 3',sub:'Resistance against length graph: gradient and intercept',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const rho=Pick(4.9e-7,1.1e-6,4.8e-7),d=RS(0.25,0.45,0.05),A=Math.PI*(d/2e3)**2,c=RS(0.1,0.5,0.1),Ls=[0.2,0.4,0.6,0.8,1.0],Rs=Ls.map(l=>P(rho*l/A+c,3)),gr=(Rs[4]-Rs[0])/0.8,rc=gr*A;
+  return{q:[`A student measures the resistance R of different lengths L of the same wire, of diameter ${F(d,2)} mm.`,TB(['L / m',...Ls.map(String)],[['R / Ω',...Rs.map(x=>Sig(x,3))]]),
+   {t:'a) Use the first and last readings to find the gradient of a graph of R against L.',m:2},
+   {t:'b) Use the gradient to calculate the resistivity of the wire.',m:3},
+   {t:'c) The line does not pass through the origin. Suggest a reason, and explain why the gradient method still gives a good value of resistivity.',m:2}],
+  p:[['A','Gradient',[`gradient $= \\dfrac{${Sig(Rs[4],3)} - ${Sig(Rs[0],3)}}{1.0 - 0.2} = ${L(gr,3)}\\ \\Omega\\text{ m}^{-1}$ (1)(1)`]],
+     ['B','Resistivity',['$R = \\dfrac{\\rho}{A}L$, so gradient $= \\dfrac{\\rho}{A}$ (1)',`$A = \\pi(${L(d/2e3,3)})^2 = ${L(A,3)}\\text{ m}^2$ (1)`,`$\\rho = ${L(gr,3)}\\times ${L(A,3)} = ${L(rc,3)}\\ \\Omega\\text{ m}$ (1)`]],
+     ['C','Intercept',[`The intercept (about ${F(c,1)} Ω) is the resistance of the leads and contacts, a systematic error (1)`,'It adds the same amount to every reading, so it does not change the gradient (1)']],
+     ['X','Mistakes and misconceptions',['Calculating ρ from a single reading, which includes the contact resistance.','Thinking a non-zero intercept means the results are wrong. It shows a systematic error the gradient method removes.','Using R/L for one point instead of the gradient.']]]};
+}},
+{id:'p_res4',subj:'phys',name:'Potential Dividers 1',sub:'Output p.d., choosing a resistor, and loading',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Vin=Pick(6,9,12),R1=Pick(1,2.2,4.7,10,22)*1e3,R2=Pick(1,2.2,4.7,10,22)*1e3,Vo=Vin*R2/(R1+R2),Vw=Pick(2,3,4,5).toString()*1,Rn=R1*Vw/(Vin-Vw),RL=Pick(1,2.2,4.7,10)*1e3,Rp=R2*RL/(R2+RL),VoL=Vin*Rp/(R1+Rp);
+  return{q:[`A potential divider has R₁ = ${Sig(R1/1000,2)} kΩ (top) and R₂ = ${Sig(R2/1000,2)} kΩ (bottom) across a ${Vin} V supply. The output is taken across R₂.`,
+   {t:'a) Calculate the output p.d.',m:2},
+   {t:`b) Calculate the value of R₂ needed for an output of ${Vw} V (R₁ unchanged).`,m:2},
+   {t:`c) With the original R₂, a ${Sig(RL/1000,2)} kΩ load is connected across the output. Calculate the new output p.d. and explain why it falls.`,m:3}],
+  p:[['A','Output',['$V_{out} = V_{in}\\dfrac{R_2}{R_1 + R_2}$ (1)',`$V_{out} = ${Vin}\\times\\dfrac{${Sig(R2/1000,2)}}{${Sig(R1/1000,2)} + ${Sig(R2/1000,2)}} = ${L(Vo,3)}\\text{ V}$ (1)`]],
+     ['B','New R₂',[`$\\dfrac{R_2}{R_1} = \\dfrac{V_{out}}{V_{in} - V_{out}} = \\dfrac{${Vw}}{${Vin-Vw}}$ (1)`,`$R_2 = ${Sig(R1/1000,2)}\\times\\dfrac{${Vw}}{${Vin-Vw}} = ${L(Rn/1000,3)}\\text{ k}\\Omega$ (1)`]],
+     ['C','Loading',[`R₂ in parallel with the load: $${L(Rp/1000,3)}\\text{ k}\\Omega$ (1)`,`$V_{out} = ${Vin}\\times\\dfrac{${L(Rp/1000,3)}}{${Sig(R1/1000,2)} + ${L(Rp/1000,3)}} = ${L(VoL,3)}\\text{ V}$ (1)`,'The parallel combination has a smaller resistance than R₂, so it takes a smaller share of the supply p.d. (1)']],
+     ['X','Mistakes and misconceptions',['Using R₁ on top of the fraction when the output is across R₂.','Ignoring the load: a load in parallel always lowers the output p.d.','Thinking the current is different through R₁ and R₂ when there is no load. They are in series.']]]};
+}},
+{id:'p_res5',subj:'phys',name:'Potential Dividers 2',sub:'Thermistor temperature sensor',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Vin=Pick(5,6,9,12),Rc=Pick(10,15,20,30)*1e3,Rh=Rc*RS(0.1,0.3,0.05),Rf=Pick(4.7,10,15,22)*1e3,top=Math.random()<0.5,Vc=Vin*(top?Rf/(Rc+Rf):Rc/(Rc+Rf)),Vh=Vin*(top?Rf/(Rh+Rf):Rh/(Rh+Rf));
+  return{q:[`An NTC thermistor and a ${Sig(Rf/1000,3)} kΩ fixed resistor form a potential divider across a ${Vin} V supply. The thermistor is the ${top?'top':'bottom'} component, and the output is taken across the ${top?'fixed resistor':'thermistor'}. The thermistor's resistance is ${Sig(Rc/1000,3)} kΩ when cold and ${Sig(Rh/1000,3)} kΩ when hot.`,
+   {t:'a) Calculate the output p.d. when the thermistor is cold and when it is hot.',m:3},
+   {t:'b) The output must switch on a fan when the temperature rises. State whether this circuit is suitable, and why.',m:1},
+   {t:'c) Explain, in terms of charge carriers, why the resistance of an NTC thermistor falls as its temperature rises.',m:2}],
+  p:[['A','Outputs',[`Cold: $V = ${Vin}\\times\\dfrac{${top?Sig(Rf/1000,3):Sig(Rc/1000,3)}}{${Sig(Rc/1000,3)} + ${Sig(Rf/1000,3)}} = ${L(Vc,3)}\\text{ V}$ (1)(1)`,`Hot: $V = ${Vin}\\times\\dfrac{${top?Sig(Rf/1000,3):Sig(Rh/1000,3)}}{${Sig(Rh/1000,3)} + ${Sig(Rf/1000,3)}} = ${L(Vh,3)}\\text{ V}$ (1)`]],
+     ['B','Suitable?',[top?'Yes: the output rises as the temperature rises (1)':'No: the output falls as the temperature rises; swap the thermistor and the fixed resistor (1)']],
+     ['C','Why resistance falls',['As temperature rises, more electrons gain enough energy to become free, so the number of charge carriers per m³ (n) increases (1)','I = nqvA, so for the same p.d. the current is larger: lower resistance (this outweighs the extra lattice vibration) (1)']],
+     ['X','Mistakes and misconceptions',['Thinking all resistances rise with temperature. Metals do; NTC thermistors do the opposite.','Taking the output across the wrong component.','Explaining the thermistor with "electrons move faster". It is the number of charge carriers that increases.']]]};
+}},
+{id:'p_res6',subj:'phys',name:'Potential Dividers 3',sub:'LDR light sensor: choosing the fixed resistor',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Vin=Pick(5,6,9),Rd=Pick(200,500,1000)*1e3,Rb=Pick(0.5,1,2,5)*1e3,Rx=Rb*Pick(2,3,4,5),Vt=Pick(2,2.5,3).toString()*1,Rf=Rx*(Vin-Vt)/Vt,Vd=Vin*Rd/(Rd+Rf),Vb=Vin*Rb/(Rb+Rf);
+  return{q:[`A light-dependent resistor (LDR) is used with a fixed resistor R in a potential divider across a ${Vin} V supply. The output is taken across the LDR and switches on a lamp when it rises above ${Vt} V. The LDR's resistance is ${Sig(Rd/1000,3)} kΩ in the dark, ${Sig(Rb/1000,3)} kΩ in bright light, and ${Sig(Rx/1000,3)} kΩ at dusk.`,
+   {t:'a) Calculate the value of R so that the lamp switches on at dusk.',m:3},
+   {t:'b) Calculate the output p.d. in the dark and in bright light with this R.',m:2},
+   {t:'c) Suggest how the circuit could be changed so that the switching light level can be adjusted.',m:1}],
+  p:[['A','Fixed resistor',[`At dusk $V_{LDR} = ${Vt}$ V, so $V_R = ${Vin-Vt}$ V (1)`,'Same current, so $\\dfrac{R}{R_{LDR}} = \\dfrac{V_R}{V_{LDR}}$ (1)',`$R = ${Sig(Rx/1000,3)}\\times\\dfrac{${Vin-Vt}}{${Vt}} = ${L(Rf/1000,3)}\\text{ k}\\Omega$ (1)`]],
+     ['B','Outputs',[`Dark: $${L(Vd,3)}$ V (lamp on) (1)`,`Bright: $${L(Vb,3)}$ V (lamp off) (1)`]],
+     ['C','Adjustable',['Replace the fixed resistor with a variable resistor (1)']],
+     ['X','Mistakes and misconceptions',['Thinking an LDR\'s resistance rises in the light. It falls in bright light.','Forgetting that the two p.d.s add up to the supply p.d.','Thinking the larger resistor gets the smaller p.d. In series, the larger resistance takes the larger share.']]]};
+}},
+{id:'p_res7',subj:'phys',name:'Potential Dividers 4',sub:'Variable resistor: range of output p.d.',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Vin=Pick(6,9,12),R1=Pick(1,2,4.7,10)*1e3,Rv=Pick(5,10,20,47)*1e3,Vmin=0,Vmax=Vin*Rv/(R1+Rv),Rhalf=Rv/2,Vh=Vin*Rhalf/(R1+Rhalf);
+  return{q:[`A ${Sig(R1/1000,2)} kΩ fixed resistor is in series with a variable resistor that can be set anywhere from 0 to ${Sig(Rv/1000,2)} kΩ, across a ${Vin} V supply of negligible internal resistance. The output is across the variable resistor.`,
+   {t:'a) Calculate the range of output p.d.',m:2},
+   {t:'b) Calculate the output when the variable resistor is set to half its maximum.',m:1},
+   {t:'c) Explain how a potentiometer (a resistor with a sliding contact connected across the whole supply) could give the full range from 0 to the supply p.d.',m:2}],
+  p:[['A','Range',['Minimum: 0 V when the variable resistor is at 0 Ω (1)',`Maximum: $${Vin}\\times\\dfrac{${Sig(Rv/1000,2)}}{${Sig(R1/1000,2)} + ${Sig(Rv/1000,2)}} = ${L(Vmax,3)}\\text{ V}$ (1)`]],
+     ['B','Half setting',[`$${Vin}\\times\\dfrac{${L(Rhalf/1000,3)}}{${Sig(R1/1000,2)} + ${L(Rhalf/1000,3)}} = ${L(Vh,3)}\\text{ V}$ (1)`]],
+     ['C','Potentiometer',['The whole track is across the supply, and the output is taken between one end and the slider (1)','Moving the slider from one end to the other varies the output smoothly from 0 to the full supply p.d. (1)']],
+     ['X','Mistakes and misconceptions',['Expecting the output to be proportional to the variable resistance. The total resistance changes too.','Thinking a variable resistor in series can give the full supply p.d. It cannot while the fixed resistor takes a share.']]]};
 }},
 {id:'p_shm1',subj:'phys',name:'SHM 1',sub:'Simple pendulum and a garden swing',gen(){
   const a1=R(10)+10,a2=R(20)+35,a3=(R(10)+20)*10,a4=R(15)+15,h=a3/1000;
@@ -30661,7 +31122,9 @@ const PAREAS=[
  ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P'],['p_circular6','P'],['p_circular7','P'],['p_circular8','P'],['p_circular9','P']]],
  ["SHM",[['p_shm1','P'],['p_shm2','P'],['p_shm3','P'],['p_shm4','P'],['p_shm5','P'],['p_shm6','P'],['p_shm7','P'],['p_shm8','P'],['p_shm9','P']]],
  ["Friction",[['p_friction1',''],['p_friction2',''],['p_friction3',''],['p_friction4',''],['p_friction5',''],['p_pp12q3friction',''],['p_friction7',''],['p_friction8',''],['p_friction9','']]],
- ["Circuits",[['p_elec1','P'],['p_elec2','P']]],
+ ["Circuits",[['p_elec1','P'],['p_elec2','P'],['p_elec3','P'],['p_elec4','P'],['p_elec5','P'],['p_elec6','P'],['p_elec7','P'],['p_elec8','P']]],
+ ["Resistivity and Potential Dividers",[['p_res1','P'],['p_res2','P'],['p_res3','P'],['p_res4','P'],['p_res5','P'],['p_res6','P'],['p_res7','P']]],
+ ["EMF and Internal Resistance",[['p_emf1','P'],['p_emf2','P'],['p_emf3','P'],['p_emf4','P'],['p_emf5','P'],['p_emf6','P']]],
  ["Photoelectric Effect",[['p_photo1','P']]],
  ["Capacitors",[['p_cap1','P'],['p_cap2','P'],['p_cap3','P'],['p_cap4','P'],['p_cap5','P'],['p_cap6','P'],['p_cap7','P'],['p_cap8','P']]],
  ["Electric Fields",[['p_efield1','P'],['p_efield2','P'],['p_efield3','P'],['p_efield4','P'],['p_efield5','P'],['p_efield6','P'],['p_efield7','P'],['p_efield8','P']]],
