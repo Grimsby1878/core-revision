@@ -221,6 +221,10 @@ function poly(ts){let s='';for(const [c,v] of ts){
   return s||'0';}
 const frc=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]}; // reduced fraction [num,den]
 const fAdd=(a,b)=>frc(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),fMul=(a,b)=>frc(a[0]*b[0],a[1]*b[1]),fTx=a=>fr(a[0],a[1]); // fraction sum, product, LaTeX
+function sqS(N){let k=1;for(let i=2;i*i<=N;i++)while(N%(i*i)===0){N/=i*i;k*=i}return[k,N]} // sqrt N = k sqrt r -> [k,r]
+const surdTx=N=>{const[k,r]=sqS(N);return r===1?`${k}`:`${k===1?'':k}\\sqrt{${r}}`};
+const xpow=(n,d=1,v='x')=>{[n,d]=frc(n,d);return n===0?'':n===1&&d===1?v:`${v}^{${d===1?n:(n<0?'-':'')+`\\frac{${ab(n)}}{${d}}`}}`}; // x^(n/d)
+const joinT=arr=>arr.filter(t=>t&&t!=='0').reduce((acc,t,i)=>!acc?t:acc+(t.startsWith('-')?' - '+t.slice(1):' + '+t),'')||'0'; // join signed terms
 const fmtD=(x,n=2)=>{const v=rd(x,n);return(Object.is(v,-0)?0:v).toFixed(n)}; // fixed decimals
 const piFr=(n,d)=>{[n,d]=frc(n,d);const t=(n===1?'':n===-1?'-':n)+'\\pi';return d===1?t:`\\frac{${t}}{${d}}`}; // n pi / d
 function arcSeg(r,t0,t1,cx=0,cy=0,n=32){const s=[];for(let i=0;i<n;i++){const a=t0+(t1-t0)*i/n,b=t0+(t1-t0)*(i+1)/n;s.push([cx+r*Math.cos(a),cy+r*Math.sin(a),cx+r*Math.cos(b),cy+r*Math.sin(b)])}return s}
@@ -440,6 +444,31 @@ const T=[
     ...(typ?[`$$${fTx(h2)}k^2 = ${bk(fTx(L))} \\times ${fTx(h1)}k$$`,`$$k = \\frac{${bk(fTx(L))} \\times ${bk(fTx(h1))}}{${bk(fTx(h2))}} = ${k}$$`]:[`$$${fTx(h2)}k^2 = ${fTx(M)}$$`,`$$k^2 = ${k*k} \\;\\Rightarrow\\; k = ${k}\\quad(k > 0)$$`])]],
    ['B','Coefficient of x³',[`$$\\frac{\\left(${nS}\\right)\\left(${n1}\\right)\\left(${n2}\\right)}{3!}k^3 = ${bk(fTx(frc(nN*(nN-nD)*(nN-2*nD),6*nD**3)))} \\times ${k}^3 = ${fTx(c3)}$$`]],
    ['C','Validity',[`$$|${k}x| < 1 \\;\\Rightarrow\\; |x| < \\frac{1}{${k}}$$`]]]};
+}},
+{id:'bin11',name:'Binomial 11',sub:'Term independent of x',gen(){
+  const sq=R(2)===0,n=sq?[3,6,9][R(3)]:[4,6,8,10][R(4)],a=RI(1,3),b=RI(1,3)*(R(2)?1:-1),C=(n,r)=>{let v=1;for(let i=1;i<=r;i++)v=v*(n-i+1)/i;return Math.round(v)};
+  const k0=sq?2*n/3:n/2,k2=sq?2*n/3-1:n/2-1,T=k=>C(n,k)*a**(n-k)*b**k,first=sq?`${a===1?'':a}x^2`:`${a===1?'':a}x`,sec=`\\frac{${ab(b)}}{x}`,pw=k=>sq?2*(n-k)-k:n-2*k;
+  return{q:[`$$\\left(${first} ${b<0?'-':'+'} ${sec}\\right)^{${n}}$$`,{t:'a) Find the term independent of $x$ in the expansion.',m:3},{t:'b) Find the coefficient of $x^'+(sq?3:2)+'$.',m:3}],
+  p:[['A','Independent term',['General term:',`$$\\binom{${n}}{r}(${first})^{${n}-r}\\left(${b<0?'-':''}${sec}\\right)^r$$`,`Power of $x$: $${sq?`2(${n} - r) - r = ${2*n} - 3r`:`(${n} - r) - r = ${n} - 2r`}$`,
+    `Independent of $x$ when the power is 0: $r = ${k0}$`,`$$\\binom{${n}}{${k0}} \\times ${a}^{${n-k0}} \\times ${neg(b)}^{${k0}} = ${C(n,k0)} \\times ${a**(n-k0)} \\times ${b**k0<0?'('+b**k0+')':b**k0} = ${T(k0)}$$`]],
+   ['B',`Coefficient of x^${sq?3:2}`,[`Power ${sq?3:2}: $${sq?`${2*n} - 3r = 3`:`${n} - 2r = 2`} \\Rightarrow r = ${k2}$`,`$$\\binom{${n}}{${k2}} \\times ${a}^{${n-k2}} \\times ${neg(b)}^{${k2}} = ${C(n,k2)} \\times ${a**(n-k2)} \\times ${b**k2<0?'('+b**k2+')':b**k2} = ${T(k2)}$$`]]]};
+}},
+{id:'bin12',name:'Binomial 12',sub:'Find k from a ratio of coefficients in (a + kx)ⁿ',gen(){
+  const a=RI(1,3),n=RI(5,8);let k;do{k=RI(1,4)*(R(2)?1:-1)}while(!k);const lam=frc((n-1)*k,2*a),C=(n,r)=>{let v=1;for(let i=1;i<=r;i++)v=v*(n-i+1)/i;return Math.round(v)};
+  const c=r=>C(n,r)*a**(n-r)*k**r;
+  return{q:[`In the binomial expansion of $(${a} + kx)^{${n}}$, where $k$ is a non-zero constant, the coefficient of $x^2$ is $${fTx(lam)}$ times the coefficient of $x$.`,
+    {t:'a) Find the value of $k$.',m:4},{t:'b) Find the first four terms of the expansion, in ascending powers of $x$.',m:3}],
+  p:[['A','Find k',[`Coefficient of $x$: $\\binom{${n}}{1}${a}^{${n-1}}k = ${C(n,1)*a**(n-1)}k$`,`Coefficient of $x^2$: $\\binom{${n}}{2}${a}^{${n-2}}k^2 = ${C(n,2)*a**(n-2)}k^2$`,
+    `$$${C(n,2)*a**(n-2)}k^2 = ${fTx(lam).replace(/^-.*/,'($&)')} \\times ${C(n,1)*a**(n-1)}k$$`,'Divide by $k$ (as $k \\ne 0$):',`$$k = \\frac{${fTx(fMul(lam,[C(n,1)*a**(n-1),1]))}}{${C(n,2)*a**(n-2)}} = ${k}$$`]],
+   ['B','First four terms',[`$$(${a} ${k<0?'-':'+'} ${ab(k)===1?'':ab(k)}x)^{${n}} = ${poly([[c(0),''],[c(1),'x'],[c(2),'x^2'],[c(3),'x^3']])} + \\dots$$`]]]};
+}},
+{id:'bin13',name:'Binomial 13',sub:'A single coefficient, then a product',gen(){
+  const n=RI(7,10),r=RI(3,5),p=RI(1,3);let q,m;do{q=RI(1,3)*(R(2)?1:-1);m=RI(1,5)*(R(2)?1:-1)}while(!q);const C=(n,r)=>{let v=1;for(let i=1;i<=r;i++)v=v*(n-i+1)/i;return Math.round(v)};
+  const c=k=>C(n,k)*p**(n-k)*q**k,base=poly([[p,''],[q,'x']]);
+  return{q:[{t:`a) Find the coefficient of $x^${r}$ in the expansion of $(${base})^{${n}}$.`,m:2},{t:`b) Hence find the coefficient of $x^${r}$ in the expansion of $(${poly([[1,''],[m,'x']])})(${base})^{${n}}$.`,m:3}],
+  p:[['A',`Coefficient of x^${r}`,[`$$\\binom{${n}}{${r}}(${p})^{${n-r}}(${q})^{${r}}x^${r}$$`,`$$= ${C(n,r)} \\times ${p**(n-r)} \\times ${neg(q**r)} = ${c(r)}$$`]],
+   ['B','Product',[`$x^${r}$ terms come from $1 \\times (x^${r}\\text{ term})$ and $${poly([[m,'x']])} \\times (x^${r-1}\\text{ term})$`,`Coefficient of $x^${r-1}$: $\\binom{${n}}{${r-1}}(${p})^{${n-r+1}}(${q})^{${r-1}} = ${c(r-1)}$`,
+    `$$${c(r)} + ${neg(m)} \\times ${neg(c(r-1))} = ${c(r)+m*c(r-1)}$$`]]]};
 }},
 {id:'bin2',name:'Binomial 2',sub:'Expansion and estimation',gen(){
   const a1=R(4)+6,a2=R(3)+2,a5=(R(7)+2)/1000,a3=rd(a2-a5,3),a6=rd(a5*2,3);
@@ -1339,6 +1368,18 @@ const T=[
    ['B','Only root',[`Consider the discriminant of $${qd}$:`,`$$b^2 - 4ac = ${a3}^2 - 4\\times ${a2}\\times ${a4} = ${d4}$$`,
     'As the discriminant $< 0$, the quadratic factor has no real roots.',`Hence ${a1} is the only real root of $f(x) = 0$.`]]]};
 }},
+{id:'fact3',name:'Factor Theorem 3',sub:'Two unknown coefficients from a factor and a remainder',gen(){
+  let k,p,r2,r3,q;do{k=RI(1,3);p=RI(-4,4);r2=RI(-5,5);r3=RI(-5,5);q=RI(-3,3)}while(!(p!==0&&q!==0&&p!==q&&new Set([p,r2,r3]).size===3&&r2!==0&&r3!==0&&q!==r2&&q!==r3));
+  const A=-k*(p+r2+r3),B=k*(p*r2+p*r3+r2*r3),C0=-k*p*r2*r3,f=x=>k*x**3+A*x*x+B*x+C0,Rq=f(q),lx=v=>poly([[1,'x'],[-v,'']]);
+  const e1=[p*p,p,-(k*p**3+C0)],e2=[q*q,q,Rq-(k*q**3+C0)];
+  return{q:[`$$f(x) = ${poly([[k,'x^3']])} + ax^2 + bx ${C0<0?'-':'+'} ${ab(C0)}$$`,'where $a$ and $b$ are constants.',`Given that $(${lx(p)})$ is a factor of $f(x)$, and that when $f(x)$ is divided by $(${lx(q)})$ the remainder is $${Rq}$,`,
+    {t:'a) find the values of $a$ and $b$.',m:5},{t:'b) Hence factorise $f(x)$ completely.',m:3}],
+  p:[['A','Find a and b',[`Factor theorem: $f(${p}) = 0$`,`$$${joinT([`${k*p**3}`,poly([[p*p,'a']]),poly([[p,'b']]),`${C0}`])} = 0 \\;\\Rightarrow\\; ${poly([[e1[0],'a'],[e1[1],'b']])} = ${e1[2]}$$`,
+    `Remainder theorem: $f(${q}) = ${Rq}$`,`$$${joinT([`${k*q**3}`,poly([[q*q,'a']]),poly([[q,'b']]),`${C0}`])} = ${Rq} \\;\\Rightarrow\\; ${poly([[e2[0],'a'],[e2[1],'b']])} = ${e2[2]}$$`,
+    'Solve simultaneously:',`$$a = ${A},\\quad b = ${B}$$`]],
+   ['B','Factorise',[`$$f(x) = ${poly([[k,'x^3'],[A,'x^2'],[B,'x'],[C0,'']])}$$`,`Divide by $(${lx(p)})$:`,`$$f(x) = (${lx(p)})(${poly([[k,'x^2'],[-k*(r2+r3),'x'],[k*r2*r3,'']])})$$`,
+    `$$f(x) = ${k===1?'':k}(${lx(p)})(${lx(r2)})(${lx(r3)})$$`]]]};
+}},
 {id:'fact4',name:'Factor Theorem 4',sub:'Unknown constant in a factor',gen(){
   let a1,a2,a3,a4,b1;
   do{a1=R(7)+2;a2=R(7)+2;a3=R(7)+2;a4=R(7)+2;b1=a3-a4}while(!(a1!==a2&&a1!==a3&&a1!==a4&&a2!==a3&&a2!==a4&&a3>a4+1));
@@ -1352,6 +1393,26 @@ const T=[
    ['B','Value of a',[`$$${a1}a^2 + ${a2}a - ${b1} = 0$$`,`$$a = ${b4},\\quad a \\ne ${b5}$$`,'(since $a$ is positive)']],
    ['C','Solve',[`$$f(x) = ${a1}x^3 + ${a2}x^2 - ${a3}x + ${b6}$$`,`$$${a1}x^3 + ${a2}x^2 - ${a3}x + ${b6} = ${b6}$$`,`$$${a1}x^3 + ${a2}x^2 - ${a3}x = 0$$`,
     `$$x(${a1}x^2 + ${a2}x - ${a3}) = 0$$`,`$$x = 0 \\text{ or } ${a1}x^2 + ${a2}x - ${a3} = 0$$`,`$$x = \\frac{-${a2} \\pm \\sqrt{${c1}}}{${c2}}$$`,`$$x = 0,\\quad x = ${r1},\\quad x = ${r2}$$`]]]};
+}},
+{id:'fact5',name:'Factor Theorem 5',sub:'Factorise, then solve an equation in a power',gen(){
+  const b=[2,3][R(2)],pw=[1,b,b*b,b**3];let r1,i2,i3;do{r1=-RI(1,5);i2=R(4);i3=R(4)}while(!(i2<i3));const r2=pw[i2],r3=pw[i3];
+  const A=-(r1+r2+r3),B=r1*r2+r1*r3+r2*r3,C=-r1*r2*r3,f=x=>x**3+A*x*x+B*x+C,lx=v=>poly([[1,'x'],[-v,'']]),fx=poly([[1,'x^3'],[A,'x^2'],[B,'x'],[C,'']]);
+  const tm=(c,v)=>c===0?'':c===1?v:c===-1?'-'+v:`${c}(${v})`,fy=joinT([`${b}^{3y}`,tm(A,`${b}^{2y}`),tm(B,`${b}^y`),`${C}`]);
+  return{q:[`$$f(x) = ${fx}$$`,{t:`a) Use the factor theorem to show that $(${lx(r2)})$ is a factor of $f(x)$.`,m:2},{t:'b) Factorise $f(x)$ completely.',m:3},{t:`c) Hence solve $${fy} = 0$`,m:3}],
+  p:[['A','Factor theorem',[`$$f(${r2}) = ${joinT([`${r2}^3`,A?`${A}(${r2})^2`:'',B?`${B}(${r2})`:'',`${C}`])} = 0$$`,`So $(${lx(r2)})$ is a factor.`]],
+   ['B','Factorise',[`$$f(x) = (${lx(r2)})(${poly([[1,'x^2'],[-(r1+r3),'x'],[r1*r3,'']])})$$`,`$$f(x) = (${lx(r1)})(${lx(r2)})(${lx(r3)})$$`]],
+   ['C','Solve',[`Let $x = ${b}^y$. Then $${b}^{2y} = x^2$ and $${b}^{3y} = x^3$, so the equation is $f(x) = 0$.`,`$$${b}^y = ${r1},\\quad ${b}^y = ${r2},\\quad ${b}^y = ${r3}$$`,
+    `$${b}^y = ${r1}$ has no solution, since $${b}^y > 0$`,`$$y = ${i2}\\quad\\text{or}\\quad y = ${i3}$$`]]]};
+}},
+{id:'fact6',name:'Factor Theorem 6',sub:'Algebraic division with a remainder',gen(){
+  let k,p,al,be,Rm;do{k=RI(1,3);p=RI(-4,4);al=RI(-6,6);be=RI(-8,8);Rm=RI(-12,12)}while(!(p!==0&&Rm!==0&&be!==0));
+  const c3=k,c2=al-k*p,c1=be-al*p,c0=Rm-be*p,lx=poly([[1,'x'],[-p,'']]),fx=poly([[c3,'x^3'],[c2,'x^2'],[c1,'x'],[c0,'']]),Q=poly([[k,'x^2'],[al,'x'],[be,'']]);
+  return{q:[`$$f(x) = ${fx}$$`,{t:`a) Divide $f(x)$ by $(${lx})$, stating the quotient and the remainder.`,m:4},{t:'b) Check your remainder using the remainder theorem.',m:1},
+    {t:`c) Find the value of the constant $d$ so that $(${lx})$ is a factor of $f(x) + d$.`,m:1}],
+  p:[['A','Division',[`Write $f(x) \\equiv (${lx})(${k===1?'':k}x^2 + Ax + B) + R$ and compare coefficients:`,`$x^2$: $\\; A ${-k*p<0?'-':'+'} ${ab(k*p)} = ${c2} \\Rightarrow A = ${al}$`,
+    `$x$: $\\; B ${-p*al<0?'-':'+'} ${ab(p*al)} = ${c1} \\Rightarrow B = ${be}$`,`constant: $\\; ${neg(-p)} \\times ${neg(be)} + R = ${c0} \\Rightarrow R = ${Rm}$`,`Quotient $${Q}$, remainder $${Rm}$`]],
+   ['B','Remainder theorem',[`$$f(${p}) = ${joinT([`${c3===1?'':c3}(${p})^3`,c2?`${c2}(${p})^2`:'',c1?`${c1}(${p})`:'',`${c0}`])} = ${Rm}\\ ✓$$`]],
+   ['C','Make it a factor',['We need the remainder to be zero:',`$$${Rm} + d = 0 \\;\\Rightarrow\\; d = ${-Rm}$$`]]]};
 }},
 {id:'func1',name:'Functions 1',sub:'Modulus inequality',gen(){
   let a1,a2=0,a3=0;while(!(a3>a2)){a1=R(4)+3;a2=R(7)+8;a3=R(17)+8}
@@ -1494,6 +1555,38 @@ const T=[
   p:[['A','Solve',[`$$(3^2)^{${a1}x} = (3^3)^{x^2 - ${a2}}$$`,`$$3^{${b1}x} = 3^{3x^2 - ${b2}}$$`,`$$${b1}x = 3x^2 - ${b2}$$`,`$$3x^2 - ${b1}x - ${b2} = 0$$`,
     `$$x = \\frac{${b1} \\pm \\sqrt{${b1}^2 + 12 \\times ${b2}}}{6}$$`,`$$x = ${b5},\\quad x = ${b6}$$`]]]};
 }},
+{id:'indices3',name:'Indices 3',sub:'Fractional powers and splitting a fraction',gen(){
+  const [pp,rt,dn]=[[8,2,3],[27,3,3],[64,4,3],[16,2,4],[81,3,4],[4,2,2],[9,3,2],[25,5,2],[32,2,5]][R(9)],nu=dn===2?[1,3][R(2)]:RI(1,dn-1),sg=R(2)?1:-1,e=dn*RI(1,3);
+  const pw=frc(sg*nu,dn),cN=rt**nu,co=sg>0?`${cN}`:`\\frac{1}{${cN}}`,xe=e*sg*nu/dn,ans=sg>0?`${cN}${xpow(xe)}`:`\\frac{1}{${cN}${xpow(-xe)}}`;
+  const ms=[[2,1],[3,1],[5,2]],hs=[[1,2],[3,2]],rs=[[1,2],[1,1],[2,1]];let a,b,c,m,h,r;do{a=RI(1,9);b=RI(1,9)*(R(2)?1:-1);c=RI(2,5);m=ms[R(3)];h=hs[R(2)];r=rs[R(3)]}while(!(m[0]*h[1]!==h[0]*m[1]));
+  const top=joinT([`${a}${xpow(...m)}`,`${b}${xpow(...h)}`]),bot=`${c}${xpow(...r)}`.replace('x^{\\frac{1}{2}}','\\sqrt{x}'),
+    e1=fAdd(frc(...m),frc(-r[0],r[1])),e2=fAdd(frc(...h),frc(-r[0],r[1])),res=poly([[frc(a,c),xpow(...e1)||''],[frc(b,c),xpow(...e2)||'']]);
+  return{q:[{t:`a) Simplify $\\left(${pp}x^{${e}}\\right)^{${fTx(pw)}}$`,m:2},{t:`b) Write $\\dfrac{${top}}{${bot}}$ in the form $Ax^p + Bx^q$, where $A$, $B$, $p$ and $q$ are constants.`,m:3}],
+  p:[['A','Power of a product',['Apply the power to both parts:',`$$${pp}^{${fTx(pw)}} = ${sg<0?`\\frac{1}{${pp}^{${fr(nu,dn)}}}`:''}${sg<0?' = ':''}${sg<0?`\\frac{1}{(\\sqrt[${dn===2?'':dn}]{${pp}})^{${nu}}}`:`(\\sqrt[${dn===2?'':dn}]{${pp}})^{${nu}}`} = ${co}$$`.replace('\\sqrt[]','\\sqrt'),
+    `$$\\left(x^{${e}}\\right)^{${fTx(pw)}} = x^{${e} \\times ${fTx(pw)}} = ${xpow(xe)||'1'}$$`,`$$\\left(${pp}x^{${e}}\\right)^{${fTx(pw)}} = ${ans}$$`]],
+   ['B','Split the fraction',[`$$\\frac{${top}}{${bot}} = \\frac{${a}${xpow(...m)}}{${bot}} ${b<0?'-':'+'} \\frac{${ab(b)}${xpow(...h)}}{${bot}}$$`,r[1]===2?`Write $${bot}$ as $${c}${xpow(...r)}$ and subtract powers:`:'Divide the numbers and subtract the powers:',
+    `$$= ${res}$$`]]]};
+}},
+{id:'indices4',name:'Indices 4',sub:'Equations with powers of the same base',gen(){
+  const b=[2,3,5][R(3)],L=b===5?3:4;let i,j,a1,c1,a2,c2;do{i=RI(1,L);j=RI(1,L);a1=RI(1,4);c1=RI(-5,5);a2=RI(1,4);c2=RI(-5,5)}while(!(i!==j&&i*a1!==j*a2&&c1!==0&&c2!==0));
+  const lin=(a,c)=>poly([[a,'x'],[c,'']]),x=frc(j*c2-i*c1,i*a1-j*a2);
+  let r1,r2,s;do{r1=RI(-3,4);r2=RI(-3,4);s=r1+r2}while(!(r1<r2&&s>=1&&s<=L&&r1*r2!==0));const p=r1*r2,bs=b**s,bp=b**ab(p);
+  return{q:[{t:`a) Solve $${b**i}^{${lin(a1,c1)}} = ${b**j}^{${lin(a2,c2)}}$`,m:3},{t:`b) Solve $${b}^{x^2} = ${p>0?`\\dfrac{${bs}^x}{${bp}}`:`${bs}^x \\times ${bp}`}$`,m:4}],
+  p:[['A','Same base',[`Write both sides as powers of ${b}: $${b**i} = ${b}^{${i}}$, $${b**j} = ${b}^{${j}}$`,`$$${b}^{${i===1?lin(a1,c1):`${i}(${lin(a1,c1)})`}} = ${b}^{${j===1?lin(a2,c2):`${j}(${lin(a2,c2)})`}}$$`,'Equate the powers:',
+    `$$${lin(i*a1,i*c1)} = ${lin(j*a2,j*c2)}$$`,`$$${poly([[i*a1-j*a2,'x']])} = ${j*c2-i*c1}$$`,`$$x = ${fTx(x)}$$`]],
+   ['B','Hidden quadratic',[`$$${p>0?`\\frac{${bs}^x}{${bp}}`:`${bs}^x \\times ${bp}`} = ${b}^{${s===1?'':s}x} \\times ${b}^{${-p}} = ${b}^{${poly([[s,'x'],[-p,'']])}}$$`,'Equate the powers:',
+    `$$x^2 = ${poly([[s,'x'],[-p,'']])}$$`,`$$${poly([[1,'x^2'],[-s,'x'],[p,'']])} = 0$$`,`$$(${poly([[1,'x'],[-r1,'']])})(${poly([[1,'x'],[-r2,'']])}) = 0$$`,`$$x = ${r1}\\quad\\text{or}\\quad x = ${r2}$$`]]]};
+}},
+{id:'indices5',name:'Indices 5',sub:'Evaluate and solve with fractional indices',gen(){
+  const n=[2,3][R(2)];let a,b;do{a=RI(1,n===2?9:5);b=RI(1,n===2?9:5)}while(!(a!==b&&gcd(a,b)===1));const m=RI(1,3),P=a**n,Q=b**n,neg=R(2)===0;
+  const res=neg?fr(b**m,a**m):fr(a**m,b**m),pw=`${neg?'-':''}\\frac{${m}}{${n}}`.replace(`\\frac{${n}}{${n}}`,'1');
+  const [k1,k2]=[[3,2],[5,2],[2,3],[4,3],[3,4]][R(5)],r=RI(2,k2===2?6:3),X=r**k2,K=r**k1;
+  return{q:[{t:`a) Find the exact value of $\\left(\\dfrac{${P}}{${Q}}\\right)^{${pw}}$`,m:2},{t:`b) Solve $x^{\\frac{${k1}}{${k2}}} = ${K}$`,m:2}],
+  p:[['A','Evaluate',[...(neg?['A negative power means flip the fraction:',`$$\\left(\\frac{${P}}{${Q}}\\right)^{${pw}} = \\left(${fr(Q,P)}\\right)^{\\frac{${m}}{${n}}}$$`]:[]),
+    `Take the ${n===2?'square':'cube'} root first: $\\${n===2?'sqrt':'sqrt[3]'}{\\frac{${neg?Q:P}}{${neg?P:Q}}} = ${fr(neg?b:a,neg?a:b)}$`,`$$\\left(${fr(neg?b:a,neg?a:b)}\\right)^{${m}} = ${res}$$`]],
+   ['B','Solve',[`Raise both sides to the power $\\frac{${k2}}{${k1}}$:`,`$$x = ${K}^{\\frac{${k2}}{${k1}}} = \\left(\\sqrt[${k1===2?'':k1}]{${K}}\\right)^{${k2}} = ${r}^{${k2}}$$`.replace('\\sqrt[]','\\sqrt'),
+    k1%2===0?`$$x = \\pm ${X}$$`:`$$x = ${X}$$`,...(k1%2===0?[`(both work, since $x^{\\frac{${k1}}{${k2}}} = \\left(\\sqrt[${k2}]{x}\\right)^{${k1}}$ and an even power removes the sign)`]:[])]]]};
+}},
 {id:'ineq1',name:'Inequalities 1',sub:'Linear and quadratic inequalities, set notation',gen(){
   const BIG=1e6;let a1,a2,b1,b2,k,dirL,r1,r2,e,f,g,dirQ,iv=[];
   for(;;){a1=RI(2,6);a2=RI(1,a1-1);k=RI(-6,6);b1=RI(-7,7);b2=b1+(a1-a2)*k;dirL=RI(0,1);r1=RI(-6,6);r2=RI(-6,6);if(r1>r2)[r1,r2]=[r2,r1];
@@ -1512,6 +1605,34 @@ const T=[
    ['B','Quadratic',['Rearrange to get 0 on one side:',`$$${poly([[1,'x^2'],[-(r1+r2),'x'],[r1*r2,'']])} ${opQ} 0$$`,'Factorise:',`$$${fac(r1)}${fac(r2)} ${opQ} 0$$`,
     `Critical values: $x = ${r1},\\ x = ${r2}$`,`Sketch $y = ${fac(r1)}${fac(r2)}$ (U-shaped)`,`We need the part of the graph that is ${dirQ?'negative, between the roots':'positive, outside the roots'}.`,`$$${qset}$$`]],
    ['C','Both',['Both inequalities must be true at the same time.','Draw both on a number line and find the overlap.',`Part a): $${lset}$`,`Part b): $${qset}$`,'Overlap:',`$$${aset}$$`]]]};
+}},
+{id:'ineq2',name:'Inequalities 2',sub:'Range of k from the discriminant',gen(){
+  const p=RI(1,3),t=RI(2,4),c=p*(t*t-1),lo=2*p*(1-t),hi=2*p*(1+t),none=R(2)===0;
+  const eq=`${p===1?'':p}x^2 + kx + (k + ${c}) = 0`;
+  return{q:['The equation',`$$${eq}$$`,`where $k$ is a constant, has ${none?'no real roots':'two distinct real roots'}.`,{t:`a) Show that $k^2 - ${4*p}k - ${4*p*c} ${none?'<':'>'} 0$`,m:2},{t:'b) Hence find the set of possible values of $k$, using set notation.',m:3}],
+  p:[['A','Discriminant',[`${none?'No real roots':'Two distinct real roots'} means $b^2 - 4ac ${none?'<':'>'} 0$`,`$a = ${p}$, $b = k$, $c = k + ${c}$`,`$$k^2 - 4(${p})(k + ${c}) ${none?'<':'>'} 0$$`,`$$k^2 - ${4*p}k - ${4*p*c} ${none?'<':'>'} 0$$`]],
+   ['B','Solve',['Critical values:',`$$k^2 - ${4*p}k - ${4*p*c} = 0 \\;\\Rightarrow\\; (${poly([[1,'k'],[-lo,'']])})(${poly([[1,'k'],[-hi,'']])}) = 0$$`,`$$k = ${lo}\\quad\\text{or}\\quad k = ${hi}$$`,
+    `The graph of $y = k^2 - ${4*p}k - ${4*p*c}$ is a U shape, so it is ${none?'below the axis between':'above the axis outside'} the roots.`,
+    none?`$$\\{k : ${lo} < k < ${hi}\\}$$`:`$$\\{k : k < ${lo}\\} \\cup \\{k : k > ${hi}\\}$$`]]]};
+}},
+{id:'ineq3',name:'Inequalities 3',sub:'Inequality with x in the denominator',gen(){
+  const a=RI(2,12),b=RI(1,4),c=RI(-4,4),gt=R(2)===0,r2=frc(a+b*c,b),xc=poly([[1,'x'],[-c,'']]),sym=gt?'>':'<';
+  return{q:[{t:`Solve $\\dfrac{${a}}{${xc}} ${sym} ${b}$, giving your answer in set notation.`,m:4}],
+  p:[['A','Solve',[`$${c===0?'x':`(${xc})`}$ could be negative, so multiply both sides by $${c===0?'x^2':`(${xc})^2`}$, which is positive:`,`$$${a}(${xc}) ${sym} ${b}(${xc})^2$$`,
+    `$$0 ${sym} ${b}(${xc})^2 - ${a}(${xc})$$`,`$$0 ${sym} (${xc})(${poly([[b,'x'],[-(b*c+a),'']])})$$`,`Critical values: $x = ${c}$ and $x = ${fTx(r2)}$`,
+    `The quadratic is a U shape, so it is ${gt?'negative between':'positive outside'} the critical values.`,gt?`$$\\{x : ${c} < x < ${fTx(r2)}\\}$$`:`$$\\{x : x < ${c}\\} \\cup \\{x : x > ${fTx(r2)}\\}$$`,
+    `($x = ${c}$ is excluded because the fraction is not defined there.)`]]]};
+}},
+{id:'ineq4',name:'Inequalities 4',sub:'Where is the curve below the line?',gen(){
+  let r1,r2,m,n;do{r1=RI(-5,3);r2=RI(-2,6);m=RI(-3,3);n=RI(-6,8)}while(!(r2-r1>=2&&m!==0));
+  const p=m-(r1+r2),q=n+r1*r2,C=x=>x*x+p*x+q,Ln=x=>m*x+n,cv=poly([[1,'x^2'],[p,'x'],[q,'']]),ln=poly([[m,'x'],[n,'']]),x0=r1-2,x1=r2+2,ys=[C(x0),C(x1),C((r1+r2)/2),Ln(x0),Ln(x1),0];
+  const fig=graph({x:[Math.min(x0,-1),Math.max(x1,1)],y:[Math.min(...ys)-1,Math.max(...ys)+1],fns:[C,Ln],shade:[C,Ln,r1,r2],pts:[[r1,Ln(r1),`(${r1}, ${Ln(r1)})`,-6,-8,'end'],[r2,Ln(r2),`(${r2}, ${Ln(r2)})`,6,-8]]});
+  return{q:['The curve $C$ has equation',`$$y = ${cv}$$`,'and the line $l$ has equation',`$$y = ${ln}$$`,{t:'a) Find the coordinates of the points where $l$ meets $C$.',m:3},
+    {t:'b) Hence find the set of values of $x$ for which the curve is below the line.',m:2},{t:'c) Write down the inequalities that define the region between $C$ and $l$.',m:1}],
+  p:[['A','Intersections',['Set the equations equal:',`$$${cv} = ${ln}$$`,`$$${poly([[1,'x^2'],[p-m,'x'],[q-n,'']])} = 0$$`,`$$(${poly([[1,'x'],[-r1,'']])})(${poly([[1,'x'],[-r2,'']])}) = 0$$`,
+    `$x = ${r1}$ or $x = ${r2}$`,`Points: $(${r1}, ${Ln(r1)})$ and $(${r2}, ${Ln(r2)})$`]],
+   ['B','Curve below line',[`$$${poly([[1,'x^2'],[p-m,'x'],[q-n,'']])} < 0$$`,'U-shaped, so negative between the roots:',`$$\\{x : ${r1} < x < ${r2}\\}$$`,{html:fig}]],
+   ['C','Region',[`$$${cv} \\le y \\le ${ln}$$`,'(the shaded region)']]]};
 }},
 {id:'int1',name:'Integration 1',sub:'Factor theorem and area',gen(){
   const a1=R(5)+2,a3=-(R(3)+1),a2=-(R(4)+3+0.5);
@@ -5415,6 +5536,24 @@ const T=[
     `$$${d} = \\frac{p^2}{q^2}$$`,`$$p^2 = ${d}q^2$$`,`So $p^2$ is a multiple of ${d}, so $p$ is a multiple of ${d} (${d} is prime).`,`Let $p = ${d}k$:`,
     `$$${d*d}k^2 = ${d}q^2$$`,`$$q^2 = ${d}k^2$$`,`So $q$ is also a multiple of ${d}.`,`$p$ and $q$ have a common factor of ${d}.`,`Contradiction, so $\\sqrt{${d}}$ is irrational.`]]]};
 }},
+{id:'proof3',name:'Proof 3',sub:'Completing the square to prove an inequality',gen(){
+  let b,c,d;do{b=RI(-8,8);c=RI(-5,20);d=RI(-10,8)}while(!(b!==0&&4*c>b*b&&4*d<b*b));
+  const h=frc(b,2),k=fAdd([c,1],frc(-b*b,4)),hx=poly([[1,'x'],[h,'']]),mx=fMul(frc(-b,2),[1,1]);
+  return{q:[{t:`a) Prove that $${poly([[1,'x^2'],[b,'x'],[c,'']])} > 0$ for all real values of $x$.`,m:3},{t:`b) Hence find the maximum value of $\\dfrac{1}{${poly([[1,'x^2'],[b,'x'],[c,'']])}}$ and the value of $x$ where it occurs.`,m:2},
+    {t:`c) Show by counter-example that the statement "$${poly([[1,'x^2'],[b,'x'],[d,'']])} > 0$ for all real $x$" is false.`,m:2}],
+  p:[['A','Complete the square',[`$$${poly([[1,'x^2'],[b,'x'],[c,'']])} = (${hx})^2 - ${fTx(fMul(h,h))} + ${neg(c)}$$`.replace('+ (-','- (').replace(/- \((\d+)\)/,'- $1'),`$$= (${hx})^2 + ${fTx(k)}$$`,
+    `$(${hx})^2 \\ge 0$ for all $x$, and $${fTx(k)} > 0$`,`So the expression is always at least $${fTx(k)}$, hence $> 0$ for all real $x$. $\\blacksquare$`]],
+   ['B','Maximum',['The fraction is largest when the denominator is smallest.',`$$\\text{Minimum of the denominator} = ${fTx(k)}\\text{ when }x = ${fTx(mx)}$$`,`$$\\text{Maximum} = ${k[1]===1?`\\frac{1}{${fTx(k)}}`:`\\frac{1}{${fTx(k)}} = ${fTx([k[1],k[0]])}`}$$`]],
+   ['C','Counter-example',[`Try $x = ${fTx(mx)}$ (the minimum point):`,`$$(${fTx(mx)})^2 ${b*mx[0]/mx[1]<0?'-':'+'} ${fTx([ab(b*mx[0]),mx[1]])} ${d<0?'-':'+'} ${ab(d)} = ${fTx(fAdd([d,1],frc(-b*b,4)))}$$`,'This is not greater than 0, so the statement is false.']]]};
+}},
+{id:'proof4',name:'Proof 4',sub:'Algebraic proof and disproof',gen(){
+  const typ=R(2),k=[3,5,7][R(3)],a=RI(2,5),b=RI(1,5),p=[5,11,17,41][R(4)];
+  const qa=typ?`Prove that the sum of any ${k} consecutive integers is a multiple of ${k}.`:`Prove that $(${a}n + ${b})^2 - (${a}n - ${b})^2$ is a multiple of ${4*a*b} for all integers $n$.`;
+  const pa=typ?[`Let the integers be $n, n + 1, \\dots, n + ${k-1}$.`,`$$\\text{Sum} = ${k}n + (1 + 2 + \\dots + ${k-1}) = ${k}n + ${k*(k-1)/2}$$`,`$$= ${k}(n + ${(k-1)/2})$$`,`$n + ${(k-1)/2}$ is an integer, so the sum is a multiple of ${k}. $\\blacksquare$`]:
+    [`$$(${a}n + ${b})^2 = ${a*a}n^2 + ${2*a*b}n + ${b*b}$$`,`$$(${a}n - ${b})^2 = ${a*a}n^2 - ${2*a*b}n + ${b*b}$$`,`$$\\text{Difference} = ${4*a*b}n$$`,`$n$ is an integer, so ${4*a*b}n is a multiple of ${4*a*b}. $\\blacksquare$`];
+  return{q:[{t:'a) '+qa,m:3},{t:`b) Disprove the statement: "$n^2 + n + ${p}$ is prime for every positive integer $n$."`,m:2}],
+  p:[['A','Proof',pa],['B','Counter-example',[`Try $n = ${p-1}$:`,`$$${p-1}^2 + ${p-1} + ${p} = ${(p-1)**2+p-1+p} = ${p}^2$$`,`${(p-1)**2+p-1+p} is not prime, so the statement is false.`]]]};
+}},
 {id:'quad1',name:'Quadratics 1',sub:'Discriminant with an unknown k',gen(){
   let a1,a2,a3;do{a1=R(7)+3;a2=R(7)+2;a3=R(4)+2}while(!(a1!==a2&&a1!==a3&&a2!==a3));
   const b1=a1**2,b2=4*a2,b3=4*a2*a3,c1=b2**2+4*b1*b3,c2=Math.sqrt(c1);
@@ -5652,6 +5791,43 @@ const T=[
     e3===1?`$$= ${num}$$`:`$$= \\frac{${poly([[c1,'\\sqrt{3}'],[c2,'']])}}{${d2}} = \\frac{${num}}{${e3}}$$`,
     `$$= ${poly([[[c1,d2],'\\sqrt{3}'],[[c2,d2],'']])}$$`]]]};
 }},
+{id:'surds2',name:'Surds 2',sub:'Simplify and expand surds',gen(){
+  const n=[2,3,5,6,7][R(5)];let k1,k2,k3;do{k1=RI(2,6);k2=RI(2,6);k3=RI(2,7)}while(!(k1!==k2&&k3!==k1&&k3!==k2&&k1+k2-k3!==0));
+  let a,b,c,d;do{a=RI(1,7);b=RI(1,5)*(R(2)?1:-1);c=RI(1,7);d=RI(1,5)}while(!(b*c-a*d!==0));
+  let e,f;do{e=RI(1,6);f=RI(1,4)*(R(2)?1:-1)}while(!(e!==0));
+  const s=`\\sqrt{${n}}`,S=(p,q)=>poly([[p,''],[q,s]]),tot=k1+k2-k3;
+  return{q:['Simplify, writing each answer in the form $a + b\\sqrt{'+n+'}$ or $k\\sqrt{'+n+'}$ where $a$, $b$ and $k$ are integers.',
+    {t:`a) $\\sqrt{${k1*k1*n}} + \\sqrt{${k2*k2*n}} - \\sqrt{${k3*k3*n}}$`,m:2},{t:`b) $(${S(a,b)})(${S(c,-d)})$`,m:2},{t:`c) $(${S(e,f)})^2$`,m:2}],
+  p:[['A','Simplify',['Take out square factors:',`$$\\sqrt{${k1*k1*n}} = \\sqrt{${k1*k1}}\\sqrt{${n}} = ${k1}${s}$$`,`$$\\sqrt{${k2*k2*n}} = ${k2}${s},\\quad \\sqrt{${k3*k3*n}} = ${k3}${s}$$`,
+    `$$${k1}${s} + ${k2}${s} - ${k3}${s} = ${poly([[tot,s]])}$$`]],
+   ['B','Expand',[`$$(${S(a,b)})(${S(c,-d)}) = ${joinT([`${a*c}`,poly([[-a*d,s]]),poly([[b*c,s]]),`${-b*d}(${n})`])}$$`,
+    `$$= ${S(a*c-b*d*n,b*c-a*d)}$$`]],
+   ['C','Square',[`$$(${S(e,f)})^2 = ${e}^2 + 2(${e})(${poly([[f,s]])}) + (${poly([[f,s]])})^2$$`,`$$= ${joinT([`${e*e}`,poly([[2*e*f,s]]),`${f*f*n}`])}$$`,`$$= ${S(e*e+f*f*n,2*e*f)}$$`]]]};
+}},
+{id:'surds3',name:'Surds 3',sub:'Rationalise (a + √n)/(c − √n)',gen(){
+  let n,a,c;do{n=[2,3,5,6,7,10,11][R(7)];a=RI(-6,6);c=RI(1,5)}while(!(a!==0&&c*c!==n&&a!==-c));
+  const s=`\\sqrt{${n}}`,D=c*c-n,p=frc(a*c+n,D),q=frc(a+c,D),top=poly([[a,''],[1,s]]),bot=poly([[c,''],[-1,s]]),cj=poly([[c,''],[1,s]]);
+  return{q:[{t:`Write $\\dfrac{${top}}{${bot}}$ in the form $p + q\\sqrt{${n}}$, where $p$ and $q$ are rational numbers.`,m:4}],
+  p:[['A','Rationalise',[`Multiply top and bottom by the conjugate $${cj}$:`,`$$\\frac{(${top})(${cj})}{(${bot})(${cj})}$$`,
+    `Top: $${joinT([`${a*c}`,poly([[a,s]]),poly([[c,s]]),`${n}`])} = ${poly([[a*c+n,''],[a+c,s]])}$`,
+    `Bottom: $${c}^2 - (${s})^2 = ${c*c} - ${n} = ${D}$`,`$$\\frac{${poly([[a*c+n,''],[a+c,s]])}}{${D}} = ${poly([[p,''],[q,s]])}$$`,`$p = ${fTx(p)}$, $q = ${fTx(q)}$`]]]};
+}},
+{id:'surds4',name:'Surds 4',sub:'Solve a linear equation with surds',gen(){
+  let n,m,k;do{n=[2,3,5,6,7,10,11][R(7)];m=RI(1,4);k=RI(2,12)*(R(4)?1:-1)}while(!(m*m!==n));
+  const s=`\\sqrt{${n}}`,D=m*m-n,p=frc(k*m,D),q=frc(k,D);
+  return{q:[{t:`Solve $${joinT([`x${s}`,`${k}`])} = ${m===1?'':m}x$`,m:4},'Give your answer in the form $p + q\\sqrt{'+n+'}$, where $p$ and $q$ are rational.'],
+  p:[['A','Solve',['Collect the $x$ terms on one side:',`$$${k} = ${m===1?'':m}x - x${s}$$`,`$$${k} = x(${m} - ${s})$$`,`$$x = \\frac{${k}}{${m} - ${s}}$$`,
+    `Multiply top and bottom by $${m} + ${s}$:`,`$$x = \\frac{${k}(${m} + ${s})}{${m*m} - ${n}} = \\frac{${poly([[k*m,''],[k,s]])}}{${D}}$$`,`$$x = ${poly([[p,''],[q,s]])}$$`]]]};
+}},
+{id:'surds5',name:'Surds 5',sub:'Right-angled triangle with surd sides',gen(){
+  let n,a,b,c,d;do{n=[2,3,5,7][R(4)];a=RI(2,8);b=RI(1,3);c=RI(2,9);d=RI(1,3)*(R(2)?1:-1)}while(!(c+d*Math.sqrt(n)>0.5&&!(a===c&&b===d)));
+  const s=`\\sqrt{${n}}`,P=poly([[a,''],[b,s]]),Q=poly([[c,''],[d,s]]),A0=frc(a*c+b*d*n,2),A1=frc(a*d+b*c,2),H0=a*a+b*b*n+c*c+d*d*n,H1=2*(a*b+c*d);
+  return{q:['A right-angled triangle has the two shorter sides of length',`$$(${P})\\text{ cm}\\quad\\text{and}\\quad(${Q})\\text{ cm}$$`,
+    {t:`a) Find the area of the triangle, in the form $p + q\\sqrt{${n}}$.`,m:3},{t:`b) Find the square of the length of the hypotenuse, in the form $r + t\\sqrt{${n}}$ where $r$ and $t$ are integers.`,m:3}],
+  p:[['A','Area',[`$$\\text{Area} = \\tfrac{1}{2}(${P})(${Q})$$`,`$$(${P})(${Q}) = ${poly([[a*c,''],[a*d,s],[b*c,s]])} ${b*d<0?'-':'+'} ${ab(b*d)}(${n}) = ${poly([[a*c+b*d*n,''],[a*d+b*c,s]])}$$`,
+    `$$\\text{Area} = ${poly([[A0,''],[A1,s]])}\\text{ cm}^2$$`]],
+   ['B','Hypotenuse',['Pythagoras:',`$$h^2 = (${P})^2 + (${Q})^2$$`,`$$(${P})^2 = ${poly([[a*a+b*b*n,''],[2*a*b,s]])}$$`,`$$(${Q})^2 = ${poly([[c*c+d*d*n,''],[2*c*d,s]])}$$`,`$$h^2 = ${poly([[H0,''],[H1,s]])}$$`]]]};
+}},
 {id:'suvat1',name:'SUVAT 1',sub:'Ball thrown upwards: time to hit the ground',gen(){
   const a1=(R(10)+20)/10,a2=R(5)+8,b2=Math.sqrt(a2*a2+20*a1),b3=rd((a2-b2)/10,1),b4=rd((a2+b2)/10,1);
   return{q:[`A man throws a tennis ball into the air so that, at the instant the ball leaves his hand, the ball is ${a1} m above the ground and is moving vertically upwards with speed ${a2} m s⁻¹.`,
@@ -5659,6 +5835,40 @@ const T=[
     'The ball hits the ground $T$ seconds after leaving the man\'s hand.',{t:'Using the model, find the value of $T$.',m:4}],
   p:[['A','Value of T',[gridHtml([[`s = -${a1}`],[`u = ${a2}`],['v = \\text{ not needed}'],['a = -10'],['t = T']]),'$$s = ut + \\tfrac{1}{2}at^2$$',
     `$$-${a1} = ${a2}T - 5T^2$$`,`$$5T^2 - ${a2}T - ${a1} = 0$$`,`$$T \\ne ${b3},\\quad T = ${b4}$$`]]]};
+}},
+{id:'suvat2',name:'SUVAT 2',sub:'Accelerate then brake: time and distance',gen(){
+  const u=RI(2,10),v=u+2*RI(2,8),a=[0.5,1,1.5,2,2.5][R(5)],s=(v*v-u*u)/(2*a),d=[2,2.5,4,5][R(4)],t1=(v-u)/a,t2=v/d,s2=v*v/(2*d);
+  const f=x=>String(+x.toFixed(2));
+  return{q:[`A car moves along a straight road with constant acceleration. It passes point A with speed ${u} m s⁻¹ and point B with speed ${v} m s⁻¹, where AB = ${f(s)} m.`,
+    {t:'a) Find the acceleration of the car.',m:2},{t:'b) Find the time taken to travel from A to B.',m:2},
+    `At B the driver brakes and the car decelerates uniformly at ${d} m s⁻², coming to rest at the point C.`,{t:'c) Find the distance BC.',m:2},{t:'d) Find the total time taken to travel from A to C.',m:2}],
+  p:[['A','Acceleration',[`$u = ${u}$, $v = ${v}$, $s = ${f(s)}$`,'$$v^2 = u^2 + 2as$$',`$$${v}^2 = ${u}^2 + 2a(${f(s)})$$`,`$$a = \\frac{${v*v} - ${u*u}}{${f(2*s)}} = ${a}\\text{ m s}^{-2}$$`]],
+   ['B','Time A to B',['$$v = u + at$$',`$$${v} = ${u} + ${a}t \\;\\Rightarrow\\; t = ${f(t1)}\\text{ s}$$`]],
+   ['C','Distance BC',[`$u = ${v}$, $v = 0$, $a = -${d}$`,'$$v^2 = u^2 + 2as$$',`$$0 = ${v*v} - ${2*d}s \\;\\Rightarrow\\; s = ${f(s2)}\\text{ m}$$`]],
+   ['D','Total time',[`$$0 = ${v} - ${d}t \\;\\Rightarrow\\; t = ${f(t2)}\\text{ s}$$`,`$$\\text{Total} = ${f(t1)} + ${f(t2)} = ${f(t1+t2)}\\text{ s}$$`]]]};
+}},
+{id:'suvat3',name:'SUVAT 3',sub:'Catching up: one accelerates, one has constant speed',gen(){
+  const a=[0.5,0.8,1,1.2,1.5,2,2.5][R(7)],V=RI(4,16),T=2*V/a,f=x=>String(+x.toFixed(2)),gap=V*V/(2*a);
+  return{q:[`A car P is at rest at a point O on a straight road. At the instant that P starts to move with constant acceleration ${a} m s⁻², a lorry Q passes O moving at a constant speed of ${V} m s⁻¹ in the same direction.`,
+    {t:'a) Find the time taken for P to catch up with Q.',m:3},{t:'b) Find the speed of P at that moment.',m:1},{t:'c) Find the distance from O when P catches Q.',m:1},
+    {t:'d) Find the greatest distance between P and Q before P catches up.',m:3}],
+  p:[['A','Catch up',['Both have travelled the same distance at time $t$:',`$$\\text{P: } s = \\tfrac{1}{2}(${a})t^2,\\quad \\text{Q: } s = ${V}t$$`,`$$${f(a/2)}t^2 = ${V}t$$`,`$$t(${f(a/2)}t - ${V}) = 0 \\;\\Rightarrow\\; t = \\frac{${V}}{${f(a/2)}} = ${f(T)}\\text{ s}$$`]],
+   ['B','Speed of P',[`$$v = u + at = 0 + ${a} \\times ${f(T)} = ${f(a*T)}\\text{ m s}^{-1}$$`]],
+   ['C','Distance',[`$$s = ${V} \\times ${f(T)} = ${f(V*T)}\\text{ m}$$`]],
+   ['D','Greatest gap',['The gap grows while Q is faster than P, so it is greatest when the speeds are equal:',`$$${a}t = ${V} \\;\\Rightarrow\\; t = ${f(V/a)}\\text{ s}$$`,
+    `$$\\text{Gap} = ${V}t - \\tfrac{1}{2}(${a})t^2 = ${V} \\times ${f(V/a)} - ${f(a/2)} \\times ${f(V/a)}^2 = ${f(gap)}\\text{ m}$$`]]]};
+}},
+{id:'suvat4',name:'SUVAT 4',sub:'Speed-time graph: find the time at constant speed',gen(){
+  const V=RI(6,25),t1=RI(4,15),t3=RI(3,12),T=RI(10,60),D=V*(t1/2+T+t3/2),f=x=>String(+x.toFixed(2)),tot=t1+T+t3;
+  const fig=geo({x:[-tot*0.08,tot*1.08],y:[-V*0.25,V*1.3],segs:[[0,0,tot*1.05,0],[0,0,0,V*1.25],[0,0,t1,V],[t1,V,t1+T,V],[t1+T,V,tot,0],[0,V,t1,V,1]],
+    pts:[],txt:[[-tot*0.02,V,`${V}`,'end'],[t1/2,-V*0.12,`${t1}`],[t1+T/2,-V*0.12,'T'],[t1+T+t3/2,-V*0.12,`${t3}`],[tot*1.05,-V*0.12,'t (s)','end'],[tot*0.02,V*1.2,'v (m/s)','start']]});
+  return{q:[`A train starts from rest at station A. It accelerates uniformly for ${t1} s until its speed is ${V} m s⁻¹. It then travels at this constant speed for $T$ seconds, and then decelerates uniformly for ${t3} s, coming to rest at station B.`,
+    {t:'a) Sketch a speed-time graph for the journey.',m:2},`The distance from A to B is ${f(D)} m.`,{t:'b) Find the value of $T$.',m:3},{t:'c) Find the deceleration of the train.',m:1},{t:'d) Find the average speed for the whole journey.',m:2}],
+  p:[['A','Graph',['A trapezium shape: up, flat, down.',{html:fig}]],
+   ['B','Find T',['Distance = area under the graph (a trapezium):',`$$\\tfrac{1}{2} \\times ${t1} \\times ${V} + ${V}T + \\tfrac{1}{2} \\times ${t3} \\times ${V} = ${f(D)}$$`,`$$${f(V*t1/2)} + ${V}T + ${f(V*t3/2)} = ${f(D)}$$`,
+    `$$${V}T = ${f(V*T)} \\;\\Rightarrow\\; T = ${T}$$`]],
+   ['C','Deceleration',[`$$\\text{Gradient} = \\frac{${V}}{${t3}} = ${f(V/t3)}\\text{ m s}^{-2}$$`]],
+   ['D','Average speed',[`$$\\frac{\\text{total distance}}{\\text{total time}} = \\frac{${f(D)}}{${tot}} = ${f(D/tot)}\\text{ m s}^{-1}$$`]]]};
 }},
 {id:'trig1',name:'Trigonometry 1',sub:'Equation via a quadratic in sin',gen(){
   let a1,a2,b1,b2,b3;
@@ -5949,6 +6159,42 @@ const T=[
     '$|PR|$ is the longest side. If the triangle is right-angled, then $|PQ|^2 + |QR|^2 = |PR|^2$.',
     `$$|PQ|^2 + |QR|^2 = ${d1} + ${d2} = ${d1+d2}$$`,`$$|PR|^2 = ${d3}$$`,
     right?'These are equal, so the triangle is right-angled (at $Q$).':`$${d1+d2} \\ne ${d3}$, so the triangle is not right-angled.`]]]};
+}},
+{id:'vect3',name:'Vectors 3',sub:'Position vectors: length, unit vector, dividing a line',gen(){
+  let a1,a2,b1,b2,m,n;do{a1=RI(-6,6);a2=RI(-6,6);b1=RI(-6,9);b2=RI(-6,9);m=RI(1,4);n=RI(1,4)}while(!((b1-a1)!==0&&(b2-a2)!==0&&m!==n&&gcd(m,n)===1));
+  const d1=b1-a1,d2=b2-a2,N=d1*d1+d2*d2,L=sqS(N)[0]===1?`\\sqrt{${N}}`:`\\sqrt{${N}} = ${surdTx(N)}`,ij=(x,y)=>poly([[x,'\\mathbf{i}'],[y,'\\mathbf{j}']]),c1=fAdd([a1,1],frc(m*d1,m+n)),c2=fAdd([a2,1],frc(m*d2,m+n));
+  return{q:['Relative to a fixed origin O, the points A and B have position vectors',`$$\\overrightarrow{OA} = ${ij(a1,a2)},\\quad \\overrightarrow{OB} = ${ij(b1,b2)}$$`,
+    {t:'a) Find $\\overrightarrow{AB}$.',m:1},{t:'b) Find the exact length of AB, in its simplest form.',m:2},{t:'c) Find a unit vector in the direction of $\\overrightarrow{AB}$.',m:1},
+    {t:`d) The point C lies on AB with AC : CB = ${m} : ${n}. Find the position vector of C.`,m:3}],
+  p:[['A','Vector AB',['$$\\overrightarrow{AB} = \\overrightarrow{OB} - \\overrightarrow{OA}$$',`$$= ${ij(d1,d2)}$$`]],
+   ['B','Length',[`$$|\\overrightarrow{AB}| = \\sqrt{${neg(d1)}^2 + ${neg(d2)}^2} = ${L}$$`]],
+   ['C','Unit vector',['Divide by the length:',`$$\\frac{1}{${surdTx(N)}}(${ij(d1,d2)})$$`]],
+   ['D','Point C',[`C is $\\frac{${m}}{${m+n}}$ of the way from A to B:`,`$$\\overrightarrow{OC} = \\overrightarrow{OA} + \\tfrac{${m}}{${m+n}}\\overrightarrow{AB}$$`,
+    `$$= ${ij(a1,a2)} + \\tfrac{${m}}{${m+n}}(${ij(d1,d2)})$$`,`$$= ${ij(c1,c2)}$$`]]]};
+}},
+{id:'vect4',name:'Vectors 4',sub:'Resultant force, angle and acceleration',gen(){
+  let p,q,r,s,M;do{p=RI(-8,8);q=RI(-8,8);r=RI(-8,8);s=RI(-8,8);M=RI(2,8)}while(!(p+r!==0&&q+s!==0&&p!==0&&r!==0));
+  const X=p+r,Y=q+s,ij=(x,y)=>poly([[x,'\\mathbf{i}'],[y,'\\mathbf{j}']]),mag=Math.hypot(X,Y),ang=Math.atan2(Y,X)*180/Math.PI,ref=Math.atan(ab(Y)/ab(X))*180/Math.PI;
+  return{q:[`Two forces $\\mathbf{F}_1 = (${ij(p,q)})$ N and $\\mathbf{F}_2 = (${ij(r,s)})$ N act on a particle of mass ${M} kg.`,{t:'a) Find the resultant force $\\mathbf{R}$.',m:1},
+    {t:'b) Find the magnitude of $\\mathbf{R}$.',m:2},{t:`c) Find the angle between $\\mathbf{R}$ and the vector $\\mathbf{i}$.`,m:2},{t:'d) Find the magnitude of the acceleration of the particle.',m:2},
+    {t:'e) A third force $\\mathbf{F}_3$ is added so that the particle is in equilibrium. Find $\\mathbf{F}_3$.',m:1}],
+  p:[['A','Resultant',[`$$\\mathbf{R} = (${p} + ${neg(r)})\\mathbf{i} + (${q} + ${neg(s)})\\mathbf{j} = ${ij(X,Y)}\\text{ N}$$`]],
+   ['B','Magnitude',[`$$|\\mathbf{R}| = \\sqrt{${neg(X)}^2 + ${neg(Y)}^2} = \\sqrt{${X*X+Y*Y}} = ${fmtD(mag,2)}\\text{ N}$$`]],
+   ['C','Angle',['Sketch the vector to see which quadrant it is in.',`$$\\tan^{-1}\\left(\\frac{${ab(Y)}}{${ab(X)}}\\right) = ${fmtD(ref,1)}^\\circ$$`,
+    `R points ${Y>0?'up':'down'} and to the ${X>0?'right':'left'}, so the angle with $\\mathbf{i}$ is $${fmtD(ab(ang),1)}^\\circ$ ${Y<0?'(measured below the i direction)':''}`]],
+   ['D','Acceleration',['$$\\mathbf{F} = m\\mathbf{a}$$',`$$a = \\frac{${fmtD(mag,4)}}{${M}} = ${fmtD(mag/M,2)}\\text{ m s}^{-2}$$`]],
+   ['E','Equilibrium',['The forces must add to zero:',`$$\\mathbf{F}_3 = -\\mathbf{R} = (${ij(-X,-Y)})\\text{ N}$$`]]]};
+}},
+{id:'vect5',name:'Vectors 5',sub:'Parallelogram: fourth vertex, sides and angle',gen(){
+  let A,B,C,D;do{A=[RI(-5,3),RI(-5,3)];B=[A[0]+RI(2,7),A[1]+RI(-3,3)];C=[B[0]+RI(-3,4),B[1]+RI(2,7)];D=[A[0]+C[0]-B[0],A[1]+C[1]-B[1]]}while(!((B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0])!==0));
+  const ij=(x,y)=>poly([[x,'\\mathbf{i}'],[y,'\\mathbf{j}']]),v=(P,Q)=>[Q[0]-P[0],Q[1]-P[1]],AB=v(A,B),AD=v(A,D),BD=v(B,D),sq=u=>u[0]**2+u[1]**2;
+  const ab2=sq(AB),ad2=sq(AD),bd2=sq(BD),cs=(ab2+ad2-bd2)/(2*Math.sqrt(ab2*ad2)),ang=Math.acos(cs)*180/Math.PI,area=Math.sqrt(ab2*ad2)*Math.sin(Math.acos(cs));
+  return{q:['ABCD is a parallelogram. Relative to an origin O, the position vectors of A, B and C are',`$$\\mathbf{a} = ${ij(...A)},\\quad \\mathbf{b} = ${ij(...B)},\\quad \\mathbf{c} = ${ij(...C)}$$`,
+    {t:'a) Find the position vector of D.',m:2},{t:'b) Find the exact lengths of AB and AD.',m:2},{t:'c) Find the angle DAB, to 1 decimal place.',m:3},{t:'d) Find the area of the parallelogram.',m:2}],
+  p:[['A','Point D',['In a parallelogram $\\overrightarrow{AD} = \\overrightarrow{BC}$',`$$\\overrightarrow{BC} = \\mathbf{c} - \\mathbf{b} = ${ij(C[0]-B[0],C[1]-B[1])}$$`,`$$\\mathbf{d} = \\mathbf{a} + \\overrightarrow{BC} = ${ij(...D)}$$`]],
+   ['B','Lengths',[`$$\\overrightarrow{AB} = ${ij(...AB)},\\quad |AB| = ${sqS(ab2)[0]===1?`\\sqrt{${ab2}}`:`\\sqrt{${ab2}} = ${surdTx(ab2)}`}$$`,`$$\\overrightarrow{AD} = ${ij(...AD)},\\quad |AD| = ${sqS(ad2)[0]===1?`\\sqrt{${ad2}}`:`\\sqrt{${ad2}} = ${surdTx(ad2)}`}$$`]],
+   ['C','Angle',[`$$\\overrightarrow{BD} = ${ij(...BD)},\\quad |BD|^2 = ${bd2}$$`,'Cosine rule in triangle ABD:',`$$\\cos A = \\frac{${ab2} + ${ad2} - ${bd2}}{2\\sqrt{${ab2}}\\sqrt{${ad2}}} = ${fmtD(cs,4)}$$`,`$$A = ${fmtD(ang,1)}^\\circ$$`]],
+   ['D','Area',[`$$\\text{Area} = |AB||AD|\\sin A = \\sqrt{${ab2}} \\times \\sqrt{${ad2}} \\times \\sin ${fmtD(ang,1)}^\\circ = ${fmtD(area,1)}$$`,'(It is twice the area of triangle ABD.)']]]};
 }},
 {id:'y10_compound',subj:'y10',name:'Compound interest',sub:'Savings growing by a percentage each year',gen(){
   const nm=['Toby','Amira','Jack','Priya','Leo','Chloe'][R(6)],P=(R(15)+4)*500,r=R(5)+2,n=R(4)+2,m=1+r/100,A=P*m**n;
@@ -27843,13 +28089,13 @@ function geo(o){
 }
 // workbook menu, from the Home sheet
 const AREAS=[
- [12,'Quadratics','Quadratics',[1,2,3,4,5,6,7,8,9]],[12,'Factor Theorem','Factor Theorem',[1,2,4]],
+ [12,'Quadratics','Quadratics',[1,2,3,4,5,6,7,8,9]],[12,'Factor Theorem','Factor Theorem',[1,2,3,4,5,6]],
  [12,'Equations','Equations',[1,2,3,4,5,6,7,8,9,10,11,12]],[12,'Circles','Circles',[1,2,3,4,5]],
  [12,'Differentiation','Differentiation',[1,2,10,11,12]],[12,'Integration','Integration',[1,2,3,4,15,16,17,18,19,21,22]],
- [12,'Binomial','Binomial',[1,2,3]],[12,'Logs','Logs',[1,2,3,4,5,6,7,8,9,10]],
- [12,'Trigonometry','Trigonometry',[1,2,3,16,17,18,19]],[12,'Vectors','Vectors',[1,2]],
- [12,'Surds','Surds',[1]],[12,'SUVAT','SUVAT',[1]],[12,'Indices','Indices',[1,2]],[12,'Inequalities','Inequalities',[1]],
- [12,'Proof (Year 12 and 13)','Proof',[1,2]],
+ [12,'Binomial','Binomial',[1,2,3,11,12,13]],[12,'Logs','Logs',[1,2,3,4,5,6,7,8,9,10]],
+ [12,'Trigonometry','Trigonometry',[1,2,3,16,17,18,19]],[12,'Vectors','Vectors',[1,2,3,4,5]],
+ [12,'Surds','Surds',[1,2,3,4,5]],[12,'SUVAT','SUVAT',[1,2,3,4]],[12,'Indices','Indices',[1,2,3,4,5]],[12,'Inequalities','Inequalities',[1,2,3,4]],
+ [12,'Proof (Year 12 and 13)','Proof',[1,2,3,4]],
  [13,'Partial Fractions','Partial Fractions',[1,2,3]],[13,'Differentiation','Differentiation',[3,4,5,6,7,8,9,13,14,15,16]],
  [13,'Integration','Integration',[5,6,7,8,9,10,11,12,13,14,20,23,24,25,26,27]],
  [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20]],[13,'Differential Equations','Differential Equations',[1,2]],

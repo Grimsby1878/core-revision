@@ -219,6 +219,10 @@ function poly(ts){let s='';for(const [c,v] of ts){
   return s||'0';}
 const frc=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]}; // reduced fraction [num,den]
 const fAdd=(a,b)=>frc(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),fMul=(a,b)=>frc(a[0]*b[0],a[1]*b[1]),fTx=a=>fr(a[0],a[1]); // fraction sum, product, LaTeX
+function sqS(N){let k=1;for(let i=2;i*i<=N;i++)while(N%(i*i)===0){N/=i*i;k*=i}return[k,N]} // sqrt N = k sqrt r -> [k,r]
+const surdTx=N=>{const[k,r]=sqS(N);return r===1?`${k}`:`${k===1?'':k}\\sqrt{${r}}`};
+const xpow=(n,d=1,v='x')=>{[n,d]=frc(n,d);return n===0?'':n===1&&d===1?v:`${v}^{${d===1?n:(n<0?'-':'')+`\\frac{${ab(n)}}{${d}}`}}`}; // x^(n/d)
+const joinT=arr=>arr.filter(t=>t&&t!=='0').reduce((acc,t,i)=>!acc?t:acc+(t.startsWith('-')?' - '+t.slice(1):' + '+t),'')||'0'; // join signed terms
 const fmtD=(x,n=2)=>{const v=rd(x,n);return(Object.is(v,-0)?0:v).toFixed(n)}; // fixed decimals
 const piFr=(n,d)=>{[n,d]=frc(n,d);const t=(n===1?'':n===-1?'-':n)+'\\pi';return d===1?t:`\\frac{${t}}{${d}}`}; // n pi / d
 function arcSeg(r,t0,t1,cx=0,cy=0,n=32){const s=[];for(let i=0;i<n;i++){const a=t0+(t1-t0)*i/n,b=t0+(t1-t0)*(i+1)/n;s.push([cx+r*Math.cos(a),cy+r*Math.sin(a),cx+r*Math.cos(b),cy+r*Math.sin(b)])}return s}
@@ -350,13 +354,13 @@ function geo(o){
 }
 // workbook menu, from the Home sheet
 const AREAS=[
- [12,'Quadratics','Quadratics',[1,2,3,4,5,6,7,8,9]],[12,'Factor Theorem','Factor Theorem',[1,2,4]],
+ [12,'Quadratics','Quadratics',[1,2,3,4,5,6,7,8,9]],[12,'Factor Theorem','Factor Theorem',[1,2,3,4,5,6]],
  [12,'Equations','Equations',[1,2,3,4,5,6,7,8,9,10,11,12]],[12,'Circles','Circles',[1,2,3,4,5]],
  [12,'Differentiation','Differentiation',[1,2,10,11,12]],[12,'Integration','Integration',[1,2,3,4,15,16,17,18,19,21,22]],
- [12,'Binomial','Binomial',[1,2,3]],[12,'Logs','Logs',[1,2,3,4,5,6,7,8,9,10]],
- [12,'Trigonometry','Trigonometry',[1,2,3,16,17,18,19]],[12,'Vectors','Vectors',[1,2]],
- [12,'Surds','Surds',[1]],[12,'SUVAT','SUVAT',[1]],[12,'Indices','Indices',[1,2]],[12,'Inequalities','Inequalities',[1]],
- [12,'Proof (Year 12 and 13)','Proof',[1,2]],
+ [12,'Binomial','Binomial',[1,2,3,11,12,13]],[12,'Logs','Logs',[1,2,3,4,5,6,7,8,9,10]],
+ [12,'Trigonometry','Trigonometry',[1,2,3,16,17,18,19]],[12,'Vectors','Vectors',[1,2,3,4,5]],
+ [12,'Surds','Surds',[1,2,3,4,5]],[12,'SUVAT','SUVAT',[1,2,3,4]],[12,'Indices','Indices',[1,2,3,4,5]],[12,'Inequalities','Inequalities',[1,2,3,4]],
+ [12,'Proof (Year 12 and 13)','Proof',[1,2,3,4]],
  [13,'Partial Fractions','Partial Fractions',[1,2,3]],[13,'Differentiation','Differentiation',[3,4,5,6,7,8,9,13,14,15,16]],
  [13,'Integration','Integration',[5,6,7,8,9,10,11,12,13,14,20,23,24,25,26,27]],
  [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20]],[13,'Differential Equations','Differential Equations',[1,2]],
