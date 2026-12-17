@@ -372,7 +372,7 @@ const PAREAS=[
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
  ["Forces",[['p_forces1','P'],['p_forces2',''],['p_forces3',''],['p_forces4','P'],['p_forces5','P'],['p_forces6','P'],['p_forces7',''],['p_forces8',''],['p_forces9',''],['p_forces10','P'],['p_forces11','P'],['p_forces12','P'],['p_pp14q2forces','M'],['p_forces14',''],['p_forces15','P']]],
  ["Momentum",[['p_momentum1',''],['p_momentum2',''],['p_momentum3',''],['p_momentum4',''],['p_momentum5','']]],
- ["Momentum in 2D",[['p_momentum6','P'],['p_momentum7','P']]],
+ ["Momentum in 2D",[['p_momentum6','P'],['p_momentum7','P'],['p_momentum8','P'],['p_momentum9','P'],['p_momentum10','P'],['p_momentum11','P']]],
  ["Impulse",[['p_impulse1','P'],['p_impulse2','P'],['p_impulse3','P'],['p_impulse4','P'],['p_impulse5','P'],['p_impulse6','P'],['p_impulse7','P']]],
  ["Moments",[['p_moments1',''],['p_moments2',''],['p_moments3','P'],['p_moments4',''],['p_moments5',''],['p_moments6',''],['p_moments7',''],['p_moments8',''],['p_moments9','P'],['p_moments10','P'],['p_moments11',''],['p_pp12q1moments',''],['p_pp14q1moments',''],['p_moments14',''],['p_moments15','']]],
  ["Energy",[['p_energy1',''],['p_energy2',''],['p_energy3',''],['p_energy4',''],['p_energy5',''],['p_energy6','P'],['p_energy7','P'],['p_energy8','P'],['p_energy9','P'],['p_energy10','P'],['p_energy11','P']]],
@@ -381,13 +381,14 @@ const PAREAS=[
  ["Work and Power",[['p_work1',''],['p_work2',''],['p_work3',''],['p_work4',''],['p_work5',''],['p_work6',''],['p_work7',''],['p_power8',''],['p_work9',''],['p_work10','P']]],
  ["Youngs",[['p_youngs0','P'],['p_young1','P'],['p_young2','P'],['p_youngs3','P'],['p_youngs4','P'],['p_youngs5','P'],['p_youngs6','P'],['p_youngs7','P'],['p_youngs8','P'],['p_youngs9','P'],['p_youngs10','P']]],
  ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P']]],
- ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P']]],
+ ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P'],['p_circular6','P'],['p_circular7','P'],['p_circular8','P'],['p_circular9','P']]],
  ["SHM",[['p_shm1','P'],['p_shm2','P'],['p_shm3','P'],['p_shm4','P']]],
  ["Friction",[['p_friction1',''],['p_friction2',''],['p_friction3',''],['p_friction4',''],['p_friction5',''],['p_pp12q3friction',''],['p_friction7',''],['p_friction8',''],['p_friction9','']]],
  ["Circuits",[['p_elec1','P'],['p_elec2','P']]],
  ["Photoelectric Effect",[['p_photo1','P']]],
  ["Capacitors",[['p_cap1','P'],['p_cap2','P'],['p_cap3','P'],['p_cap4','P'],['p_cap5','P'],['p_cap6','P'],['p_cap7','P'],['p_cap8','P']]],
  ["Electric Fields",[['p_efield1','P'],['p_efield2','P'],['p_efield3','P'],['p_efield4','P'],['p_efield5','P'],['p_efield6','P'],['p_efield7','P'],['p_efield8','P']]],
+ ["Magnetic Fields and Induction",[['p_mag1','P'],['p_mag2','P'],['p_mag3','P'],['p_mag4','P'],['p_mag5','P'],['p_mag6','P'],['p_mag7','P'],['p_mag8','P']]],
  ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
 const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
  ['Year 13 June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
@@ -420,7 +421,7 @@ const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year
 const MKA={open:false,note:''}; // private tab state (see MKA section below)
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
-const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields']; // physics areas taught in Year 13; the rest are Year 12
+const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));

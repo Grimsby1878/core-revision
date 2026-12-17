@@ -2572,6 +2572,106 @@ const T=[
      ['B','Radius of orbit',['Gravitational force = centripetal force','$$\\frac{GMm}{r^2} = mr\\omega^2 \\;\\Rightarrow\\; r^3 = \\frac{GM}{\\omega^2}$$','(G = gravitational constant, M = mass of the Earth, m = mass of the telescope)',`$$r^3 = \\frac{6.67\\times 10^{-11} \\times 5.9722\\times 10^{24}}{${b1}^2}$$`,`$$r = ${sci(b5,3)}\\text{ m}$$`]],
      ['C','Centripetal force',['$$F = mr\\omega^2$$',`$$F = ${a2}\\times 10^4 \\times ${sci(b5,3)} \\times ${b1}^2 = ${sci(b7,3)}\\text{ N}$$`]]]};
 }},
+{id:'p_circular6',subj:'phys',name:'Circular Motion 6',sub:'Vertical circle: bucket or ball on a string',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [obj,m]=Pick(['a bucket of water',RS(1.5,4.0,0.5)],['a ball',RS(0.10,0.50,0.05)]),r=RS(0.5,1.2,0.1),vmin=Math.sqrt(g*r),vt=P(vmin*RS(1.2,1.8,0.1),2),Tt=m*vt*vt/r-m*g,vb=Math.sqrt(vt*vt+4*g*r),Tb=m*g+m*vb*vb/r;
+  return{q:[`A student whirls ${obj} of mass ${F(m,2)} kg in a vertical circle of radius ${F(r,1)} m on a light rope. At the top of the circle its speed is ${vt} m s⁻¹.`,
+   {t:'a) Calculate the minimum speed at the top for the rope to stay taut.',m:2},
+   {t:'b) Calculate the tension in the rope at the top of the circle.',m:2},
+   {t:'c) Use conservation of energy to calculate the speed at the bottom of the circle.',m:2},
+   {t:'d) Calculate the tension in the rope at the bottom of the circle.',m:2}],
+  p:[['A','Minimum speed',['At the minimum speed the weight alone provides the centripetal force: $mg = \\dfrac{mv^2}{r}$ (1)',`$v = \\sqrt{gr} = \\sqrt{9.81\\times ${F(r,1)}} = ${L(vmin,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['B','Tension at the top',['Both act downwards (towards the centre): $T + mg = \\dfrac{mv^2}{r}$ (1)',`$T = \\dfrac{${F(m,2)}\\times ${vt}^2}{${F(r,1)}} - ${F(m,2)}\\times 9.81 = ${L(Tt,3)}\\text{ N}$ (1)`]],
+     ['C','Speed at the bottom',['$\\tfrac12mv_b^2 = \\tfrac12mv_t^2 + mg(2r)$ (1)',`$v_b = \\sqrt{${vt}^2 + 4\\times 9.81\\times ${F(r,1)}} = ${L(vb,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Tension at the bottom',['Tension up, weight down: $T - mg = \\dfrac{mv^2}{r}$ (1)',`$T = ${F(m,2)}\\times 9.81 + \\dfrac{${F(m,2)}\\times ${L(vb,3)}^2}{${F(r,1)}} = ${L(Tb,3)}\\text{ N}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Adding a "centripetal force" as an extra force on the diagram. It is the resultant of the real forces (tension and weight).','Getting the signs wrong: at the top the weight helps, at the bottom it opposes, so the tension is largest at the bottom.','Using a height of r instead of 2r between the top and the bottom.','"The water stays in because of a force pushing outwards." There is no outward force: the water is accelerating towards the centre.']]]};
+}},
+{id:'p_circular7',subj:'phys',name:'Circular Motion 7',sub:'Fairground swing ride (conical pendulum)',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const th=Pick(25,30,35,40,45,50),r=RS(4.0,9.0,0.5),m=RS(50,90,5),t=Math.tan(th*Math.PI/180),v=Math.sqrt(r*g*t),T=2*Math.PI*r/v,Tn=m*g/Math.cos(th*Math.PI/180);
+  return{q:[`On a fairground swing ride, a rider of total mass (with seat) ${m} kg moves in a horizontal circle of radius ${F(r,1)} m. The chain makes an angle of ${th}° with the vertical.`,
+   {t:'a) Show that tan θ = v²/(rg), where θ is the angle of the chain to the vertical.',m:3},
+   {t:'b) Calculate the speed of the rider.',m:2},
+   {t:'c) Calculate the time for one revolution.',m:1},
+   {t:'d) Calculate the tension in the chain.',m:2}],
+  p:[['A','Show that',['Vertically: $T\\cos\\theta = mg$ (1)','Horizontally: $T\\sin\\theta = \\dfrac{mv^2}{r}$ (1)','Dividing: $\\tan\\theta = \\dfrac{v^2}{rg}$ (1)']],
+     ['B','Speed',[`$v = \\sqrt{rg\\tan\\theta} = \\sqrt{${F(r,1)}\\times 9.81\\times\\tan ${th}°}$ (1)`,`$v = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','Period',[`$\\text{period} = \\dfrac{2\\pi r}{v} = ${L(T,3)}\\text{ s}$ (1)`]],
+     ['D','Tension',['$T = \\dfrac{mg}{\\cos\\theta}$ (1)',`$T = \\dfrac{${m}\\times 9.81}{\\cos ${th}°} = ${L(Tn,3)}\\text{ N}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Mixing up sin and cos: check which side of the angle each component is on.','Adding a separate centripetal force. The horizontal component of the tension is the centripetal force.','Thinking the angle depends on the mass of the rider. The mass cancels, so heavy and light riders swing out to the same angle.','Leaving the calculator in radians.']]]};
+}},
+{id:'p_circular8',subj:'phys',name:'Circular Motion 8',sub:'Car over a hump-back bridge',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const r=RS(15,40,1),m=RS(800,1600,50),vmax=Math.sqrt(g*r),v=P(vmax*RS(0.4,0.9,0.05),2),N=m*g-m*v*v/r;
+  return{q:[`A car of mass ${m} kg drives over a hump-back bridge. The top of the bridge is an arc of a vertical circle of radius ${r} m.`,
+   {t:`a) Calculate the normal contact force on the car at the top of the bridge when it travels at ${v} m s⁻¹.`,m:3},
+   {t:'b) Calculate the maximum speed at which the car can go over the top without losing contact with the road.',m:2},
+   {t:'c) A passenger says they feel lighter at the top. Explain this.',m:2}],
+  p:[['A','Contact force',['Resultant force towards the centre (down): $mg - N = \\dfrac{mv^2}{r}$ (1)',`$N = ${m}\\times 9.81 - \\dfrac{${m}\\times ${v}^2}{${r}}$ (1)`,`$N = ${L(N,3)}\\text{ N}$ (1)`]],
+     ['B','Maximum speed',['Contact is just lost when N = 0: $mg = \\dfrac{mv^2}{r}$ (1)',`$v = \\sqrt{gr} = \\sqrt{9.81\\times ${r}} = ${L(vmax,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','Feeling lighter',['The seat pushes up on the passenger with less than their weight, because part of the weight provides the centripetal force (1)','We feel the contact force, not our weight, so they feel lighter; their weight has not changed (1)']],
+     ['X','Mistakes and misconceptions',['Writing N − mg = mv²/r at the top. The centre is below the car, so the resultant must point down: mg − N.','Thinking weight changes at the top. Only the contact force changes.','Thinking the maximum speed depends on the mass of the car. The mass cancels.']]]};
+}},
+{id:'p_circular9',subj:'phys',name:'Circular Motion 9',sub:'Washing machine spin: rpm, angular speed and why water leaves',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const rpm=Pick(800,1000,1200,1400,1600),r=RS(0.20,0.30,0.01),m=RS(0.2,1.5,0.1),w=rpm*2*Math.PI/60,v=w*r,a=w*w*r,Fc=m*a;
+  return{q:[`The drum of a washing machine has a radius of ${F(r,2)} m and spins at ${rpm} revolutions per minute. A wet towel of mass ${F(m,1)} kg is pressed against the inside of the drum.`,
+   {t:'a) Calculate the angular velocity of the drum in rad s⁻¹.',m:2},
+   {t:'b) Calculate the speed of the towel.',m:1},
+   {t:'c) Calculate the centripetal acceleration of the towel, and express it as a multiple of g.',m:2},
+   {t:'d) Calculate the resultant force on the towel.',m:1},
+   {t:'e) Explain why water leaves the towel through the holes in the drum.',m:2}],
+  p:[['A','Angular velocity',['$\\omega = \\dfrac{2\\pi\\times\\text{rev per min}}{60}$ (1)',`$\\omega = \\dfrac{2\\pi\\times ${rpm}}{60} = ${L(w,3)}\\text{ rad s}^{-1}$ (1)`]],
+     ['B','Speed',[`$v = \\omega r = ${L(w,3)}\\times ${F(r,2)} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','Acceleration',[`$a = \\omega^2 r = ${L(w,3)}^2\\times ${F(r,2)} = ${L(a,3)}\\text{ m s}^{-2}$ (1)`,`$\\dfrac{a}{g} = ${L(a/g,3)}$, so about ${Sig(a/g,2)} g (1)`]],
+     ['D','Resultant force',[`$F = ma = ${F(m,1)}\\times ${L(a,3)} = ${L(Fc,3)}\\text{ N}$, towards the centre (1)`]],
+     ['E','Water leaving',['The drum wall pushes the towel towards the centre, providing the centripetal force; at a hole there is nothing to push on the water (1)','With no centripetal force, the water carries on in a straight line at a tangent to the circle, through the hole (1)']],
+     ['X','Mistakes and misconceptions',['Using rpm as ω. Convert: × 2π ÷ 60.','"Water is flung outwards by centrifugal force." No outward force acts: the water just keeps moving in a straight line when nothing pulls it round.','Thinking the resultant force on an object moving at constant speed in a circle is zero. It is accelerating, so there is a resultant force towards the centre.']]]};
+}},
 {id:'p_connected1',subj:'phys',name:'Connected 1',sub:'Two particles pulled along a rough plane',gen(){
   let a1,a2,a3,a4,a5;do{a1=R(30)+50;a2=R(40)+20;a3=R(25)+30;a4=R(3)+5;a5=R(4)+2}while(!(a1>a2&&a4>a5));a1/=10;a2/=10;
   const b1=a3-(a4+a5),b2=rd(a1+a2,1),b4=rd(b1/b2,2),b5=rd(a2*b4,3),b7=rd(b5+a5,2);
@@ -4850,6 +4950,217 @@ const T=[
      ['C','Can it land on the green?',['Use SUVAT vertically to find the angle of the initial velocity:',suv(aa3,`${b2}\\sin\\theta`,'\\text{not needed}',-9.8,aa2),'$$s = ut + \\tfrac{1}{2}at^2$$',`$$${aa3} = ${b2}\\sin\\theta \\times ${aa2} - \\tfrac{1}{2} \\times 9.8 \\times ${aa2}^2$$`,`$$${b25}\\sin\\theta = ${b3}$$`,`$$\\sin\\theta = ${b4} \\;\\Rightarrow\\; \\theta = ${b6}^\\circ$$`,
       `$$\\text{Horizontal distance} = ${b2}\\cos ${b6}^\\circ \\times ${aa2} = ${b7}\\text{ m}$$`,b7<aa4?`No: the ball travels only ${b7} m horizontally, less than the ${aa4} m to the green, so it falls short.`:`Yes: the green starts ${aa4} m away and the ball travels ${b7} m horizontally, so it reaches the green and could land on it (assuming the green extends that far).`]]]};
 }},
+{id:'p_mag1',subj:'phys',name:'Magnetic Fields 1',sub:'Core practical: current balance to find B',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Lc=RS(4.0,8.0,0.5),B=RS(40,120,5)*1e-3,I=RS(1.0,5.0,0.5),Fo=B*I*Lc/100,dm=P(Fo/g*1000,3),Bc=dm/1000*g/(I*Lc/100);
+  return{q:[`A U-shaped magnet sits on a top-pan balance. A horizontal straight wire is clamped between its poles so that ${F(Lc,1)} cm of the wire is in the field, at right angles to it. When a current of ${F(I,1)} A flows in the wire, the balance reading increases by ${dm} g.`,
+   {t:'a) Calculate the force on the wire.',m:2},
+   {t:'b) Calculate the magnetic flux density between the poles.',m:2},
+   {t:'c) Explain why the balance reading increases, even though the force from the field acts on the wire.',m:2},
+   {t:'d) State what happens to the balance reading if the current is reversed.',m:1}],
+  p:[['A','Force',['Change in reading × g gives the force: $F = \\Delta m\\,g$ (1)',`$F = ${dm}\\times 10^{-3}\\times 9.81 = ${L(Fo,3)}\\text{ N}$ (1)`]],
+     ['B','Flux density',['$F = BIl$, so $B = \\dfrac{F}{Il}$ (1)',`$B = \\dfrac{${L(Fo,3)}}{${F(I,1)}\\times ${F(Lc/100,3)}} = ${L(Bc,3)}\\text{ T}$ (1)`]],
+     ['C','Why the reading rises',['The field exerts an upward force on the wire (1)','By Newton\'s third law the wire exerts an equal and opposite (downward) force on the magnet, so the balance reads more (1)']],
+     ['D','Current reversed',[`The forces reverse, so the reading decreases by ${dm} g (compared with no current) (1)`]],
+     ['X','Mistakes and misconceptions',['Forgetting to convert grams to kg and multiply by g to get a force.','Using the whole length of the wire instead of the length inside the field.','Thinking a magnetic field exerts a force on a wire whatever its direction. There is no force if the current is parallel to the field.','Units: 1 T = 1 N A⁻¹ m⁻¹; mT must be × 10⁻³.']]]};
+}},
+{id:'p_mag2',subj:'phys',name:'Magnetic Fields 2',sub:"F = BIl sin θ and Fleming's left-hand rule",gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const B=RS(0.05,0.40,0.01),I=RS(2,12,0.5),Lm=RS(0.10,0.50,0.05),th=Pick(20,30,35,40,50,60,70),F9=B*I*Lm,Fa=F9*Math.sin(th*Math.PI/180);
+  const cd=Pick('to the right','to the left'),fd=Pick('into','out of'),up=(cd==='to the right')===(fd==='into');
+  return{q:[`A straight wire of length ${F(Lm,2)} m carries a current of ${F(I,1)} A in a uniform magnetic field of flux density ${F(B,2)} T.`,
+   {t:'a) Calculate the force on the wire when it is at right angles to the field.',m:2},
+   {t:`b) The wire is turned so that it makes an angle of ${th}° with the field. Calculate the new force.`,m:2},
+   {t:'c) State the angle between the wire and the field for which the force is zero.',m:1},
+   {t:`d) The wire lies in the plane of the page with the current flowing ${cd}. The field points ${fd} the page. State the direction of the force on the wire.`,m:1}],
+  p:[['A','Wire at 90°',['$F = BIl$ (1)',`$F = ${F(B,2)}\\times ${F(I,1)}\\times ${F(Lm,2)} = ${L(F9,3)}\\text{ N}$ (1)`]],
+     ['B','Wire at '+th+'°',['$F = BIl\\sin\\theta$ (1)',`$F = ${L(F9,3)}\\times\\sin ${th}° = ${L(Fa,3)}\\text{ N}$ (1)`]],
+     ['C','Zero force',['0° (wire parallel to the field) (1)']],
+     ['D','Direction',[`Fleming's left-hand rule: first finger = field (${fd} the page), second finger = current (${cd}), thumb = force: ${up?'up':'down'} the page (1)`]],
+     ['X','Mistakes and misconceptions',["Using the right hand. Fleming's left-hand rule is for motors (force on a current); the right hand is for generators.",'Using cos θ instead of sin θ: θ is the angle between the wire and the field.','Thinking the force is along the field lines. It is at right angles to both the field and the current.','Using electron flow instead of conventional current direction.']]]};
+}},
+{id:'p_mag3',subj:'phys',name:'Magnetic Fields 3',sub:'Charged particle moving in a magnetic field',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [nm,m,q,sh,md]=Pick(['An electron',ME,QE,'electron','9.11 × 10⁻³¹ kg, charge −1.60 × 10⁻¹⁹ C'],['A proton',MP,QE,'proton','1.67 × 10⁻²⁷ kg, charge +1.60 × 10⁻¹⁹ C'],['An alpha particle',6.64e-27,2*QE,'alpha particle','6.64 × 10⁻²⁷ kg, charge +3.20 × 10⁻¹⁹ C']);
+  const v=P(sh==='electron'?RS(1,9,1)*1e6:RS(1,9,1)*1e5,1),B=sh==='electron'?RS(1,9,1)*1e-4:RS(0.05,0.50,0.05),Fo=B*q*v,r=m*v/(B*q),T=2*Math.PI*m/(B*q);
+  return{q:[`${nm} (mass ${md}) moves at ${Sci(v,1)} m s⁻¹ at right angles to a uniform magnetic field of flux density ${sh==='electron'?Sci(B,1):F(B,2)} T.`,
+   {t:`a) Calculate the magnetic force on the ${sh}.`,m:2},
+   {t:`b) Explain why the ${sh} moves in a circle.`,m:2},
+   {t:'c) Calculate the radius of the circle.',m:2},
+   {t:'d) Show that the time for one revolution does not depend on the speed, and calculate it.',m:3}],
+  p:[['A','Force',['$F = Bqv$ (1)',`$F = ${L(B,2)}\\times ${L(q,3)}\\times ${L(v,1)} = ${L(Fo,3)}\\text{ N}$ (1)`]],
+     ['B','Circular path',['The force is always at right angles to the velocity, so it changes the direction but not the speed (1)','A force of constant size perpendicular to the velocity is a centripetal force, giving circular motion (1)']],
+     ['C','Radius',['$Bqv = \\dfrac{mv^2}{r}$, so $r = \\dfrac{mv}{Bq} = \\dfrac{p}{Bq}$ (1)',`$r = \\dfrac{${L(m,3)}\\times ${L(v,1)}}{${L(B,2)}\\times ${L(q,3)}} = ${L(r,3)}\\text{ m}$ (1)`]],
+     ['D','Period',['$T = \\dfrac{2\\pi r}{v} = \\dfrac{2\\pi m}{Bq}$ (1)','v cancels, so T does not depend on the speed (a faster particle moves in a bigger circle) (1)',`$T = \\dfrac{2\\pi\\times ${L(m,3)}}{${L(B,2)}\\times ${L(q,3)}} = ${L(T,3)}\\text{ s}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Thinking the magnetic force speeds the particle up. It does no work, because it is perpendicular to the motion.','Using the charge of an electron for an alpha particle (it is 2e).',"Using the left-hand rule for an electron without reversing the current direction: conventional current is opposite to the electron's motion.",'Thinking a faster particle goes round in less time. It goes in a larger circle in the same time.']]]};
+}},
+{id:'p_mag4',subj:'phys',name:'Magnetic Fields 4',sub:'Mass spectrometer: velocity selector and isotopes',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [el,a1,a2]=Pick(['neon',20,22],['chlorine',35,37],['magnesium',24,26],['lithium',6,7],['boron',10,11]),u=1.66e-27;
+  let Vp,dmm,B1,E,v,B2,r1;do{Vp=RS(200,1500,50);dmm=RI(5,20);B1=RS(0.05,0.30,0.01);E=Vp/(dmm/1000);v=E/B1;B2=RS(0.10,0.60,0.05);r1=a1*u*v/(B2*QE)}while(r1<0.03||r1>0.4);
+  const r2=a2*u*v/(B2*QE),sep=2*(r2-r1);
+  return{q:[`In a mass spectrometer, singly charged positive ions of ${el} pass through a velocity selector. This has parallel plates ${dmm} mm apart with a p.d. of ${Vp} V, and a magnetic field of ${F(B1,2)} T at right angles to the electric field. Ions that pass straight through enter a region with a magnetic field of ${F(B2,2)} T, where they travel in semicircles before hitting a detector. (1 u = 1.66 × 10⁻²⁷ kg)`,
+   {t:'a) Show that the speed of the ions that pass straight through the velocity selector is v = E/B, and calculate it.',m:3},
+   {t:`b) Calculate the radius of the path of ${el}-${a1} ions (mass ${a1} u).`,m:2},
+   {t:`c) Calculate the distance between the points where ${el}-${a1} and ${el}-${a2} ions hit the detector.`,m:2}],
+  p:[['A','Velocity selector',['No deflection, so electric force = magnetic force: $qE = Bqv$, so $v = \\dfrac{E}{B}$ (1)',`$E = \\dfrac{${Vp}}{${dmm}\\times 10^{-3}} = ${L(E,3)}\\text{ V m}^{-1}$ (1)`,`$v = \\dfrac{${L(E,3)}}{${F(B1,2)}} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['B','Radius',['$r = \\dfrac{mv}{Bq}$ (1)',`$r = \\dfrac{${a1}\\times 1.66\\times 10^{-27}\\times ${L(v,3)}}{${F(B2,2)}\\times 1.60\\times 10^{-19}} = ${L(r1,3)}\\text{ m}$ (1)`]],
+     ['C','Separation',[`$r_{${a2}} = \\dfrac{${a2}}{${a1}}\\times ${L(r1,3)} = ${L(r2,3)}\\text{ m}$ (1)`,`They hit the detector a diameter from the entry point, so the separation is $2(${L(r2,3)} - ${L(r1,3)}) = ${L(sep,3)}\\text{ m}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Using the radius instead of the diameter for where the ions land after a semicircle.','Mixing up the two magnetic fields: the selector field sets the speed, the second field sets the radius.','Thinking heavier ions are deflected more. At the same speed and charge, heavier ions follow a larger radius (they are deflected less).','Forgetting to convert atomic mass units to kg.']]]};
+}},
+{id:'p_mag5',subj:'phys',name:'Magnetic Fields 5',sub:"Flux linkage and Faraday's law: a changing field through a coil",gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const N=RS(50,500,50),sc=RI(2,8),A=(sc/100)**2,B1=RS(20,200,10),dB=RS(10,B1-10,10),up=Math.random()<0.5,B2=up?B1+dB:B1-dB,t=Pick(0.05,0.1,0.2,0.25,0.4,0.5);
+  const Ph1=B1*1e-3*A,dNP=N*dB*1e-3*A,emf=dNP/t;
+  return{q:[`A flat square coil of ${N} turns, each of side ${sc} cm, is placed with its plane at right angles to a uniform magnetic field of ${B1} mT. The flux density is ${up?'increased':'reduced'} steadily to ${B2} mT in ${t} s.`,
+   {t:'a) Calculate the magnetic flux through the coil at the start.',m:2},
+   {t:'b) Calculate the change in flux linkage.',m:2},
+   {t:'c) Calculate the e.m.f. induced in the coil.',m:2},
+   {t:"d) The ends of the coil are joined to make a complete circuit. Use Lenz's law to explain the effect of the induced current on the field through the coil.",m:2},
+   {t:'e) State the e.m.f. if the same change happened in half the time.',m:1}],
+  p:[['A','Flux',['$\\Phi = BA$ (1)',`$\\Phi = ${B1}\\times 10^{-3}\\times (${F(sc/100,2)})^2 = ${L(Ph1,3)}\\text{ Wb}$ (1)`]],
+     ['B','Change in flux linkage',['$\\Delta(N\\Phi) = N A\\,\\Delta B$ (1)',`$\\Delta(N\\Phi) = ${N}\\times ${L(A,2)}\\times ${dB}\\times 10^{-3} = ${L(dNP,3)}\\text{ Wb turns}$ (1)`]],
+     ['C','Induced e.m.f.',['$\\varepsilon = \\dfrac{\\Delta(N\\Phi)}{\\Delta t}$ (1)',`$\\varepsilon = \\dfrac{${L(dNP,3)}}{${t}} = ${L(emf,3)}\\text{ V}$ (1)`]],
+     ['D',"Lenz's law",[`The induced current flows in a direction that opposes the change producing it (1)`,`The flux is ${up?'increasing, so the current makes a field opposite to the applied field':'decreasing, so the current makes a field in the same direction as the applied field'}, opposing the change; if it helped the change, energy would be created from nothing (1)`]],
+     ['E','Half the time',[`The rate of change of flux linkage doubles, so $\\varepsilon = ${L(2*emf,3)}\\text{ V}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Forgetting to square the side length to get the area, or not converting cm² to m² (× 10⁻⁴).','Forgetting N: flux linkage is NΦ, flux is Φ.','"A strong field induces a large e.m.f." It is the rate of change of flux linkage that matters; a steady field induces nothing.','Thinking the induced current always opposes the field. It opposes the change in flux.']]]};
+}},
+{id:'p_mag6',subj:'phys',name:'Magnetic Fields 6',sub:'E.m.f. induced in a moving conductor: aircraft, train or rod',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const c=RI(0,2);let L0,v,B,ctx,thing;
+  if(c===0){L0=RS(30,65,1);v=RS(180,260,10);B=RS(35,50,1)*1e-6;thing='wing tips';ctx=`An aircraft with a wingspan of ${L0} m flies horizontally at ${v} m s⁻¹. The vertical component of the Earth's magnetic field is ${Sci(B,2)} T.`}
+  else if(c===1){L0=1.435;v=RS(30,60,5);B=RS(35,50,1)*1e-6;thing='ends of the axle';ctx=`A train travels at ${v} m s⁻¹ along a straight horizontal track. Its steel axles are ${L0} m long. The vertical component of the Earth's magnetic field is ${Sci(B,2)} T.`}
+  else{L0=RS(0.10,0.40,0.05);v=RS(0.5,4.0,0.5);B=RS(0.05,0.40,0.05);thing='ends of the rod';ctx=`A metal rod ${F(L0,2)} m long is pulled at a steady ${F(v,1)} m s⁻¹ along two rails, at right angles to a uniform magnetic field of ${F(B,2)} T.`}
+  const A1=L0*v,e=B*L0*v;
+  return{q:[ctx,
+   {t:'a) Calculate the area swept out by the conductor each second.',m:1},
+   {t:'b) Hence calculate the e.m.f. induced between the '+thing+'.',m:2},
+   {t:"c) Explain, using Faraday's law, why an e.m.f. is induced.",m:2},
+   {t:c<2?'d) Explain why a voltmeter carried on board, connected between the '+thing+', would not show this e.m.f.':'d) The rails are joined by a resistor, so a current flows. Explain why a force is needed to keep the rod moving at a steady speed.',m:2}],
+  p:[['A','Area per second',[`Area per second $= lv = ${L0}\\times ${v} = ${L(A1,3)}\\text{ m}^2\\text{ s}^{-1}$ (1)`]],
+     ['B','E.m.f.',['$\\varepsilon = \\dfrac{\\Delta\\Phi}{\\Delta t} = B\\times\\dfrac{\\Delta A}{\\Delta t} = Blv$ (1)',`$\\varepsilon = ${L(B,2)}\\times ${L(A1,3)} = ${L(e,3)}\\text{ V}$ (1)`]],
+     ['C','Why an e.m.f.',['The conductor cuts magnetic field lines (flux) as it moves (1)','The e.m.f. equals the rate of cutting flux (rate of change of flux linkage) (1)']],
+     ['D',c<2?'Voltmeter on board':'Force needed',c<2?['The voltmeter leads move through the same field at the same speed (1)','So the same e.m.f. is induced in the leads, which cancels, and no reading is seen (1)']:['The current in the rod is in a magnetic field, so there is a force BIl on it (1)',"By Lenz's law this force opposes the motion, so an equal external force (doing work) is needed to keep a steady speed (1)"]],
+     ['X','Mistakes and misconceptions',['Using the total Earth field instead of the component at right angles to the motion (here the vertical component).','"Moving in a field always induces an e.m.f." The conductor must cut field lines; moving along the field induces nothing.','Thinking an e.m.f. needs a complete circuit. An e.m.f. is induced anyway; a current needs a complete circuit.']]]};
+}},
+{id:'p_mag7',subj:'phys',name:'Magnetic Fields 7',sub:'Rotating coil generator: flux linkage, peak and r.m.s. e.m.f.',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const N=RS(50,400,50),wcm=RI(3,10),hcm=RI(3,10),A=wcm*hcm*1e-4,B=RS(0.05,0.50,0.05),f=Pick(10,20,25,30,40,50),w=2*Math.PI*f,NP=N*B*A,e0=NP*w,er=e0/Math.SQRT2;
+  return{q:[`A rectangular coil of ${N} turns, ${wcm} cm by ${hcm} cm, rotates at ${f} revolutions per second in a uniform magnetic field of ${F(B,2)} T. The axis of rotation is at right angles to the field. The peak e.m.f. is given by ε₀ = BANω.`,
+   {t:'a) Calculate the maximum flux linkage.',m:2},
+   {t:'b) Calculate the peak e.m.f.',m:2},
+   {t:'c) Calculate the r.m.s. e.m.f.',m:1},
+   {t:'d) State the position of the coil when the e.m.f. is greatest, and explain why.',m:2},
+   {t:'e) The coil is made to rotate twice as fast. State the effect on the peak e.m.f. and on the frequency of the output.',m:2}],
+  p:[['A','Maximum flux linkage',['$N\\Phi = BAN$ (coil plane at right angles to the field) (1)',`$N\\Phi = ${F(B,2)}\\times ${L(A,3)}\\times ${N} = ${L(NP,3)}\\text{ Wb turns}$ (1)`]],
+     ['B','Peak e.m.f.',[`$\\omega = 2\\pi f = 2\\pi\\times ${f} = ${L(w,3)}\\text{ rad s}^{-1}$ (1)`,`$\\varepsilon_0 = BAN\\omega = ${L(NP,3)}\\times ${L(w,3)} = ${L(e0,3)}\\text{ V}$ (1)`]],
+     ['C','r.m.s.',[`$\\varepsilon_{rms} = \\dfrac{\\varepsilon_0}{\\sqrt2} = ${L(er,3)}\\text{ V}$ (1)`]],
+     ['D','Greatest e.m.f.',['When the plane of the coil is parallel to the field (flux linkage zero) (1)','The flux linkage is changing fastest there (the sides cut field lines at right angles), and e.m.f. = rate of change of flux linkage (1)']],
+     ['E','Twice as fast',['The peak e.m.f. doubles (1)','The frequency doubles (1)']],
+     ['X','Mistakes and misconceptions',['Thinking the e.m.f. is greatest when the flux linkage is greatest. It is greatest when the flux linkage is zero and changing fastest.','Using revolutions per second as ω. Multiply by 2π to get rad s⁻¹.','Dividing by 2 instead of √2 to get the r.m.s. value.','Forgetting that rotating faster changes the frequency as well as the peak e.m.f.']]]};
+}},
+{id:'p_mag8',subj:'phys',name:'Magnetic Fields 8',sub:'Alternating current: oscilloscope trace, r.m.s. and power',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const yg=Pick(1,2,5,10),pd=RI(2,4),V0=yg*pd,tb=Pick(1,2,5,10),cd=Pick(2,4,5,8),T=tb*cd*1e-3,f=1/T,R=Pick(10,22,47,100,220),Vr=V0/Math.SQRT2,Ir=Vr/R,Pm=Vr*Ir;
+  return{q:[`An oscilloscope is connected across a resistor of ${R} Ω in an a.c. circuit. The y-gain is ${yg} V/div and the time-base is ${tb} ms/div. The sine-wave trace has a peak-to-peak height of ${2*pd} divisions, and one complete cycle covers ${cd} divisions.`,
+   {t:'a) Determine the peak p.d. and the frequency of the supply.',m:3},
+   {t:'b) Calculate the r.m.s. p.d. across the resistor.',m:1},
+   {t:'c) Calculate the r.m.s. current and the mean power in the resistor.',m:3},
+   {t:'d) Explain what is meant by the r.m.s. value of an alternating p.d.',m:1}],
+  p:[['A','Peak p.d. and frequency',[`Peak height = ${pd} div, so $V_0 = ${pd}\\times ${yg} = ${V0}\\text{ V}$ (1)`,`$T = ${cd}\\times ${tb}\\text{ ms} = ${L(T,3)}\\text{ s}$ (1)`,`$f = \\dfrac1T = ${L(f,3)}\\text{ Hz}$ (1)`]],
+     ['B','r.m.s. p.d.',[`$V_{rms} = \\dfrac{V_0}{\\sqrt2} = \\dfrac{${V0}}{\\sqrt2} = ${L(Vr,3)}\\text{ V}$ (1)`]],
+     ['C','Current and power',[`$I_{rms} = \\dfrac{V_{rms}}{R} = \\dfrac{${L(Vr,3)}}{${R}} = ${L(Ir,3)}\\text{ A}$ (1)`,'$P = I_{rms}V_{rms}$ (1)',`$P = ${L(Ir,3)}\\times ${L(Vr,3)} = ${L(Pm,3)}\\text{ W}$ (1)`]],
+     ['D','Meaning of r.m.s.',['The value of steady (d.c.) p.d. that would transfer energy in a resistor at the same average rate (1)']],
+     ['X','Mistakes and misconceptions',['Using the peak-to-peak height as the peak value. The peak is half the peak-to-peak height.','Using peak values in P = IV to get the mean power. Use r.m.s. values (peak values give twice the mean power).','Reading the time for half a cycle as the period.','Thinking r.m.s. is the average value. The average of a sine wave over a cycle is zero.']]]};
+}},
 {id:'p_mat1',subj:'phys',name:'Materials 1',sub:'Force–extension graph of a ductile wire',gen(){
   const ox=40,oy=180,W=250,H=160;
   const d=`M${ox} ${oy} L${ox+60} ${oy-100} Q${ox+66} ${oy-110} ${ox+72} ${oy-114} Q${ox+80} ${oy-120} ${ox+90} ${oy-122} C${ox+130} ${oy-126} ${ox+200} ${oy-140} ${ox+235} ${oy-128}`;
@@ -5097,6 +5408,56 @@ const T=[
   p:[['A','Coalescing',['Total momentum before = total momentum after:',`$$${a1} \\times ${a3} + ${a2} \\times ${a4} = ${a5}v$$`,`$$${a5}v = ${a6} + ${a7} = ${a8}$$`,`$$v = ${a10}\\text{ m s}^{-1}$$`]],
      ['B','Speed of B',[`$$${a1} \\times ${a3} + ${a2} \\times ${a4} = ${a1} \\times ${b1} + ${a2}v$$`,`$$${a8} = ${b2} + ${a2}v$$`,`$$${a2}v = ${b3}$$`,`$$v = ${b5}\\text{ m s}^{-1}$$`]]]};
 }},
+{id:'p_momentum10',subj:'phys',name:'Momentum 10 (2D)',sub:'Glancing collision of two equal balls: elastic or not?',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const el=Math.random()<0.5,a=Pick(25,30,35,40,45,50),b=el?90-a:Pick(...[30,35,40,45,50,55].filter(x=>x+a<90)),u=RS(1.0,4.0,0.5),m=RS(0.15,0.20,0.01),s=Math.PI/180;
+  const v1=u*Math.sin(b*s)/Math.sin((a+b)*s),v2=u*Math.sin(a*s)/Math.sin((a+b)*s),K0=0.5*m*u*u,K1=0.5*m*(v1*v1+v2*v2);
+  return{q:[`A snooker ball of mass ${F(m,2)} kg moving at ${F(u,1)} m s⁻¹ hits an identical stationary ball off-centre. After the collision, the first ball moves at ${a}° to its original direction and the second ball moves at ${b}° on the other side of the original direction.`,
+   {t:'a) Write equations for conservation of momentum along and at right angles to the original direction.',m:2},
+   {t:'b) Calculate the speeds of both balls after the collision.',m:3},
+   {t:'c) Determine whether the collision is elastic.',m:2}],
+  p:[['A','Momentum equations',[`Along: $m(${F(u,1)}) = mv_1\\cos ${a}° + mv_2\\cos ${b}°$ (1)`,`At right angles: $0 = mv_1\\sin ${a}° - mv_2\\sin ${b}°$ (1)`]],
+     ['B','Speeds',[`From the second equation $v_2 = v_1\\dfrac{\\sin ${a}°}{\\sin ${b}°}$; substitute into the first (1)`,`$v_1 = ${L(v1,3)}\\text{ m s}^{-1}$ (1)`,`$v_2 = ${L(v2,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','Elastic?',[`$E_k$ before $= \\tfrac12\\times ${F(m,2)}\\times ${F(u,1)}^2 = ${L(K0,3)}\\text{ J}$; after $= ${L(K1,3)}\\text{ J}$ (1)`,el?'Kinetic energy is the same (within rounding), so the collision is elastic. (For equal masses, one at rest, an elastic collision always gives a 90° angle between the paths.) (1)':`Kinetic energy has ${K1<K0?'decreased':'changed'}, so the collision is not elastic (1)`]],
+     ['X','Mistakes and misconceptions',['Assuming the speeds just add up: momentum is a vector, so resolve into components.','Getting the sign wrong for the sideways components: they must cancel, because there was no sideways momentum before.','Thinking momentum is only conserved in elastic collisions. It is conserved in every collision; kinetic energy is only conserved in elastic ones.']]]};
+}},
+{id:'p_momentum11',subj:'phys',name:'Momentum 11 (2D)',sub:'Ball bounces off a wall at an angle: change in momentum',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const m=RS(0.05,0.60,0.05),u=RS(5,20,1),th=Pick(30,35,40,45,50,55,60),k=RS(0.5,0.9,0.1),dt=RS(5,30,5)*1e-3,s=Math.PI/180;
+  const up=u*Math.sin(th*s),ua=u*Math.cos(th*s),wp=k*up,v=Math.hypot(ua,wp),ph=Math.atan2(wp,ua)/s,dp=m*(up+wp),Fo=dp/dt;
+  return{q:[`A ball of mass ${F(m,2)} kg hits a smooth vertical wall at ${u} m s⁻¹, travelling at ${th}° to the wall. The wall exerts no force along its surface. The component of the velocity at right angles to the wall is reduced to ${F(k*100,0)}% of its value by the bounce. The ball is in contact with the wall for ${Sig(dt*1000,2)} ms.`,
+   {t:'a) Calculate the components of the velocity parallel and perpendicular to the wall before the impact.',m:2},
+   {t:'b) Calculate the speed of the ball after the bounce and the angle its path makes with the wall.',m:3},
+   {t:'c) Calculate the change in momentum of the ball.',m:2},
+   {t:'d) Calculate the average force exerted by the wall on the ball.',m:1}],
+  p:[['A','Components before',[`Parallel: $${u}\\cos ${th}° = ${L(ua,3)}\\text{ m s}^{-1}$ (1)`,`Perpendicular: $${u}\\sin ${th}° = ${L(up,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['B','After the bounce',[`Parallel component unchanged (no force along the wall); perpendicular $= ${F(k,1)}\\times ${L(up,3)} = ${L(wp,3)}\\text{ m s}^{-1}$ (1)`,`$v = \\sqrt{${L(ua,3)}^2 + ${L(wp,3)}^2} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`,`$\\tan\\phi = \\dfrac{${L(wp,3)}}{${L(ua,3)}}$, so $\\phi = ${F(ph,1)}°$ to the wall (1)`]],
+     ['C','Change in momentum',['Only the perpendicular component changes, and it reverses: $\\Delta p = m(v_\\perp + u_\\perp)$ (1)',`$\\Delta p = ${F(m,2)}\\times (${L(wp,3)} + ${L(up,3)}) = ${L(dp,3)}\\text{ kg m s}^{-1}$, directed away from the wall (1)`]],
+     ['D','Average force',[`$F = \\dfrac{\\Delta p}{\\Delta t} = \\dfrac{${L(dp,3)}}{${L(dt,2)}} = ${L(Fo,3)}\\text{ N}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Subtracting the speeds instead of adding: the perpendicular velocity reverses direction, so the change is (v + u), not (v − u).','Thinking the parallel component changes. A smooth wall exerts no force along its surface.','Mixing up the angle with the wall and the angle with the normal (sin and cos swap).']]]};
+}},
 {id:'p_momentum2',subj:'phys',name:'Momentum 2',sub:'Stones on ice move apart with equal speeds',gen(){
   const a1=(R(6)+3)/100,a2=(R(4)+1)/10,a3=R(4)+1,b1=nf(a1*a3),b2=nf(a2-a1),b4=rd(b1/b2,3);
   return{q:[`A stone A of mass ${a1} kg is sliding in a straight line with speed ${a3} m s⁻¹ across a smooth frozen pond when it collides with a stationary stone B of mass ${a2} kg.`,'After the collision, A and B move directly away from each other, each with speed $v$ m s⁻¹.','Find the value of $v$.'],
@@ -5158,6 +5519,57 @@ const T=[
       `$$\\text{Speed of A} = \\sqrt{${F(px,3)}^2 + ${F(py,3)}^2} = ${F(va,2)}\\text{ m s}^{-1}$$`,`$$\\tan\\theta = \\frac{${F(py,3)}}{${F(px,3)}},\\quad \\theta = ${F(an,0)}^\\circ$$`,'to the original direction, on the opposite side to B.']],
      ['C','Kinetic energy before',[`$$E_k = \\frac{p^2}{2m} = \\frac{${F(p0,1)}^2}{2 \\times ${a1}} = ${F(k0,1)}\\text{ J}$$`]],
      ['D','Elastic?',[`KE of B after $= \\tfrac{1}{2} \\times ${a1} \\times ${F(a4,2)}^2 = ${F(kb,1)}$ J`,`KE of A after $= \\tfrac{1}{2} \\times ${a1} \\times ${F(va,2)}^2 = ${F(ka,1)}$ J`,`Total KE after = ${F(kt,1)} J; total KE before = ${F(k0,1)} J`,c1,'(Momentum is always conserved: only kinetic energy decides whether a collision is elastic.)']]]};
+}},
+{id:'p_momentum8',subj:'phys',name:'Momentum 8 (2D)',sub:'Firework shell explodes into three pieces',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  let M,m1,m2,m3;do{M=RS(0.6,1.5,0.1);m1=RS(0.1,0.3,0.05);m2=RS(0.1,0.3,0.05);m3=RDv(M-m1-m2,2)}while(m3<0.15);
+  const v1=RS(20,60,5),v2=RS(20,60,5),p1=m1*v1,p2=m2*v2,p3=Math.hypot(p1,p2),v3=p3/m3,ang=Math.atan2(p2,p1)*180/Math.PI,KE=0.5*m1*v1*v1+0.5*m2*v2*v2+0.5*m3*v3*v3;
+  return{q:[`A firework shell of mass ${F(M,1)} kg is momentarily at rest at the top of its flight when it explodes into three pieces that move horizontally. A ${F(m1,2)} kg piece moves due east at ${v1} m s⁻¹ and a ${F(m2,2)} kg piece moves due north at ${v2} m s⁻¹.`,
+   {t:'a) Explain why the total momentum of the pieces just after the explosion is zero.',m:1},
+   {t:'b) Calculate the magnitude of the momentum of the third piece.',m:3},
+   {t:'c) Calculate the speed of the third piece and the direction it moves in.',m:3},
+   {t:'d) Calculate the total kinetic energy produced in the explosion.',m:2}],
+  p:[['A','Total momentum zero',['The shell was at rest, so its momentum was zero, and momentum is conserved because the explosion forces are internal (1)']],
+     ['B','Third piece momentum',[`East piece: $p = ${F(m1,2)}\\times ${v1} = ${L(p1,3)}\\text{ kg m s}^{-1}$; north piece: $p = ${F(m2,2)}\\times ${v2} = ${L(p2,3)}\\text{ kg m s}^{-1}$ (1)`,'The third momentum must cancel their resultant (1)',`$p_3 = \\sqrt{${L(p1,3)}^2 + ${L(p2,3)}^2} = ${L(p3,3)}\\text{ kg m s}^{-1}$ (1)`]],
+     ['C','Speed and direction',[`Mass of third piece $= ${F(M,1)} - ${F(m1,2)} - ${F(m2,2)} = ${F(m3,2)}\\text{ kg}$, so $v = \\dfrac{${L(p3,3)}}{${F(m3,2)}} = ${L(v3,3)}\\text{ m s}^{-1}$ (1)`,`$\\tan\\theta = \\dfrac{${L(p2,3)}}{${L(p1,3)}}$, so $\\theta = ${F(ang,1)}°$ (1)`,`Direction: ${F(ang,1)}° south of west (bearing ${F(270-ang,0)}°) (1)`]],
+     ['D','Kinetic energy',['$E_k = \\tfrac12mv^2$ for each piece, added (1)',`$E_k = ${L(0.5*m1*v1*v1,3)} + ${L(0.5*m2*v2*v2,3)} + ${L(0.5*m3*v3*v3,3)} = ${L(KE,3)}\\text{ J}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Adding the momenta as numbers instead of as vectors (use Pythagoras for perpendicular momenta).','Giving the direction of the resultant of the first two pieces instead of the opposite direction.','Thinking kinetic energy is conserved in an explosion. Chemical energy is transferred to kinetic energy, so it increases.','Using the speeds instead of the momenta to find the angle (only works if the masses are equal).']]]};
+}},
+{id:'p_momentum9',subj:'phys',name:'Momentum 9 (2D)',sub:'Two cars collide at a junction and move off together',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const mA=RS(900,1500,50),mB=RS(900,2000,50),vA=RS(8,20,1),vB=RS(8,20,1),px=mA*vA,py=mB*vB,p=Math.hypot(px,py),V=p/(mA+mB),ang=Math.atan2(py,px)*180/Math.PI,K0=0.5*mA*vA*vA+0.5*mB*vB*vB,K1=0.5*(mA+mB)*V*V;
+  return{q:[`Car A (mass ${mA} kg) travels due east at ${vA} m s⁻¹. Car B (mass ${mB} kg) travels due north at ${vB} m s⁻¹. They collide at a junction and lock together.`,
+   {t:'a) Calculate the speed of the wreckage just after the collision.',m:3},
+   {t:'b) Calculate the direction in which the wreckage moves.',m:2},
+   {t:'c) Calculate the percentage of the kinetic energy that is lost in the collision.',m:3},
+   {t:'d) Explain how momentum can be conserved when kinetic energy is not.',m:1}],
+  p:[['A','Speed',[`East: $p_x = ${mA}\\times ${vA} = ${L(px,3)}$; north: $p_y = ${mB}\\times ${vB} = ${L(py,3)}\\text{ kg m s}^{-1}$ (1)`,`$p = \\sqrt{p_x^2 + p_y^2} = ${L(p,3)}\\text{ kg m s}^{-1}$ (1)`,`$v = \\dfrac{${L(p,3)}}{${mA+mB}} = ${L(V,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['B','Direction',[`$\\tan\\theta = \\dfrac{p_y}{p_x} = \\dfrac{${L(py,3)}}{${L(px,3)}}$ (1)`,`$\\theta = ${F(ang,1)}°$ north of east (1)`]],
+     ['C','Kinetic energy lost',[`Before: $${L(K0,3)}\\text{ J}$ (1)`,`After: $\\tfrac12\\times ${mA+mB}\\times ${L(V,3)}^2 = ${L(K1,3)}\\text{ J}$ (1)`,`Lost: $\\dfrac{${L(K0-K1,3)}}{${L(K0,3)}}\\times 100 = ${F((K0-K1)/K0*100,0)}\\%$ (1)`]],
+     ['D','Momentum and energy',['Momentum is always conserved when no external force acts; kinetic energy is transferred to other stores (heat, sound, deformation) in an inelastic collision (1)']],
+     ['X','Mistakes and misconceptions',['Adding the two momenta as numbers (they are at right angles).','Finding the angle from the speeds instead of the momenta.','Dividing by one car\'s mass instead of the total mass of the wreckage.','"Energy is lost." The total energy is conserved; it is the kinetic energy that decreases.']]]};
 }},
 {id:'p_mp18p1_binom',subj:'maths',name:"Year 13 June 2018 P1: Binomial expansion (Q11)",sub:"Randomised question with worked steps",gen(){return mpq(MPV['m18p1']('BINOM'))}},
 {id:'p_mp18p1_car',subj:'maths',name:"Year 13 June 2018 P1: Exponential models: the vintage car (Q12)",sub:"Exponential models",gen(){return mpq(MPV['m18p1']('CAR'))}},
@@ -28911,7 +29323,7 @@ const PAREAS=[
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
  ["Forces",[['p_forces1','P'],['p_forces2',''],['p_forces3',''],['p_forces4','P'],['p_forces5','P'],['p_forces6','P'],['p_forces7',''],['p_forces8',''],['p_forces9',''],['p_forces10','P'],['p_forces11','P'],['p_forces12','P'],['p_pp14q2forces','M'],['p_forces14',''],['p_forces15','P']]],
  ["Momentum",[['p_momentum1',''],['p_momentum2',''],['p_momentum3',''],['p_momentum4',''],['p_momentum5','']]],
- ["Momentum in 2D",[['p_momentum6','P'],['p_momentum7','P']]],
+ ["Momentum in 2D",[['p_momentum6','P'],['p_momentum7','P'],['p_momentum8','P'],['p_momentum9','P'],['p_momentum10','P'],['p_momentum11','P']]],
  ["Impulse",[['p_impulse1','P'],['p_impulse2','P'],['p_impulse3','P'],['p_impulse4','P'],['p_impulse5','P'],['p_impulse6','P'],['p_impulse7','P']]],
  ["Moments",[['p_moments1',''],['p_moments2',''],['p_moments3','P'],['p_moments4',''],['p_moments5',''],['p_moments6',''],['p_moments7',''],['p_moments8',''],['p_moments9','P'],['p_moments10','P'],['p_moments11',''],['p_pp12q1moments',''],['p_pp14q1moments',''],['p_moments14',''],['p_moments15','']]],
  ["Energy",[['p_energy1',''],['p_energy2',''],['p_energy3',''],['p_energy4',''],['p_energy5',''],['p_energy6','P'],['p_energy7','P'],['p_energy8','P'],['p_energy9','P'],['p_energy10','P'],['p_energy11','P']]],
@@ -28920,13 +29332,14 @@ const PAREAS=[
  ["Work and Power",[['p_work1',''],['p_work2',''],['p_work3',''],['p_work4',''],['p_work5',''],['p_work6',''],['p_work7',''],['p_power8',''],['p_work9',''],['p_work10','P']]],
  ["Youngs",[['p_youngs0','P'],['p_young1','P'],['p_young2','P'],['p_youngs3','P'],['p_youngs4','P'],['p_youngs5','P'],['p_youngs6','P'],['p_youngs7','P'],['p_youngs8','P'],['p_youngs9','P'],['p_youngs10','P']]],
  ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P']]],
- ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P']]],
+ ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P'],['p_circular6','P'],['p_circular7','P'],['p_circular8','P'],['p_circular9','P']]],
  ["SHM",[['p_shm1','P'],['p_shm2','P'],['p_shm3','P'],['p_shm4','P']]],
  ["Friction",[['p_friction1',''],['p_friction2',''],['p_friction3',''],['p_friction4',''],['p_friction5',''],['p_pp12q3friction',''],['p_friction7',''],['p_friction8',''],['p_friction9','']]],
  ["Circuits",[['p_elec1','P'],['p_elec2','P']]],
  ["Photoelectric Effect",[['p_photo1','P']]],
  ["Capacitors",[['p_cap1','P'],['p_cap2','P'],['p_cap3','P'],['p_cap4','P'],['p_cap5','P'],['p_cap6','P'],['p_cap7','P'],['p_cap8','P']]],
  ["Electric Fields",[['p_efield1','P'],['p_efield2','P'],['p_efield3','P'],['p_efield4','P'],['p_efield5','P'],['p_efield6','P'],['p_efield7','P'],['p_efield8','P']]],
+ ["Magnetic Fields and Induction",[['p_mag1','P'],['p_mag2','P'],['p_mag3','P'],['p_mag4','P'],['p_mag5','P'],['p_mag6','P'],['p_mag7','P'],['p_mag8','P']]],
  ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
 const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
  ['Year 13 June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
@@ -28961,7 +29374,7 @@ const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year
 const MKA={open:false,note:''}; // private tab state (see MKA section below)
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
-const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields']; // physics areas taught in Year 13; the rest are Year 12
+const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
