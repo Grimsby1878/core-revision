@@ -671,6 +671,43 @@ const T=[
     `$$${poly([[e1,'k^2'],[-e6,'k'],[e7,'']])} > 0$$`,`$$\\text{Critical values: } k = \\frac{${e6} \\pm \\sqrt{${f1}}}{${f2}}$$`,
     `$$k < \\frac{${e6} - \\sqrt{${f1}}}{${f2}} \\quad\\text{or}\\quad k > \\frac{${e6} + \\sqrt{${f1}}}{${f2}}$$`,`$$k < ${k1} \\quad\\text{or}\\quad k > ${k2}$$`]]]};
 }},
+{id:'circ6',name:'Circles 6',sub:'Circle from a diameter; angle in a semicircle',gen(){
+  const tr=[[5,[[3,4],[4,3],[5,0],[0,5]]],[10,[[6,8],[8,6],[10,0],[0,10]]],[13,[[5,12],[12,5],[13,0],[0,13]]]],[r,L]=tr[R(3)];
+  const off=[];for(const[u,v]of L)for(const s of[1,-1])for(const t of[1,-1])off.push([u*s,v*t]);const uq=[...new Map(off.map(o=>[o.join(),o])).values()];
+  let h,k,A,P;do{h=RI(-5,5);k=RI(-5,5);A=uq[R(uq.length)];P=uq[R(uq.length)]}while(!(!(P[0]===A[0]&&P[1]===A[1])&&!(P[0]===-A[0]&&P[1]===-A[1])&&P[0]!==A[0]&&P[0]!==-A[0]&&P[1]!==A[1]&&P[1]!==-A[1]));
+  const Ap=[h+A[0],k+A[1]],Bp=[h-A[0],k-A[1]],Pp=[h+P[0],k+P[1]],xh=poly([[1,'x'],[-h,'']]),yk=poly([[1,'y'],[-k,'']]),m1=frc(Pp[1]-Ap[1],Pp[0]-Ap[0]),m2=frc(Pp[1]-Bp[1],Pp[0]-Bp[0]);
+  return{q:[`The points A$(${Ap.join(', ')})$ and B$(${Bp.join(', ')})$ are the ends of a diameter of a circle C.`,{t:'a) Find the centre and radius of C.',m:2},{t:'b) Find an equation for C.',m:1},
+    {t:`c) Show that the point P$(${Pp.join(', ')})$ lies on C.`,m:1},{t:'d) Show that angle APB is a right angle.',m:3}],
+  p:[['A','Centre and radius',['The centre is the midpoint of AB:',`$$\\left(\\frac{${Ap[0]} + ${neg(Bp[0])}}{2}, \\frac{${Ap[1]} + ${neg(Bp[1])}}{2}\\right) = (${h}, ${k})$$`,`Radius = distance from the centre to A: $\\sqrt{${neg(A[0])}^2 + ${neg(A[1])}^2} = \\sqrt{${r*r}} = ${r}$`]],
+   ['B','Equation',[`$$(${xh})^2 + (${yk})^2 = ${r*r}$$`]],
+   ['C','P on the circle',[`$$(${Pp[0]} ${-h<0?'-':'+'} ${ab(h)})^2 + (${Pp[1]} ${-k<0?'-':'+'} ${ab(k)})^2 = ${P[0]**2} + ${P[1]**2} = ${r*r}\\ ✓$$`]],
+   ['D','Right angle',[`Gradient of AP $= \\frac{${Pp[1]} - ${neg(Ap[1])}}{${Pp[0]} - ${neg(Ap[0])}} = ${fTx(m1)}$`,`Gradient of BP $= \\frac{${Pp[1]} - ${neg(Bp[1])}}{${Pp[0]} - ${neg(Bp[0])}} = ${fTx(m2)}$`,
+    `$$${fTx(m1)} \\times ${fTx(m2).replace(/^-.*/,'($&)')} = -1$$`,'So AP is perpendicular to BP, and angle APB = 90°. (This is the angle in a semicircle.)']]]};
+}},
+{id:'circ7',name:'Circles 7',sub:'Complete the square; when is it a circle?',gen(){
+  let h,k,r2;do{h=RI(-6,6);k=RI(-6,6);r2=RI(2,40)}while(!(h&&k&&h*h+k*k-r2!==0));
+  const p=-2*h,q=-2*k,c=h*h+k*k-r2,eq=poly([[1,'x^2'],[1,'y^2'],[p,'x'],[q,'y'],[c,'']]),xh=poly([[1,'x'],[-h,'']]),yk=poly([[1,'y'],[-k,'']]);
+  return{q:['The circle C has equation',`$$${eq} = 0$$`,{t:'a) Find the centre and the exact radius of C.',m:3},
+    `The equation $${poly([[1,'x^2'],[1,'y^2'],[p,'x'],[q,'y']])} + m = 0$ represents a circle for some values of the constant $m$.`,{t:'b) Find the range of possible values of $m$.',m:2},
+    {t:'c) Find the value of $m$ for which the circle touches the $x$-axis.',m:2}],
+  p:[['A','Complete the square',[`$$(${xh})^2 - ${h*h} + (${yk})^2 - ${k*k} ${c<0?'-':'+'} ${ab(c)} = 0$$`,`$$(${xh})^2 + (${yk})^2 = ${r2}$$`,`Centre $(${h}, ${k})$, radius $${surdTx(r2)}$`]],
+   ['B','Range of m',[`$$(${xh})^2 + (${yk})^2 = ${h*h+k*k} - m$$`,'The right-hand side is $r^2$, which must be positive:',`$$${h*h+k*k} - m > 0 \\;\\Rightarrow\\; m < ${h*h+k*k}$$`]],
+   ['C','Touches the x-axis',[`The centre is $(${h}, ${k})$, so touching the $x$-axis means $r = ${ab(k)}$.`,`$$${h*h+k*k} - m = ${k*k} \\;\\Rightarrow\\; m = ${h*h}$$`]]]};
+}},
+{id:'circ8',name:'Circles 8',sub:'Chord: perpendicular bisector and triangle area',gen(){
+  const tr=[[5,[[3,4],[4,3],[5,0],[0,5]]],[10,[[6,8],[8,6],[10,0],[0,10]]],[13,[[5,12],[12,5],[13,0],[0,13]]]],[r,L]=tr[R(3)];
+  const off=[];for(const[u,v]of L)for(const s of[1,-1])for(const t of[1,-1])off.push([u*s,v*t]);const uq=[...new Map(off.map(o=>[o.join(),o])).values()];
+  let h,k,U,V;do{h=RI(-5,5);k=RI(-5,5);U=uq[R(uq.length)];V=uq[R(uq.length)]}while(!(U[0]!==V[0]&&U[1]!==V[1]&&!(U[0]===-V[0]&&U[1]===-V[1])));
+  const A=[h+U[0],k+U[1]],B=[h+V[0],k+V[1]],M=[frc(A[0]+B[0],2),frc(A[1]+B[1],2)],g=frc(B[1]-A[1],B[0]-A[0]),pg=frc(-g[1],g[0]),AB2=(B[0]-A[0])**2+(B[1]-A[1])**2,area=ab(U[0]*V[1]-U[1]*V[0])/2;
+  const c=fAdd(M[1],fMul(fMul(pg,[-1,1]),M[0])),line=`y = ${poly([[pg,'x'],[c,'']])}`;
+  return{q:[`The circle C has centre $(${h}, ${k})$ and radius ${r}. The points A$(${A.join(', ')})$ and B$(${B.join(', ')})$ lie on C.`,{t:'a) Find an equation of the perpendicular bisector of AB.',m:4},
+    {t:'b) Show that the perpendicular bisector passes through the centre of C.',m:1},{t:'c) Find the exact length of the chord AB.',m:2},{t:'d) Find the area of the triangle formed by A, B and the centre of C.',m:2}],
+  p:[['A','Perpendicular bisector',[`Midpoint of AB: $\\left(${fTx(M[0])}, ${fTx(M[1])}\\right)$`,`Gradient of AB $= \\frac{${B[1]} - ${neg(A[1])}}{${B[0]} - ${neg(A[0])}} = ${fTx(g)}$`,`Perpendicular gradient $= ${fTx(pg)}$`,
+    `$$y - ${fTx(M[1]).replace(/^-.*/,'($&)')} = ${fTx(pg)}\\left(x - ${fTx(M[0]).replace(/^-.*/,'($&)')}\\right)$$`,`$$${line}$$`]],
+   ['B','Through the centre',[`When $x = ${h}$: $y = ${fTx(fAdd(fMul(pg,[h,1]),c))}$`,`So $(${h}, ${k})$ lies on the line. (The perpendicular bisector of any chord passes through the centre.)`]],
+   ['C','Length AB',[`$$AB = \\sqrt{${neg(B[0]-A[0])}^2 + ${neg(B[1]-A[1])}^2} = \\sqrt{${AB2}}${sqS(AB2)[0]>1?' = '+surdTx(AB2):''}$$`]],
+   ['D','Area',['Use $\\frac{1}{2}ab\\sin C$ with the two radii, or base × height:',`Distance from the centre to the midpoint: $\\sqrt{${r*r} - \\frac{${AB2}}{4}}$`,`$$\\text{Area} = \\tfrac{1}{2} \\times \\sqrt{${AB2}} \\times \\sqrt{${r*r} - \\tfrac{${AB2}}{4}} = ${String(area)}$$`]]]};
+}},
 {id:'diff1',name:'Differentiation 1',sub:'Tangent to a cubic',gen(){
   let a1,a2,a3;do{a1=R(3)+3;a2=R(3)+4;a3=R(4)+5}while(!(a1!==a2&&a1!==a3&&a2!==a3));
   const a4=R(4)+2,a5=a1*a4**3-a2*a4+a3,b1=a1*3,b2=b1*a4**2-a2,b3=-b2*a4+a5;
@@ -786,6 +823,39 @@ const T=[
     `Critical values $x = ${m}$, $x = ${n}$`,`$$${m} < x < ${n}$$`,`$$\\{x : ${m} < x < ${n}\\}$$`]],
    ['C','Points of inflection',[`$$f''(x) = 12${FF}$$`,`$f''(x) = 0$ when $x = ${m}$ and $x = ${n}$`,`$f''(x) > 0$ for $x < ${m}$ (convex)`,`$f''(x) < 0$ for $${m} < x < ${n}$ (concave)`,
     `$f''(x) > 0$ for $x > ${n}$ (convex)`,"$f''(x)$ changes sign at both values, so both are points of inflection.",`$f(${m}) = ${ym}$, $f(${n}) = ${yn}$`,`$$(${m}, ${ym})\\ \\text{and}\\ (${n}, ${yn})$$`]]]};
+}},
+{id:'diff17',name:'Differentiation 17',sub:'Stationary points of a cubic and their nature',gen(){
+  let a,p,q,d;do{a=RI(1,3)*(R(3)?1:-1);p=RI(-4,3);q=RI(-2,5);d=RI(-10,10)}while(!(p<q&&(p+q)%2===0));
+  const b=-3*a*(p+q)/2,c=3*a*p*q,f=x=>a*x**3+b*x*x+c*x+d,fx=poly([[a,'x^3'],[b,'x^2'],[c,'x'],[d,'']]),fp=poly([[3*a,'x^2'],[2*b,'x'],[c,'']]),fpp=poly([[6*a,'x'],[2*b,'']]),s=x=>6*a*x+2*b;
+  const nat=x=>s(x)<0?'maximum':'minimum';
+  return{q:['A curve has equation',`$$y = ${fx}$$`,{t:'a) Find $\\frac{dy}{dx}$ and $\\frac{d^2y}{dx^2}$.',m:2},{t:'b) Find the coordinates of the stationary points of the curve.',m:4},{t:'c) Determine the nature of each stationary point.',m:2},
+    {t:'d) State the set of values of $x$ for which the curve is decreasing.',m:1}],
+  p:[['A','Derivatives',[`$$\\frac{dy}{dx} = ${fp}$$`,`$$\\frac{d^2y}{dx^2} = ${fpp}$$`]],
+   ['B','Stationary points',[`$$${fp} = 0$$`,`$$${3*a}${[p,q].map(v=>v===0?'x':`(${poly([[1,'x'],[-v,'']])})`).join('')} = 0$$`,`$x = ${p}$: $y = ${f(p)}$, so $(${p}, ${f(p)})$`,`$x = ${q}$: $y = ${f(q)}$, so $(${q}, ${f(q)})$`]],
+   ['C','Nature',[`At $x = ${p}$: $\\frac{d^2y}{dx^2} = ${s(p)}$, ${s(p)<0?'negative':'positive'}, so a ${nat(p)}`,`At $x = ${q}$: $\\frac{d^2y}{dx^2} = ${s(q)}$, ${s(q)<0?'negative':'positive'}, so a ${nat(q)}`]],
+   ['D','Decreasing',[`$\\frac{dy}{dx} < 0$ ${a>0?'between':'outside'} the stationary points:`,a>0?`$$\\{x : ${p} < x < ${q}\\}$$`:`$$\\{x : x < ${p}\\} \\cup \\{x : x > ${q}\\}$$`]]]};
+}},
+{id:'diff18',name:'Differentiation 18',sub:'Show a function is increasing; tangent',gen(){
+  let b,c,d,x0;do{b=RI(-6,6);c=RI(1,20);d=RI(-9,9);x0=RI(-2,3)}while(!(b*b<3*c&&b!==0));
+  const f=x=>x**3+b*x*x+c*x+d,fp=x=>3*x*x+2*b*x+c,h=frc(b,3),k=fAdd([c,1],frc(-b*b,3)),fx=poly([[1,'x^3'],[b,'x^2'],[c,'x'],[d,'']]),fps=poly([[3,'x^2'],[2*b,'x'],[c,'']]);
+  const m=fp(x0),y0=f(x0),cc=y0-m*x0;
+  return{q:[`$$f(x) = ${fx}$$`,{t:"a) Find $f'(x)$.",m:2},{t:'b) Show that $f$ is an increasing function for all real $x$.',m:3},{t:`c) Find the equation of the tangent to $y = f(x)$ at the point where $x = ${x0}$.`,m:3}],
+  p:[['A',"f'(x)",[`$$f'(x) = ${fps}$$`]],
+   ['B','Increasing',['Complete the square:',`$$f'(x) = 3\\left(x^2 ${2*b<0?'-':'+'} ${fTx(frc(ab(2*b),3))}x\\right) + ${c}$$`,`$$= 3\\left(${poly([[1,'x'],[h,'']])}\\right)^2 + ${fTx(k)}$$`,
+    `$3\\left(${poly([[1,'x'],[h,'']])}\\right)^2 \\ge 0$ and $${fTx(k)} > 0$, so $f'(x) > 0$ for all $x$.`,'Hence $f$ is increasing. $\\blacksquare$']],
+   ['C','Tangent',[`$f(${x0}) = ${y0}$, $f'(${x0}) = ${m}$`,`$$y - ${neg(y0)} = ${m}(x - ${neg(x0)})$$`,`$$y = ${poly([[m,'x'],[cc,'']])}$$`]]]};
+}},
+{id:'diff19',name:'Differentiation 19',sub:'Normal to a curve with fractional powers',gen(){
+  let p,q,s;do{p=RI(1,8)*(R(3)?1:-1);s=[1,2,3][R(3)];q=s*s*RI(1,4)*(R(2)?1:-1)}while(!(true));
+  const x0=s*s,y0=frc(p*s**3*x0+q,x0),m=fAdd(frc(3*p*s,2),frc(-q,x0*x0)),mN=m[0]===0?null:frc(-m[1],m[0]);
+  if(!mN)return this.gen();
+  const c=fAdd(y0,fMul(fMul(mN,[-1,1]),[x0,1])),Lc=mN[1]*c[1]/gcd(mN[1],c[1]),A=Lc*mN[0]/mN[1],C=Lc*c[0]/c[1];
+  const sg=A<0?-1:1,eqn=`${poly([[sg*A,'x'],[-sg*Lc,'y'],[sg*C,'']])} = 0`;
+  return{q:['A curve has equation',`$$y = ${p===1?'':p===-1?'-':p}x^{\\frac{3}{2}} ${q<0?'-':'+'} \\frac{${ab(q)}}{x},\\quad x > 0$$`,{t:'a) Find $\\frac{dy}{dx}$.',m:3},
+    {t:`b) Find the equation of the normal to the curve at the point where $x = ${x0}$, in the form $ax + by + c = 0$ where $a$, $b$ and $c$ are integers.`,m:5}],
+  p:[['A','Differentiate',[`$$y = ${p===1?'':p===-1?'-':p}x^{\\frac{3}{2}} ${q<0?'-':'+'} ${ab(q)}x^{-1}$$`,`$$\\frac{dy}{dx} = ${poly([[frc(3*p,2),'x^{\\frac{1}{2}}'],[-q,'x^{-2}']])}$$`]],
+   ['B','Normal',[`When $x = ${x0}$: $y = ${fTx(y0)}$`,`$$\\frac{dy}{dx} = ${fTx(frc(3*p,2))} \\times ${s} ${-q<0?'-':'+'} \\frac{${ab(q)}}{${x0*x0}} = ${fTx(m)}$$`,`Normal gradient $= -\\frac{1}{${fTx(m)}} = ${fTx(mN)}$`,
+    `$$y - ${fTx(y0).replace(/^-.*/,'($&)')} = ${fTx(mN)}(x - ${x0})$$`,`$$${eqn}$$`]]]};
 }},
 {id:'diff2',name:'Differentiation 2',sub:'Proof from first principles',gen(){
   const a1=R(4)+3,a2=a1*3,dx='\\delta x';
@@ -1282,6 +1352,28 @@ const T=[
    ['B','Solve',B],
    ['C','Length of PQ',[`$P(${x1},\\,${y1})$, $Q(${x2},\\,${y2})$`,`$$PQ^2 = (${x2} - ${neg(x1)})^2 + (${y2} - ${neg(y1)})^2$$`,`$$PQ^2 = ${neg(dx)}^2 + ${neg(dy)}^2 = ${dx*dx} + ${dy*dy} = ${d2}$$`,
     `$$PQ = \\sqrt{${d2}}${surd(d2)!==`\\sqrt{${d2}}`?' = '+surd(d2):''}$$`]]]};
+}},
+{id:'eq13',name:'Equations 13',sub:'Graph transformations of a maximum point',gen(){
+  const px=RI(-5,5),py=RI(-6,8)||3,T=[['f(x + #)',(x,y,k)=>[x-k,y],'Translation by $\\begin{pmatrix} -#\\\\ 0 \\end{pmatrix}$: subtract # from $x$'],['f(x) + #',(x,y,k)=>[x,y+k],'Translation by $\\begin{pmatrix} 0\\\\ # \\end{pmatrix}$: add # to $y$'],
+    ['#f(x)',(x,y,k)=>[x,y*k],'Vertical stretch, scale factor #: multiply $y$ by #'],['f(#x)',(x,y,k)=>[frc(x,k),y],'Horizontal stretch, scale factor $\\frac{1}{#}$: divide $x$ by #'],['-f(x)',(x,y)=>[x,-y],'Reflection in the $x$-axis: change the sign of $y$'],['f(-x)',(x,y)=>[-x,y],'Reflection in the $y$-axis: change the sign of $x$']];
+  const pick=[];while(pick.length<4){const i=R(6);if(!pick.includes(i))pick.push(i)}
+  const rows=pick.map(i=>{const [lab,fn,ex]=T[i],k=i===3?RI(2,4):RI(2,5),res=fn(px,py,k),f=v=>Array.isArray(v)?fTx(v):`${v}`;
+    const nm=(i===4?'a maximum':i===2||i===3||i===0||i===1||i===5?'a maximum':'');return{lab:lab.replace('#',k),ex:ex.replace(/#/g,k),pt:`(${f(res[0])}, ${f(res[1])})`,mm:i===4?'minimum':'maximum'}});
+  return{q:[`The curve $y = f(x)$ has a maximum point at $(${px}, ${py})$.`,'Write down the coordinates of the turning point, and state whether it is a maximum or minimum, on each curve:',
+    ...rows.map((r,j)=>({t:`${'abcd'[j]}) $y = ${r.lab}$`,m:2}))],
+  p:rows.map((r,j)=>['ABCD'[j],`y = ${r.lab}`,[r.ex,`$$${r.pt}\\text{, a ${r.mm}}$$`]])};
+}},
+{id:'eq14',name:'Equations 14',sub:'Perpendicular bisector and a triangle with the axes',gen(){
+  let A,B,C,M,g,pg;do{A=[RI(-6,6),RI(-6,6)];B=[RI(-6,8),RI(-6,8)];M=[frc(A[0]+B[0],2),frc(A[1]+B[1],2)]}while(!(A[0]!==B[0]&&A[1]!==B[1]&&(A[0]+B[0])%2===0&&(A[1]+B[1])%2===0));
+  g=frc(B[1]-A[1],B[0]-A[0]);pg=frc(-g[1],g[0]);const mx=M[0][0],my=M[1][0];
+  const a=pg[0],b=-pg[1],c=pg[1]*my-pg[0]*mx,sg=a<0?-1:1,eqn=`${poly([[sg*a,'x'],[sg*b,'y'],[sg*c,'']])} = 0`;
+  const xi=frc(-c,a),yi=frc(-c,b),area=fMul(fMul(xi,yi),[1,2]),ok=c!==0;
+  if(!ok)return this.gen();
+  return{q:[`The points A and B have coordinates $(${A.join(', ')})$ and $(${B.join(', ')})$.`,{t:'a) Find the equation of the perpendicular bisector of AB, in the form $ax + by + c = 0$ where $a$, $b$ and $c$ are integers.',m:4},
+    {t:'b) The perpendicular bisector meets the $x$-axis at P and the $y$-axis at Q. Find the coordinates of P and Q.',m:2},{t:'c) Find the area of triangle OPQ, where O is the origin.',m:2}],
+  p:[['A','Perpendicular bisector',[`Midpoint: $(${mx}, ${my})$`,`Gradient of AB $= ${fTx(g)}$, so the perpendicular gradient is $${fTx(pg)}$`,`$$y - ${neg(my)} = ${fTx(pg)}(x - ${neg(mx)})$$`,`$$${eqn}$$`]],
+   ['B','P and Q',[`$y = 0$: $x = ${fTx(xi)}$, so P$(${fTx(xi)}, 0)$`,`$x = 0$: $y = ${fTx(yi)}$, so Q$(0, ${fTx(yi)})$`]],
+   ['C','Area',[`$$\\text{Area} = \\tfrac{1}{2} \\times ${fTx([ab(xi[0]),xi[1]])} \\times ${fTx([ab(yi[0]),yi[1]])} = ${fTx([ab(area[0]),area[1]])}$$`]]]};
 }},
 {id:'eq2',name:'Equations 2',sub:'Linear model for car emissions',gen(){
   const a1=R(20)+180,a2=R(20)+150,a3=R(5)+4,a5=R(7)+17,a4=1997+a3,a6=1997+a5,a9=1-(R(10)+10)/100;
@@ -1918,6 +2010,23 @@ const T=[
     `$$\\frac{${cC}}{${aC*aC}\\sec^2${T}} \\times ${aC}\\sec^2${T}\\,d${T} = ${fr(cC,aC)}\\,d${T}$$`,`$x = 0 \\to ${T} = 0$, $x = ${up} \\to \\tan${T} = ${third?'\\sqrt{3}':'1'}$, $${T} = ${th}$`,
     `$$= \\Big[${cf(cC,aC)}${T}\\Big]_0^{${th}} = ${fr(cC,aC)} \\times ${th} = ${pf(cC,aC*dn)}$$`]]]};
 }},
+{id:'int28',name:'Integration 28',sub:'Find f(x) from f′(x) and a point',gen(){
+  const a=3*RI(1,4)*(R(3)?1:-1),b=RI(1,9)*(R(2)?1:-1),c=RI(-6,6),s=[1,2,3][R(3)],x0=s*s,F=x=>(2*a/3)*x**1.5-b/x+c*x,y0=RI(-10,30);
+  const Kc=fAdd([y0,1],fMul([-1,1],fAdd(frc((2*a/3)*s**3*x0+c*x0*x0,x0),frc(-b,x0))));
+  return{q:['A curve has equation $y = f(x)$, $x > 0$, and passes through the point $('+x0+', '+y0+')$.',`$$f'(x) = ${joinT([`${a}\\sqrt{x}`,`\\frac{${b}}{x^2}`,c?`${c}`:''])}$$`.replace('\\frac{-','-\\frac{'),{t:'Find $f(x)$.',m:5}],
+  p:[['A','Integrate',[`Write with powers: $f'(x) = ${poly([[a,'x^{\\frac{1}{2}}'],[b,'x^{-2}'],[c,'']])}$`,`$$f(x) = \\frac{${a}x^{\\frac{3}{2}}}{\\frac{3}{2}} + \\frac{${b}x^{-1}}{-1}${c?` ${c<0?'-':'+'} ${ab(c)}x`:''} + k$$`,
+    `$$f(x) = ${poly([[2*a/3,'x^{\\frac{3}{2}}'],[-b,'x^{-1}'],[c,'x']])} + k$$`,`Substitute $(${x0}, ${y0})$: $${y0} = ${2*a/3} \\times ${s**3} ${-b<0?'-':'+'} ${fTx(frc(ab(b),x0))} ${c*x0<0?'-':'+'} ${ab(c*x0)} + k$`,
+    `$$k = ${fTx(Kc)}$$`,`$$f(x) = ${poly([[2*a/3,'x^{\\frac{3}{2}}'],[-b,'x^{-1}'],[c,'x'],[Kc,'']])}$$`]]]};
+}},
+{id:'int29',name:'Integration 29',sub:'Integrating sin², cos² and tan²',gen(){
+  const typ=R(3),k=RI(1,4),A=RI(1,6),kx=k===1?'x':`${k}x`,ub=k===1?'\\frac{\\pi}{4}':`\\frac{\\pi}{${4*k}}`;
+  const T=[['\\sin^2','\\cos 2A = 1 - 2\\sin^2 A','\\sin^2 A = \\tfrac{1}{2}(1 - \\cos 2A)',`\\tfrac{1}{2}x - \\frac{\\sin ${2*k===1?'':2*k}x}{${4*k}}`,`\\frac{\\pi}{${8*k}} - \\frac{1}{${4*k}}`,Math.PI/(8*k)-1/(4*k)],
+    ['\\cos^2','\\cos 2A = 2\\cos^2 A - 1','\\cos^2 A = \\tfrac{1}{2}(1 + \\cos 2A)',`\\tfrac{1}{2}x + \\frac{\\sin ${2*k}x}{${4*k}}`,`\\frac{\\pi}{${8*k}} + \\frac{1}{${4*k}}`,Math.PI/(8*k)+1/(4*k)],
+    ['\\tan^2','\\sec^2 A = 1 + \\tan^2 A','\\tan^2 A = \\sec^2 A - 1',`${k===1?'':`\\frac{1}{${k}}`}\\tan ${kx} - x`,`${fr(1,k)} - \\frac{\\pi}{${4*k}}`,1/k-Math.PI/(4*k)]][typ];
+  return{q:[{t:`a) Use the identity $${T[1]}$ to find $\\displaystyle\\int ${A===1?'':A}${T[0]} ${kx}\\,dx$.`,m:3},{t:`b) Hence find the exact value of $\\displaystyle\\int_0^{${ub}} ${A===1?'':A}${T[0]} ${kx}\\,dx$.`,m:2}],
+  p:[['A','Use the identity',[`$$${T[2]}$$`,`With $A = ${kx}$, integrate term by term:`,`$$\\int ${A===1?'':A}${T[0]} ${kx}\\,dx = ${A===1?'':A}\\left(${T[3]}\\right) + c$$`]],
+   ['B','Limits',[`At $x = ${ub}$: ${typ===2?`$\\tan\\frac{\\pi}{4} = 1$`:`$\\sin\\frac{\\pi}{2} = 1$`}; at $x = 0$ everything is 0.`,`$$${A===1?'':A}\\left(${T[4]}\\right)${A===1?'':` = ${typ===2?`${fr(A,k)} - ${piFr(A,4*k)}`:`${piFr(A,8*k)} ${typ===0?'-':'+'} ${fr(A,4*k)}`}`}$$`,`$$\\approx ${fmtD(A*T[5],4)}$$`]]]};
+}},
 {id:'int3',name:'Integration 3',sub:'Area between a line and a curve',gen(){
   let a1,a2,a3,b1,b2,b3,b4,c1,c2,c3,c4;
   do{a1=R(4)+2;a2=R(3)+5;a3=R(5)+4;b1=a1+a2;b2=a1*a2;b3=b2-a3;b4=b1-1;c1=rd(b4/2,1);
@@ -1932,6 +2041,14 @@ const T=[
    ['B','Area',[`$$I = \\int_{${a1}}^{${a2}} \\left(${q}\\right)dx = \\left[${poly([[[-1,3],'x^3'],[c1,'x^2'],[-b3,'x']])}\\right]_{${a1}}^{${a2}}$$`,
     `$$I = ${neg(c2)} - ${neg(c3)} = ${c4}$$`,'Subtract the trapezium under the line:',`$$\\text{Trapezium} = \\tfrac{1}{2}(${y1} + ${y2})\\times ${y3} = ${e1}$$`,
     `$$\\text{Area of } R = ${c4} - ${e1} = ${e2}$$`]]]};
+}},
+{id:'int30',name:'Integration 30',sub:'Exact integrals of 1/(ax + b) and e^(ax)',gen(){
+  let a,b,c,x1,x2;do{a=RI(1,4);b=RI(-3,6);c=RI(1,9);x1=RI(0,2);x2=x1+RI(1,4)}while(!(a*x1+b>0&&b!==0));
+  const m=RI(1,3),Mv=RI(2,12),lin=poly([[a,'x'],[b,'']]),r=frc(a*x2+b,a*x1+b),co=frc(c,a),lnr=r[1]===1?`\\ln ${r[0]}`:`\\ln\\left(${fTx(r)}\\right)`;
+  return{q:[{t:`a) Find the exact value of $\\displaystyle\\int_{${x1}}^{${x2}} \\frac{${c}}{${lin}}\\,dx$`,m:3},{t:`b) Find the exact value of $p$ such that $\\displaystyle\\int_0^{p} e^{${m===1?'':m}x}\\,dx = ${Mv}$`,m:4}],
+  p:[['A','Log integral',[`$$\\int \\frac{${c}}{${lin}}\\,dx = ${co[0]===co[1]?"":fTx(co)}\\ln|${lin}| + C$$`,`$$= ${co[0]===co[1]?"":fTx(co)}\\left[\\ln(${a*x2+b}) - \\ln(${a*x1+b})\\right] = ${co[0]===co[1]?'':fTx(co)}${lnr}$$`]],
+   ['B','Exponential',[`$$\\int_0^{p} e^{${m===1?'':m}x}\\,dx = \\left[${m===1?'':`\\tfrac{1}{${m}}`}e^{${m===1?'':m}x}\\right]_0^{p} = ${m===1?'':`\\tfrac{1}{${m}}`}(e^{${m===1?'':m}p} - 1)$$`,
+    `$$${m===1?'':`\\tfrac{1}{${m}}`}(e^{${m===1?'':m}p} - 1) = ${Mv} \\;\\Rightarrow\\; e^{${m===1?'':m}p} = ${m*Mv+1}$$`,`$$p = ${m===1?'':`\\frac{1}{${m}}`}\\ln ${m*Mv+1}$$`]]]};
 }},
 {id:'int4',name:'Integration 4',sub:'Area to a maximum point of a cubic',gen(){
   const a1=R(7)+1,a2=R(7)+3,b1=a2-2*a1,b2=a1**2-2*a1*a2,b3=a1**2*a2,b4=2*b1;
@@ -2010,6 +2127,24 @@ const T=[
   let a1=0,a2=0;while(!(a1!==a2&&gcd(a1,a2)===1)){a1=R(6)+2;a2=R(6)+2}
   return{q:['Given that',`$$${a1}^x = ${a2}^y$$`,{t:'find the exact value of $\\dfrac{x}{y}$',m:2}],
   p:[['A','Exact value',['Taking logs of both sides:',`$$\\log ${a1}^x = \\log ${a2}^y$$`,`$$x\\log ${a1} = y\\log ${a2}$$`,`$$\\frac{x}{y} = \\frac{\\log ${a2}}{\\log ${a1}}\\;\\left(= \\log_{${a1}}${a2}\\right)$$`]]]};
+}},
+{id:'logs11',name:'Logs 11',sub:'Different bases; then a hidden quadratic',gen(){
+  let a,b,p,q,r,s;do{a=[2,3,5,7][R(4)];b=[2,3,5,7,10][R(5)];p=RI(1,3);q=RI(-3,3);r=RI(1,3);s=RI(-3,3)}while(!(a!==b&&ab(p*Math.log(a)-r*Math.log(b))>0.05&&(q||s)));
+  const x=(s*Math.log(b)-q*Math.log(a))/(p*Math.log(a)-r*Math.log(b)),e=(c,v)=>poly([[c,v]]),L=poly([[p,'x'],[q,'']]),Rr=poly([[r,'x'],[s,'']]);
+  let t1,t2,B;do{t1=RI(1,9);t2=RI(2,12);B=[2,3][R(2)]}while(!(t1<t2&&!(Math.log(t1)/Math.log(B)%1===0&&Math.log(t2)/Math.log(B)%1===0)));
+  const sol=[t1,t2].map(t=>t===1?'x = 0':Number.isInteger(+(Math.log(t)/Math.log(B)).toFixed(9))?`x = ${Math.round(Math.log(t)/Math.log(B))}`:`x = \\frac{\\ln ${t}}{\\ln ${B}} = ${fmtD(Math.log(t)/Math.log(B),3)}`);
+  return{q:[{t:`a) Solve $${a}^{${L}} = ${b}^{${Rr}}$, giving your answer to 3 significant figures.`,m:4},{t:`b) Solve $${B}^{2x} - ${t1+t2}(${B}^x) + ${t1*t2} = 0$, giving exact answers.`,m:4}],
+  p:[['A','Take logs',['Take ln of both sides:',`$$(${L})\\ln ${a} = (${Rr})\\ln ${b}$$`,`$$${e(p,'x\\ln '+a)} ${q<0?'-':'+'} ${ab(q)}\\ln ${a} = ${e(r,'x\\ln '+b)} ${s<0?'-':'+'} ${ab(s)}\\ln ${b}$$`.replace(/ [+-] 0\\ln \d+/g,''),
+    `$$x(${p===1?'':p}\\ln ${a} - ${r===1?'':r}\\ln ${b}) = ${joinT([s?`${s===1?'':s===-1?'-':s}\\ln ${b}`:'',q?`${-q===1?'':-q===-1?'-':-q}\\ln ${a}`:''])}$$`,`$$x = ${Number(x.toPrecision(3))}$$`]],
+   ['B','Hidden quadratic',[`Let $y = ${B}^x$, so $${B}^{2x} = y^2$:`,`$$y^2 - ${t1+t2}y + ${t1*t2} = 0 \\;\\Rightarrow\\; (y - ${t1})(y - ${t2}) = 0$$`,`$${B}^x = ${t1}$: $\\;${sol[0]}$`,`$${B}^x = ${t2}$: $\\;${sol[1]}$`]]]};
+}},
+{id:'logs12',name:'Logs 12',sub:'y = axⁿ from a log-log straight line',gen(){
+  const a=[2,3,4,5,6,8,12,20][R(8)],n=[0.5,1.5,2,2.5,-0.5,-1,3][R(7)],c=rd(Math.log10(a),3),X1=RI(1,4)/2,Y1=rd(c+n*X1,3),xv=RI(2,30),yv=a*xv**n;
+  return{q:['The variables $x$ and $y$ satisfy $y = ax^n$, where $a$ and $n$ are constants.','A graph of $\\log_{10} y$ against $\\log_{10} x$ is a straight line.',`It passes through the points $(0, ${c})$ and $(${X1}, ${Y1})$.`,
+    {t:'a) Show that $\\log_{10} y = \\log_{10} a + n\\log_{10} x$',m:2},{t:'b) Find the values of $a$ and $n$.',m:3},{t:`c) Use the model to find $y$ when $x = ${xv}$.`,m:1}],
+  p:[['A','Take logs',['$$\\log_{10} y = \\log_{10}(ax^n) = \\log_{10} a + \\log_{10} x^n$$','$$= \\log_{10} a + n\\log_{10} x$$','This has the form $Y = c + mX$, a straight line.']],
+   ['B','Find a and n',[`Gradient: $n = \\frac{${Y1} - ${c}}{${X1} - 0} = ${n}$`,`Intercept: $\\log_{10} a = ${c} \\;\\Rightarrow\\; a = 10^{${c}} = ${fmtD(10**c,2)} \\approx ${a}$`]],
+   ['C','Use the model',[`$$y = ${a} \\times ${xv}^{${n}} = ${Number(yv.toPrecision(4))}$$`]]]};
 }},
 {id:'logs2',name:'Logs 2',sub:'Car value model with e',gen(){
   const a1=(R(15)+25)*1000,a2=R(8)+11,a3=(R(5)+2)*1000,a4=(R(8)+8)*1000,b1=a1+a3,b3=a1*a2/100,k=`0.${a2}`;
@@ -5847,6 +5982,15 @@ const T=[
    ['B','Fifth term',['Fifth term $= ar^4$',`$$= ${a} \\times ${r}^4 = ${b1}$$`]],
    ['C','Sum of 12 terms',[`$$S_{12} = \\frac{${a}(1 - ${r}^{12})}{1 - ${r}}$$`,`$$S_{12} = ${b5}$$`]]]};
 }},
+{id:'seq10',name:'Sequences 10',sub:'Savings plan: geometric growth',gen(){
+  const P=50*RI(10,60),pc=RI(3,8),r=1+pc/100,N=RI(8,15),T=Math.round(P*RI(12,16)/10/10)*10;
+  const yN=P*r**(N-1),SN=P*(r**N-1)/(r-1),k=Math.ceil(1+Math.log(T/P)/Math.log(r));
+  return{q:[`Amir saves £${P} in the first year. Each year after that he saves ${pc}% more than in the previous year.`,{t:`a) Find how much he saves in year ${N}.`,m:2},{t:`b) Find the total amount he saves over the first ${N} years.`,m:2},
+    {t:`c) Find the first year in which he saves more than £${T}.`,m:3}],
+  p:[['A',`Year ${N}`,[`Geometric with $a = ${P}$, $r = ${r}$`,`$$u_{${N}} = ar^{${N-1}} = ${P} \\times ${r}^{${N-1}} = £${fmtD(yN,2)}$$`]],
+   ['B','Total',[`$$S_{${N}} = \\frac{a(r^n - 1)}{r - 1} = \\frac{${P}(${r}^{${N}} - 1)}{${r} - 1} = £${fmtD(SN,2)}$$`]],
+   ['C','First year above',[`$$${P} \\times ${r}^{n-1} > ${T}$$`,`$$${r}^{n-1} > ${fTx(frc(T,P))}$$`,`$$n - 1 > \\frac{\\ln\\left(${fTx(frc(T,P))}\\right)}{\\ln ${r}} = ${fmtD(Math.log(T/P)/Math.log(r),2)}$$`,`$$n = ${k}$$`,`So year ${k}.`]]]};
+}},
 {id:'seq2',name:'Sequences 2',sub:'Arithmetic series: simultaneous equations',gen(){
   const a1=(R(5)+12)*2+1,a2=a1-1,a=R(15)+23,d=R(3)+2,b1=a1/2*(2*a+(a1-1)*d),b2=b1*2/a1,b3=gcd(gcd(2,a2),b2),b4=a+d,b5=a+2*d,b6=b4+b5,b7=a+b6,b8=b1-b7,c1=2/b3,c2=a2/b3,c3=b2/b3,d1=a+11*d;
   const v1=`${c1===1?'':c1}a + ${c2}d = ${c3}`;
@@ -5914,6 +6058,15 @@ const T=[
    ['B','Values of k',[`$$${u3} = ${vV}$$`,`$$${poly([[aA,'k^2'],[bA,'k'],[bA-vV,'']])} = 0$$`,`$$(${poly([[1,'k'],[-k1,'']])})(${poly([[aA,'k'],[cK,'']])}) = 0$$`,`$$k = ${k1}\\quad\\text{or}\\quad k = ${fr(-cK,aA)}$$`]],
    ['C','Periodic sequence',[`$$w_1 = ${pC},\\ w_2 = \\frac{${qC}}{${pC}} = ${rC},\\ w_3 = \\frac{${qC}}{${rC}} = ${pC},\\ w_4 = ${rC}$$`,`The sequence is periodic with order 2: ${pC}, ${rC}, ${pC}, ${rC}, …`,
     `Each pair adds to ${pC} + ${rC} = ${pC+rC}`,mC%2===0?`${mC} terms = ${h} pairs, so sum $= ${h} \\times ${pC+rC} = ${tot}$`:`${mC} terms = ${h} pairs + one extra term (${pC}), so sum $= ${h} \\times ${pC+rC} + ${pC} = ${tot}$`]]]};
+}},
+{id:'seq9',name:'Sequences 9',sub:'Sigma notation: arithmetic and geometric sums',gen(){
+  let a,b,N,c,qn,qd,S;do{a=RI(2,9);b=RI(-6,8);N=RI(15,40);c=RI(2,20);qd=RI(2,5);qn=RI(1,qd-1)*(R(3)?1:-1);S=RI(300,3000)}while(!(gcd(ab(qn),qd)===1&&a+b>0));
+  const first=a+b,last=a*N+b,sum=N*(first+last)/2,q=frc(qn,qd),G=frc(c*qn,qd-qn);
+  let n=1;while(a*n*(n+1)/2+b*n<=S)n++;const A2=frc(a,2),B2=fAdd(frc(a,2),[b,1]);
+  return{q:[{t:`a) Find $\\displaystyle\\sum_{r=1}^{${N}} (${poly([[a,'r'],[b,'']])})$`,m:3},{t:`b) Find $\\displaystyle\\sum_{r=1}^{\\infty} ${c}\\left(${fTx(q)}\\right)^r$`,m:3},{t:`c) Find the smallest value of $n$ for which $\\displaystyle\\sum_{r=1}^{n} (${poly([[a,'r'],[b,'']])}) > ${S}$`,m:4}],
+  p:[['A','Arithmetic sum',[`First term ($r = 1$): $${first}$; last term ($r = ${N}$): $${last}$`,'$$S_n = \\frac{n}{2}(\\text{first} + \\text{last})$$',`$$= \\frac{${N}}{2}(${first} + ${last}) = ${sum}$$`]],
+   ['B','Geometric sum to infinity',[`First term ($r = 1$): $${c} \\times ${fTx(q)} = ${fTx(fMul([c,1],q))}$, ratio $${fTx(q)}$`,`$|r| < 1$, so it converges:`,`$$S_\\infty = \\frac{a}{1 - r} = \\frac{${fTx(fMul([c,1],q))}}{1 - ${fTx(q).replace(/^-.*/,'($&)')}} = ${fTx(G)}$$`]],
+   ['C','Smallest n',[`$$S_n = \\frac{n}{2}(${first} + ${poly([[a,'n'],[b,'']])}) = ${poly([[A2,'n^2'],[B2,'n']])}$$`,`$$${poly([[A2,'n^2'],[B2,'n']])} > ${S}$$`,`Solve $${poly([[A2,'n^2'],[B2,'n'],[-S,'']])} = 0$: positive root $n = ${fmtD((-(B2[0]/B2[1])+Math.sqrt((B2[0]/B2[1])**2+4*(A2[0]/A2[1])*S))/(2*A2[0]/A2[1]),2)}$`,`$$n = ${n}$$`]]]};
 }},
 {id:'surds1',name:'Surds 1',sub:'Rationalise the denominator: p√3 + q',gen(){
   let a1=0,a2=0,a3=0,b1=0,b2,b3,b4=0,c1,c2=0;
@@ -6190,6 +6343,53 @@ const T=[
     `$$${t} - ${al} = 180 \\Rightarrow ${t} = ${f2(alD+180)}^\\circ$$`]],
    ['C','Solve',[`$$\\sqrt{${r2}}${C} = ${k}$$`,`$$${C} = \\frac{${k}}{\\sqrt{${r2}}}$$`,`Principal value: $\\cos^{-1}\\left(\\dfrac{${k}}{\\sqrt{${r2}}}\\right) = ${f2(beta)}^\\circ$`,
     `Range: $${f2(-alD)} \\le ${t} - \\alpha < ${f2(360-alD)}$`,`$$${t} - ${al} = ${sol.map(s=>f2(s-alD)).join(',\\ ')}$$`,`$$${t} = ${sol.map(s=>s.toFixed(1)+'^\\circ').join(',\\ ')}$$`]]]};
+}},
+{id:'trig21',name:'Trigonometry 21',sub:'Sine rule: the ambiguous case',gen(){
+  let al,c,a,sC;do{al=RI(25,55);c=RI(8,16);a=RI(4,15);sC=c*Math.sin(al*Math.PI/180)/a}while(!(a<c&&sC<0.97&&sC>0.3));
+  const C1=Math.asin(sC)*180/Math.PI,C2=180-C1,B1=180-al-C1,B2=180-al-C2,b1=a*Math.sin(B1*Math.PI/180)/Math.sin(al*Math.PI/180),b2=a*Math.sin(B2*Math.PI/180)/Math.sin(al*Math.PI/180);
+  return{q:[`In triangle ABC, AB = ${c} cm, BC = ${a} cm and angle BAC = ${al}°.`,{t:'a) Find the two possible sizes of angle ACB, to 1 decimal place.',m:3},{t:'b) Given that angle ACB is obtuse, find the length of AC.',m:3},{t:'c) Explain why there are two possible triangles.',m:1}],
+  p:[['A','Two angles',['Sine rule:',`$$\\frac{\\sin C}{${c}} = \\frac{\\sin ${al}^\\circ}{${a}}$$`,`$$\\sin C = \\frac{${c}\\sin ${al}^\\circ}{${a}} = ${fmtD(sC,4)}$$`,`$$C = ${fmtD(C1,1)}^\\circ\\quad\\text{or}\\quad C = 180^\\circ - ${fmtD(C1,1)}^\\circ = ${fmtD(C2,1)}^\\circ$$`]],
+   ['B','AC when C is obtuse',[`$$B = 180^\\circ - ${al}^\\circ - ${fmtD(C2,1)}^\\circ = ${fmtD(B2,1)}^\\circ$$`,`$$\\frac{AC}{\\sin B} = \\frac{${a}}{\\sin ${al}^\\circ}$$`,`$$AC = \\frac{${a}\\sin ${fmtD(B2,1)}^\\circ}{\\sin ${al}^\\circ} = ${fmtD(b2,2)}\\text{ cm}$$`,`(With the acute angle, AC would be ${fmtD(b1,2)} cm.)`]],
+   ['C','Why two triangles',[`BC (${a} cm) is shorter than AB (${c} cm), so with the angle at A fixed, the side BC can swing to meet the line AC at two different points.`,'Both values of C give angle sums under 180°.']]]};
+}},
+{id:'trig22',name:'Trigonometry 22',sub:'Area of a triangle gives two angles',gen(){
+  let a,b,C;do{a=RI(5,14);b=RI(5,14);C=RI(20,70)}while(!(a!==b));
+  const sC=Math.sin(C*Math.PI/180),A=rd(0.5*a*b*sC,1),s=2*A/(a*b),C1=Math.asin(s)*180/Math.PI,C2=180-C1,c2=Math.sqrt(a*a+b*b-2*a*b*Math.cos(C2*Math.PI/180));
+  return{q:[`Triangle PQR has PQ = ${a} cm, QR = ${b} cm and area ${A} cm².`,{t:'a) Find the two possible sizes of angle PQR, to 1 decimal place.',m:3},{t:'b) Given that angle PQR is obtuse, find the length of PR.',m:2},
+    {t:'c) Find the perimeter of the triangle in this case.',m:1}],
+  p:[['A','Angles',['$$\\text{Area} = \\tfrac{1}{2}ab\\sin Q$$',`$$${A} = \\tfrac{1}{2} \\times ${a} \\times ${b} \\times \\sin Q$$`,`$$\\sin Q = \\frac{${A}}{${a*b/2}} = ${fmtD(s,4)}$$`,`$$Q = ${fmtD(C1,1)}^\\circ\\quad\\text{or}\\quad Q = ${fmtD(C2,1)}^\\circ$$`]],
+   ['B','Length PR',['Cosine rule with the obtuse angle:',`$$PR^2 = ${a}^2 + ${b}^2 - 2 \\times ${a} \\times ${b}\\cos ${fmtD(C2,1)}^\\circ = ${fmtD(c2*c2,2)}$$`,`$$PR = ${fmtD(c2,2)}\\text{ cm}$$`]],
+   ['C','Perimeter',[`$$${a} + ${b} + ${fmtD(c2,2)} = ${fmtD(a+b+c2,2)}\\text{ cm}$$`]]]};
+}},
+{id:'trig23',name:'Trigonometry 23',sub:'a sin x = b cos x, then a transformed angle',gen(){
+  let a,b,c,k;do{a=RI(1,7)*(R(3)?1:-1);b=RI(1,7);c=[10,15,20,30,40,45,50,60][R(8)];k=RI(1,5)*(R(2)?1:-1)}while(!(ab(a)!==b));
+  const t=b/a,x1=Math.atan(t)*180/Math.PI,b1=(x1+180)%180,s1=[b1,b1+180];
+  const u0=Math.atan(k)*180/Math.PI,us=[];for(let n=-2;n<5;n++){const u=u0+180*n;if(u>=c&&u<360+c)us.push(u)}const xs=us.map(u=>(u-c)/2).filter(x=>x>=0&&x<180).sort((p,q)=>p-q);
+  return{q:[{t:`a) Solve $${a===1?'':a===-1?'-':a}\\sin x = ${b===1?'':b}\\cos x$ for $0 \\le x < 360^\\circ$, giving answers to 1 decimal place.`,m:3},{t:`b) Solve $\\tan(2\\theta + ${c}^\\circ) = ${k}$ for $0 \\le \\theta < 180^\\circ$, giving answers to 1 decimal place.`,m:4}],
+  p:[['A','Use tan',['Divide both sides by $\\cos x$:',`$$\\tan x = ${fr(b,a)}$$`,`$$x = \\tan^{-1}\\left(${fr(b,a)}\\right) = ${fmtD(x1,1)}^\\circ$$`,'tan repeats every 180°:',`$$x = ${fmtD(s1[0],1)}^\\circ,\\ ${fmtD(s1[1],1)}^\\circ$$`]],
+   ['B','Transformed angle',[`Let $u = 2\\theta + ${c}^\\circ$. Since $0 \\le \\theta < 180^\\circ$, $\\; ${c}^\\circ \\le u < ${360+c}^\\circ$`,`$$\\tan u = ${k} \\;\\Rightarrow\\; u = ${fmtD(u0,1)}^\\circ + 180^\\circ n$$`,`In range: $u = ${us.map(u=>fmtD(u,1)+'^\\circ').join(',\\ ')}$`,
+    `$$\\theta = \\frac{u - ${c}}{2} = ${xs.map(x=>fmtD(x,1)+'^\\circ').join(',\\ ')}$$`]]]};
+}},
+{id:'trig24',name:'Trigonometry 24',sub:'R sin(θ + α) in a model: maximum and when',gen(){
+  const P=[[3,4],[5,12],[8,15],[7,24],[1,2],[2,3],[1,3]][R(7)],sw=R(2),a=P[sw],b=P[1-sw],R2=a*a+b*b,Rv=Math.sqrt(R2),al=Math.atan(b/a),M=RI(10,30),per=[12,24][R(2)],w=per===12?'\\frac{\\pi t}{6}':'\\frac{\\pi t}{12}';
+  const th=Math.PI/2-al,tmax=th*per/(2*Math.PI),thm=3*Math.PI/2-al,tmin=thm*per/(2*Math.PI),RS=sqS(R2)[1]===1?`${Math.round(Rv)}`:surdTx(R2);
+  return{q:[{t:`a) Write $${a}\\sin\\theta + ${b}\\cos\\theta$ in the form $R\\sin(\\theta + \\alpha)$, where $R > 0$ and $0 < \\alpha < \\frac{\\pi}{2}$. Give $\\alpha$ in radians to 4 decimal places.`,m:3},
+    `The temperature, $T$°C, in a greenhouse $t$ hours after midnight is modelled by`,`$$T = ${M} + ${a}\\sin\\left(${w}\\right) + ${b}\\cos\\left(${w}\\right),\\quad 0 \\le t < ${per}$$`,
+    {t:'b) Find the maximum temperature predicted by the model.',m:1},{t:'c) Find the value of $t$ when the maximum first occurs, to 2 decimal places.',m:2},{t:'d) Find the minimum temperature and when it occurs.',m:2}],
+  p:[['A','Harmonic form',['$$R\\sin(\\theta + \\alpha) = R\\sin\\theta\\cos\\alpha + R\\cos\\theta\\sin\\alpha$$',`$$R\\cos\\alpha = ${a},\\quad R\\sin\\alpha = ${b}$$`,`$$R = \\sqrt{${a}^2 + ${b}^2} = ${RS}$$`,`$$\\tan\\alpha = \\frac{${b}}{${a}} \\;\\Rightarrow\\; \\alpha = ${fmtD(al,4)}$$`,
+    `$$${a}\\sin\\theta + ${b}\\cos\\theta = ${RS}\\sin(\\theta + ${fmtD(al,4)})$$`]],
+   ['B','Maximum',[`$$T = ${M} + ${RS}\\sin\\left(${w} + ${fmtD(al,4)}\\right)$$`,`Maximum when the sine is 1: $T_{max} = ${M} + ${RS}${sqS(R2)[1]===1?` = ${M+Math.round(Rv)}`:` = ${fmtD(M+Rv,2)}`}$°C`]],
+   ['C','When',[`$$${w} + ${fmtD(al,4)} = \\frac{\\pi}{2}$$`,`$$${w} = ${fmtD(th,4)} \\;\\Rightarrow\\; t = ${fmtD(tmax,2)}$$`,`(about ${Math.floor(tmax)}:${String(Math.round((tmax%1)*60)).padStart(2,'0')} am)`.replace(':60',':59')]],
+   ['D','Minimum',[`Minimum when the sine is $-1$: $T_{min} = ${M} - ${RS}${sqS(R2)[1]===1?` = ${M-Math.round(Rv)}`:` = ${fmtD(M-Rv,2)}`}$°C`,`$$${w} + ${fmtD(al,4)} = \\frac{3\\pi}{2} \\;\\Rightarrow\\; t = ${fmtD(tmin,2)}$$`]]]};
+}},
+{id:'trig25',name:'Trigonometry 25',sub:'tan(A + B): exact values and an equation',gen(){
+  let p,q,r,s;do{p=RI(1,5);q=RI(1,6);r=RI(1,5);s=RI(1,6)}while(!(gcd(p,q)===1&&gcd(r,s)===1&&p*r!==q*s&&!(p===r&&q===s)));
+  const tA=frc(p,q),tB=frc(r,s),num=fAdd(tA,tB),den=fAdd([1,1],fMul(fMul(tA,tB),[-1,1])),res=frc(num[0]*den[1],num[1]*den[0]);
+  const t1=RI(2,5),t2=frc(1-t1,1+t1),k=frc(1+t1,t1*(1-t1)),x1=Math.atan(t1)*180/Math.PI,x2=180+Math.atan(t2[0]/t2[1])*180/Math.PI;
+  return{q:[`Given that $\\tan A = ${fTx(tA)}$ and $\\tan B = ${fTx(tB)}$,`,{t:'a) find the exact value of $\\tan(A + B)$.',m:2},{t:`b) Solve $\\tan(x + 45^\\circ) = ${fTx(k)}\\tan x$ for $0 < x < 180^\\circ$, giving answers to 1 decimal place.`,m:5}],
+  p:[['A','tan(A + B)',['$$\\tan(A + B) = \\frac{\\tan A + \\tan B}{1 - \\tan A\\tan B}$$',`$$= \\frac{${fTx(tA)} + ${fTx(tB)}}{1 - ${fTx(tA)} \\times ${fTx(tB)}} = \\frac{${fTx(num)}}{${fTx(den)}} = ${fTx(res)}$$`]],
+   ['B','Solve',['Use $\\tan 45^\\circ = 1$ and let $t = \\tan x$:',`$$\\frac{t + 1}{1 - t} = ${fTx(k)}t$$`,`$$${k[1]}(t + 1) = ${k[0]}t(1 - t)$$`,`$$${poly([[k[0],'t^2'],[k[1]-k[0],'t'],[k[1],'']])} = 0$$`,
+    `$$t = ${t1}\\quad\\text{or}\\quad t = ${fTx(t2)}$$`,`$\\tan x = ${t1}$: $x = ${fmtD(x1,1)}^\\circ$`,`$\\tan x = ${fTx(t2)}$: $x = 180^\\circ - ${fmtD(180-x2,1)}^\\circ = ${fmtD(x2,1)}^\\circ$`]]]};
 }},
 {id:'trig3',name:'Trigonometry 3',sub:'Roof structure: sine and cosine rules',gen(){
   const D=Math.PI/180;let a1,a2,a3,b4,b5=0,b6;
@@ -28225,16 +28425,16 @@ function geo(o){
 // workbook menu, from the Home sheet
 const AREAS=[
  [12,'Quadratics','Quadratics',[1,2,3,4,5,6,7,8,9]],[12,'Factor Theorem','Factor Theorem',[1,2,3,4,5,6]],
- [12,'Equations','Equations',[1,2,3,4,5,6,7,8,9,10,11,12]],[12,'Circles','Circles',[1,2,3,4,5]],
- [12,'Differentiation','Differentiation',[1,2,10,11,12]],[12,'Integration','Integration',[1,2,3,4,15,16,17,18,19,21,22]],
- [12,'Binomial','Binomial',[1,2,3,11,12,13]],[12,'Logs','Logs',[1,2,3,4,5,6,7,8,9,10]],
- [12,'Trigonometry','Trigonometry',[1,2,3,16,17,18,19]],[12,'Vectors','Vectors',[1,2,3,4,5]],
+ [12,'Equations','Equations',[1,2,3,4,5,6,7,8,9,10,11,12,13,14]],[12,'Circles','Circles',[1,2,3,4,5,6,7,8]],
+ [12,'Differentiation','Differentiation',[1,2,10,11,12,17,18,19]],[12,'Integration','Integration',[1,2,3,4,15,16,17,18,19,21,22,28]],
+ [12,'Binomial','Binomial',[1,2,3,11,12,13]],[12,'Logs','Logs',[1,2,3,4,5,6,7,8,9,10,11,12]],
+ [12,'Trigonometry','Trigonometry',[1,2,3,16,17,18,19,21,22,23]],[12,'Vectors','Vectors',[1,2,3,4,5]],
  [12,'Surds','Surds',[1,2,3,4,5]],[12,'SUVAT','SUVAT',[1,2,3,4]],[12,'Indices','Indices',[1,2,3,4,5]],[12,'Inequalities','Inequalities',[1,2,3,4]],
  [12,'Proof (Year 12 and 13)','Proof',[1,2,3,4]],
  [13,'Partial Fractions','Partial Fractions',[1,2,3,4,5,6]],[13,'Differentiation','Differentiation',[3,4,5,6,7,8,9,13,14,15,16]],
- [13,'Integration','Integration',[5,6,7,8,9,10,11,12,13,14,20,23,24,25,26,27]],
- [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20]],[13,'Differential Equations','Differential Equations',[1,2,3,4,5,6]],
- [13,'Functions','Functions',[1,2,3,4,5,6,7,8,9,10,11]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8]],[13,'Numerical Methods','Numerical',[1,2,3,4,5,6]],
+ [13,'Integration','Integration',[5,6,7,8,9,10,11,12,13,14,20,23,24,25,26,27,29,30]],
+ [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20,24,25]],[13,'Differential Equations','Differential Equations',[1,2,3,4,5,6]],
+ [13,'Functions','Functions',[1,2,3,4,5,6,7,8,9,10,11]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8,9,10]],[13,'Numerical Methods','Numerical',[1,2,3,4,5,6]],
  [13,'Arcs and Sectors','Arcs and Sectors',[1,2,3,4,5,6,7,8,9,10]],[13,'Parametric Equations','Parametric Equations',[1,2,3,4,5,6]],[13,'Binomial','Binomial',[4,5,6,7,8,9,10]]];
 const PAREAS=[
  ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P']]],
