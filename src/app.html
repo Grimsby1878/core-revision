@@ -456,7 +456,7 @@ function showCard(id){mSel=id;const t=byId[id];const c=$('card');
   c.innerHTML=`<i>${label(t)}</i><b>${t.name}</b><span>${t.sub}</span><em>Open →</em>`;
   for(const a of $('ddl').querySelectorAll('a'))a.classList.toggle('sel',a.dataset.t===id)}
 function openDD(list,anchor){const dd=$('dd');if(!list){dd.hidden=true;return}
-  $('ddl').innerHTML=list.length?list.map(t=>`<li><a href="#${t.id}" data-t="${t.id}">${t.name}</a></li>`).join(''):'<li class="none">No question matches that.</li>';
+  $('ddl').innerHTML=list.length?list.map(t=>`<li><a href="#${t.id}" data-t="${t.id}">${t.name}${t.subj==='phys'&&t.tag?` <small class="tg">${t.tag}</small>`:''}</a></li>`).join(''):'<li class="none">No question matches that.</li>';
   dd.hidden=false;showCard(list[0]?.id);
   const r=anchor.getBoundingClientRect(),m=$('menu').getBoundingClientRect();
   dd.style.top=(r.bottom-m.top+6)+'px';let left=r.left-m.left;const w=dd.offsetWidth;if(left+w>m.width)left=Math.max(0,m.width-w);dd.style.left=left+'px'}
@@ -474,7 +474,7 @@ function drawMenu(){
   if(mSubj==='y11'){$('count').textContent='Grade 5 / 7 Split Retrieval opens on the team game. Use Random question to jump to a page, or the arrows (and the ← and → keys) to move through the 30 pages. Each page has grade 4/5 questions on the left and grade 6/7 on the right, with fresh numbers every time.';return}
   if(mSubj==='y10'){$('count').textContent='Year 10 Christmas Test Revision has '+MENU.find(a=>a.subj==='y10'&&!a.exam).items.length+' randomised question types. Year 10 Recap opens on the team game; use Random question to jump to a page, or the arrows (and the ← and → keys) to move through its pages.';return}
   if(mSubj==='phys'&&mGroup.phys==='exam'){const k=MENU.filter(a=>a.subj==='phys'&&a.exam).length;$('count').textContent=`${k} exam paper${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
-  $('count').textContent=`${n} randomised question types in ${SUBJ[mSubj]}. Hover over a question to see what it covers; on a phone or tablet, tap once to see it and again to open it.`}
+  $('count').textContent=`${n} randomised question types in ${SUBJ[mSubj]}${mSubj==='phys'?' (M = maths classes only, P = physics classes only)':''}. Hover over a question to see what it covers; on a phone or tablet, tap once to see it and again to open it.`}
 // ---- Revision lessons: files in revision-lessons/<Year>/<topic>/ for students to download
 const RLBASE=location.protocol==='file:'?'https://grimsby1878.github.io/core-revision/':'';
 const rlSize=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
