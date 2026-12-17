@@ -7655,6 +7655,156 @@ const T=[
      ['C','Dark matter',[`The measured speed needs about ${F(M/vis,0)} times more mass than we can see (1)`,'So there must be extra mass that does not emit light: dark matter (1)']],
      ['X','Mistakes and misconceptions',['Forgetting to convert kpc and km s⁻¹ to SI units.','Thinking dark matter is just dust or dark gas clouds. Those would absorb or emit radiation we can detect.','Expecting all stars to orbit at the same speed as in a solar system. In galaxies the rotation curves stay flat far out.']]]};
 }},
+{id:'p_stand1',subj:'phys',name:'Standing Waves 1',sub:'Stationary waves on a string: harmonics',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Lm=RS(0.4,1.2,0.05),v=RS(100,400,10),f1=v/(2*Lm),n=RI(2,4);
+  return{q:[`A string of length ${F(Lm,2)} m is fixed at both ends. Waves travel along it at ${v} m s⁻¹.`,
+   {t:'a) Explain how a stationary wave forms on the string.',m:2},
+   {t:'b) Calculate the wavelength and frequency of the fundamental (first harmonic).',m:2},
+   {t:`c) Calculate the frequency of the ${['','','second','third','fourth'][n]} harmonic, and state the number of nodes and antinodes.`,m:2},
+   {t:'d) State the phase difference between two points in the same loop, and between points in adjacent loops.',m:2}],
+  p:[['A','Formation',['Waves travel along the string and reflect at the fixed ends (1)','The incident and reflected waves (same frequency, travelling in opposite directions) superpose to give nodes and antinodes (1)']],
+     ['B','Fundamental',[`$\\lambda = 2L = ${F(2*Lm,2)}\\text{ m}$ (1)`,`$f_1 = \\dfrac{v}{2L} = ${L(f1,3)}\\text{ Hz}$ (1)`]],
+     ['C','Harmonic '+n,[`$f_${n} = ${n}f_1 = ${L(n*f1,3)}\\text{ Hz}$ (1)`,`${n+1} nodes (including the ends) and ${n} antinodes (1)`]],
+     ['D','Phase',['Same loop: in phase (0) (1)','Adjacent loops: in antiphase (180°, π rad) (1)']],
+     ['X','Mistakes and misconceptions',['Taking the fundamental wavelength as L. One loop is half a wavelength, so λ = 2L.','Thinking points on a stationary wave have phase differences that change smoothly as on a progressive wave.','Thinking stationary waves transfer energy along the string. They store it.']]]};
+}},
+{id:'p_stand2',subj:'phys',name:'Standing Waves 2',sub:'Core practical: frequency, tension and length of a string',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const mu=RS(0.5,3.0,0.1)*1e-3,Lm=RS(0.5,1.0,0.05),T=RS(5,40,1),f=P(Math.sqrt(T/mu)/(2*Lm),3),muc=T/(2*Lm*f)**2,T2=T*Pick(2,4,0.5),f2=f*Math.sqrt(T2/T);
+  return{q:[`A vibration generator drives a string that passes over a pulley to a hanging mass. The vibrating length is ${F(Lm,2)} m and the tension is ${T} N. The string vibrates in its fundamental mode at ${f} Hz.`,
+   {t:'a) Show that f = (1/2L)√(T/μ).',m:2},
+   {t:'b) Calculate the mass per unit length of the string.',m:2},
+   {t:`c) Calculate the fundamental frequency if the tension is changed to ${T2} N.`,m:2},
+   {t:'d) Suggest how to find the fundamental frequency accurately.',m:1}],
+  p:[['A','Show that',['$\\lambda = 2L$ for the fundamental and $v = \\sqrt{T/\\mu}$ (1)','$f = \\dfrac{v}{\\lambda} = \\dfrac{1}{2L}\\sqrt{\\dfrac{T}{\\mu}}$ (1)']],
+     ['B','μ',['$\\mu = \\dfrac{T}{(2Lf)^2}$ (1)',`$\\mu = \\dfrac{${T}}{(2\\times ${F(Lm,2)}\\times ${f})^2} = ${L(muc,3)}\\text{ kg m}^{-1}$ (1)`]],
+     ['C','New frequency',['$f \\propto \\sqrt T$ (1)',`$f = ${f}\\times\\sqrt{\\dfrac{${T2}}{${T}}} = ${L(f2,3)}\\text{ Hz}$ (1)`]],
+     ['D','Accuracy',['Increase the frequency slowly and find where the antinode amplitude is greatest; repeat approaching from above and average (or use a strobe to see the nodes) (1)']],
+     ['X','Mistakes and misconceptions',['Using the mass of the hanging load as the tension. Tension = mg.','Thinking doubling the tension doubles the frequency.','Measuring the whole string length instead of the vibrating length.']]]};
+}},
+{id:'p_stand3',subj:'phys',name:'Standing Waves 3',sub:'Resonance tube: speed of sound',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const v=RS(330,350,1),f=Pick(256,288,320,384,426,512),lam=v/f,e=RS(0.5,1.5,0.1)/100,L1=RDv(lam/4-e,3),L2=RDv(3*lam/4-e,3),lc=2*(L2-L1),vc=f*lc;
+  return{q:[`A tuning fork of frequency ${f} Hz is held over a tube closed at the bottom by water. The water level is lowered. The first loud resonance occurs when the air column is ${F(L1*100,1)} cm long and the second when it is ${F(L2*100,1)} cm long.`,
+   {t:'a) Explain why resonance occurs at these lengths.',m:2},
+   {t:'b) Use both lengths to calculate the wavelength of the sound.',m:2},
+   {t:'c) Calculate the speed of sound.',m:1},
+   {t:'d) Explain why using the difference between the two lengths gives a better result than using the first length alone.',m:1}],
+  p:[['A','Resonance',['A stationary wave forms with a node at the closed (water) end and an antinode near the open end (1)','First resonance: L ≈ λ/4; second: L ≈ 3λ/4 (1)']],
+     ['B','Wavelength',[`$L_2 - L_1 = \\dfrac{\\lambda}{2}$ (1)`,`$\\lambda = 2\\times(${F(L2,3)} - ${F(L1,3)}) = ${F(lc,3)}\\text{ m}$ (1)`]],
+     ['C','Speed',[`$v = f\\lambda = ${f}\\times ${F(lc,3)} = ${L(vc,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Why the difference',['The antinode is slightly beyond the open end (end correction); taking the difference cancels this unknown (1)']],
+     ['X','Mistakes and misconceptions',['Using λ = 2L for the first resonance in a tube closed at one end. It is λ/4.','Thinking the antinode is exactly at the open end.','Forgetting that only odd harmonics occur in a tube closed at one end.']]]};
+}},
+{id:'p_stand4',subj:'phys',name:'Standing Waves 4',sub:'Microwaves: standing wave in front of a reflector',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const f=Pick(9.4,10.0,10.5,12.0)*1e9,lam=3e8/f,n=RI(4,10),D=RDv((n-1)*lam/2*100,1),lc=2*D/100/(n-1),fc=3e8/lc;
+  return{q:[`A microwave transmitter faces a metal plate. A detector moved along the line between them finds ${n} consecutive minima, the first and last being ${F(D,1)} cm apart. (c = 3.00 × 10⁸ m s⁻¹)`,
+   {t:'a) Explain why minima are detected.',m:2},
+   {t:'b) Calculate the wavelength of the microwaves.',m:2},
+   {t:'c) Calculate their frequency.',m:1},
+   {t:'d) State the distance between a minimum and the next maximum.',m:1}],
+  p:[['A','Minima',['Waves reflected from the plate superpose with the incoming waves to form a stationary wave (1)','At nodes the waves always cancel (destructive interference), giving minima (1)']],
+     ['B','Wavelength',[`Adjacent nodes are λ/2 apart; there are ${n-1} gaps (1)`,`$\\lambda = \\dfrac{2\\times ${F(D,1)}}{${n-1}} = ${F(lc*100,2)}\\text{ cm}$ (1)`]],
+     ['C','Frequency',[`$f = \\dfrac{3.00\\times 10^{8}}{${F(lc,4)}} = ${L(fc,3)}\\text{ Hz}$ (1)`]],
+     ['D','Node to antinode',[`λ/4 = ${F(lc*25,2)} cm (1)`]],
+     ['X','Mistakes and misconceptions',['Taking the node spacing as a whole wavelength. It is half a wavelength.','Dividing by the number of minima instead of the number of gaps.']]]};
+}},
+{id:'p_stand5',subj:'phys',name:'Standing Waves 5',sub:'Two loudspeakers: path difference and interference',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const f=Pick(340,510,680,850,1020),v=340,lam=v/f,k=Pick(1,2,3,0.5,1.5,2.5),d1=RS(3.0,6.0,0.1),pd=k*lam,d2=d1+pd,mx=Number.isInteger(k);
+  return{q:[`Two loudspeakers connected to the same signal generator emit a ${f} Hz note in phase. A microphone is ${F(d1,2)} m from one speaker and ${F(d2,3)} m from the other. (speed of sound = 340 m s⁻¹)`,
+   {t:'a) Explain why the speakers are coherent sources.',m:1},
+   {t:'b) Calculate the wavelength and the path difference in wavelengths.',m:2},
+   {t:'c) State whether the microphone detects a loud or quiet sound. Explain.',m:2},
+   {t:'d) Explain why the sound is never completely silent at a minimum.',m:1}],
+  p:[['A','Coherent',['They have the same frequency and a constant phase difference (from the same signal generator) (1)']],
+     ['B','Path difference',[`$\\lambda = \\dfrac{340}{${f}} = ${F(lam,3)}\\text{ m}$ (1)`,`Path difference $= ${F(d2,3)} - ${F(d1,2)} = ${F(pd,3)}$ m $= ${k}\\lambda$ (1)`]],
+     ['C','Loud or quiet?',[mx?'Loud: a whole number of wavelengths (1)':'Quiet: an odd number of half wavelengths (1)',mx?'The waves arrive in phase and interfere constructively (1)':'The waves arrive in antiphase and interfere destructively (1)']],
+     ['D','Not silent',['The two waves have different amplitudes at the microphone (different distances, and reflections from walls), so they do not cancel completely (1)']],
+     ['X','Mistakes and misconceptions',['Thinking any path difference gives a loud sound. It must be a whole number of wavelengths.','Calling two separate signal generators coherent. Their phase difference would drift.','Thinking destructive interference destroys energy. The energy is redistributed to the maxima.']]]};
+}},
+{id:'p_stand6',subj:'phys',name:'Standing Waves 6',sub:'Stationary vs progressive waves',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const f=RS(50,500,10),v=RS(20,340,10),lam=v/f,nd=lam/2;
+  return{q:[`A stationary wave of frequency ${f} Hz is set up on a medium where waves travel at ${v} m s⁻¹.`,
+   {t:'a) Calculate the distance between adjacent nodes.',m:2},
+   {t:'b) Compare the amplitude of points along a stationary wave and along a progressive wave.',m:2},
+   {t:'c) Compare the phase of points along each type of wave.',m:2},
+   {t:'d) Compare the energy transfer by each type of wave.',m:1}],
+  p:[['A','Node spacing',[`$\\lambda = \\dfrac{${v}}{${f}} = ${L(lam,3)}\\text{ m}$ (1)`,`Adjacent nodes are $\\dfrac{\\lambda}{2} = ${L(nd,3)}\\text{ m}$ apart (1)`]],
+     ['B','Amplitude',['Stationary: amplitude varies from zero at nodes to maximum at antinodes (1)','Progressive: all points have the same amplitude (ignoring energy losses) (1)']],
+     ['C','Phase',['Stationary: all points between adjacent nodes are in phase; adjacent loops in antiphase (1)','Progressive: phase changes continuously along the wave (1)']],
+     ['D','Energy',['A progressive wave transfers energy; a stationary wave stores it (no net transfer) (1)']],
+     ['X','Mistakes and misconceptions',['Taking node spacing as λ.','Thinking nodes are points where the medium is absent. The medium is there but does not move.','Thinking a stationary wave has a wave speed of zero. The component waves still travel at v.']]]};
+}},
 {id:'p_suvat1',subj:'phys',name:'SUVAT 1',sub:'Cyclist speeding up: distance and acceleration',gen(){
   let a1=0,a2=0;while(!(a2>a1)){a1=R(20)+10;a2=R(20)+30}
   const a3=R(20)+30,a6=nf(0.5*(a1+a2)*a3),a9=rd((a2-a1)/a3,4);
@@ -8027,6 +8177,186 @@ const T=[
      ['B','Acceleration',['$$\\mathbf{a} = \\frac{d\\mathbf{v}}{dt}$$',`$$\\mathbf{a} = ${a4}t\\,\\mathbf{i} - ${a5}t^{-0.5}\\,\\mathbf{j}$$`]],
      ['C','Position at t = 1',['$$\\mathbf{r} = \\int \\mathbf{v}\\,dt$$',`$$\\mathbf{r} = (${a6}t^3 + c)\\,\\mathbf{i} - (${a7}t^{1.5} + k)\\,\\mathbf{j}$$`,`At $t = ${a9}$: $\\mathbf{r} = ${vec(c1,-c2)}$. Equating coefficients:`,`$$${a6} \\times ${a9}^3 + c = ${c1} \\;\\Rightarrow\\; c = ${a10}$$`,`$$${a7} \\times ${a9}^{1.5} + k = ${c2} \\;\\Rightarrow\\; k = ${a11}$$`,
       `$$\\mathbf{r} = (${a6}t^3 + ${a10})\\,\\mathbf{i} - (${a7}t^{1.5} + ${a11})\\,\\mathbf{j}$$`,`$$t = 1:\\quad \\mathbf{r} = (${vec(c3,-c4)})\\text{ m}$$`]]]};
+}},
+{id:'p_wave1',subj:'phys',name:'Waves 1',sub:'Wave equation, period and phase difference',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [ty,v,fu,fs]=Pick(['sound in air',340,'Hz',[200,250,400,500,680,850,1000]],['sound in water',1500,'Hz',[500,750,1000,1500,3000]],['waves on a pond',0.30,'Hz',[1.5,2,2.5,3]],['a radio wave',3e8,'MHz',[88,95,100,105]]);
+  const f=Pick(...fs)*(fu==='MHz'?1e6:1),lam=v/f,T=1/f,fr=Pick(0.25,0.5,0.75,1/3,1/6),dx=lam*fr,ph=360*fr;
+  return{q:[`This question is about ${ty}, which travels at ${Sig(v,2)} m s⁻¹, with a frequency of ${fu==='MHz'?f/1e6+' MHz':f+' Hz'}.`,
+   {t:'a) Calculate the wavelength.',m:2},
+   {t:'b) Calculate the period.',m:1},
+   {t:`c) Two points on the wave are ${Sig(dx,3)} m apart along the direction of travel. Calculate the phase difference between them in degrees and in radians.`,m:2},
+   {t:'d) State what happens to the wavelength if the frequency is doubled and the speed stays the same.',m:1}],
+  p:[['A','Wavelength',['$v = f\\lambda$ (1)',`$\\lambda = \\dfrac{${L(v,2)}}{${L(f,3)}} = ${L(lam,3)}\\text{ m}$ (1)`]],
+     ['B','Period',[`$T = \\dfrac1f = ${L(T,3)}\\text{ s}$ (1)`]],
+     ['C','Phase difference',[`$\\phi = \\dfrac{\\Delta x}{\\lambda}\\times 360° = ${F(ph,0)}°$ (1)`,`$= ${F(ph*Math.PI/180,2)}\\text{ rad}$ (1)`]],
+     ['D','Doubling f',['The wavelength halves (1)']],
+     ['X','Mistakes and misconceptions',['Thinking a higher frequency makes the wave travel faster. The speed depends on the medium.','Forgetting MHz = 10⁶ Hz.','Mixing up period and frequency.']]]};
+}},
+{id:'p_wave2',subj:'phys',name:'Waves 2',sub:'Reading wave graphs: amplitude, wavelength, period',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const n=RI(3,6),D=RS(0.6,3.0,0.2),A=RS(0.5,4.0,0.5),Tt=RS(0.02,0.10,0.01),lam=D/(n-1),T=Tt,f=1/T,v=f*lam,ty=Pick('transverse','longitudinal');
+  return{q:[`A ${ty} wave travels along a spring. A displacement–distance graph shows ${n} consecutive crests (${ty==='longitudinal'?'regions of maximum displacement in the same direction':'peaks'}), the first and last being ${F(D,1)} m apart, with a maximum displacement of ${F(A,1)} cm. A displacement–time graph for one point shows one complete oscillation every ${F(Tt,2)} s.`,
+   {t:'a) State the amplitude.',m:1},
+   {t:'b) Calculate the wavelength.',m:2},
+   {t:'c) Calculate the frequency and the wave speed.',m:2},
+   {t:`d) Describe the difference between transverse and longitudinal waves, and give an example of each.`,m:2}],
+  p:[['A','Amplitude',[`${F(A,1)} cm (maximum displacement from equilibrium) (1)`]],
+     ['B','Wavelength',[`${n} crests have ${n-1} wavelengths between them (1)`,`$\\lambda = \\dfrac{${F(D,1)}}{${n-1}} = ${L(lam,3)}\\text{ m}$ (1)`]],
+     ['C','Frequency and speed',[`$f = \\dfrac{1}{${F(Tt,2)}} = ${L(f,3)}\\text{ Hz}$ (1)`,`$v = f\\lambda = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Transverse vs longitudinal',['Transverse: oscillations at right angles to the direction of energy transfer (e.g. light, waves on a string) (1)','Longitudinal: oscillations parallel to the direction of energy transfer (e.g. sound) (1)']],
+     ['X','Mistakes and misconceptions',['Dividing the distance by the number of crests instead of the number of gaps between them.','Taking the amplitude as the peak-to-trough height (that is twice the amplitude).','Reading the period from a displacement–distance graph: that gives wavelength, not period.']]]};
+}},
+{id:'p_wave3',subj:'phys',name:'Waves 3',sub:'Intensity and the inverse square law',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [src,Pw]=Pick(['loudspeaker',RS(0.5,5,0.5)],['lamp (light output)',RS(5,40,5)],['mobile phone mast',RS(10,50,5)]),r=RS(1,10,0.5),k=Pick(2,3,4,10),I1=Pw/(4*Math.PI*r*r),I2=I1/(k*k),a=Pick(2,3);
+  return{q:[`A ${src} emits ${Sig(Pw,2)} W of wave power equally in all directions.`,
+   {t:`a) Calculate the intensity ${F(r,1)} m from the source.`,m:2},
+   {t:`b) Calculate the intensity ${Sig(k*r,3)} m from the source.`,m:1},
+   {t:`c) The amplitude of a wave increases by a factor of ${a}. State the effect on the intensity.`,m:1},
+   {t:'d) State the assumption made in part (a).',m:1}],
+  p:[['A','Intensity',['$I = \\dfrac{P}{A} = \\dfrac{P}{4\\pi r^2}$ (1)',`$I = \\dfrac{${Sig(Pw,2)}}{4\\pi\\times ${F(r,1)}^2} = ${L(I1,3)}\\text{ W m}^{-2}$ (1)`]],
+     ['B','Further away',[`Distance × ${k}, so intensity ÷ ${k*k}: $${L(I2,3)}\\text{ W m}^{-2}$ (1)`]],
+     ['C','Amplitude',[`$I \\propto A^2$, so the intensity increases by ${a*a} (1)`]],
+     ['D','Assumption',['The source radiates equally in all directions with no energy absorbed by the medium (1)']],
+     ['X','Mistakes and misconceptions',['Using the area of a circle (πr²) instead of a sphere (4πr²).','Halving the intensity when the distance doubles. It quarters.','Thinking intensity is proportional to amplitude. It is proportional to amplitude squared.']]]};
+}},
+{id:'p_wave4',subj:'phys',name:'Waves 4',sub:'Polarisation: filters and applications',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const th=Pick(30,45,60,90,180),I0=RS(20,80,5),I0c=I0*Math.cos(th*Math.PI/180)**2,I=Math.abs(I0c)<1e-9?0:I0c;
+  return{q:[`Unpolarised light passes through a polarising filter and then through a second filter (the analyser). Initially the transmission axes are parallel and the intensity after the analyser is ${I0} W m⁻². For two filters, the transmitted intensity is I = I₀ cos²θ, where θ is the angle between the axes.`,
+   {t:'a) Explain what is meant by plane-polarised light.',m:1},
+   {t:`b) Calculate the intensity when the analyser is rotated by ${th}°.`,m:2},
+   {t:'c) Describe how the intensity varies as the analyser is rotated through 360°.',m:2},
+   {t:'d) Explain why sound waves cannot be polarised.',m:1},
+   {t:'e) Give one use of polarisation.',m:1}],
+  p:[['A','Plane-polarised',['The oscillations are in one plane only (perpendicular to the direction of travel) (1)']],
+     ['B','Intensity',[`$I = ${I0}\\cos^2 ${th}°$ (1)`,`$I = ${L(I,3)}\\text{ W m}^{-2}$ (1)`]],
+     ['C','Over 360°',['The intensity goes from maximum to zero and back twice per rotation (1)','Maximum at 0° and 180°, zero at 90° and 270° (1)']],
+     ['D','Sound',['Sound is longitudinal: its oscillations are along the direction of travel, so there is no plane to select (1)']],
+     ['E','Uses',['Any one: polarising sunglasses reduce glare from reflected light; stress analysis of transparent models; LCD screens; checking the orientation of TV/radio aerials (1)']],
+     ['X','Mistakes and misconceptions',['Thinking polarisation proves light is a wave of any kind. It proves light is a transverse wave.','Thinking intensity falls to zero at 180°. It is maximum again at 180°.','Thinking a single filter blocks all unpolarised light. It transmits about half.']]]};
+}},
+{id:'p_wave5',subj:'phys',name:'Waves 5',sub:'Ultrasound pulse-echo: depth and resolution',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const v=Pick(1540,1580,1500),t=RS(20,200,5)*1e-6,f=Pick(2,3.5,5,7.5,10)*1e6,d=v*t/2,lam=v/f;
+  return{q:[`An ultrasound probe sends a short pulse into the body. The echo from the boundary of an organ returns after ${Sig(t*1e6,3)} μs. The speed of ultrasound in soft tissue is ${v} m s⁻¹ and the frequency is ${f/1e6} MHz.`,
+   {t:'a) Calculate the depth of the boundary.',m:2},
+   {t:'b) Calculate the wavelength of the ultrasound in tissue.',m:1},
+   {t:'c) Explain why a higher frequency gives a more detailed image, but cannot be used for deep organs.',m:2},
+   {t:'d) Explain why the pulses must be short.',m:1}],
+  p:[['A','Depth',[`Distance travelled $= vt = ${v}\\times ${L(t,3)} = ${L(v*t,3)}\\text{ m}$ (1)`,`The pulse goes there and back, so depth $= ${L(d,3)}\\text{ m}$ (${Sig(d*100,3)} cm) (1)`]],
+     ['B','Wavelength',[`$\\lambda = \\dfrac{${v}}{${L(f,2)}} = ${L(lam,3)}\\text{ m}$ (1)`]],
+     ['C','Frequency trade-off',['Shorter wavelength means smaller details can be resolved (less diffraction) (1)','But higher frequencies are absorbed (attenuated) more, so they do not penetrate as far (1)']],
+     ['D','Short pulses',['So that each echo returns before the next pulse is sent, and echoes from close boundaries do not overlap (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting to halve the distance: the pulse travels to the boundary and back.','Using the speed of sound in air (about 340 m s⁻¹).','Forgetting μs = 10⁻⁶ s.']]]};
+}},
+{id:'p_wave6',subj:'phys',name:'Waves 6',sub:'Measuring the speed of sound with two microphones',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const v=RS(330,350,1),f=Pick(1000,1500,2000,2500,3000),lam=v/f,n=RI(3,8),D=RDv(n*lam*100,1),lc=D/n/100,vc=f*lc;
+  return{q:[`Two microphones are connected to an oscilloscope and placed side by side in front of a loudspeaker emitting a ${f} Hz note, so their traces are in phase. One microphone is moved directly away from the speaker. The traces come back into phase ${n} times; the microphone has then moved ${F(D,1)} cm.`,
+   {t:'a) Explain why the traces come back into phase.',m:1},
+   {t:'b) Calculate the wavelength.',m:1},
+   {t:'c) Calculate the speed of sound.',m:2},
+   {t:'d) Explain why measuring over several wavelengths reduces the percentage uncertainty.',m:1},
+   {t:'e) State the phase difference between the traces when the microphone has moved half a wavelength.',m:1}],
+  p:[['A','Back in phase',['Each time the extra distance is a whole number of wavelengths, the waves at the two microphones are in phase (1)']],
+     ['B','Wavelength',[`$\\lambda = \\dfrac{${F(D,1)}}{${n}} = ${F(lc*100,2)}\\text{ cm}$ (1)`]],
+     ['C','Speed',['$v = f\\lambda$ (1)',`$v = ${f}\\times ${F(lc,4)} = ${L(vc,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Several wavelengths',['The uncertainty in measuring the distance is about the same, but the distance is larger, so the percentage uncertainty is smaller (1)']],
+     ['E','Half a wavelength',['180° (π rad): antiphase (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting to convert cm to m.','Counting the starting position as one of the "in phase" points.','Thinking louder sound travels faster.']]]};
+}},
+{id:'p_wave7',subj:'phys',name:'Waves 7',sub:'Speed of a wave on a stretched string',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const m=RS(1.0,8.0,0.5),Lm=RS(1.0,2.0,0.1),mu=m/1000/Lm,T=RS(20,120,5),v=Math.sqrt(T/mu),k=Pick(2,4,9);
+  return{q:[`A ${F(Lm,1)} m length of string has a mass of ${F(m,1)} g. It is stretched with a tension of ${T} N.`,
+   {t:'a) Calculate the mass per unit length μ.',m:1},
+   {t:'b) Calculate the speed of transverse waves on the string, using v = √(T/μ).',m:2},
+   {t:`c) The tension is increased by a factor of ${k}. Calculate the new speed.`,m:1},
+   {t:'d) State the effect on the wave speed of using a thicker string of the same material at the same tension.',m:1}],
+  p:[['A','μ',[`$\\mu = \\dfrac{${F(m,1)}\\times 10^{-3}}{${F(Lm,1)}} = ${L(mu,3)}\\text{ kg m}^{-1}$ (1)`]],
+     ['B','Speed',['$v = \\sqrt{\\dfrac{T}{\\mu}}$ (1)',`$v = \\sqrt{\\dfrac{${T}}{${L(mu,3)}}} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','New speed',[`$v \\propto \\sqrt T$: speed × ${F(Math.sqrt(k),2)} $= ${L(v*Math.sqrt(k),3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Thicker string',['μ is larger, so the speed is lower (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting to convert g to kg.','Thinking doubling the tension doubles the speed. Speed ∝ √T.','Using the total mass instead of the mass per unit length.']]]};
 }},
 {id:'p_work1',subj:'phys',name:'Work and Power 1',sub:'Lifting a box onto a shelf',gen(){
   const aa1=(R(30)+35)/10,aa2=(R(20)+11)/10,aa3=(R(7)+21)/100,b2=rd(aa1*9.81*aa2,1),c1=rd(aa2/aa3,1),b4=rd(b2/c1,1);
@@ -31124,6 +31454,8 @@ const PAREAS=[
  ["Circuits",[['p_elec1','P'],['p_elec2','P'],['p_elec3','P'],['p_elec4','P'],['p_elec5','P'],['p_elec6','P'],['p_elec7','P'],['p_elec8','P']]],
  ["Resistivity and Potential Dividers",[['p_res1','P'],['p_res2','P'],['p_res3','P'],['p_res4','P'],['p_res5','P'],['p_res6','P'],['p_res7','P']]],
  ["EMF and Internal Resistance",[['p_emf1','P'],['p_emf2','P'],['p_emf3','P'],['p_emf4','P'],['p_emf5','P'],['p_emf6','P']]],
+ ["Waves",[['p_wave1','P'],['p_wave2','P'],['p_wave3','P'],['p_wave4','P'],['p_wave5','P'],['p_wave6','P'],['p_wave7','P']]],
+ ["Superposition and Standing Waves",[['p_stand1','P'],['p_stand2','P'],['p_stand3','P'],['p_stand4','P'],['p_stand5','P'],['p_stand6','P']]],
  ["Photoelectric Effect",[['p_photo1','P']]],
  ["Capacitors",[['p_cap1','P'],['p_cap2','P'],['p_cap3','P'],['p_cap4','P'],['p_cap5','P'],['p_cap6','P'],['p_cap7','P'],['p_cap8','P']]],
  ["Electric Fields",[['p_efield1','P'],['p_efield2','P'],['p_efield3','P'],['p_efield4','P'],['p_efield5','P'],['p_efield6','P'],['p_efield7','P'],['p_efield8','P']]],
