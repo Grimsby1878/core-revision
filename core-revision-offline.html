@@ -220,6 +220,18 @@ function poly(ts){let s='';for(const [c,v] of ts){
   s+=(s?` ${sg} `:sg)+body+v;}
   return s||'0';}
 const frc=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]}; // reduced fraction [num,den]
+const fAdd=(a,b)=>frc(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),fMul=(a,b)=>frc(a[0]*b[0],a[1]*b[1]),fTx=a=>fr(a[0],a[1]); // fraction sum, product, LaTeX
+const fmtD=(x,n=2)=>{const v=rd(x,n);return(Object.is(v,-0)?0:v).toFixed(n)}; // fixed decimals
+const piFr=(n,d)=>{[n,d]=frc(n,d);const t=(n===1?'':n===-1?'-':n)+'\\pi';return d===1?t:`\\frac{${t}}{${d}}`}; // n pi / d
+function arcSeg(r,t0,t1,cx=0,cy=0,n=32){const s=[];for(let i=0;i<n;i++){const a=t0+(t1-t0)*i/n,b=t0+(t1-t0)*(i+1)/n;s.push([cx+r*Math.cos(a),cy+r*Math.sin(a),cx+r*Math.cos(b),cy+r*Math.sin(b)])}return s}
+function secFig(r,th,o={}){ // sector OAB, symmetric about the vertical, radius r, angle th (radians)
+  const t0=Math.PI/2-th/2,t1=Math.PI/2+th/2,A=[r*Math.cos(t0),r*Math.sin(t0)],B=[r*Math.cos(t1),r*Math.sin(t1)],arc=arcSeg(r,t0,t1);
+  const xs=[0,...arc.map(s=>s[0])],ys=[0,...arc.map(s=>s[1])],m=r*0.28;
+  const segs=[[0,0,...A],[0,0,...B],...arc,...(o.chord?[[...A,...B]]:[]),...(o.segs||[])];
+  const pts=[[0,0,'O',0,th>Math.PI?-8:18,'middle'],[...A,'A',8,4,'start'],[...B,'B',-8,4,'end'],...(o.pts||[])];
+  const txt=[...(o.rTxt?[[A[0]/2+m*0.45*Math.cos(t0-Math.PI/2),A[1]/2+m*0.45*Math.sin(t0-Math.PI/2),o.rTxt,'start']]:[]),...(o.tTxt?[[0,r*0.2,o.tTxt]]:[]),...(o.txt||[])];
+  return geo({axes:false,x:[Math.min(...xs)-m*1.6,Math.max(...xs)+m*1.6],y:[Math.min(...ys)-m,Math.max(...ys)+m*0.6],segs,pts,txt});
+}
 
 function svgWrap(vb,body){return`<svg class="fig" viewBox="${vb.join(' ')}" role="img" aria-label="Sketch">${body}</svg>`}
 function circSvg(cx,cy,r,px,py){ // maths coords, y up
@@ -279,6 +291,128 @@ const T=[
    ['B','Area of R',['Shaded area = area of triangle − area of sector',`$$\\text{Triangle} = \\tfrac{1}{2} \\times ${a2} \\times ${a3} \\times \\sin ${b4} = ${b5}\\text{ cm}^2$$`,`$$\\text{Sector} = \\tfrac{1}{2} \\times ${a3}^2 \\times ${b4} = ${b6}\\text{ cm}^2$$`,
     `$$\\text{Shaded area} = ${b5} - ${b6} = ${b7}\\text{ cm}^2$$`]]]};
 }},
+{id:'arc10',name:'Arcs and Sectors 10',sub:'Overlap of two equal circles',gen(){
+  const r=RI(4,10),d=RI(Math.ceil(r*0.6),2*r-2),hc=d/(2*r),h=Math.acos(hc),th=2*h,thd=rd(th,4),seg=r*r*(thd-Math.sin(thd))/2,area=2*seg,per=2*r*thd;
+  const y=r*Math.sin(h),x=d/2,m=r*0.15;
+  const fig=geo({axes:false,x:[-r-m,d+r+m],y:[-r-m,r+m],circles:[[0,0,r],[d,0,r]],segs:[[0,0,d,0,1],[0,0,x,y],[0,0,x,-y]],
+    pts:[[0,0,'P',-6,16,'end'],[d,0,'Q',6,16],[x,y,'A',0,-10,'middle'],[x,-y,'B',0,22,'middle']],txt:[[d/2,-m*1.2,`${d} cm`]]});
+  return{q:[`Two circles, each of radius ${r} cm, have centres P and Q, where PQ = ${d} cm. The circles meet at the points A and B.`,{html:fig},
+    {t:`a) Show that the angle APB is ${fmtD(th,3)} radians, correct to 3 decimal places.`,m:3},{t:'b) Find the area of the region that lies inside both circles.',m:4},
+    {t:'c) Find the perimeter of the region that lies inside both circles.',m:2},'Give answers to b) and c) correct to 2 decimal places.'],
+  p:[['A','Angle APB',['By symmetry, A lies above the midpoint of PQ, so in the right-angled triangle:',`$$\\cos(\\angle APQ) = \\frac{${d/2}}{${r}}$$`,`$$\\angle APQ = ${fmtD(h,4)}$$`,
+    `$$\\angle APB = 2 \\times ${fmtD(h,4)} = ${thd} = ${fmtD(th,3)}\\text{ radians}$$`]],
+   ['B','Shared area',['The shared region is two equal segments, each cut off by the chord AB.','$$\\text{One segment} = \\tfrac{1}{2}r^2(\\theta - \\sin\\theta)$$',`$$= \\tfrac{1}{2} \\times ${r}^2 \\times (${thd} - \\sin ${thd}) = ${fmtD(seg,4)}$$`,
+    `$$\\text{Area} = 2 \\times ${fmtD(seg,4)} = ${fmtD(area)}\\text{ cm}^2$$`]],
+   ['C','Perimeter',['The perimeter is two equal arcs AB:',`$$2 \\times r\\theta = 2 \\times ${r} \\times ${thd} = ${fmtD(per)}\\text{ cm}$$`]]]};
+}},
+{id:'arc2',name:'Arcs and Sectors 2',sub:'Arc length, perimeter and area of a sector',gen(){
+  const r=RI(3,15),deg=R(2)===0;let th,thS,thQ,lines=[];
+  if(deg){const D=[30,40,45,60,72,80,100,108,120,135,150,160][R(12)];th=D*Math.PI/180;thS=piFr(D,180);thQ=`${D}^\\circ`;
+    lines=['Convert to radians: multiply by $\\frac{\\pi}{180}$',`$$\\theta = ${D} \\times \\frac{\\pi}{180} = ${thS}$$`]}
+  else{th=RI(5,28)/10;thS=`${th}`;thQ=`${th}\\text{ radians}`}
+  const L=r*th,P=2*r+L,A=r*r*th/2,M=Math.PI*r*r-A;
+  const ex=(n,d)=>deg?` = ${piFr(n*Math.round(th*180/Math.PI),d*180)}`:'';
+  const fig=secFig(r,th,{rTxt:`${r} cm`,tTxt:deg?`${Math.round(th*180/Math.PI)}°`:`${th} rad`});
+  return{q:[`The diagram shows a sector OAB of a circle with centre O and radius ${r} cm.`,`The angle AOB is $${thQ}$.`,{html:fig},
+    {t:'a) Find the length of the arc AB.',m:deg?2:1},{t:'b) Find the perimeter of the sector.',m:1},{t:'c) Find the area of the sector.',m:2},
+    {t:'d) The sector is cut from a circular card of radius '+r+' cm. Find the area of card left over.',m:2},'Give answers correct to 2 decimal places.'],
+  p:[['A','Arc length',[...lines,'$$\\text{Arc length} = r\\theta$$',`$$= ${r} \\times ${thS}${ex(r,1)} = ${fmtD(L)}\\text{ cm}$$`]],
+   ['B','Perimeter',['Perimeter = two radii + arc',`$$= 2 \\times ${r} + ${fmtD(L)} = ${fmtD(P)}\\text{ cm}$$`]],
+   ['C','Area',['$$\\text{Area} = \\tfrac{1}{2}r^2\\theta$$',`$$= \\tfrac{1}{2} \\times ${r}^2 \\times ${thS}${ex(r*r,2)} = ${fmtD(A)}\\text{ cm}^2$$`]],
+   ['D','Card left over',['Area of the whole circle minus the sector:',`$$\\pi \\times ${r}^2 - ${fmtD(A)} = ${fmtD(Math.PI*r*r)} - ${fmtD(A)} = ${fmtD(M)}\\text{ cm}^2$$`]]]};
+}},
+{id:'arc3',name:'Arcs and Sectors 3',sub:'Find the angle from the area, then perimeter and segment',gen(){
+  const r=RI(4,14),th=RI(6,26)/10,A=r*r*th/2,P=2*r+r*th,T=r*r*Math.sin(th)/2,S=A-T,u=['cm','m'][R(2)];
+  const fig=secFig(r,th,{chord:true,rTxt:`${r} ${u}`,tTxt:'θ'});
+  return{q:[`The sector OAB of a circle has centre O, radius ${r} ${u} and angle AOB $= \\theta$ radians.`,{html:fig},`The area of the sector is ${fmtD(A,3).replace(/\.?0+$/,'')} ${u}$^2$.`,
+    {t:'a) Find the value of $\\theta$.',m:2},{t:'b) Find the perimeter of the sector.',m:2},{t:'c) The segment is the region between the chord AB and the arc AB. Find the area of the segment, to 2 decimal places.',m:3}],
+  p:[['A','Angle',['$$\\text{Area} = \\tfrac{1}{2}r^2\\theta$$',`$$${fmtD(A,3).replace(/\.?0+$/,'')} = \\tfrac{1}{2} \\times ${r}^2 \\times \\theta = ${r*r/2}\\theta$$`,`$$\\theta = \\frac{${fmtD(A,3).replace(/\.?0+$/,'')}}{${r*r/2}} = ${th}$$`]],
+   ['B','Perimeter',['Perimeter = two radii + arc',`$$= 2 \\times ${r} + ${r} \\times ${th} = ${fmtD(P,2).replace(/\.?0+$/,'')}\\text{ ${u}}$$`]],
+   ['C','Segment',['Segment = sector − triangle OAB',`$$\\text{Triangle} = \\tfrac{1}{2}r^2\\sin\\theta = \\tfrac{1}{2} \\times ${r}^2 \\times \\sin ${th} = ${fmtD(T,3)}$$`,'(calculator in radians)',
+    `$$\\text{Segment} = ${fmtD(A,3).replace(/\.?0+$/,'')} - ${fmtD(T,3)} = ${fmtD(S)}\\text{ ${u}}^2$$`]]]};
+}},
+{id:'arc4',name:'Arcs and Sectors 4',sub:'Perimeter and area given: form and solve a quadratic',gen(){
+  const t1=[0.4,0.5,0.8,1,1.25,1.6,2.5,3.2][R(8)],r1=RI(2,10)*(t1===1.25||t1===3.2?2:1),P=+(r1*(2+t1)).toFixed(4),A=+(r1*r1*t1/2).toFixed(4);
+  const r2=+(r1*t1/2).toFixed(4),t2=+(4/t1).toFixed(4),sol=[[r1,t1],[r2,t2]].sort((a,b)=>a[0]-b[0]),D=+(P*P-16*A).toFixed(4),sq=+Math.sqrt(D).toFixed(4);
+  const chk=([r,t])=>t>2*Math.PI?`$r = ${r}$: $\\theta = \\frac{${P} - 2(${r})}{${r}} = ${t}$, which is more than $2\\pi$, so reject`:`$r = ${r}$: $\\theta = \\frac{${P} - 2(${r})}{${r}} = ${t}$ radians ✓`;
+  const ok=sol.filter(s=>s[1]<=2*Math.PI);
+  return{q:['A sector of a circle has radius $r$ cm and angle $\\theta$ radians.',`The perimeter of the sector is ${P} cm and its area is ${A} cm$^2$.`,
+    {t:`a) Show that $2r^2 - ${P}r + ${+(2*A).toFixed(4)} = 0$`,m:3},{t:'b) Hence find all possible values of $r$ and $\\theta$.',m:4}],
+  p:[['A','Form the quadratic',['Perimeter:',`$$2r + r\\theta = ${P} \\;\\Rightarrow\\; r\\theta = ${P} - 2r$$`,'Area:',`$$\\tfrac{1}{2}r^2\\theta = ${A} \\;\\Rightarrow\\; \\tfrac{1}{2}r(r\\theta) = ${A}$$`,
+    'Substitute for $r\\theta$:',`$$\\tfrac{1}{2}r(${P} - 2r) = ${A}$$`,`$$${P}r - 2r^2 = ${+(2*A).toFixed(4)}$$`,`$$2r^2 - ${P}r + ${+(2*A).toFixed(4)} = 0$$`]],
+   ['B','Solve',['Quadratic formula:',`$$r = \\frac{${P} \\pm \\sqrt{${P}^2 - 4 \\times 2 \\times ${+(2*A).toFixed(4)}}}{4} = \\frac{${P} \\pm ${sq}}{4}$$`,`$$r = ${sol[0][0]}\\quad\\text{or}\\quad r = ${sol[1][0]}$$`,
+    'Find $\\theta$ for each, using $\\theta = \\frac{P - 2r}{r}$:',chk(sol[0]),chk(sol[1]),
+    ok.length===2?`So $r = ${ok[0][0]},\\ \\theta = ${ok[0][1]}$ or $r = ${ok[1][0]},\\ \\theta = ${ok[1][1]}$`:`So $r = ${ok[0][0]}$ cm and $\\theta = ${ok[0][1]}$`]]]};
+}},
+{id:'arc5',name:'Arcs and Sectors 5',sub:'Segment from a chord: angle, area and perimeter',gen(){
+  const r=RI(5,14),c=RI(Math.ceil(r*0.7),2*r-2),cs=(2*r*r-c*c)/(2*r*r),th=Math.acos(cs),thd=rd(th,4),maj=R(3)===0;
+  const seg=r*r*(th-Math.sin(th))/2,area=maj?Math.PI*r*r-seg:seg,arcL=maj?r*(2*Math.PI-th):r*th,per=arcL+c;
+  const fig=secFig(r,th,{chord:true,rTxt:`${r} cm`,txt:[[0,r*Math.cos(th/2)-r*0.16,`${c} cm`]]});
+  const wd=maj?'major':'minor';
+  return{q:[`A circle has centre O and radius ${r} cm. The chord AB has length ${c} cm.`,{html:fig},{t:'a) Show that the angle AOB is '+fmtD(th,3)+' radians, correct to 3 decimal places.',m:2},
+    {t:`b) Find the area of the ${wd} segment cut off by the chord AB.`,m:3},{t:`c) Find the perimeter of the ${wd} segment.`,m:2},'Give answers correct to 2 decimal places.'],
+  p:[['A','Angle AOB',['Cosine rule in triangle OAB:',`$$\\cos\\theta = \\frac{${r}^2 + ${r}^2 - ${c}^2}{2 \\times ${r} \\times ${r}} = ${fmtD(cs,5)}$$`,`$$\\theta = ${thd} = ${fmtD(th,3)}\\text{ radians (3 d.p.)}$$`]],
+   ['B','Segment area',['Minor segment = sector − triangle:',`$$\\tfrac{1}{2}r^2(\\theta - \\sin\\theta) = \\tfrac{1}{2} \\times ${r}^2 \\times (${thd} - \\sin ${thd}) = ${fmtD(seg)}\\text{ cm}^2$$`,
+    ...(maj?['Major segment = circle − minor segment:',`$$\\pi \\times ${r}^2 - ${fmtD(seg)} = ${fmtD(area)}\\text{ cm}^2$$`]:[])]],
+   ['C','Perimeter',[maj?'Major arc uses the reflex angle $2\\pi - \\theta$:':'Arc length:',maj?`$$${r} \\times (2\\pi - ${thd}) = ${fmtD(arcL)}\\text{ cm}$$`:`$$r\\theta = ${r} \\times ${thd} = ${fmtD(arcL)}\\text{ cm}$$`,
+    'Add the chord:',`$$\\text{Perimeter} = ${fmtD(arcL)} + ${c} = ${fmtD(per)}\\text{ cm}$$`]]]};
+}},
+{id:'arc6',name:'Arcs and Sectors 6',sub:'Region between two arcs (flower bed)',gen(){
+  const r=RI(2,8),w=RI(2,6),Rr=r+w,th=RI(4,25)/10,A=(Rr*Rr-r*r)*th/2,P=Rr*th+r*th+2*w,cost=RI(4,15);
+  const t0=Math.PI/2-th/2,t1=Math.PI/2+th/2,C=Math.cos,S=Math.sin;
+  const fig=secFig(Rr,th,{segs:arcSeg(r,t0,t1),pts:[[r*C(t0),r*S(t0),'D',8,4],[r*C(t1),r*S(t1),'C',-8,4,'end']],tTxt:'θ'});
+  const As=fmtD(A,3).replace(/\.?0+$/,'');
+  return{q:['A flower bed ABCD is the region between two arcs. Arcs AB and DC are arcs of circles with the same centre O.',{html:fig},
+    `OD = OC = ${r} m, OA = OB = ${Rr} m and the angle AOB is $\\theta$ radians.`,`The area of the flower bed is ${As} m$^2$.`,{t:'a) Find the value of $\\theta$.',m:3},
+    {t:'b) Find the perimeter of the flower bed.',m:2},{t:`c) Edging costs £${cost} per metre. Find the cost of edging the whole perimeter.`,m:1}],
+  p:[['A','Angle',['Area = large sector − small sector',`$$\\tfrac{1}{2} \\times ${Rr}^2\\theta - \\tfrac{1}{2} \\times ${r}^2\\theta = ${As}$$`,`$$\\tfrac{1}{2}(${Rr*Rr} - ${r*r})\\theta = ${As}$$`,
+    `$$${(Rr*Rr-r*r)/2}\\theta = ${As}$$`,`$$\\theta = ${th}$$`]],
+   ['B','Perimeter',['Two arcs and two straight edges AD and BC:',`$$\\text{Arc AB} = ${Rr} \\times ${th} = ${fmtD(Rr*th,2).replace(/\.?0+$/,'')}$$`,`$$\\text{Arc DC} = ${r} \\times ${th} = ${fmtD(r*th,2).replace(/\.?0+$/,'')}$$`,
+    `$$\\text{AD} = \\text{BC} = ${Rr} - ${r} = ${w}$$`,`$$\\text{Perimeter} = ${fmtD(Rr*th,2).replace(/\.?0+$/,'')} + ${fmtD(r*th,2).replace(/\.?0+$/,'')} + 2 \\times ${w} = ${fmtD(P,2).replace(/\.?0+$/,'')}\\text{ m}$$`]],
+   ['C','Cost',[`$$${fmtD(P,2).replace(/\.?0+$/,'')} \\times ${cost} = £${fmtD(P*cost)}$$`]]]};
+}},
+{id:'arc7',name:'Arcs and Sectors 7',sub:'Sector with fixed perimeter or area: optimise with calculus',gen(){
+  const typ=R(2),fig=secFig(5,1.6,{rTxt:'r',tTxt:'θ'});
+  if(typ===0){const P=RI(8,40)*2,u=['cm','m'][R(2)],Pq=fr(P,4),Am=fr(P*P,16);
+    return{q:[`A piece of wire of length ${P} ${u} is bent to form the perimeter of a sector of a circle of radius $r$ ${u} and angle $\\theta$ radians.`,{html:fig},
+      {t:`a) Show that the area of the sector, $A$ ${u}$^2$, is given by $A = ${P/2}r - r^2$`,m:3},{t:'b) Use calculus to find the value of $r$ for which $A$ is a maximum, and find this maximum area.',m:4},
+      {t:'c) Justify that this value gives a maximum.',m:1},{t:'d) Find the angle $\\theta$ for the maximum area.',m:1}],
+    p:[['A','Area formula',['Perimeter:',`$$2r + r\\theta = ${P} \\;\\Rightarrow\\; \\theta = \\frac{${P} - 2r}{r}$$`,'$$A = \\tfrac{1}{2}r^2\\theta$$',`$$A = \\tfrac{1}{2}r^2 \\times \\frac{${P} - 2r}{r} = \\tfrac{1}{2}r(${P} - 2r)$$`,`$$A = ${P/2}r - r^2$$`]],
+     ['B','Maximum',[`$$\\frac{dA}{dr} = ${P/2} - 2r$$`,`$$${P/2} - 2r = 0 \\;\\Rightarrow\\; r = ${Pq}$$`,`$$A = ${P/2} \\times ${Pq} - \\left(${Pq}\\right)^2 = ${Am}\\text{ ${u}}^2$$`]],
+     ['C','Justify',['$$\\frac{d^2A}{dr^2} = -2 < 0$$','So this is a maximum.']],
+     ['D','Angle',[`$$\\theta = \\frac{${P} - 2 \\times ${Pq}}{${Pq}} = 2\\text{ radians}$$`]]]}}
+  const s=RI(3,12),A=s*s;
+  return{q:[`A sector of a circle has radius $r$ cm and angle $\\theta$ radians. The area of the sector is ${A} cm$^2$.`,{html:fig},
+    {t:`a) Show that the perimeter of the sector, $P$ cm, is given by $P = 2r + \\frac{${2*A}}{r}$`,m:3},{t:'b) Use calculus to find the minimum value of $P$.',m:4},
+    {t:'c) Justify that this is a minimum.',m:1},{t:'d) Find $\\theta$ when $P$ is a minimum.',m:1}],
+  p:[['A','Perimeter formula',['Area:',`$$\\tfrac{1}{2}r^2\\theta = ${A} \\;\\Rightarrow\\; \\theta = \\frac{${2*A}}{r^2}$$`,'$$P = 2r + r\\theta$$',`$$P = 2r + r \\times \\frac{${2*A}}{r^2} = 2r + \\frac{${2*A}}{r}$$`]],
+   ['B','Minimum',[`$$P = 2r + ${2*A}r^{-1}$$`,`$$\\frac{dP}{dr} = 2 - ${2*A}r^{-2}$$`,`$$2 - \\frac{${2*A}}{r^2} = 0 \\;\\Rightarrow\\; r^2 = ${A} \\;\\Rightarrow\\; r = ${s}$$`,`$$P = 2 \\times ${s} + \\frac{${2*A}}{${s}} = ${4*s}\\text{ cm}$$`]],
+   ['C','Justify',[`$$\\frac{d^2P}{dr^2} = ${4*A}r^{-3}$$`,`When $r = ${s}$: $\\frac{d^2P}{dr^2} = \\frac{${4*A}}{${s**3}} > 0$`,'So this is a minimum.']],
+   ['D','Angle',[`$$\\theta = \\frac{${2*A}}{${s}^2} = 2\\text{ radians}$$`]]]};
+}},
+{id:'arc8',name:'Arcs and Sectors 8',sub:'Region between a tangent and an arc',gen(){
+  const r=RI(4,12),th=RI(5,12)/10,AT=r*Math.tan(th),OT=r/Math.cos(th),BT=OT-r,sec=r*r*th/2,tri=r*AT/2,area=tri-sec,per=AT+BT+r*th;
+  const T=[r,AT],B=[r*Math.cos(th),r*Math.sin(th)],m=r*0.2;
+  const fig=geo({axes:false,x:[-m*2,r+m*3],y:[-m*1.5,AT+m*1.2],segs:[[0,0,r,0],[r,0,...T],[0,0,...T],...arcSeg(r,0,th)],
+    pts:[[0,0,'O',-8,6,'end'],[r,0,'A',8,14],[...T,'T',8,4],[...B,'B',-6,-8,'end']],txt:[[r/2,-m*0.9,`${r} cm`],[r*0.22,r*0.07,'θ','start'],[r*0.9,AT*0.35,'R','end']]});
+  return{q:[`The points A and B lie on a circle with centre O and radius ${r} cm. The line AT is a tangent to the circle at A, and OBT is a straight line.`,{html:fig},
+    `The angle AOB is ${th} radians.`,{t:'a) Find the length of AT.',m:2},{t:'b) Find the area of the region R, bounded by AT, TB and the arc AB.',m:3},{t:'c) Find the perimeter of R.',m:3},'Give answers correct to 2 decimal places.'],
+  p:[['A','Length AT',['A tangent meets the radius at a right angle, so angle OAT $= \\frac{\\pi}{2}$',`$$\\tan ${th} = \\frac{AT}{${r}}$$`,`$$AT = ${r}\\tan ${th} = ${fmtD(AT,4)} = ${fmtD(AT)}\\text{ cm}$$`]],
+   ['B','Area of R',['R = triangle OAT − sector OAB',`$$\\text{Triangle} = \\tfrac{1}{2} \\times ${r} \\times ${fmtD(AT,4)} = ${fmtD(tri,4)}$$`,`$$\\text{Sector} = \\tfrac{1}{2} \\times ${r}^2 \\times ${th} = ${fmtD(sec,3).replace(/\.?0+$/,'')}$$`,
+    `$$\\text{Area of R} = ${fmtD(tri,4)} - ${fmtD(sec,3).replace(/\.?0+$/,'')} = ${fmtD(area)}\\text{ cm}^2$$`]],
+   ['C','Perimeter of R',['Perimeter = AT + TB + arc AB',`$$OT = \\frac{${r}}{\\cos ${th}} = ${fmtD(OT,4)} \\;\\Rightarrow\\; TB = ${fmtD(OT,4)} - ${r} = ${fmtD(BT,4)}$$`,`$$\\text{Arc AB} = ${r} \\times ${th} = ${fmtD(r*th,2).replace(/\.?0+$/,'')}$$`,
+    `$$\\text{Perimeter} = ${fmtD(AT,4)} + ${fmtD(BT,4)} + ${fmtD(r*th,2).replace(/\.?0+$/,'')} = ${fmtD(per)}\\text{ cm}$$`]]]};
+}},
+{id:'arc9',name:'Arcs and Sectors 9',sub:'Arc length and area given: find radius and angle',gen(){
+  const r=RI(3,14),th=RI(4,27)/10,L=+(r*th).toFixed(3),A=+(r*r*th/2).toFixed(3),T=r*r*Math.sin(th)/2,S=A-T,u=['cm','m'][R(2)];
+  const fig=secFig(r,th,{chord:true,rTxt:'r',tTxt:'θ'});
+  return{q:['The sector OAB has centre O, radius $r$ and angle AOB $= \\theta$ radians.',{html:fig},`The arc AB has length ${L} ${u} and the area of the sector is ${A} ${u}$^2$.`,
+    {t:'a) Find the values of $r$ and $\\theta$.',m:4},{t:'b) Find the length of the chord AB.',m:2},{t:'c) Find the area of the segment between the chord AB and the arc AB.',m:2},'Give answers to b) and c) correct to 2 decimal places.'],
+  p:[['A','Radius and angle',[`$$r\\theta = ${L}\\quad\\text{and}\\quad \\tfrac{1}{2}r^2\\theta = ${A}$$`,'Write the area as $\\tfrac{1}{2}r(r\\theta)$:',`$$\\tfrac{1}{2}r \\times ${L} = ${A}$$`,`$$r = \\frac{2 \\times ${A}}{${L}} = ${r}\\text{ ${u}}$$`,
+    `$$\\theta = \\frac{${L}}{${r}} = ${th}\\text{ radians}$$`]],
+   ['B','Chord',['Cosine rule (or split into two right-angled triangles):',`$$AB = 2r\\sin\\tfrac{\\theta}{2} = 2 \\times ${r} \\times \\sin ${th/2} = ${fmtD(2*r*Math.sin(th/2))}\\text{ ${u}}$$`]],
+   ['C','Segment',['Segment = sector − triangle',`$$\\text{Triangle} = \\tfrac{1}{2} \\times ${r}^2 \\times \\sin ${th} = ${fmtD(T,3)}$$`,`$$\\text{Segment} = ${A} - ${fmtD(T,3)} = ${fmtD(S)}\\text{ ${u}}^2$$`]]]};
+}},
 {id:'bin1',name:'Binomial 1',sub:'Expansion with unknown k',gen(){
   const a1=R(6)+10,a2=R(3)+1,a3=R(3)+2;
   const C=r=>{let x=1;for(let i=1;i<=r;i++)x=x*(a1-(r-i))/i;return x};
@@ -294,6 +428,18 @@ const T=[
     `Coefficient of $x^3$ is ${a3} times the coefficient of $x$:`,
     `$$${h1}k = ${h2}k^3$$`,`$$${h2}k^3 - ${h1}k = 0$$`,`$$k(${h2}k^2 - ${h1}) = 0$$`,
     '$$k \\ne 0$$',`$$k^2 = ${h3}$$`,`$$k = \\pm ${h4}$$`]]]};
+}},
+{id:'bin10',name:'Binomial 10',sub:'Find k from a coefficient in (1 + kx)ⁿ',gen(){
+  const [nN,nD]=[[-2,1],[-3,1],[1,2],[-1,2],[3,2],[-3,2],[1,3],[-1,3]][R(8)],k=RI(2,6),typ=R(2);
+  const nS=nD===1?`${nN}`:`${nN<0?'-':''}\\frac{${ab(nN)}}{${nD}}`,h2=frc(nN*(nN-nD),2*nD*nD),M=fMul(h2,[k*k,1]),h1=[nN,nD],lam=frc(nN-nD,2*nD).map((v,i)=>i?v:v*k);
+  const L=frc(lam[0],lam[1]),c3=fMul(frc(nN*(nN-nD)*(nN-2*nD),6*nD**3),[k**3,1]),c1=fMul(h1,[k,1]);
+  const n1=nD===1?`${nN-1}`:fr(nN-nD,nD),n2=nD===1?`${nN-2}`:fr(nN-2*nD,nD),bk=t=>t.replace(/^-.*/,'($&)');
+  return{q:[`In the binomial expansion of $(1 + kx)^{${nS}}$, where $k$ is a positive constant,`,typ?(L[0]===1&&L[1]===1?'the coefficient of $x^2$ is equal to the coefficient of $x$.':`the coefficient of $x^2$ is $${fTx(L)}$ times the coefficient of $x$.`):`the coefficient of $x^2$ is $${fTx(M)}$.`,
+    {t:'a) Find the value of $k$.',m:3},{t:'b) Find the coefficient of $x^3$.',m:2},{t:'c) State the values of $x$ for which the expansion is valid.',m:1}],
+  p:[['A','Find k',[`$$(1 + kx)^{${nS}} = 1 + \\left(${nS}\\right)kx + \\frac{\\left(${nS}\\right)\\left(${n1}\\right)}{2}k^2x^2 + \\dots$$`,`Coefficient of $x$: $${fTx(h1)}k$, coefficient of $x^2$: $${fTx(h2)}k^2$`,
+    ...(typ?[`$$${fTx(h2)}k^2 = ${bk(fTx(L))} \\times ${fTx(h1)}k$$`,`$$k = \\frac{${bk(fTx(L))} \\times ${bk(fTx(h1))}}{${bk(fTx(h2))}} = ${k}$$`]:[`$$${fTx(h2)}k^2 = ${fTx(M)}$$`,`$$k^2 = ${k*k} \\;\\Rightarrow\\; k = ${k}\\quad(k > 0)$$`])]],
+   ['B','Coefficient of x³',[`$$\\frac{\\left(${nS}\\right)\\left(${n1}\\right)\\left(${n2}\\right)}{3!}k^3 = ${bk(fTx(frc(nN*(nN-nD)*(nN-2*nD),6*nD**3)))} \\times ${k}^3 = ${fTx(c3)}$$`]],
+   ['C','Validity',[`$$|${k}x| < 1 \\;\\Rightarrow\\; |x| < \\frac{1}{${k}}$$`]]]};
 }},
 {id:'bin2',name:'Binomial 2',sub:'Expansion and estimation',gen(){
   const a1=R(4)+6,a2=R(3)+2,a5=(R(7)+2)/1000,a3=rd(a2-a5,3),a6=rd(a5*2,3);
@@ -335,6 +481,73 @@ const T=[
    ['B','Validity',[`Valid when $\\left|${yP}\\right| < 1$`,`$$|x| < ${fr(c,ab(d))}$$`,`$$-${fr(c,ab(d))} < x < ${fr(c,ab(d))}$$`]],
    ['C','Coefficient of x³',[`$$(${lin})(${e3} + \\dots)$$`,'$x^3$ terms come from:',`$$${pp} \\times ${term(a[3],'x^3')}\\quad\\text{and}\\quad ${term(qv,'x')} \\times ${term(a[2],'x^2')}$$`,
     `$$\\text{Coefficient} = ${pp} \\times ${fr(...a[3])} + ${neg(qv)} \\times ${fr(...a[2]).replace(/^-(.*)$/,'($&)')}$$`,`$$\\text{Coefficient} = ${fr(cN,cD)}$$`]]]};
+}},
+{id:'bin5',name:'Binomial 5',sub:'Find n and k from two coefficients',gen(){
+  const n=RI(4,12),k=RI(1,4)*(R(3)?1:-1),A=n*k,B=n*(n-1)*k*k/2,C=n*(n-1)*(n-2)/6*k**3;
+  return{q:[`In the binomial expansion of $(1 + kx)^n$, where $n$ is a positive integer and $k$ is a constant,`,`the coefficient of $x$ is ${A} and the coefficient of $x^2$ is ${B}.`,
+    {t:'a) Find the values of $n$ and $k$.',m:5},{t:'b) Find the coefficient of $x^3$.',m:2}],
+  p:[['A','n and k',['$$(1 + kx)^n = 1 + nkx + \\frac{n(n-1)}{2}k^2x^2 + \\frac{n(n-1)(n-2)}{3!}k^3x^3 + \\dots$$',`$$nk = ${A}\\quad\\text{and}\\quad \\frac{n(n-1)}{2}k^2 = ${B}$$`,
+    `From the first: $k = \\frac{${A}}{n}$. Substitute:`,`$$\\frac{n(n-1)}{2} \\times \\frac{${A*A}}{n^2} = ${B}$$`,`$$${A*A}(n - 1) = ${2*B}n$$`,`$$${A*A}n - ${A*A} = ${2*B}n$$`,`$$${A*A-2*B}n = ${A*A}$$`,
+    `$$n = ${n}$$`,`$$k = \\frac{${A}}{${n}} = ${k}$$`]],
+   ['B','Coefficient of x³',[`$$\\binom{${n}}{3}k^3 = ${n*(n-1)*(n-2)/6} \\times ${neg(k)}^3 = ${C}$$`]]]};
+}},
+{id:'bin6',name:'Binomial 6',sub:'Use an expansion to estimate a square root',gen(){
+  const [N,s,t]=[[80,4,5],[84,2,21],[88,2,22],[90,3,10],[92,2,23],[96,4,6],[98,7,2],[99,3,11],[75,5,3],[76,2,19],[72,6,2],[63,3,7],[68,2,17],[60,2,15],[52,2,13]][R(15)],k=100-N,half=R(2)===0;
+  const nN=half?1:-1,g1=frc(-nN*k,2),g2=frc(nN*(nN-2)*k*k,8),nS=half?'\\frac{1}{2}':'-\\frac{1}{2}',E=1+g1[0]/g1[1]/100+g2[0]/g2[1]/10000,est=half?10*E/s:10/(s*E),tr=Math.sqrt(t),pe=ab(est-tr)/tr*100;
+  const ex=poly([[1,''],[g1,'x'],[g2,'x^2']]),bas=poly([[1,''],[-k,'x']]);
+  return{q:[{t:`a) Find the first three terms, in ascending powers of $x$, of the binomial expansion of $(${bas})^{${nS}}$, giving each coefficient in its simplest form.`,m:3},
+    {t:'b) State the values of $x$ for which the expansion is valid.',m:1},{t:`c) Substitute $x = \\frac{1}{100}$ into your expansion to find an estimate for $\\sqrt{${t}}$, giving your answer to 5 decimal places.`,m:3},
+    {t:'d) Find the percentage error of this estimate.',m:1}],
+  p:[['A','Expansion',['$$(1 + y)^n = 1 + ny + \\frac{n(n-1)}{2!}y^2 + \\dots$$',`$n = ${nS}$, $y = -${k}x$`,`$$= 1 + \\left(${nS}\\right)(-${k}x) + \\frac{\\left(${nS}\\right)\\left(${half?'-\\frac{1}{2}':'-\\frac{3}{2}'}\\right)}{2}(-${k}x)^2$$`,`$$(${bas})^{${nS}} = ${ex} + \\dots$$`]],
+   ['B','Validity',[`$$|${k}x| < 1 \\;\\Rightarrow\\; |x| < \\frac{1}{${k}}$$`]],
+   ['C','Estimate',['When $x = \\frac{1}{100}$:',`$$${bas.replace('x','\\times \\tfrac{1}{100}')} = \\frac{${N}}{100}$$`,
+    half?`$$\\left(\\frac{${N}}{100}\\right)^{\\frac{1}{2}} = \\frac{\\sqrt{${N}}}{10} = \\frac{${s}\\sqrt{${t}}}{10}$$`:`$$\\left(\\frac{${N}}{100}\\right)^{-\\frac{1}{2}} = \\frac{10}{\\sqrt{${N}}} = \\frac{10}{${s}\\sqrt{${t}}}$$`,
+    `Expansion: $${ex.replace(/x\^2/,'(0.01)^2').replace(/x/,'(0.01)')} = ${fmtD(E,6)}$`,half?`$$\\frac{${s}\\sqrt{${t}}}{10} \\approx ${fmtD(E,6)} \\;\\Rightarrow\\; \\sqrt{${t}} \\approx \\frac{10 \\times ${fmtD(E,6)}}{${s}}$$`:
+    `$$\\frac{10}{${s}\\sqrt{${t}}} \\approx ${fmtD(E,6)} \\;\\Rightarrow\\; \\sqrt{${t}} \\approx \\frac{10}{${s} \\times ${fmtD(E,6)}}$$`,`$$\\sqrt{${t}} \\approx ${fmtD(est,5)}$$`]],
+   ['D','Percentage error',[`Calculator: $\\sqrt{${t}} = ${fmtD(tr,7)}$`,`$$\\frac{|${fmtD(est,5)} - ${fmtD(tr,7)}|}{${fmtD(tr,7)}} \\times 100 = ${pe<0.001?pe.toExponential(2).replace(/e(.*)/,' \\times 10^{$1}'):fmtD(pe,4)}\\%$$`]]]};
+}},
+{id:'bin7',name:'Binomial 7',sub:'Partial fractions, then expand and state validity',gen(){
+  let a,b,c,A,B,n0,n1;do{a=RI(1,3)*(R(2)?1:-1);c=RI(1,3);b=RI(1,4)*(R(2)?1:-1);A=RI(1,5)*(R(3)?1:-1);B=RI(1,5)*(R(3)?1:-1);n0=A*c+B;n1=A*b+B*a}
+  while(!(b!==a*c&&gcd(c,b)===1&&n0!==0&&n1!==0));
+  const d1=poly([[1,''],[a,'x']]),d2=poly([[c,''],[b,'x']]),nm=poly([[n0,''],[n1,'x']]),cf=k=>fAdd([A*(-a)**k,1],[B*(-b)**k,c**(k+1)]);
+  const e1=poly([[A,''],[-A*a,'x'],[A*a*a,'x^2']]),e2=poly([[[B,c],''],[[-B*b,c*c],'x'],[[B*b*b,c**3],'x^2']]),tot=poly([[cf(0),''],[cf(1),'x'],[cf(2),'x^2']]);
+  const v1=[1,ab(a)],v2=[c,ab(b)],sm=v1[0]*v2[1]<=v2[0]*v1[1]?v1:v2,bc=poly([[1,''],[[b,c],'x']]);
+  return{q:['$$f(x) = \\frac{'+nm+'}{('+d1+')('+d2+')}$$',{t:'a) Express $f(x)$ in partial fractions.',m:3},{t:'b) Hence find the series expansion of $f(x)$ in ascending powers of $x$, up to and including the term in $x^2$, giving each coefficient in its simplest form.',m:5},
+    {t:'c) State, with a reason, the values of $x$ for which the expansion is valid.',m:1}],
+  p:[['A','Partial fractions',[`$$\\frac{${nm}}{(${d1})(${d2})} \\equiv \\frac{A}{${d1}} + \\frac{B}{${d2}}$$`,`$$${nm} \\equiv A(${d2}) + B(${d1})$$`,
+    `Let $x = ${fr(-1,a)}$: $\\; ${fTx(frc(A*(a*c-b),a))} = ${fTx(frc(a*c-b,a))}A \\Rightarrow A = ${A}$`,`Let $x = ${fr(-c,b)}$: $\\; ${fTx(frc(B*(b-a*c),b))} = ${fTx(frc(b-a*c,b))}B \\Rightarrow B = ${B}$`,
+    `$$f(x) = \\frac{${A}}{${d1}} + \\frac{${B}}{${d2}}$$`.replace('+ \\frac{-','- \\frac{')]],
+   ['B','Expansion',[`$$\\frac{${A}}{${d1}} = ${A}(${d1})^{-1} = ${A}(1 ${a<0?'+':'-'} ${ab(a)===1?'':ab(a)}x + ${a*a===1?'':a*a}x^2 + \\dots) = ${e1}$$`,
+    `$$\\frac{${B}}{${d2}} = ${fr(B,c)}\\left(${bc}\\right)^{-1} = ${e2}$$`,'Add the two series:',`$$f(x) = ${tot} + \\dots$$`]],
+   ['C','Validity',[`First expansion valid for $|x| < ${fTx(v1)}$, second for $|x| < ${fTx(v2)}$`,'Both must be valid, so take the smaller:',`$$|x| < ${fTx(sm)}$$`]]]};
+}},
+{id:'bin8',name:'Binomial 8',sub:'Unknown constant from a given coefficient',gen(){
+  const typ=R(4),[nN,nD]=[[-1,1],[-2,1],[-3,1],[-1,2]][typ];let r,p,q;do{r=(typ===3?2*RI(1,2):RI(1,4))*(R(2)?1:-1);p=RI(1,6);q=RI(-8,8)}while(!(q!==0));
+  const g1=frc(nN*r,nD),g2=frc(nN*(nN-nD)*r*r,2*nD*nD),K=fAdd(fMul([p,1],g1),[q,1]),C2=fAdd(fMul([p,1],g2),fMul([q,1],g1));
+  const b=poly([[1,''],[r,'x']]),den=typ===0?`${b}`:typ===3?`\\sqrt{${b}}`:`(${b})^{${-nN}}`,nS=nD===1?`${nN}`:'-\\frac{1}{2}',num=poly([[p,''],[1,'q x']]).replace('q x','qx');
+  const ser=poly([[1,''],[g1,'x'],[g2,'x^2']]);
+  return{q:['$$f(x) = \\frac{'+num+'}{'+den+'}$$','where $q$ is a constant.',`In the series expansion of $f(x)$ in ascending powers of $x$, the coefficient of $x$ is $${fTx(K)}$.`,
+    {t:'a) Find the value of $q$.',m:4},{t:'b) Find the coefficient of $x^2$.',m:2},{t:'c) State the values of $x$ for which the expansion is valid.',m:1}],
+  p:[['A','Find q',[`$$f(x) = (${num})(${b})^{${nS}}$$`,`Expand $(${b})^{${nS}}$ with $n = ${nS}$, $y = ${poly([[r,'x']])}$:`,`$$= 1 + \\left(${nS}\\right)(${poly([[r,'x']])}) + \\frac{\\left(${nS}\\right)\\left(${nD===1?nN-1:'-\\frac{3}{2}'}\\right)}{2}(${poly([[r,'x']])})^2 + \\dots$$`,
+    `$$= ${ser} + \\dots$$`,`$$f(x) = (${num})(${ser} + \\dots)$$`,`Coefficient of $x$: $${p} \\times ${fTx(g1).replace(/^-.*/,'($&)')} + q$`,`$$${fTx(fMul([p,1],g1))} + q = ${fTx(K)}$$`,`$$q = ${q}$$`]],
+   ['B','Coefficient of x²',[`$$${p} \\times ${fTx(g2).replace(/^-.*/,'($&)')} + ${neg(q)} \\times ${fTx(g1).replace(/^-.*/,'($&)')} = ${fTx(C2)}$$`]],
+   ['C','Validity',[`$$|${poly([[r,'x']])}| < 1 \\;\\Rightarrow\\; |x| < \\frac{1}{${ab(r)}}$$`]]]};
+}},
+{id:'bin9',name:'Binomial 9',sub:'Expansion of (a + bx)ⁿ used to estimate a root',gen(){
+  const T=[[1,2,4,2,1],[1,2,9,3,1],[1,2,16,4,1],[1,2,25,5,1],[1,3,8,2,1],[1,3,27,3,1],[-1,2,4,1,2],[-1,2,9,1,3],[-1,2,16,1,4]][R(9)],[nN,nD,c,Rn,Rd]=T;
+  let d,h,v;do{d=RI(1,5)*(R(2)?1:-1);h=[0.1,0.2][R(2)];v=+(c+d*h).toFixed(2)}while(!(ab(d*h)<c*0.2&&ab(d)<c));
+  const nS=`${nN<0?'-':''}\\frac{1}{${nD}}`,Rr=[Rn,Rd],dc=frc(d,c),c1=fMul(Rr,fMul([nN,nD],dc)),c2=fMul(Rr,fMul(frc(nN*(nN-nD),2*nD*nD),fMul(dc,dc)));
+  const est=Rn/Rd+c1[0]/c1[1]*h+c2[0]/c2[1]*h*h,tru=(c+d*h)**(nN/nD),ex=poly([[Rr,''],[c1,'x'],[c2,'x^2']]),b=poly([[c,''],[d,'x']]);
+  const tgt=nD===3?`\\sqrt[3]{${v}}`:nN<0?`\\frac{1}{\\sqrt{${v}}}`:`\\sqrt{${v}}`,pre=nD===3?`\\sqrt[3]{${c}}`:nN<0?`\\frac{1}{\\sqrt{${c}}}`:`\\sqrt{${c}}`;
+  return{q:[{t:`a) Find the first three terms, in ascending powers of $x$, of the binomial expansion of $(${b})^{${nS}}$, giving each coefficient as a simplified fraction.`,m:5},
+    {t:'b) State the values of $x$ for which the expansion is valid.',m:1},{t:`c) Use your expansion with $x = ${h}$ to find an estimate for $${tgt}$, giving your answer to 6 decimal places.`,m:2},
+    {t:'d) Compare your estimate with the calculator value.',m:1}],
+  p:[['A','Expansion',[`Take out a factor of ${c}:`,`$$(${b})^{${nS}} = ${c}^{${nS}}\\left(${poly([[1,''],[dc,'x']])}\\right)^{${nS}} = ${fTx(Rr)}\\left(${poly([[1,''],[dc,'x']])}\\right)^{${nS}}$$`,
+    `Expand with $n = ${nS}$ and $y = ${poly([[dc,'x']])}$:`,`$$\\left(${poly([[1,''],[dc,'x']])}\\right)^{${nS}} = ${poly([[1,''],[fMul([nN,nD],dc),'x'],[fMul(frc(nN*(nN-nD),2*nD*nD),fMul(dc,dc)),'x^2']])} + \\dots$$`,
+    `Multiply by $${fTx(Rr)}$:`,`$$(${b})^{${nS}} = ${ex} + \\dots$$`]],
+   ['B','Validity',[`$$\\left|${poly([[dc,'x']])}\\right| < 1 \\;\\Rightarrow\\; |x| < ${fr(c,ab(d))}$$`]],
+   ['C','Estimate',[`When $x = ${h}$: $${c} ${d<0?'-':'+'} ${ab(d)} \\times ${h} = ${v}$, so $(${b})^{${nS}} = ${tgt}$`,`$$${tgt} \\approx ${fTx(Rr)} ${c1[0]<0?'-':'+'} ${fTx([ab(c1[0]),c1[1]])}(${h}) ${c2[0]<0?'-':'+'} ${fTx([ab(c2[0]),c2[1]])}(${h})^2$$`,`$$${tgt} \\approx ${fmtD(est,6)}$$`]],
+   ['D','Compare',[`Calculator: $${tgt} = ${fmtD(tru,8)}$`,`The estimate is accurate to about ${Math.max(1,Math.floor(-Math.log10(ab(est-tru)+1e-15)))} decimal places, because $x = ${h}$ is small so the $x^3$ and later terms are tiny.`]]]};
 }},
 {id:'circ1',name:'Circles 1',sub:'Tangent to a circle',gen(){
   let a1,a2,a4,a5,b1,b2,d1,d2,g,a3;
@@ -1148,6 +1361,27 @@ const T=[
   p:[['A','Solution',[{html:fig},'To find the key points:',`$$(${a1}x + ${a2}) = ${a3} - x \\Rightarrow ${b1}x = ${b2} \\Rightarrow x = ${fr(b2,b1)}$$`,
     `$$-(${a1}x + ${a2}) = ${a3} - x \\Rightarrow ${c1===1?'':c1}x = -${c2} \\Rightarrow x = ${fr(-c2,c1)}$$`,'The modulus graph is below the line between these points:',`$$${fr(-c2,c1)} < x < ${fr(b2,b1)}$$`]]]};
 }},
+{id:'func10',name:'Functions 10',sub:'Composite exponential and log functions',gen(){
+  let k,p,b,m;do{k=RI(1,3);p=RI(-6,6);b=RI(-5,6);m=p+b+RI(2,9)}while(!(p!==0&&b!==0&&m>0&&m!==1));
+  const kx=poly([[k,'x']]),pS=(p<0?'-':'+')+' '+ab(p),xb=poly([[1,'x'],[b,'']]),inn=m-p-b,ik=k===1?'':`\\frac{1}{${k}}`;
+  return{q:['The functions f and g are defined by',`$$f(x) = e^{${kx}} ${pS},\\quad x \\in \\mathbb{R}$$`,`$$g(x) = \\ln(${xb}),\\quad x > ${-b}$$`,
+    {t:'a) State the range of f.',m:1},{t:'b) Find $fg(x)$, giving your answer in its simplest form.',m:2},{t:`c) Find the exact solution of $gf(x) = \\ln ${m}$`,m:3}],
+  p:[['A','Range',[`$e^{${kx}} > 0$, so`,`$$f(x) > ${p}$$`]],
+   ['B','fg(x)',['Apply g first, then f:',`$$fg(x) = e^{${k===1?'':k}\\ln(${xb})} ${pS}$$`,...(k===1?[]:[`$$= e^{\\ln(${xb})^{${k}}} ${pS}$$`]),'Since $e^{\\ln u} = u$:',(k===1?`$$fg(x) = ${xb} ${pS} = ${poly([[1,'x'],[b+p,'']])}$$`:`$$fg(x) = (${xb})^${k} ${pS}$$`)]],
+   ['C','Solve',[`$$gf(x) = \\ln(e^{${kx}} ${pS} ${b<0?'-':'+'} ${ab(b)}) = \\ln(e^{${kx}} ${(p+b)<0?'-':'+'} ${ab(p+b)})$$`.replace(/ [+-] 0\)/,')'),`$$e^{${kx}} ${(p+b)<0?'-':'+'} ${ab(p+b)} = ${m}$$`.replace(/ [+-] 0 =/,' ='),
+    `$$e^{${kx}} = ${inn}$$`,...(k===1?[]:[`$$${kx} = \\ln ${inn}$$`]),`$$x = ${ik}\\ln ${inn}$$`]]]};
+}},
+{id:'func11',name:'Functions 11',sub:'Where f and its inverse meet',gen(){
+  const p=RI(-3,4),t=RI(2,4),rr=p+t,q=rr-t*t,r2=p+1-t,s=p+RI(1,5),fs=(s-p)**2+q;
+  const xp=poly([[1,'x'],[-p,'']]),yp=poly([[1,'y'],[-p,'']]),qS=q===0?'':(q<0?' - ':' + ')+ab(q),xq=poly([[1,'x'],[-q,'']]);
+  return{q:['The function f is defined by',`$$f(x) = (${xp})^2${qS},\\quad x \\ge ${p}$$`,{t:'a) Find $f^{-1}(x)$ and state its domain.',m:3},
+    {t:'b) The graphs of $y = f(x)$ and $y = f^{-1}(x)$ meet at the point P. Explain why P lies on the line $y = x$, and find the coordinates of P.',m:4},{t:`c) Solve $f^{-1}(x) = ${s}$`,m:2}],
+  p:[['A','Inverse',['Swap $x$ and $y$:',`$$x = (${yp})^2${qS}$$`,`$$(${yp})^2 = ${xq}$$`,`$$${yp} = \\sqrt{${xq}}\\quad(\\text{positive root since }y \\ge ${p})$$`,
+    `$$f^{-1}(x) = ${p===0?'':p+' + '}\\sqrt{${xq}}$$`.replace('+ -','- '),`Domain: $x \\ge ${q}$ (the range of f, as the minimum value of f is $${q}$)`]],
+   ['B','Point P',['The graph of $f^{-1}$ is the reflection of $f$ in $y = x$, so they meet on $y = x$ (f is increasing).','Solve $f(x) = x$:',`$$(${xp})^2${qS} = x$$`,
+    `$$${poly([[1,'x^2'],[-(2*p+1),'x'],[p*p+q,'']])} = 0$$`,`$$(${poly([[1,'x'],[-rr,'']])})(${poly([[1,'x'],[-r2,'']])}) = 0$$`,`$x = ${rr}$, or $x = ${r2}$ which is rejected since $x \\ge ${p}$`,`$$P = (${rr}, ${rr})$$`]],
+   ['C','Solve',[`$f^{-1}(x) = ${s}$ means $x = f(${s})$`,`$$x = (${s} ${p<0?'+':'-'} ${ab(p)})^2${qS} = ${fs}$$`.replace(' - 0)',')').replace(' + 0)',')')]]]};
+}},
 {id:'func2',name:'Functions 2',sub:'Range and inverse of a quadratic function',gen(){
   let a1,a2,a3,b2=0;while(b2===0){a1=R(3)+2;a2=a1*2;a3=R(5)+2;b2=a3-a1*a1}
   const sq=v=>`(${v} - ${a1})^2 ${b2>0?'+':'-'} ${ab(b2)}`,inv=`x ${b2>0?'-':'+'} ${ab(b2)}`;
@@ -1174,6 +1408,78 @@ const T=[
   p:[['A','f(x + a)',[`$y = f(x + ${a3})$ is a translation of $-${a3}$ in the $x$ direction`,`$$P = (${b1}, ${a2})$$`]],
    ['B','Inverse',['$y = f^{-1}(x)$ is a reflection in $y = x$, so swap the coordinates',`$$P = (${a2}, ${a1})$$`]],
    ['C','Combined',[`Complete $y = ${a4}|f(x)| - ${a5}$ in steps:`,`$y = |f(x)| \\to P = (${a1}, ${b2})$`,`$y = ${a4}|f(x)| \\to P = (${a1}, ${b3})$`,`$y = ${a4}|f(x)| - ${a5} \\to P = (${a1}, ${b4})$`]]]};
+}},
+{id:'func5',name:'Functions 5',sub:'Inverse and range of a rational function',gen(){
+  let a,b,c,k;do{a=RI(1,5)*(R(4)?1:-1);b=RI(-9,9);c=RI(-6,6);k=RI(-8,8)}while(!(c!==0&&b!==0&&b!==a*c&&k!==a));
+  const P=(t,v)=>poly(t.map(([q,w])=>[q,w.replace('#',v)])),num=v=>P([[a,'#'],[b,'']],v),den=v=>P([[1,'#'],[c,'']],v),rest=b-a*c;
+  return{q:['The function f is defined by',`$$f(x) = \\frac{${num('x')}}{${den('x')}},\\quad x \\in \\mathbb{R},\\ x \\ne ${-c}$$`,
+    {t:'a) Find $f^{-1}(x)$.',m:3},{t:'b) State the domain of $f^{-1}$.',m:1},{t:`c) Solve the equation $f(x) = ${k}$`,m:2}],
+  p:[['A','Inverse',['Step 1: write $y = f(x)$ and swap $x$ and $y$',`$$x = \\frac{${num('y')}}{${den('y')}}$$`,'Step 2: multiply up and collect the $y$ terms',
+    `$$${P([[1,'x#'],[c,'x']],'y')} = ${num('y')}$$`,`$$${P([[1,'x#'],[-a,'#']],'y')} = ${P([[-c,'x'],[b,'']],'')}$$`,`$$y(${P([[1,'x'],[-a,'']],'')}) = ${P([[-c,'x'],[b,'']],'')}$$`,
+    `$$f^{-1}(x) = \\frac{${P([[-c,'x'],[b,'']],'')}}{${P([[1,'x'],[-a,'']],'')}}$$`]],
+   ['B','Domain',['The domain of $f^{-1}$ is the range of $f$.','Divide to see the range:',`$$f(x) = ${a} + \\frac{${rest}}{${den('x')}}$$`,`The fraction is never zero, so $f(x) \\ne ${a}$`,
+    `Domain of $f^{-1}$: $x \\in \\mathbb{R},\\ x \\ne ${a}$`]],
+   ['C','Solve',[`$$\\frac{${num('x')}}{${den('x')}} = ${k}$$`,`$$${num('x')} = ${k===-1?'-':k===1?'':k}(${den('x')})$$`,`$$${num('x')} = ${P([[k,'x'],[k*c,'']],'')}$$`,
+    `$$${P([[a-k,'x']],'')} = ${k*c-b}$$`,`$$x = ${fr(k*c-b,a-k)}$$`]]]};
+}},
+{id:'func6',name:'Functions 6',sub:'Composite of a linear and a reciprocal function',gen(){
+  let a,b,k,c;do{a=RI(2,5)*(R(3)?1:-1);b=RI(-7,7);k=RI(2,12)*(R(3)?1:-1);c=RI(-5,5)}while(!(b!==0&&c!==0&&b!==c));
+  const ak=a*k,dv=[];for(let i=1;i<=ab(ak);i++)if(ak%i===0){dv.push(i,-i)}const dd=dv[R(dv.length)],x0=c+dd,t=b+ak/dd;
+  const dX=poly([[1,'x'],[-c,'']]);
+  return{q:['The functions f and g are defined by',`$$f(x) = ${poly([[a,'x'],[b,'']])},\\quad x \\in \\mathbb{R}$$`,`$$g(x) = \\frac{${k}}{${dX}},\\quad x \\in \\mathbb{R},\\ x \\ne ${c}$$`,
+    {t:'a) Find $fg(x)$, giving your answer as a single fraction.',m:3},{t:`b) Solve $fg(x) = ${t}$`,m:3},{t:'c) Find $gf(x)$ and state the value of $x$ for which $gf(x)$ is not defined.',m:2}],
+  p:[['A','fg(x)',['$fg(x)$ means apply g first, then f.',`$$fg(x) = f\\left(\\frac{${k}}{${dX}}\\right) = ${a} \\times \\frac{${k}}{${dX}} ${b<0?'-':'+'} ${ab(b)}$$`,
+    `$$= \\frac{${ak}}{${dX}} ${b<0?'-':'+'} \\frac{${ab(b)}(${dX})}{${dX}}$$`,`$$fg(x) = \\frac{${poly([[b,'x'],[ak-b*c,'']])}}{${dX}}$$`]],
+   ['B','Solve',[`$$\\frac{${ak}}{${dX}} ${b<0?'-':'+'} ${ab(b)} = ${t}$$`,`$$\\frac{${ak}}{${dX}} = ${t-b}$$`,`$$${dX} = \\frac{${ak}}{${t-b}} = ${ak/(t-b)}$$`,`$$x = ${x0}$$`]],
+   ['C','gf(x)',[`$$gf(x) = g(${poly([[a,'x'],[b,'']])}) = \\frac{${k}}{${poly([[a,'x'],[b,'']])} ${c<0?'+':'-'} ${ab(c)}} = \\frac{${k}}{${poly([[a,'x'],[b-c,'']])}}$$`,
+    'Not defined when the denominator is zero:',`$$${poly([[a,'x'],[b-c,'']])} = 0 \\;\\Rightarrow\\; x = ${fr(c-b,a)}$$`]]]};
+}},
+{id:'func7',name:'Functions 7',sub:'Exponential and log functions: range and inverse',gen(){
+  if(R(2)===0){let p,k,q,v;do{p=RI(2,6);k=RI(1,4);q=RI(-9,9);v=q+RI(1,20)}while(!(q!==0&&v-q!==p&&v!==0));
+    const kx=poly([[k,'x']]),ky=poly([[k,'y']]),ik=k===1?'':`\\frac{1}{${k}}`,qS=(q<0?'-':'+')+' '+ab(q),iq=(q<0?'+':'-')+' '+ab(q),w=fr(v-q,p);
+    return{q:['The function f is defined by',`$$f(x) = ${p}e^{${kx}} ${qS},\\quad x \\in \\mathbb{R}$$`,{t:'a) State the range of f.',m:1},{t:'b) Find $f^{-1}(x)$ and state its domain.',m:3},
+      {t:`c) Solve $f(x) = ${v}$, giving the exact answer.`,m:2}],
+    p:[['A','Range',[`$e^{${kx}} > 0$ for all $x$, so $${p}e^{${kx}} > 0$`,`Range: $f(x) > ${q}$`]],
+     ['B','Inverse',['Swap $x$ and $y$:',`$$x = ${p}e^{${ky}} ${qS}$$`,`$$e^{${ky}} = \\frac{x ${iq}}{${p}}$$`,`$$${ky} = \\ln\\left(\\frac{x ${iq}}{${p}}\\right)$$`,
+      `$$f^{-1}(x) = ${ik}\\ln\\left(\\frac{x ${iq}}{${p}}\\right)$$`,`Domain: $x > ${q}$ (the range of f)`]],
+     ['C','Solve',[`$$${p}e^{${kx}} ${qS} = ${v}$$`,`$$e^{${kx}} = ${w}$$`,`$$x = ${ik}\\ln ${w.includes('frac')?`\\left(${w}\\right)`:w}$$`,`$$x = ${fmtD(Math.log((v-q)/p)/k,4)}\\text{ (4 d.p.)}$$`]]]}}
+  let a,b,c,m;do{a=RI(1,5);b=RI(-9,9);c=RI(-6,6);m=RI(-4,6)}while(!(b!==0&&c!==0&&m!==c));
+  const lin=v=>poly([[a,v],[b,'']]),cS=(c<0?'-':'+')+' '+ab(c),e=m-c,eS=e===1?'e':`e^{${e}}`,xv=(Math.exp(e)-b)/a;
+  return{q:['The function f is defined by',`$$f(x) = \\ln(${lin('x')}) ${cS},\\quad x \\in \\mathbb{R},\\ x > ${fr(-b,a)}$$`,{t:'a) State the range of f.',m:1},{t:'b) Find $f^{-1}(x)$ and state its domain.',m:3},
+    {t:`c) Solve $f(x) = ${m}$, giving the exact answer.`,m:2}],
+  p:[['A','Range',['$\\ln$ takes every real value as its input runs over all positive numbers.','Range: $f(x) \\in \\mathbb{R}$ (all real numbers)']],
+   ['B','Inverse',['Swap $x$ and $y$:',`$$x = \\ln(${lin('y')}) ${cS}$$`,`$$\\ln(${lin('y')}) = ${poly([[1,'x'],[-c,'']])}$$`,`$$${lin('y')} = e^{${poly([[1,'x'],[-c,'']])}}$$`,
+    `$$f^{-1}(x) = ${a===1?`e^{${poly([[1,'x'],[-c,'']])}} ${b<0?'+':'-'} ${ab(b)}`:`\\frac{e^{${poly([[1,'x'],[-c,'']])}} ${b<0?'+':'-'} ${ab(b)}}{${a}}`}$$`,'Domain: $x \\in \\mathbb{R}$ (the range of f)']],
+   ['C','Solve',[`$$\\ln(${lin('x')}) = ${e}$$`,`$$${lin('x')} = ${eS}$$`,`$$x = ${a===1?`${eS} ${b<0?'+':'-'} ${ab(b)}`:`\\frac{${eS} ${b<0?'+':'-'} ${ab(b)}}{${a}}`}$$`,
+    `$$x = ${fmtD(xv,4)}\\text{ (4 d.p.)}$$`]]]};
+}},
+{id:'func8',name:'Functions 8',sub:'Modulus equations',gen(){
+  let a,b,c,d,s1,s2,v1,v2;do{a=RI(2,6);b=RI(-9,9);c=RI(-4,4);d=RI(-9,12);
+    s1=frc(d-b,a-c);s2=frc(-(b+d),a+c);v1=fAdd(fMul([c,1],s1),[d,1]);v2=fAdd(fMul([c,1],s2),[d,1])}while(!(b!==0&&c!==0&&ab(c)!==a&&(v1[0]>=0||v2[0]>=0)&&(s1[0]*s2[1]!==s2[0]*s1[1])));
+  let e,g;do{e=RI(-5,5);g=RI(-9,9)}while(!(e!==0&&ab(e)!==a&&g!==b));
+  const L=poly([[a,'x'],[b,'']]),Rt=poly([[c,'x'],[d,'']]),E=poly([[e,'x'],[g,'']]),ok=[v1[0]>=0,v2[0]>=0],sol=[s1,s2].filter((_,i)=>ok[i]).map(fTx);
+  const chk=(s,v,o)=>`When $x = ${fTx(s)}$: $${Rt} = ${fTx(v)}$${o?' ✓ valid':', which is negative, so reject'}`;
+  const t1=frc(g-b,a-e),t2=frc(-(b+g),a+e);
+  return{q:[{t:`a) Solve $|${L}| = ${Rt}$`,m:4},{t:`b) Solve $|${L}| = |${E}|$`,m:3}],
+  p:[['A','|ax + b| = cx + d',['Case 1: the inside is positive',`$$${L} = ${Rt} \\;\\Rightarrow\\; ${poly([[a-c,'x']])} = ${d-b} \\;\\Rightarrow\\; x = ${fTx(s1)}$$`,
+    'Case 2: the inside is negative',`$$-(${L}) = ${Rt} \\;\\Rightarrow\\; ${poly([[-(a+c),'x']])} = ${b+d} \\;\\Rightarrow\\; x = ${fTx(s2)}$$`,'Check: a modulus is never negative, so the right-hand side must be $\\ge 0$',
+    chk(s1,v1,ok[0]),chk(s2,v2,ok[1]),sol.length===2?`$$x = ${sol[0]}\\quad\\text{or}\\quad x = ${sol[1]}$$`:`$$x = ${sol[0]}$$`]],
+   ['B','|ax + b| = |ex + g|',['Either the insides are equal, or one is the negative of the other.',`$$${L} = ${E} \\;\\Rightarrow\\; ${poly([[a-e,'x']])} = ${g-b} \\;\\Rightarrow\\; x = ${fTx(t1)}$$`,
+    `$$${L} = -(${E}) \\;\\Rightarrow\\; ${poly([[a+e,'x']])} = ${-(b+g)} \\;\\Rightarrow\\; x = ${fTx(t2)}$$`,'Both sides are moduli, so both solutions are valid.',`$$x = ${fTx(t1)}\\quad\\text{or}\\quad x = ${fTx(t2)}$$`]]]};
+}},
+{id:'func9',name:'Functions 9',sub:'Graph of y = a|x − b| − c: vertex, intercepts, inequality',gen(){
+  const a=RI(2,5),b=RI(-5,5)||3,c=RI(1,12),k=RI(-c+1,c+8),yi=a*ab(b)-c,f=x=>a*ab(x-b)-c;
+  const xl=frc(a*b-c,a),xr=frc(a*b+c,a),il=frc(a*b-(c+k),a),ir=frc(a*b+c+k,a),s=Math.max(c/a*1.8,2,(c+k)/a*1.2),x0=Math.min(b-s,-1),x1=Math.max(b+s,1);
+  const top=Math.max(f(x0),f(x1),yi+1,k+1),fig=graph({x:[x0,x1],y:[-c-top*0.15-1,top],fns:[f],pts:[[b,-c,`(${b}, ${-c})`,0,16,'middle'],[0,yi,`(0, ${yi})`,6,yi>0?-6:16],
+    [xl[0]/xl[1],0,'',0,0],[xr[0]/xr[1],0,'',0,0]]});
+  const bx=poly([[1,'x'],[-b,'']]);
+  return{q:['The function f is defined by',`$$f(x) = ${a}|${bx}| - ${c},\\quad x \\in \\mathbb{R}$$`,{t:'a) Sketch the graph of $y = f(x)$, showing the coordinates of the vertex and of the points where the graph meets the axes.',m:4},
+    {t:'b) State the range of f.',m:1},{t:`c) Solve $f(x) < ${k}$`,m:3},{t:'d) Find the values of the constant $m$ for which the equation $f(x) = m$ has exactly two solutions.',m:1}],
+  p:[['A','Sketch',['A V shape with its vertex where the inside of the modulus is zero.',`Vertex: $(${b}, ${-c})$`,`$y$-intercept: $f(0) = ${a} \\times ${ab(b)} - ${c} = ${yi}$, so $(0, ${yi})$`,
+    `$x$-intercepts: $|${bx}| = ${fr(c,a)}$`,`$$x = ${fTx(xl)}\\quad\\text{and}\\quad x = ${fTx(xr)}$$`,{html:fig}]],
+   ['B','Range',[`$$f(x) \\ge ${-c}$$`]],
+   ['C','Inequality',[`$$${a}|${bx}| - ${c} < ${k}$$`,`$$|${bx}| < ${fr(c+k,a)}$$`,`$$-${fr(c+k,a)} < ${bx} < ${fr(c+k,a)}$$`,`$$${fTx(il)} < x < ${fTx(ir)}$$`]],
+   ['D','Two solutions',['A horizontal line $y = m$ crosses the V twice when it is above the vertex.',`$$m > ${-c}$$`]]]};
 }},
 {id:'indices1',name:'Indices 1',sub:'Hidden quadratic in a power',gen(){
   let r1=0,r2=0;while(r1===r2){r1=R(4)+1;r2=R(4)+1}
@@ -27547,8 +27853,8 @@ const AREAS=[
  [13,'Partial Fractions','Partial Fractions',[1,2,3]],[13,'Differentiation','Differentiation',[3,4,5,6,7,8,9,13,14,15,16]],
  [13,'Integration','Integration',[5,6,7,8,9,10,11,12,13,14,20,23,24,25,26,27]],
  [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20]],[13,'Differential Equations','Differential Equations',[1,2]],
- [13,'Functions','Functions',[1,2,3,4]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8]],[13,'Numerical Methods','Numerical',[1,2,3]],
- [13,'Arcs and Sectors','Arcs and Sectors',[1]],[13,'Parametric Equations','Parametric Equations',[1,2,3]],[13,'Binomial','Binomial',[4]]];
+ [13,'Functions','Functions',[1,2,3,4,5,6,7,8,9,10,11]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8]],[13,'Numerical Methods','Numerical',[1,2,3]],
+ [13,'Arcs and Sectors','Arcs and Sectors',[1,2,3,4,5,6,7,8,9,10]],[13,'Parametric Equations','Parametric Equations',[1,2,3]],[13,'Binomial','Binomial',[4,5,6,7,8,9,10]]];
 const PAREAS=[
  ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P']]],
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],

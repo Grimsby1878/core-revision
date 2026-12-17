@@ -218,6 +218,18 @@ function poly(ts){let s='';for(const [c,v] of ts){
   s+=(s?` ${sg} `:sg)+body+v;}
   return s||'0';}
 const frc=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return[n/g,d/g]}; // reduced fraction [num,den]
+const fAdd=(a,b)=>frc(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),fMul=(a,b)=>frc(a[0]*b[0],a[1]*b[1]),fTx=a=>fr(a[0],a[1]); // fraction sum, product, LaTeX
+const fmtD=(x,n=2)=>{const v=rd(x,n);return(Object.is(v,-0)?0:v).toFixed(n)}; // fixed decimals
+const piFr=(n,d)=>{[n,d]=frc(n,d);const t=(n===1?'':n===-1?'-':n)+'\\pi';return d===1?t:`\\frac{${t}}{${d}}`}; // n pi / d
+function arcSeg(r,t0,t1,cx=0,cy=0,n=32){const s=[];for(let i=0;i<n;i++){const a=t0+(t1-t0)*i/n,b=t0+(t1-t0)*(i+1)/n;s.push([cx+r*Math.cos(a),cy+r*Math.sin(a),cx+r*Math.cos(b),cy+r*Math.sin(b)])}return s}
+function secFig(r,th,o={}){ // sector OAB, symmetric about the vertical, radius r, angle th (radians)
+  const t0=Math.PI/2-th/2,t1=Math.PI/2+th/2,A=[r*Math.cos(t0),r*Math.sin(t0)],B=[r*Math.cos(t1),r*Math.sin(t1)],arc=arcSeg(r,t0,t1);
+  const xs=[0,...arc.map(s=>s[0])],ys=[0,...arc.map(s=>s[1])],m=r*0.28;
+  const segs=[[0,0,...A],[0,0,...B],...arc,...(o.chord?[[...A,...B]]:[]),...(o.segs||[])];
+  const pts=[[0,0,'O',0,th>Math.PI?-8:18,'middle'],[...A,'A',8,4,'start'],[...B,'B',-8,4,'end'],...(o.pts||[])];
+  const txt=[...(o.rTxt?[[A[0]/2+m*0.45*Math.cos(t0-Math.PI/2),A[1]/2+m*0.45*Math.sin(t0-Math.PI/2),o.rTxt,'start']]:[]),...(o.tTxt?[[0,r*0.2,o.tTxt]]:[]),...(o.txt||[])];
+  return geo({axes:false,x:[Math.min(...xs)-m*1.6,Math.max(...xs)+m*1.6],y:[Math.min(...ys)-m,Math.max(...ys)+m*0.6],segs,pts,txt});
+}
 
 function svgWrap(vb,body){return`<svg class="fig" viewBox="${vb.join(' ')}" role="img" aria-label="Sketch">${body}</svg>`}
 function circSvg(cx,cy,r,px,py){ // maths coords, y up
@@ -348,8 +360,8 @@ const AREAS=[
  [13,'Partial Fractions','Partial Fractions',[1,2,3]],[13,'Differentiation','Differentiation',[3,4,5,6,7,8,9,13,14,15,16]],
  [13,'Integration','Integration',[5,6,7,8,9,10,11,12,13,14,20,23,24,25,26,27]],
  [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20]],[13,'Differential Equations','Differential Equations',[1,2]],
- [13,'Functions','Functions',[1,2,3,4]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8]],[13,'Numerical Methods','Numerical',[1,2,3]],
- [13,'Arcs and Sectors','Arcs and Sectors',[1]],[13,'Parametric Equations','Parametric Equations',[1,2,3]],[13,'Binomial','Binomial',[4]]];
+ [13,'Functions','Functions',[1,2,3,4,5,6,7,8,9,10,11]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8]],[13,'Numerical Methods','Numerical',[1,2,3]],
+ [13,'Arcs and Sectors','Arcs and Sectors',[1,2,3,4,5,6,7,8,9,10]],[13,'Parametric Equations','Parametric Equations',[1,2,3]],[13,'Binomial','Binomial',[4,5,6,7,8,9,10]]];
 const PAREAS=[
  ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P']]],
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
