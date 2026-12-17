@@ -4877,6 +4877,158 @@ const T=[
   p:[['A','Tension',[`$\\tan\\alpha = ${fr(a3,a4)}$, so $\\sin\\alpha = ${fr(a3,a7)}$ and $\\cos\\alpha = ${fr(a4,a7)}$`,'For A, perpendicular to the plane:',`$$R = ${a1}mg\\cos\\alpha = ${fr(a1*a4,a7)}mg$$`,'A is moving, so friction is limiting and acts down the plane:',`$$F = \\mu R = ${fr(a5,a6)} \\times ${fr(a1*a4,a7)}mg = ${Fr}mg$$`,`Component of A's weight down the plane: $${a1}mg\\sin\\alpha = ${Fw}mg$`,'For A, up the plane, F = ma:',`$$T - ${Fr}mg - ${Fw}mg = ${a1}ma \\;\\Rightarrow\\; T - ${K}mg = ${a1}ma$$`,'For B, downwards:',`$$${a2}mg - T = ${a2}ma$$`,'Adding the two equations:',`$$${a2}mg - ${K}mg = ${a1+a2}ma \\;\\Rightarrow\\; a = ${fr(An,Ad)}g$$`,`$$T = ${a2}mg - ${a2}m \\times ${fr(An,Ad)}g = ${fr(Tn,Td)}mg$$`]],
      ['B','Does A stay at rest?',['When A is at rest the string is slack, so the only forces along the plane are the weight component and friction.',`Weight component down the plane: $${a1}mg\\sin\\alpha = ${Fw}mg$`,`Maximum friction: $\\mu R = ${Fr}mg$`,stays?`Since $${Fr}mg \\ge ${Fw}mg$ (μ ≥ tan α), friction can balance the weight component, so A remains at rest.`:`Since $${Fw}mg > ${Fr}mg$ (μ < tan α), friction cannot hold A, so A slides back down the plane.`]]]};
 }},
+{id:'p_gas1',subj:'phys',name:'Gas Laws 1',sub:'pV = nRT: moles, molecules and mass in a cylinder',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [gas,Mm]=Pick(['helium',4.0],['oxygen',32],['nitrogen',28],['carbon dioxide',44],['argon',40]),V=RS(5,50,5)*1e-3,p=RS(2,20,1)*1e5,T=RS(280,310,1),n=p*V/(8.31*T),N=n*6.02e23,mg=n*Mm/1000;
+  return{q:[`A cylinder of volume ${Sig(V*1000,3)} litres (${Sci(V,2)} m³) contains ${gas} at a pressure of ${Sci(p,2)} Pa and a temperature of ${T} K. The molar mass of ${gas} is ${Mm} g mol⁻¹. (R = 8.31 J mol⁻¹ K⁻¹, N_A = 6.02 × 10²³ mol⁻¹)`,
+   {t:'a) Calculate the number of moles of gas.',m:2},
+   {t:'b) Calculate the number of molecules.',m:1},
+   {t:'c) Calculate the mass of gas in the cylinder.',m:1},
+   {t:`d) Some gas is released and the pressure falls to ${Sci(p/2,2)} Pa at the same temperature. State what fraction of the gas was released.`,m:1}],
+  p:[['A','Moles',['$n = \\dfrac{pV}{RT}$ (1)',`$n = \\dfrac{${L(p,2)}\\times ${L(V,2)}}{8.31\\times ${T}} = ${L(n,3)}\\text{ mol}$ (1)`]],
+     ['B','Molecules',[`$N = nN_A = ${L(n,3)}\\times 6.02\\times 10^{23} = ${L(N,3)}$ (1)`]],
+     ['C','Mass',[`$m = ${L(n,3)}\\times ${Mm}\\times 10^{-3} = ${L(mg,3)}\\text{ kg}$ (1)`]],
+     ['D','Fraction released',['At constant V and T, n ∝ p, so half the gas was released (1)']],
+     ['X','Mistakes and misconceptions',['Using litres or cm³ instead of m³ (1 litre = 10⁻³ m³).','Using °C instead of kelvin.','Using molar mass in g instead of kg when finding the mass in kg.','Mixing up pV = nRT (moles) and pV = NkT (molecules).']]]};
+}},
+{id:'p_gas2',subj:'phys',name:'Gas Laws 2',sub:"Core practical: Boyle's law",gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const k=RS(2.0,6.0,0.5),v0=RS(15,25,5),st=Pick(5,10),Vs=[0,1,2,3,4].map(i=>v0+i*st),ps=Vs.map(v=>P(k*1e3/v,3)),V2=Pick(8,10,12),p2=k*1e3/V2;
+  return{q:[`A student traps air in a syringe and measures its pressure p at different volumes V, at constant temperature.`,TB(['V / cm³',...Vs.map(String)],[['p / kPa',...ps.map(x=>Sig(x,3))]]),
+   {t:'a) Show that the data obey Boyle\'s law.',m:2},
+   {t:'b) Describe the graph you would plot to show this most clearly.',m:2},
+   {t:`c) Predict the pressure when the volume is ${V2} cm³.`,m:1},
+   {t:'d) Explain why the plunger should be moved slowly, and why the syringe should not be held in the hand.',m:2}],
+  p:[['A','Boyle\'s law',[`$pV$ for each reading: ${Vs.map((v,i)=>Sig(v*ps[i],3)).join(', ')} kPa cm³ (1)`,'pV is constant, so p ∝ 1/V at constant temperature (1)']],
+     ['B','Graph',['Plot p against 1/V (1)','It should be a straight line through the origin (1)']],
+     ['C','Prediction',[`$p = \\dfrac{${Sig(k*1e3,3)}}{${V2}} = ${Sig(p2,3)}\\text{ kPa}$ (1)`]],
+     ['D','Constant temperature',['Moving slowly lets energy flow out, so the temperature stays constant (compressing a gas quickly heats it) (1)','Holding the syringe would warm the air (1)']],
+     ['X','Mistakes and misconceptions',['Plotting p against V and calling the curve "inversely proportional" without testing it.','Forgetting that Boyle\'s law only applies at constant temperature and fixed mass of gas.','Thinking the particles get smaller when a gas is compressed. The spaces between them get smaller.']]]};
+}},
+{id:'p_gas3',subj:'phys',name:'Gas Laws 3',sub:'Pressure law: heating a sealed container',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [obj,pmax]=Pick(['aerosol can',8e5],['pressure cooker',2e5],['car tyre',3.5e5],['gas cylinder',15e5]),T1=RS(10,25,1),p1=P(pmax*RS(0.5,0.75,0.05),2),T2=T1+RS(20,60,5),p2=p1*(T2+273)/(T1+273),Tm=pmax/p1*(T1+273);
+  return{q:[`A sealed ${obj} contains gas at ${Sci(p1,2)} Pa at ${T1} °C. Its volume stays constant.`,
+   {t:`a) Calculate the pressure if the temperature rises to ${T2} °C.`,m:2},
+   {t:`b) The ${obj} is unsafe above ${Sci(pmax,2)} Pa. Calculate the temperature, in °C, at which this pressure is reached.`,m:2},
+   {t:'c) A student uses °C in the calculation and gets a very different answer. Explain why kelvin must be used.',m:1},
+   {t:'d) Use kinetic theory to explain why the pressure rises when the gas is heated.',m:2}],
+  p:[['A','New pressure',[`$\\dfrac{p_1}{T_1} = \\dfrac{p_2}{T_2}$ with $T_1 = ${T1+273}$ K, $T_2 = ${T2+273}$ K (1)`,`$p_2 = ${L(p1,2)}\\times\\dfrac{${T2+273}}{${T1+273}} = ${L(p2,3)}\\text{ Pa}$ (1)`]],
+     ['B','Unsafe temperature',[`$T = ${T1+273}\\times\\dfrac{${L(pmax,2)}}{${L(p1,2)}} = ${F(Tm,0)}\\text{ K}$ (1)`,`$= ${F(Tm-273,0)}\\text{ °C}$ (1)`]],
+     ['C','Kelvin',['Pressure is proportional to absolute temperature; the Celsius scale has its zero in the wrong place (0 °C is not zero energy) (1)']],
+     ['D','Kinetic theory',['Heating increases the mean kinetic energy, so the molecules move faster (1)','They hit the walls more often and with greater change in momentum, so the force on the walls (and pressure) increases (1)']],
+     ['X','Mistakes and misconceptions',['Using °C in p/T = constant.','Forgetting to convert the final temperature back to °C when asked.','Thinking molecules expand or get "hotter" individually. They move faster.']]]};
+}},
+{id:'p_gas4',subj:'phys',name:'Gas Laws 4',sub:'R.m.s. speed of gas molecules',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [gas,Mm]=Pick(['helium',4.0],['oxygen',32],['nitrogen',28],['carbon dioxide',44],['hydrogen',2.0]),T=RS(250,400,10),m=Mm*1e-3/6.02e23,kB=1.38e-23,Ek=1.5*kB*T,c=Math.sqrt(3*kB*T/m);
+  return{q:[`A sample of ${gas} is at ${T} K. The molar mass of ${gas} is ${Mm} g mol⁻¹. (k = 1.38 × 10⁻²³ J K⁻¹, N_A = 6.02 × 10²³ mol⁻¹)`,
+   {t:'a) Calculate the mass of one molecule.',m:1},
+   {t:'b) Calculate the mean kinetic energy of a molecule.',m:2},
+   {t:'c) Calculate the r.m.s. speed of the molecules.',m:2},
+   {t:'d) Calculate the temperature at which the r.m.s. speed is twice as large.',m:1},
+   {t:'e) Explain why the molecules in a gas do not all have the same speed.',m:1}],
+  p:[['A','Mass of a molecule',[`$m = \\dfrac{${Mm}\\times 10^{-3}}{6.02\\times 10^{23}} = ${L(m,3)}\\text{ kg}$ (1)`]],
+     ['B','Mean kinetic energy',['$\\tfrac12m\\langle c^2\\rangle = \\tfrac32kT$ (1)',`$= 1.5\\times 1.38\\times 10^{-23}\\times ${T} = ${L(Ek,3)}\\text{ J}$ (1)`]],
+     ['C','r.m.s. speed',[`$\\langle c^2\\rangle = \\dfrac{2\\times ${L(Ek,3)}}{${L(m,3)}}$ (1)`,`$c_{rms} = ${L(c,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Twice the speed',[`$c_{rms} \\propto \\sqrt T$, so T must be 4 times larger: $${4*T}\\text{ K}$ (1)`]],
+     ['E','Range of speeds',['Molecules collide randomly with each other and the walls, exchanging energy, so there is a spread (distribution) of speeds (1)']],
+     ['X','Mistakes and misconceptions',['Using the molar mass in g instead of kg, or forgetting to divide by Avogadro\'s number.','Thinking doubling T doubles the speed. Speed goes as √T.','Thinking heavier molecules have more kinetic energy at the same temperature. Mean kinetic energy depends only on T.']]]};
+}},
+{id:'p_gas5',subj:'phys',name:'Gas Laws 5',sub:'pV = ⅓Nm⟨c²⟩ and the assumptions of kinetic theory',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const p=RS(0.8,2.0,0.1)*1e5,rho=RS(0.15,1.9,0.05),c=Math.sqrt(3*p/rho);
+  return{q:[`A gas has a density of ${F(rho,2)} kg m⁻³ at a pressure of ${Sci(p,2)} Pa.`,
+   {t:'a) Show that pV = ⅓Nm⟨c²⟩ can be written as p = ⅓ρ⟨c²⟩.',m:1},
+   {t:'b) Calculate the r.m.s. speed of the molecules.',m:2},
+   {t:'c) State three assumptions of the kinetic theory of an ideal gas.',m:3},
+   {t:'d) State what happens to the pressure if the r.m.s. speed doubles at constant density.',m:1}],
+  p:[['A','Show that',['$Nm$ is the total mass, and $\\rho = \\dfrac{Nm}{V}$, so $p = \\tfrac13\\dfrac{Nm}{V}\\langle c^2\\rangle = \\tfrac13\\rho\\langle c^2\\rangle$ (1)']],
+     ['B','r.m.s. speed',['$c_{rms} = \\sqrt{\\dfrac{3p}{\\rho}}$ (1)',`$c_{rms} = \\sqrt{\\dfrac{3\\times ${L(p,2)}}{${F(rho,2)}}} = ${L(c,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','Assumptions',['Any three: molecules move randomly; collisions are elastic; the volume of the molecules is negligible compared with the volume of gas; no forces between molecules except during collisions; collisions take negligible time; there are very many molecules (1)(1)(1)']],
+     ['D','Doubling speed',['⟨c²⟩ increases by 4, so the pressure increases by a factor of 4 (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting to square root at the end.','Thinking ⟨c²⟩ is the same as ⟨c⟩². The mean of the squares is not the square of the mean.','Writing "molecules have no volume" instead of "negligible volume compared with the container".']]]};
+}},
+{id:'p_gas6',subj:'phys',name:'Gas Laws 6',sub:'Weather balloon: combined gas law and internal energy',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const V1=RS(2.0,6.0,0.5),p1=1.01e5,T1=RS(285,295,1),p2=P(RS(0.2,0.6,0.05)*1e5,2),T2=RS(220,250,5),V2=V1*p1*T2/(p2*T1),N=p1*V1/(1.38e-23*T1),U1=1.5*p1*V1,U2=1.5*p2*V2;
+  return{q:[`A weather balloon contains ${F(V1,1)} m³ of helium at ${Sci(p1,3)} Pa and ${T1} K at ground level. It rises to a height where the pressure is ${Sci(p2,2)} Pa and the temperature is ${T2} K. Treat helium as an ideal gas. (k = 1.38 × 10⁻²³ J K⁻¹)`,
+   {t:'a) Calculate the volume of the balloon at this height.',m:2},
+   {t:'b) Calculate the number of helium atoms in the balloon.',m:2},
+   {t:'c) Calculate the total internal energy of the helium at ground level.',m:2},
+   {t:'d) State and explain whether the internal energy is larger or smaller at the greater height.',m:1}],
+  p:[['A','Volume',['$\\dfrac{p_1V_1}{T_1} = \\dfrac{p_2V_2}{T_2}$ (1)',`$V_2 = ${F(V1,1)}\\times\\dfrac{${L(p1,3)}}{${L(p2,2)}}\\times\\dfrac{${T2}}{${T1}} = ${L(V2,3)}\\text{ m}^3$ (1)`]],
+     ['B','Number of atoms',['$N = \\dfrac{pV}{kT}$ (1)',`$N = \\dfrac{${L(p1,3)}\\times ${F(V1,1)}}{1.38\\times 10^{-23}\\times ${T1}} = ${L(N,3)}$ (1)`]],
+     ['C','Internal energy',['For an ideal monatomic gas the internal energy is all kinetic: $U = N\\times\\tfrac32kT$ (1)',`$U = ${L(N,3)}\\times 1.5\\times 1.38\\times 10^{-23}\\times ${T1} = ${L(U1,3)}\\text{ J}$ (1)`]],
+     ['D','At height',[`Smaller ($${L(U2,3)}$ J): U depends only on N and T, and T has fallen (1)`]],
+     ['X','Mistakes and misconceptions',['Thinking a bigger balloon means more internal energy. For an ideal gas U depends only on temperature and the number of particles.','Using °C instead of kelvin.','Forgetting that an ideal gas has no potential energy between particles.']]]};
+}},
 {id:'p_grav1',subj:'phys',name:'Gravitational Fields 1',sub:'Field strength at the surface and above a planet',gen(){
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
@@ -6524,6 +6676,158 @@ const T=[
   p:[['A','Value of u',[suv('-'+aa1,'u','2u',-9.8,'\\text{not needed}'),'$$v^2 = u^2 + 2as$$',`$$4u^2 = u^2 + 2 \\times (-9.8) \\times (-${aa1})$$`,`$$3u^2 = ${b1}$$`,`$$u^2 = ${b2}$$`,`$$u = ${b3}\\text{ m s}^{-1}$$`]],
      ['B','Time of flight',['Upward motion: $u = '+b3+',\\ v = 0,\\ a = -9.8$','$$v = u + at$$',`$$0 = ${b3} - 9.8t$$`,`$$t = ${b4}\\text{ s}$$`,
       'Downward motion (from the top): $u = 0,\\ v = '+b5+',\\ a = 9.8$','$$v = u + at$$',`$$${b5} = 9.8t$$`,`$$t = ${b6}\\text{ s}$$`,`$$\\text{Total time} = ${b4} + ${b6} = ${b7}\\text{ s}$$`]]]};
+}},
+{id:'p_therm1',subj:'phys',name:'Thermal Physics 1',sub:'Core practical: specific heat capacity of a metal block',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [met,c]=Pick(['aluminium',900],['copper',385],['iron',450],['brass',380]),loss=RS(0.05,0.20,0.01);let m,V,I,t,E,dT;do{m=RS(0.5,2.0,0.5);V=Pick(12,24);I=RS(2.0,4.5,0.5);t=RS(120,900,60);E=V*I*t;dT=RDv(E*(1-loss)/(m*c),1)}while(dT<8||dT>40);const cm=E/(m*dT);
+  return{q:[`A student heats a ${F(m,1)} kg block of ${met} with a ${V} V electric heater. The current is ${F(I,1)} A. After ${t/60} minutes the temperature of the block has risen by ${F(dT,1)} °C.`,
+   {t:'a) Calculate the energy supplied by the heater.',m:2},
+   {t:`b) Calculate the specific heat capacity of ${met} from these results.`,m:2},
+   {t:`c) The accepted value is ${c} J kg⁻¹ K⁻¹. Explain why the student's value is higher.`,m:2},
+   {t:'d) Suggest two ways to make the result more accurate.',m:2}],
+  p:[['A','Energy supplied',['$E = IVt$ (1)',`$E = ${F(I,1)}\\times ${V}\\times ${t} = ${L(E,3)}\\text{ J}$ (1)`]],
+     ['B','Specific heat capacity',['$\\Delta E = mc\\Delta\\theta$, so $c = \\dfrac{\\Delta E}{m\\Delta\\theta}$ (1)',`$c = \\dfrac{${L(E,3)}}{${F(m,1)}\\times ${F(dT,1)}} = ${L(cm,3)}\\text{ J kg}^{-1}\\text{ K}^{-1}$ (1)`]],
+     ['C','Why too high',['Some energy is transferred to the surroundings (and to heat the heater and thermometer) (1)','So the temperature rise is smaller than it would be, and $c = E/(m\\Delta\\theta)$ comes out too large (1)']],
+     ['D','Improvements',['Any two: insulate the block (lagging); put oil in the thermometer and heater holes for good thermal contact; use a joulemeter or data logger; record the highest temperature reached after switching off; start below room temperature and finish the same amount above it (1)(1)']],
+     ['X','Mistakes and misconceptions',['Using time in minutes instead of seconds.','Thinking a change of 1 °C is different from a change of 1 K. Temperature changes are the same on both scales.','Mixing up heat and temperature: the same energy gives a smaller temperature rise to a larger mass.','Saying "heat is lost" without saying how this changes the value calculated.']]]};
+}},
+{id:'p_therm2',subj:'phys',name:'Thermal Physics 2',sub:'Ice to water to steam: specific and latent heats',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const ci=2100,cw=4200,Lf=3.34e5,Lv=2.26e6,m=RS(0.1,0.8,0.05),T1=-RS(5,25,1),last=Pick('water','steam');
+  const E1=m*ci*(-T1),E2=m*Lf,T2=last==='water'?RS(20,80,5):100,E3=m*cw*T2,E4=last==='water'?0:m*Lv,Et=E1+E2+E3+E4,Pw=Pick(500,1000,1500,2000),tm=Et/Pw;
+  return{q:[`A ${F(m,2)} kg block of ice at ${F(T1,0)} °C is heated until it becomes ${last==='water'?'water at '+T2+' °C':'steam at 100 °C'}. (specific heat capacity: ice 2100 J kg⁻¹ K⁻¹, water 4200 J kg⁻¹ K⁻¹; specific latent heat: fusion 3.34 × 10⁵ J kg⁻¹, vaporisation 2.26 × 10⁶ J kg⁻¹)`,
+   {t:'a) Calculate the energy needed for each stage of the process.',m:4},
+   {t:'b) Calculate the total energy needed.',m:1},
+   {t:`c) The energy is supplied by a ${Pw} W heater with no losses. Calculate the time taken.`,m:1},
+   {t:'d) Explain, in terms of molecules, why the temperature stays constant while the ice melts.',m:2}],
+  p:[['A','Each stage',[`Warm the ice to 0 °C: $mc\\Delta\\theta = ${F(m,2)}\\times 2100\\times ${-T1} = ${L(E1,3)}\\text{ J}$ (1)`,`Melt: $mL = ${F(m,2)}\\times 3.34\\times 10^{5} = ${L(E2,3)}\\text{ J}$ (1)`,`Warm the water to ${T2} °C: $${F(m,2)}\\times 4200\\times ${T2} = ${L(E3,3)}\\text{ J}$ (1)`,last==='water'?'(No boiling stage.) (1)':`Boil: $mL = ${F(m,2)}\\times 2.26\\times 10^{6} = ${L(E4,3)}\\text{ J}$ (1)`]],
+     ['B','Total',[`$E = ${L(Et,3)}\\text{ J}$ (1)`]],
+     ['C','Time',[`$t = \\dfrac{E}{P} = \\dfrac{${L(Et,3)}}{${Pw}} = ${L(tm,3)}\\text{ s}$ (1)`]],
+     ['D','Constant temperature',['The energy supplied breaks the bonds between molecules, increasing their potential energy (1)','The mean kinetic energy of the molecules does not change, so the temperature stays the same (1)']],
+     ['X','Mistakes and misconceptions',['Missing a stage (most often warming the ice up to 0 °C).','Using the specific heat capacity of water for ice.','Thinking the temperature rises while a substance melts or boils.','Using latent heat of fusion for boiling: vaporisation needs about 7 times more energy per kg.']]]};
+}},
+{id:'p_therm3',subj:'phys',name:'Thermal Physics 3',sub:'Mixing: hot drink, cold milk or an ice cube',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const ice=Math.random()<0.5,m1=RS(0.20,0.35,0.01),T1=RS(70,90,1),m2=ice?RS(0.01,0.04,0.005):RS(0.02,0.06,0.005),T2=ice?0:RS(4,8,1),cw=4200,Lf=3.34e5;
+  const Tf=ice?(m1*cw*T1-m2*Lf)/((m1+m2)*cw):(m1*T1+m2*T2)/(m1+m2);
+  return{q:[`${ice?`An ice cube of mass ${F(m2,3)} kg at 0 °C is dropped into`:`${F(m2,3)} kg of milk at ${T2} °C is poured into`} ${F(m1,2)} kg of tea at ${T1} °C. Treat the tea${ice?'':' and milk'} as water (c = 4200 J kg⁻¹ K⁻¹${ice?', specific latent heat of fusion of ice 3.34 × 10⁵ J kg⁻¹':''}). Assume no energy is transferred to the cup or the surroundings.`,
+   {t:'a) Write an energy equation for the mixing.',m:2},
+   {t:'b) Calculate the final temperature.',m:3},
+   {t:'c) State and explain whether the real final temperature would be higher or lower.',m:1}],
+  p:[['A','Energy equation',['Energy lost by the hot tea = energy gained by the cold '+(ice?'ice (to melt, then to warm up)':'milk')+' (1)',ice?`$${F(m1,2)}\\times 4200\\times(${T1} - \\theta) = ${F(m2,3)}\\times 3.34\\times 10^{5} + ${F(m2,3)}\\times 4200\\times\\theta$ (1)`:`$${F(m1,2)}\\times 4200\\times(${T1} - \\theta) = ${F(m2,3)}\\times 4200\\times(\\theta - ${T2})$ (1)`]],
+     ['B','Final temperature',[ice?`$${L(m1*cw*T1,3)} - ${L(m1*cw,3)}\\theta = ${L(m2*Lf,3)} + ${L(m2*cw,3)}\\theta$ (1)`:'c cancels: $'+F(m1,2)+'('+T1+' - \\theta) = '+F(m2,3)+'(\\theta - '+T2+')$ (1)',`$\\theta = ${ice?`\\dfrac{${L(m1*cw*T1-m2*Lf,3)}}{${L((m1+m2)*cw,3)}}`:`\\dfrac{${F(m1,2)}\\times ${T1} + ${F(m2,3)}\\times ${T2}}{${F(m1+m2,3)}}`}$ (1)`,`$\\theta = ${F(Tf,1)}\\text{ °C}$ (1)`]],
+     ['C','Real value',['Lower: the tea also loses energy to the cup and the surroundings (1)']],
+     ['X','Mistakes and misconceptions',[ice?'Forgetting the energy needed to melt the ice before the meltwater can warm up.':'Averaging the two temperatures without weighting by mass.','Getting the temperature differences the wrong way round, giving a negative energy.','Thinking "cold" is transferred from the cold liquid. Energy flows from hot to cold.']]]};
+}},
+{id:'p_therm4',subj:'phys',name:'Thermal Physics 4',sub:'Heating curve: finding c and L from a graph',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [sub,mp,c,Lf]=Pick(['wax',55,2200,1.9e5],['tin',232,230,5.9e4],['lead',327,130,2.3e4],['naphthalene',80,1300,1.5e5]),m=RS(0.1,0.5,0.05),Pw=Pick(25,50,100,200),T0=RS(20,30,1),t1=RDv(m*c*(mp-T0)/Pw,0),t2=RDv(m*Lf/Pw,0),cc=Pw*t1/(m*(mp-T0)),LL=Pw*t2/m;
+  return{q:[`A ${F(m,2)} kg sample of solid ${sub} at ${T0} °C is heated by a ${Pw} W heater, with no energy lost. A graph of temperature against time shows the temperature rising steadily to ${mp} °C after ${t1} s, then staying constant at ${mp} °C for a further ${t2} s while the sample melts.`,
+   {t:`a) Calculate the specific heat capacity of solid ${sub}.`,m:2},
+   {t:`b) Calculate the specific latent heat of fusion of ${sub}.`,m:2},
+   {t:'c) Describe what happens to the internal energy of the sample during each part of the graph.',m:2},
+   {t:'d) Explain what is meant by internal energy.',m:1}],
+  p:[['A','Specific heat capacity',[`$E = Pt = ${Pw}\\times ${t1} = ${L(Pw*t1,3)}\\text{ J}$ (1)`,`$c = \\dfrac{E}{m\\Delta\\theta} = \\dfrac{${L(Pw*t1,3)}}{${F(m,2)}\\times ${mp-T0}} = ${L(cc,3)}\\text{ J kg}^{-1}\\text{ K}^{-1}$ (1)`]],
+     ['B','Latent heat',[`$E = ${Pw}\\times ${t2} = ${L(Pw*t2,3)}\\text{ J}$ (1)`,`$L = \\dfrac{E}{m} = ${L(LL,3)}\\text{ J kg}^{-1}$ (1)`]],
+     ['C','Internal energy',['Rising section: internal energy increases, mostly as increased kinetic energy of the particles (temperature rises) (1)','Flat section: internal energy still increases, as increased potential energy (bonds broken); kinetic energy stays the same (1)']],
+     ['D','Internal energy',['The sum of the randomly distributed kinetic and potential energies of all the molecules (1)']],
+     ['X','Mistakes and misconceptions',['Thinking internal energy stays constant when the temperature is constant. Energy is still going in during melting.','Using the total time for the latent heat instead of only the flat part.','Thinking temperature and internal energy are the same thing.']]]};
+}},
+{id:'p_therm5',subj:'phys',name:'Thermal Physics 5',sub:'Kelvin scale, absolute zero and molecular kinetic energy',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const T1=RS(-50,50,5),C1=T1<0?'−'+(-T1):String(T1),T2=T1+RS(50,300,10),K1=T1+273,K2=T2+273,kB=1.38e-23,E1=1.5*kB*K1,r=Math.sqrt(K2/K1);
+  return{q:[`A sample of gas is heated from ${C1} °C to ${T2} °C. (Boltzmann constant k = 1.38 × 10⁻²³ J K⁻¹)`,
+   {t:'a) Convert both temperatures to kelvin.',m:1},
+   {t:`b) Calculate the mean kinetic energy of a molecule at ${C1} °C.`,m:2},
+   {t:'c) Calculate the ratio of the r.m.s. speed of the molecules at the higher temperature to that at the lower temperature.',m:2},
+   {t:'d) A student says that doubling the Celsius temperature doubles the mean kinetic energy. Explain why this is wrong.',m:1},
+   {t:'e) State what is meant by absolute zero.',m:1}],
+  p:[['A','Kelvin',[`${C1} °C = ${K1} K and ${T2} °C = ${K2} K (1)`]],
+     ['B','Mean kinetic energy',['$\\tfrac12m\\langle c^2\\rangle = \\tfrac32kT$ (1)',`$= 1.5\\times 1.38\\times 10^{-23}\\times ${K1} = ${L(E1,3)}\\text{ J}$ (1)`]],
+     ['C','Ratio of r.m.s. speeds',['$\\langle c^2\\rangle \\propto T$, so $c_{rms} \\propto \\sqrt T$ (1)',`ratio $= \\sqrt{\\dfrac{${K2}}{${K1}}} = ${F(r,3)}$ (1)`]],
+     ['D','Celsius',['Mean kinetic energy is proportional to the absolute (kelvin) temperature; doubling the Celsius value does not double the kelvin value (1)']],
+     ['E','Absolute zero',['0 K (−273 °C): the temperature at which the particles have minimum kinetic energy (the lowest possible temperature) (1)']],
+     ['X','Mistakes and misconceptions',['Using °C in kinetic theory or gas law equations. Always convert to kelvin.','Thinking the speed is proportional to T. It is proportional to √T.','"At absolute zero all motion stops." It is the minimum possible energy, not literally zero.']]]};
+}},
+{id:'p_therm6',subj:'phys',name:'Thermal Physics 6',sub:'Electric shower: continuous-flow heating',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Pw=Pick(7.5,8.5,9.5,10.5)*1e3,T1=RS(8,14,1),fl=RS(3,8,0.5),mps=fl/60,dT=Pw/(mps*4200),T2=T1+dT,eff=RS(80,95,5),t=RS(5,12,1);
+  return{q:[`An electric shower has a power of ${Pw/1000} kW. Cold water enters at ${T1} °C and flows at ${F(fl,1)} kg per minute. (specific heat capacity of water = 4200 J kg⁻¹ K⁻¹)`,
+   {t:'a) Calculate the mass of water flowing through the heater each second.',m:1},
+   {t:'b) Calculate the temperature of the water leaving the shower, assuming all the energy heats the water.',m:3},
+   {t:`c) In fact only ${eff}% of the energy heats the water. Calculate the actual outlet temperature.`,m:1},
+   {t:`d) Calculate the energy supplied in a ${t} minute shower, and the cost at 28p per kW h.`,m:2}],
+  p:[['A','Mass per second',[`$\\dfrac{${F(fl,1)}}{60} = ${L(mps,3)}\\text{ kg s}^{-1}$ (1)`]],
+     ['B','Outlet temperature',['$P = \\dfrac{m}{t}c\\Delta\\theta$ (1)',`$\\Delta\\theta = \\dfrac{${Pw}}{${L(mps,3)}\\times 4200} = ${F(dT,1)}\\text{ K}$ (1)`,`$\\theta = ${T1} + ${F(dT,1)} = ${F(T2,1)}\\text{ °C}$ (1)`]],
+     ['C','Actual temperature',[`$\\Delta\\theta = ${eff/100}\\times ${F(dT,1)} = ${F(dT*eff/100,1)}$ K, so $\\theta = ${F(T1+dT*eff/100,1)}\\text{ °C}$ (1)`]],
+     ['D','Energy and cost',[`$E = Pt = ${Pw}\\times ${t*60} = ${L(Pw*t*60,3)}\\text{ J}$ (1)`,`$= ${Pw/1000}\\times\\dfrac{${t}}{60} = ${F(Pw/1000*t/60,3)}$ kW h, costing ${F(Pw/1000*t/60*28,1)}p (1)`]],
+     ['X','Mistakes and misconceptions',['Using kg per minute as if it were kg per second.','Giving the temperature rise as the outlet temperature (forgetting to add the inlet temperature).','Using kW instead of W in E = Pt when the answer is wanted in joules.']]]};
 }},
 {id:'p_var1',subj:'phys',name:'Variable Acceleration 1',sub:'v as a quadratic in t: at rest, acceleration, total distance',gen(){
   let a1,a2,a3,a4,b1=0,b4=0;
@@ -29656,6 +29960,8 @@ const PAREAS=[
  ["Electric Fields",[['p_efield1','P'],['p_efield2','P'],['p_efield3','P'],['p_efield4','P'],['p_efield5','P'],['p_efield6','P'],['p_efield7','P'],['p_efield8','P']]],
  ["Magnetic Fields and Induction",[['p_mag1','P'],['p_mag2','P'],['p_mag3','P'],['p_mag4','P'],['p_mag5','P'],['p_mag6','P'],['p_mag7','P'],['p_mag8','P']]],
  ["Gravitational Fields and Orbits",[['p_grav1','P'],['p_grav2','P'],['p_grav3','P'],['p_grav4','P'],['p_grav5','P'],['p_grav6','P'],['p_grav7','P']]],
+ ["Thermal Physics",[['p_therm1','P'],['p_therm2','P'],['p_therm3','P'],['p_therm4','P'],['p_therm5','P'],['p_therm6','P']]],
+ ["Gas Laws and Kinetic Theory",[['p_gas1','P'],['p_gas2','P'],['p_gas3','P'],['p_gas4','P'],['p_gas5','P'],['p_gas6','P']]],
  ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
 const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
  ['Year 13 June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
@@ -29690,7 +29996,7 @@ const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year
 const MKA={open:false,note:''}; // private tab state (see MKA section below)
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
-const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits']; // physics areas taught in Year 13; the rest are Year 12
+const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
