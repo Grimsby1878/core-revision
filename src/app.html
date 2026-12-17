@@ -81,6 +81,7 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 .part h3 span{color:var(--soft);font-weight:400;font-size:14px;margin-right:auto}
 .part .body{color:var(--red);margin-top:10px}
 .part .body p{margin:0 0 6px}
+.part.mis{border-color:#e0a030}.part.mis h3 span{color:#b06a00;font-weight:600}
 .part.hid .body{display:none}
 .part.hid{border-style:dashed}
 .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
@@ -370,7 +371,8 @@ const PAREAS=[
  ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P']]],
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
  ["Forces",[['p_forces1','P'],['p_forces2',''],['p_forces3',''],['p_forces4','P'],['p_forces5','P'],['p_forces6','P'],['p_forces7',''],['p_forces8',''],['p_forces9',''],['p_forces10','P'],['p_forces11','P'],['p_forces12','P'],['p_pp14q2forces','M'],['p_forces14',''],['p_forces15','P']]],
- ["Momentum",[['p_momentum1',''],['p_momentum2',''],['p_momentum3',''],['p_momentum4',''],['p_momentum5',''],['p_momentum6','P'],['p_momentum7','P']]],
+ ["Momentum",[['p_momentum1',''],['p_momentum2',''],['p_momentum3',''],['p_momentum4',''],['p_momentum5','']]],
+ ["Momentum in 2D",[['p_momentum6','P'],['p_momentum7','P']]],
  ["Impulse",[['p_impulse1','P'],['p_impulse2','P'],['p_impulse3','P'],['p_impulse4','P'],['p_impulse5','P'],['p_impulse6','P'],['p_impulse7','P']]],
  ["Moments",[['p_moments1',''],['p_moments2',''],['p_moments3','P'],['p_moments4',''],['p_moments5',''],['p_moments6',''],['p_moments7',''],['p_moments8',''],['p_moments9','P'],['p_moments10','P'],['p_moments11',''],['p_pp12q1moments',''],['p_pp14q1moments',''],['p_moments14',''],['p_moments15','']]],
  ["Energy",[['p_energy1',''],['p_energy2',''],['p_energy3',''],['p_energy4',''],['p_energy5',''],['p_energy6','P'],['p_energy7','P'],['p_energy8','P'],['p_energy9','P'],['p_energy10','P'],['p_energy11','P']]],
@@ -384,7 +386,8 @@ const PAREAS=[
  ["Friction",[['p_friction1',''],['p_friction2',''],['p_friction3',''],['p_friction4',''],['p_friction5',''],['p_pp12q3friction',''],['p_friction7',''],['p_friction8',''],['p_friction9','']]],
  ["Circuits",[['p_elec1','P'],['p_elec2','P']]],
  ["Photoelectric Effect",[['p_photo1','P']]],
- ["Capacitors",[['p_cap1','P']]],
+ ["Capacitors",[['p_cap1','P'],['p_cap2','P'],['p_cap3','P'],['p_cap4','P'],['p_cap5','P'],['p_cap6','P'],['p_cap7','P'],['p_cap8','P']]],
+ ["Electric Fields",[['p_efield1','P'],['p_efield2','P'],['p_efield3','P'],['p_efield4','P'],['p_efield5','P'],['p_efield6','P'],['p_efield7','P'],['p_efield8','P']]],
  ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
 const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
  ['Year 13 June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
@@ -417,7 +420,7 @@ const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year
 const MKA={open:false,note:''}; // private tab state (see MKA section below)
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
-const PYEAR13=['Impulse','Circular Motion','SHM','Capacitors']; // physics areas taught in Year 13; the rest are Year 12
+const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
@@ -515,7 +518,7 @@ function render(){
   $('all').hidden=dk;$('slide').classList.toggle('bst',bs);$('bsa').hidden=$('bsb').hidden=!(bs&&Y11BP.pages[t.boost].steps);$('foot').innerHTML=t.id.startsWith('y11b_')?FOOTY11B:y11?FOOTY11:t.recap?FOOTY10R:FOOT0;$('new').hidden=gm;$('rq').hidden=!dk;$('gm').hidden=!dk||gm;$('lm').hidden=!((t.recap&&t.subj==='y10')||(t.subj==='y11'&&!t.intro));$('new').textContent=dk?'New questions':'New question';
   if(it){$('new').hidden=true;$('all').hidden=true;$('intro').innerHTML=`<h2>Random Lesson for ${t.intro} based on topics completed in Mr Allen's lesson</h2><button class="go" id="igo">Random question</button>${t.menu0?`<div class="ilist">${paperOf(t).items.filter(x=>x.slide||x.split||x.boost).map((x,i)=>`<a href="#${x.id}"><b>${i+1}</b> ${x.name}</a>`).join('')}</div>`:''}<a class="gl" href="#${t.game0}">Play the team game</a>`;$('igo').onclick=randomQ}else if(sp){drawSplit(t)}else if(gm){gUse(t.game);drawGame()}else if(bs){drawBoost(t)}else if(sl){drawSlide(t)}else{
   $('q').innerHTML=st.q.q.map(line).join('');
-  $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}"><h3>Part ${k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'} ${k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
+  $('parts').innerHTML=st.q.p.map(([k,h,ls])=>{const o=st.open.includes(k);return`<div class="part${o?'':' hid'}${k==='X'?' mis':''}"><h3>${k==='X'?'':'Part '+k} <span>${h}</span><button data-p="${k}" aria-pressed="${o}">${o?'Hide':'Reveal'}${k==='X'?'':' '+k}</button></h3><div class="body">${o?ls.map(line).join(''):''}</div></div>`}).join('');
   $('all').textContent=st.open.length===st.q.p.length?'Hide all':'Show all';}
   const S=t.paper?paperOf(t).items:T.filter(x=>x.subj===t.subj&&!x.paper),i=S.indexOf(t),pv=S[i-1],nx=S[i+1];
   $('nav2').innerHTML=(pv?`<a class="pv" href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}">${nx.name} →</a>`:'');
@@ -706,7 +709,7 @@ addEventListener('keydown',e=>{if(!topic()||e.ctrlKey||e.metaKey||e.altKey||/INP
   if(topic().recap){if(k==='N'&&topic().slide)fresh();else if(k==='A')slideAns();else if(k==='R')randomQ();else if(k==='G')location.hash='y10r_game';else if(k==='L')location.hash='y10r_intro';else if(k==='M')location.hash='menu';return}
   if(topic().id.startsWith('y11b_')){if(k==='N'&&topic().boost)fresh();else if(k==='A')slideAns();else if(k==='1')bStep('A');else if(k==='2')bStep('B');else if(k==='R')randomQ();else if(k==='G')location.hash='y11b_game';else if(k==='L')location.hash='y11b_intro';else if(k==='M')location.hash='menu';return}
   if(topic().subj==='y11'){if(k==='N'&&topic().split)fresh();else if(k==='4')side('L');else if(k==='6')side('R');else if(k==='R')randomQ();else if(k==='G')location.hash='y11s_game';else if(k==='L')location.hash='y11s_intro';else if(k==='M')location.hash='menu';return}
-  if(k==='N')fresh();else if(/^[A-F]$/.test(k))toggle(k);else if(k==='S')$('all').click();else if(k==='M')location.hash='menu'});
+  if(k==='N')fresh();else if(/^[A-FX]$/.test(k))toggle(k);else if(k==='S')$('all').click();else if(k==='M')location.hash='menu'});
 // ---- MKA: Mr Allen's private tab. Its contents are encrypted (AES-GCM, key from the password by PBKDF2) and only decrypted in the browser.
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function mkaKey(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
