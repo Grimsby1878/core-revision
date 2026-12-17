@@ -2341,7 +2341,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2368,7 +2368,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2394,7 +2394,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2420,7 +2420,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2448,7 +2448,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2474,7 +2474,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2501,7 +2501,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2578,7 +2578,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2603,7 +2603,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2628,7 +2628,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2651,7 +2651,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2743,7 +2743,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2771,7 +2771,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2797,7 +2797,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2822,7 +2822,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2850,7 +2850,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2877,7 +2877,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2905,7 +2905,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -2931,7 +2931,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -4877,6 +4877,193 @@ const T=[
   p:[['A','Tension',[`$\\tan\\alpha = ${fr(a3,a4)}$, so $\\sin\\alpha = ${fr(a3,a7)}$ and $\\cos\\alpha = ${fr(a4,a7)}$`,'For A, perpendicular to the plane:',`$$R = ${a1}mg\\cos\\alpha = ${fr(a1*a4,a7)}mg$$`,'A is moving, so friction is limiting and acts down the plane:',`$$F = \\mu R = ${fr(a5,a6)} \\times ${fr(a1*a4,a7)}mg = ${Fr}mg$$`,`Component of A's weight down the plane: $${a1}mg\\sin\\alpha = ${Fw}mg$`,'For A, up the plane, F = ma:',`$$T - ${Fr}mg - ${Fw}mg = ${a1}ma \\;\\Rightarrow\\; T - ${K}mg = ${a1}ma$$`,'For B, downwards:',`$$${a2}mg - T = ${a2}ma$$`,'Adding the two equations:',`$$${a2}mg - ${K}mg = ${a1+a2}ma \\;\\Rightarrow\\; a = ${fr(An,Ad)}g$$`,`$$T = ${a2}mg - ${a2}m \\times ${fr(An,Ad)}g = ${fr(Tn,Td)}mg$$`]],
      ['B','Does A stay at rest?',['When A is at rest the string is slack, so the only forces along the plane are the weight component and friction.',`Weight component down the plane: $${a1}mg\\sin\\alpha = ${Fw}mg$`,`Maximum friction: $\\mu R = ${Fr}mg$`,stays?`Since $${Fr}mg \\ge ${Fw}mg$ (μ ≥ tan α), friction can balance the weight component, so A remains at rest.`:`Since $${Fw}mg > ${Fr}mg$ (μ < tan α), friction cannot hold A, so A slides back down the plane.`]]]};
 }},
+{id:'p_grav1',subj:'phys',name:'Gravitational Fields 1',sub:'Field strength at the surface and above a planet',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [pl,M,R]=Pick(['Earth',5.97e24,6.37e6],['Mars',6.42e23,3.39e6],['Venus',4.87e24,6.05e6],['Mercury',3.30e23,2.44e6],['the Moon',7.35e22,1.74e6]);
+  const h=RS(200,2000,100)*1e3,g0=GG*M/(R*R),r=R+h,gh=GG*M/(r*r),r2=R*Math.SQRT2;
+  return{q:[`${pl[0].toUpperCase()+pl.slice(1)} has mass ${Sci(M,3)} kg and radius ${Sci(R,3)} m. (G = 6.67 × 10⁻¹¹ N m² kg⁻²)`,
+   {t:`a) Calculate the gravitational field strength at the surface of ${pl}.`,m:2},
+   {t:`b) Calculate the gravitational field strength at a height of ${Sig(h/1000,3)} km above the surface.`,m:2},
+   {t:'c) Calculate the height above the surface at which the field strength is half its surface value.',m:2},
+   {t:`d) A student says that an astronaut orbiting ${pl} at a height of ${Sig(h/1000,3)} km is weightless because there is no gravity there. Explain why the student is wrong.`,m:2}],
+  p:[['A','Surface',['$g = \\dfrac{GM}{r^2}$ (1)',`$g = \\dfrac{6.67\\times 10^{-11}\\times ${L(M,3)}}{(${L(R,3)})^2} = ${L(g0,3)}\\text{ N kg}^{-1}$ (1)`]],
+     ['B','At height',[`$r = ${L(R,3)} + ${L(h,3)} = ${L(r,3)}\\text{ m}$ (from the centre) (1)`,`$g = \\dfrac{6.67\\times 10^{-11}\\times ${L(M,3)}}{(${L(r,3)})^2} = ${L(gh,3)}\\text{ N kg}^{-1}$ (1)`]],
+     ['C','Half the surface value',['$g \\propto \\dfrac1{r^2}$, so half the field strength needs $r = \\sqrt2\\,R$ (1)',`$r = ${L(r2,3)}\\text{ m}$, so the height is $${L(r2-R,3)}\\text{ m}$ (1)`]],
+     ['D','Weightless?',[`The field strength there is still about ${F(gh/g0*100,0)}% of its surface value, so there is a large gravitational force (1)`,'The astronaut and the craft are both in free fall (the gravitational force provides the centripetal force), so there is no contact force and they feel weightless (1)']],
+     ['X','Mistakes and misconceptions',['Using the height above the surface as r. Always measure r from the centre of the planet.','Thinking g halves when the distance doubles. It is inverse square, so it falls to a quarter.','"There is no gravity in space." Gravity reaches everywhere; astronauts feel weightless because they are in free fall.','Forgetting to convert km to m.']]]};
+}},
+{id:'p_grav2',subj:'phys',name:'Gravitational Fields 2',sub:"Weighing a planet from its moon's orbit",gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  let sys=Pick(['Jupiter','Io',4.22e8,1.77,6.99e7],['Jupiter','Europa',6.71e8,3.55,6.99e7],['Saturn','Titan',1.22e9,15.9,5.82e7],['Earth','the Moon',3.84e8,27.3,6.37e6],['Uranus','Titania',4.36e8,8.71,2.54e7],['an exoplanet','its moon',0,0,0]);
+  if(!sys[2])sys=['an exoplanet','its moon',RS(1.5,6.0,0.1)*1e8,RS(2.0,20.0,0.5),RS(2,8,0.5)*1e7];
+  const [pl,mo,r,Td,R]=sys,T=Td*86400,M=4*Math.PI**2*r**3/(GG*T*T),rho=M/(4/3*Math.PI*R**3),v=2*Math.PI*r/T;
+  return{q:[`${mo[0].toUpperCase()+mo.slice(1)} orbits ${pl} in a circular orbit of radius ${Sci(r,3)} m with a period of ${Td} days. The radius of ${pl} is ${Sci(R,3)} m. (G = 6.67 × 10⁻¹¹ N m² kg⁻²)`,
+   {t:`a) Show that the mass M of the planet is given by M = 4π²r³/(GT²).`,m:2},
+   {t:`b) Calculate the mass of ${pl}.`,m:2},
+   {t:`c) Calculate the mean density of ${pl}.`,m:2},
+   {t:`d) Calculate the orbital speed of ${mo}.`,m:1}],
+  p:[['A','Show that',['Gravity provides the centripetal force: $\\dfrac{GMm}{r^2} = mr\\omega^2 = mr\\left(\\dfrac{2\\pi}{T}\\right)^2$ (1)','The mass of the moon cancels, giving $M = \\dfrac{4\\pi^2r^3}{GT^2}$ (1)']],
+     ['B','Mass',[`$T = ${Td}\\times 24\\times 3600 = ${L(T,3)}\\text{ s}$ (1)`,`$M = \\dfrac{4\\pi^2\\times (${L(r,3)})^3}{6.67\\times 10^{-11}\\times (${L(T,3)})^2} = ${L(M,3)}\\text{ kg}$ (1)`]],
+     ['C','Density',[`$V = \\tfrac43\\pi R^3 = ${L(4/3*Math.PI*R**3,3)}\\text{ m}^3$ (1)`,`$\\rho = \\dfrac{M}{V} = ${L(rho,3)}\\text{ kg m}^{-3}$ (1)`]],
+     ['D','Orbital speed',[`$v = \\dfrac{2\\pi r}{T} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['X','Mistakes and misconceptions',['Leaving the period in days (or hours). Convert to seconds first.','Using the radius of the planet instead of the radius of the orbit in the orbit equation.','Thinking the mass of the moon matters. It cancels, which is why this method only finds the mass of the central body.','Forgetting to cube r or square T.']]]};
+}},
+{id:'p_grav3',subj:'phys',name:'Gravitational Fields 3',sub:'Kepler: T² ∝ r³ and the "stationary" orbit',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [pl,M,R,Th]=Pick(['Earth',5.97e24,6.37e6,23.9],['Mars',6.42e23,3.39e6,24.6],['Jupiter',1.90e27,6.99e7,9.93],['Saturn',5.68e26,5.82e7,10.7]);
+  const T=Th*3600,r=Math.cbrt(GG*M*T*T/(4*Math.PI**2)),h=r-R,v=2*Math.PI*r/T,T2=Pick(2,3,4,8),rr=Math.cbrt(T2*T2);
+  return{q:[`${pl} has mass ${Sci(M,3)} kg and radius ${Sci(R,3)} m, and it spins once on its axis every ${Th} hours. A satellite is to be placed in an orbit in which it stays above the same point on the planet's surface. (G = 6.67 × 10⁻¹¹ N m² kg⁻²)`,
+   {t:'a) Show that for a circular orbit T² ∝ r³.',m:3},
+   {t:'b) Calculate the height of the orbit above the surface.',m:3},
+   {t:'c) Calculate the orbital speed of the satellite.',m:1},
+   {t:'d) State two other conditions, besides the period, that the orbit must meet.',m:2},
+   {t:`e) Another satellite has a period ${T2} times as long. Calculate how many times larger its orbital radius is.`,m:1}],
+  p:[['A','Show that',['$\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}$ (1)','$v = \\dfrac{2\\pi r}{T}$, so $\\dfrac{GM}{r^2} = \\dfrac{4\\pi^2 r}{T^2}$ (1)','$T^2 = \\dfrac{4\\pi^2}{GM}r^3$, and $\\dfrac{4\\pi^2}{GM}$ is constant, so $T^2 \\propto r^3$ (1)']],
+     ['B','Height',[`$T = ${Th}\\times 3600 = ${L(T,3)}\\text{ s}$ (1)`,`$r = \\sqrt[3]{\\dfrac{GMT^2}{4\\pi^2}} = ${L(r,3)}\\text{ m}$ (1)`,`$h = r - R = ${L(h,3)}\\text{ m}$ (1)`]],
+     ['C','Speed',[`$v = \\dfrac{2\\pi r}{T} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Other conditions',['The orbit must be above the equator (in the equatorial plane) (1)','It must go round in the same direction as the planet spins (1)']],
+     ['E','Longer period',[`$r \\propto T^{2/3}$, so $r$ is $${T2}^{2/3} = ${F(rr,2)}$ times larger (1)`]],
+     ['X','Mistakes and misconceptions',['Giving r (from the centre) as the height above the surface.','Leaving T in hours.','Thinking a stationary satellite is not moving. It moves at high speed; it just keeps pace with the planet\'s rotation.','Thinking heavier satellites need a different orbit. The satellite\'s mass cancels.']]]};
+}},
+{id:'p_grav4',subj:'phys',name:'Gravitational Fields 4',sub:'Gravitational potential and the energy to lift a satellite',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [pl,M,R]=Pick(['Earth',5.97e24,6.37e6],['Mars',6.42e23,3.39e6],['Venus',4.87e24,6.05e6]),h=RS(300,2000,100)*1e3,m=RS(200,2000,100),V0=-GG*M/R,V1=-GG*M/(R+h),dE=m*(V1-V0),mgh=m*GG*M/(R*R)*h;
+  return{q:[`A satellite of mass ${m} kg is lifted from the surface of ${pl} to a height of ${Sig(h/1000,3)} km. The planet has mass ${Sci(M,3)} kg and radius ${Sci(R,3)} m. (G = 6.67 × 10⁻¹¹ N m² kg⁻²)`,
+   {t:'a) Calculate the gravitational potential at the surface.',m:2},
+   {t:`b) Calculate the gravitational potential at a height of ${Sig(h/1000,3)} km.`,m:1},
+   {t:'c) Calculate the gain in gravitational potential energy of the satellite.',m:2},
+   {t:'d) Explain why gravitational potential is always negative.',m:2},
+   {t:'e) A student uses ΔE = mgh with the surface value of g. Explain why this gives a larger answer than in (c).',m:1}],
+  p:[['A','Potential at the surface',['$V = -\\dfrac{GM}{r}$ (1)',`$V = -\\dfrac{6.67\\times 10^{-11}\\times ${L(M,3)}}{${L(R,3)}} = ${L(V0,3)}\\text{ J kg}^{-1}$ (1)`]],
+     ['B','Potential at height',[`$V = -\\dfrac{GM}{${L(R+h,3)}} = ${L(V1,3)}\\text{ J kg}^{-1}$ (1)`]],
+     ['C','Gain in energy',['$\\Delta E = m\\Delta V$ (1)',`$\\Delta E = ${m}\\times (${L(V1,3)} - (${L(V0,3)})) = ${L(dE,3)}\\text{ J}$ (1)`]],
+     ['D','Negative potential',['Potential is zero at infinity (1)','Gravity is attractive, so work must be done on a mass to move it away to infinity; it has less energy anywhere closer, so the potential is negative (1)']],
+     ['E','Why mgh is too big',[`$mgh = ${L(mgh,3)}$ J. g gets smaller with height, so using the surface value overestimates the work done (1)`]],
+     ['X','Mistakes and misconceptions',['Losing the minus signs: ΔV = V(final) − V(initial), which is positive when moving away from the planet.','Using mgh over large heights. It only works where g is roughly constant.','Thinking potential is zero at the surface. For these calculations it is zero at infinity.','Using 1/r² for potential. Potential goes as 1/r; field strength goes as 1/r².']]]};
+}},
+{id:'p_grav5',subj:'phys',name:'Gravitational Fields 5',sub:'Escape velocity and orbital speed',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [pl,M,R]=Pick(['Earth',5.97e24,6.37e6],['Mars',6.42e23,3.39e6],['the Moon',7.35e22,1.74e6],['Mercury',3.30e23,2.44e6],['Venus',4.87e24,6.05e6]),ve=Math.sqrt(2*GG*M/R),vo=Math.sqrt(GG*M/R),m=RS(100,5000,100),E=GG*M*m/R;
+  return{q:[`${pl[0].toUpperCase()+pl.slice(1)} has mass ${Sci(M,3)} kg and radius ${Sci(R,3)} m. Ignore air resistance and the rotation of the planet. (G = 6.67 × 10⁻¹¹ N m² kg⁻²)`,
+   {t:`a) Calculate the minimum energy needed for a ${m} kg probe on the surface to escape completely from the gravitational field of ${pl}.`,m:2},
+   {t:'b) Show that the escape speed is v = √(2GM/R), and calculate it.',m:3},
+   {t:'c) Calculate the speed needed for a circular orbit just above the surface.',m:2},
+   {t:'d) Explain why the escape speed does not depend on the mass of the probe.',m:1}],
+  p:[['A','Energy to escape',['Energy needed = $m\\times$ (rise in potential from $-\\dfrac{GM}{R}$ to 0) $= \\dfrac{GMm}{R}$ (1)',`$E = \\dfrac{6.67\\times 10^{-11}\\times ${L(M,3)}\\times ${m}}{${L(R,3)}} = ${L(E,3)}\\text{ J}$ (1)`]],
+     ['B','Escape speed',['$\\tfrac12mv^2 = \\dfrac{GMm}{R}$ (1)','$v = \\sqrt{\\dfrac{2GM}{R}}$ (1)',`$v = ${L(ve,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','Orbital speed',['$\\dfrac{GMm}{R^2} = \\dfrac{mv^2}{R}$, so $v = \\sqrt{\\dfrac{GM}{R}}$ (1)',`$v = ${L(vo,3)}\\text{ m s}^{-1}$ (escape speed is $\\sqrt2$ times larger) (1)`]],
+     ['D','No mass dependence',['Both the kinetic energy and the energy needed are proportional to m, so m cancels (1)']],
+     ['X','Mistakes and misconceptions',['Thinking a rocket must reach escape speed to leave the planet. Escape speed is for an object with no further thrust; a rocket keeps firing.','Mixing up escape speed and orbital speed (they differ by a factor of √2).','Thinking heavier objects need a higher escape speed. They need more energy, but the same speed.','Using E = mgh with the surface value of g. g falls with height, so the energy needed is GMm/R, not mg × (a huge height).']]]};
+}},
+{id:'p_grav6',subj:'phys',name:'Gravitational Fields 6',sub:'Moving a satellite to a higher orbit: energy changes',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const M=5.97e24,R=6.37e6,h1=RS(300,1000,50)*1e3,h2=h1+RS(500,5000,250)*1e3,m=RS(200,2000,100),r1=R+h1,r2=R+h2;
+  const K1=GG*M*m/(2*r1),K2=GG*M*m/(2*r2),U1=-GG*M*m/r1,U2=-GG*M*m/r2,E1=K1+U1,E2=K2+U2;
+  return{q:[`A satellite of mass ${m} kg is in a circular orbit ${Sig(h1/1000,3)} km above the Earth. It is moved to a circular orbit ${Sig(h2/1000,3)} km above the Earth. (Earth: mass 5.97 × 10²⁴ kg, radius 6.37 × 10⁶ m; G = 6.67 × 10⁻¹¹ N m² kg⁻²)`,
+   {t:'a) Show that the kinetic energy of a satellite in a circular orbit of radius r is GMm/(2r).',m:2},
+   {t:'b) Calculate the change in kinetic energy of the satellite.',m:2},
+   {t:'c) Calculate the change in gravitational potential energy of the satellite.',m:2},
+   {t:'d) Hence calculate the minimum energy that must be supplied by the rocket motors.',m:1},
+   {t:'e) A student says the satellite will go faster in the higher orbit because energy was added. Comment on this.',m:1}],
+  p:[['A','Show that',['$\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}$, so $mv^2 = \\dfrac{GMm}{r}$ (1)','$E_k = \\tfrac12mv^2 = \\dfrac{GMm}{2r}$ (1)']],
+     ['B','Change in kinetic energy',[`$E_k$: $${L(K1,3)}$ J at $r = ${L(r1,3)}$ m, $${L(K2,3)}$ J at $r = ${L(r2,3)}$ m (1)`,`Change $= ${L(K2-K1,3)}\\text{ J}$ (a decrease) (1)`]],
+     ['C','Change in potential energy',[`$E_p = -\\dfrac{GMm}{r}$: $${L(U1,3)}$ J to $${L(U2,3)}$ J (1)`,`Change $= +${L(U2-U1,3)}\\text{ J}$ (1)`]],
+     ['D','Energy supplied',[`$\\Delta E = ${L(U2-U1,3)} + (${L(K2-K1,3)}) = ${L(E2-E1,3)}\\text{ J}$ (1)`]],
+     ['E','Faster?',['Wrong: the satellite moves more slowly in the higher orbit. The energy supplied goes into potential energy, which rises by twice as much as the kinetic energy falls (1)']],
+     ['X','Mistakes and misconceptions',['Using the height instead of the orbit radius (add the Earth\'s radius).','Thinking a higher orbit means a higher speed. Higher orbits are slower.','Sign errors with negative potential energy: going up, Eₚ becomes less negative, so it increases.']]]};
+}},
+{id:'p_grav7',subj:'phys',name:'Gravitational Fields 7',sub:'Where the fields of two bodies cancel: field and potential there',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [A,MA,B,MB,d]=Pick(['the Earth',5.97e24,'the Moon',7.35e22,3.84e8],['the Sun',1.99e30,'the Earth',5.97e24,1.50e11],['Jupiter',1.90e27,'Io',8.93e22,4.22e8],['Saturn',5.68e26,'Titan',1.35e23,1.22e9],['Mars',6.42e23,'Phobos',1.07e16,9.38e6]);
+  const k=Math.sqrt(MB/MA),x=d/(1+k),gA=GG*MA/(x*x),V=-GG*MA/x-GG*MB/(d-x),cap=s=>s[0].toUpperCase()+s.slice(1);
+  return{q:[`The centres of ${A} (mass ${Sci(MA,3)} kg) and ${B} (mass ${Sci(MB,3)} kg) are ${Sci(d,3)} m apart. At one point on the line between them the resultant gravitational field strength is zero. (G = 6.67 × 10⁻¹¹ N m² kg⁻²)`,
+   {t:`a) Calculate the distance of this point from the centre of ${A}.`,m:3},
+   {t:`b) Calculate the field strength due to ${A} alone at this point.`,m:1},
+   {t:'c) Calculate the gravitational potential at this point.',m:2},
+   {t:'d) Explain why the potential is not zero although the field strength is zero.',m:1}],
+  p:[['A','Position',[`$\\dfrac{GM_A}{x^2} = \\dfrac{GM_B}{(d - x)^2}$ (1)`,`$\\dfrac{d - x}{x} = \\sqrt{\\dfrac{M_B}{M_A}} = ${L(k,3)}$ (1)`,`$x = \\dfrac{d}{1 + ${L(k,3)}} = ${L(x,3)}\\text{ m}$ (1)`]],
+     ['B','Field due to '+A,[`$g = \\dfrac{6.67\\times 10^{-11}\\times ${L(MA,3)}}{(${L(x,3)})^2} = ${L(gA,3)}\\text{ N kg}^{-1}$ (1)`]],
+     ['C','Potential',['Potentials are scalars, so add them: $V = -\\dfrac{GM_A}{x} - \\dfrac{GM_B}{d - x}$ (1)',`$V = ${L(V,3)}\\text{ J kg}^{-1}$ (1)`]],
+     ['D','Why not zero',['Field strength is the gradient of the potential; a zero gradient (a maximum on the potential graph) does not mean a zero value (1)']],
+     ['X','Mistakes and misconceptions',['Thinking the point is halfway. It is much closer to the smaller mass.','Adding field strengths as if they point the same way. Between the bodies they point in opposite directions.','Treating potential as a vector, or thinking it is zero where the field is zero.','Forgetting that both potentials are negative, so they add to a larger negative value.']]]};
+}},
 {id:'p_impulse1',subj:'phys',name:'Impulse 1',sub:'Carts collide: speed after, kinetic energy, elastic or not',gen(){
   let a1,a2,a3,a4,b1,b2,b3,b4,b5,b6,c1,c2,c3,c4,c5=0;
   while(!(c5>0&&b6>=a4)){
@@ -4956,7 +5143,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -4981,7 +5168,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -5007,7 +5194,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -5033,7 +5220,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -5058,7 +5245,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -5086,7 +5273,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -5115,7 +5302,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -5142,7 +5329,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -5414,7 +5601,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -5438,7 +5625,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -5526,7 +5713,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -5552,7 +5739,7 @@ const T=[
   const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
   const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
   const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
-  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);const E=Ex(x),dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
   const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
   const P=(x,s)=>+(+x).toPrecision(s);
   const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -6020,6 +6207,134 @@ const T=[
   p:[['A','Name',['Forced vibrations (forced oscillations), leading to resonance.']],
      ['B','When it is hazardous',['The structure has a natural frequency of vibration.','Hazardous when the driving force (the pedestrians\' footsteps) has the same frequency as the natural frequency of the structure.','This produces resonance: there is a large transfer of energy to the structure, giving large-amplitude vibrations.','These could damage the structure.']],
      ['C','Reducing the oscillations',['Any two of:','• stiffen the structure by reinforcement','• fit dampers or shock absorbers','• redesign to change the natural frequency','• increase the mass of the bridge','• limit the number of pedestrians.']]]};
+}},
+{id:'p_shm5',subj:'phys',name:'SHM 5',sub:'Mass on a spring: stiffness, period, maximum speed and acceleration',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const m=RS(0.10,0.80,0.05),ext=RS(2.0,12.0,0.5),k=m*g/(ext/100),T=2*Math.PI*Math.sqrt(m/k),w=2*Math.PI/T,A=RS(1.0,Math.min(5,ext*0.8),0.5)/100,vm=w*A,am=w*w*A;
+  return{q:[`A mass of ${F(m,2)} kg hangs from a spring, which stretches by ${F(ext,1)} cm. The mass is pulled down a further ${F(A*100,1)} cm and released, so that it oscillates with simple harmonic motion.`,
+   {t:'a) Calculate the stiffness k of the spring.',m:2},
+   {t:'b) Calculate the period of the oscillations.',m:2},
+   {t:'c) Calculate the maximum speed of the mass.',m:2},
+   {t:'d) Calculate the maximum acceleration of the mass, and state where it occurs.',m:2}],
+  p:[['A','Stiffness',['At equilibrium $k\\Delta x = mg$ (1)',`$k = \\dfrac{${F(m,2)}\\times 9.81}{${F(ext/100,3)}} = ${L(k,3)}\\text{ N m}^{-1}$ (1)`]],
+     ['B','Period',['$T = 2\\pi\\sqrt{\\dfrac{m}{k}}$ (1)',`$T = 2\\pi\\sqrt{\\dfrac{${F(m,2)}}{${L(k,3)}}} = ${L(T,3)}\\text{ s}$ (1)`]],
+     ['C','Maximum speed',[`$\\omega = \\dfrac{2\\pi}{T} = ${L(w,3)}\\text{ rad s}^{-1}$ (1)`,`$v_{max} = \\omega A = ${L(w,3)}\\times ${F(A,3)} = ${L(vm,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Maximum acceleration',[`$a_{max} = \\omega^2 A = ${L(am,3)}\\text{ m s}^{-2}$ (1)`,'At the top and bottom of the oscillation (maximum displacement), where the speed is zero (1)']],
+     ['X','Mistakes and misconceptions',['Using the total stretch as the amplitude. The amplitude is measured from the equilibrium position.','Thinking the period depends on the amplitude. For SHM it does not.','Thinking the acceleration is greatest where the speed is greatest. It is greatest at the ends, where the mass is momentarily at rest.','Using g in the period formula: a mass–spring period does not depend on g.']]]};
+}},
+{id:'p_shm6',subj:'phys',name:'SHM 6',sub:'Using x = A cos ωt: displacement, velocity and acceleration',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const A=RS(2,10,1),f=RS(0.5,4.0,0.5),w=2*Math.PI*f,T=1/f,t=P(T*RS(0.05,0.45,0.05)*(Math.random()<0.5?1:1),2),ph=w*t,x=A*Math.cos(ph),v=-A*w*Math.sin(ph),a=-w*w*x,xq=RS(1,A-1,1),vq=w*Math.sqrt(A*A-xq*xq);
+  return{q:[`A point on a vibrating machine moves with simple harmonic motion of amplitude ${A} cm and frequency ${F(f,1)} Hz. Its displacement is x = A cos ωt, so it is at maximum displacement when t = 0.`,
+   {t:'a) Calculate ω.',m:1},
+   {t:`b) Calculate the displacement, velocity and acceleration at t = ${t} s.`,m:4},
+   {t:`c) Calculate the speed when the displacement is ${xq} cm.`,m:2},
+   {t:'d) State the condition for a motion to be simple harmonic.',m:2}],
+  p:[['A','ω',[`$\\omega = 2\\pi f = 2\\pi\\times ${F(f,1)} = ${L(w,3)}\\text{ rad s}^{-1}$ (1)`]],
+     ['B','At t = '+t+' s',[`$\\omega t = ${L(w,3)}\\times ${t} = ${F(ph,3)}$ rad (calculator in radians) (1)`,`$x = ${A}\\cos(${F(ph,3)}) = ${L(x,3)}\\text{ cm}$ (1)`,`$v = -A\\omega\\sin\\omega t = ${L(v,3)}\\text{ cm s}^{-1}$ (1)`,`$a = -\\omega^2 x = ${L(a,3)}\\text{ cm s}^{-2}$ (1)`]],
+     ['C','Speed at x = '+xq+' cm',['$v = \\omega\\sqrt{A^2 - x^2}$ (1)',`$v = ${L(w,3)}\\sqrt{${A}^2 - ${xq}^2} = ${L(vq,3)}\\text{ cm s}^{-1}$ (1)`]],
+     ['D','Condition for SHM',['The acceleration is proportional to the displacement from the equilibrium position (1)','and always directed towards the equilibrium position: $a = -\\omega^2 x$ (1)']],
+     ['X','Mistakes and misconceptions',['Leaving the calculator in degrees. ωt is in radians.','Forgetting the minus sign in a = −ω²x: the acceleration is always back towards the centre.','Using sin instead of cos when the motion starts at maximum displacement.','Mixing up f and ω: ω = 2πf.']]]};
+}},
+{id:'p_shm7',subj:'phys',name:'SHM 7',sub:'Energy in simple harmonic motion',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const m=RS(0.2,2.0,0.1),k=RS(20,200,10),A=RS(2,10,1)/100,w=Math.sqrt(k/m),Et=0.5*k*A*A,fr=Pick(0.25,0.5,0.6,0.8),x=fr*A,Ep=0.5*k*x*x,Ek=Et-Ep,v=Math.sqrt(2*Ek/m);
+  return{q:[`A trolley of mass ${F(m,1)} kg is held between two springs on a horizontal track. The combined stiffness of the springs is ${k} N m⁻¹. It is displaced by ${F(A*100,0)} cm and released, and oscillates with simple harmonic motion. Ignore friction.`,
+   {t:'a) Calculate the total energy of the oscillation.',m:2},
+   {t:`b) Calculate the potential energy and the kinetic energy when the displacement is ${F(x*100,1)} cm.`,m:2},
+   {t:'c) Calculate the speed of the trolley at this displacement.',m:2},
+   {t:'d) Describe how the kinetic energy and the potential energy change during one complete oscillation.',m:2},
+   {t:'e) Friction is now present. Describe and explain how the motion changes.',m:2}],
+  p:[['A','Total energy',['Total energy = elastic energy at maximum displacement: $E = \\tfrac12kA^2$ (1)',`$E = \\tfrac12\\times ${k}\\times ${F(A,2)}^2 = ${L(Et,3)}\\text{ J}$ (1)`]],
+     ['B','Energies at x = '+F(x*100,1)+' cm',[`$E_p = \\tfrac12kx^2 = \\tfrac12\\times ${k}\\times ${F(x,3)}^2 = ${L(Ep,3)}\\text{ J}$ (1)`,`$E_k = ${L(Et,3)} - ${L(Ep,3)} = ${L(Ek,3)}\\text{ J}$ (1)`]],
+     ['C','Speed',['$E_k = \\tfrac12mv^2$ (1)',`$v = \\sqrt{\\dfrac{2\\times ${L(Ek,3)}}{${F(m,1)}}} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['D','Energy changes',['Kinetic energy is maximum at the equilibrium position and zero at maximum displacement; potential energy is the opposite (1)','The total stays constant, and each energy reaches its maximum twice per oscillation (1)']],
+     ['E','With friction',['The motion is damped: the amplitude decreases over time (1)','Work is done against friction, so energy is transferred from the oscillator to the surroundings (thermal energy) (1)']],
+     ['X','Mistakes and misconceptions',['Thinking energy goes from KE to PE once per oscillation. It changes back and forth twice each cycle.','Using x instead of A for the total energy.','Thinking damping changes the period a lot. Light damping hardly changes it; it reduces the amplitude.','Forgetting to convert cm to m before squaring.']]]};
+}},
+{id:'p_shm8',subj:'phys',name:'SHM 8',sub:'Resonance and damping: car suspension over speed bumps',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const M=RS(800,1600,50),k=RS(40,120,5)*1e3,f0=Math.sqrt(4*k/M)/(2*Math.PI),d=RS(4,15,1),v=d*f0;
+  return{q:[`A car of mass ${M} kg is supported by four identical springs, each of stiffness ${Sig(k,3)} N m⁻¹. It drives over a long row of evenly spaced speed bumps, ${d} m apart.`,
+   {t:'a) Show that the natural frequency of the car on its springs is about '+Sig(f0,2)+' Hz.',m:3},
+   {t:'b) Calculate the speed at which the car bounces with the greatest amplitude.',m:2},
+   {t:'c) Explain why the car bounces with a large amplitude at this speed.',m:2},
+   {t:'d) Car suspensions include shock absorbers. Explain how they change the resonance, and why heavy (critical) damping is used.',m:2}],
+  p:[['A','Natural frequency',['Four springs side by side: total stiffness $= 4k = '+L(4*k,3)+'\\text{ N m}^{-1}$ (1)',`$T = 2\\pi\\sqrt{\\dfrac{m}{k_{total}}} = 2\\pi\\sqrt{\\dfrac{${M}}{${L(4*k,3)}}} = ${L(1/f0,3)}\\text{ s}$ (1)`,`$f_0 = \\dfrac1T = ${L(f0,3)}\\text{ Hz}$ (1)`]],
+     ['B','Resonant speed',['Resonance when the bumps are hit at the natural frequency: $f = \\dfrac{v}{d}$ (1)',`$v = f_0 d = ${L(f0,3)}\\times ${d} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','Why large amplitude',['The driving frequency (bumps per second) equals the natural frequency: this is resonance (1)','Energy is transferred to the oscillation most efficiently, so the amplitude builds up (1)']],
+     ['D','Damping',['Damping reduces the amplitude at resonance (and makes the resonance peak broader and slightly lower in frequency) (1)','Critical damping returns the car to equilibrium in the shortest time without oscillating, so the ride is comfortable and the tyres stay in contact with the road (1)']],
+     ['X','Mistakes and misconceptions',['Thinking resonance happens at any high frequency. It happens when the driving frequency equals the natural frequency.','Using the stiffness of one spring when four springs share the load.','"Damping stops resonance." Damping reduces the peak amplitude; resonance can still occur.','Mixing up natural frequency (free oscillation) and driving frequency (forced oscillation).']]]};
+}},
+{id:'p_shm9',subj:'phys',name:'SHM 9',sub:'Is it SHM? Testing data for a = −ω²x',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const f=RS(0.8,3.0,0.1),w=2*Math.PI*f,sc=Pick(0.5,1),xs=[-4,-2,1,3,5].map(x=>x*sc),as=xs.map(x=>P(-w*w*x,3)),ratio=-as[4]/xs[4];
+  const T=2*Math.PI/Math.sqrt(ratio);
+  return{q:[`A student uses a motion sensor to record the acceleration a of an oscillating glider at several displacements x from its equilibrium position.`,TB(['x / cm',...xs.map(x=>String(x))],[['a / cm s⁻²',...as.map(a=>Sig(a,3))]]),
+   {t:'a) Explain how the data show that the motion is simple harmonic.',m:2},
+   {t:'b) Use the data to calculate ω.',m:2},
+   {t:'c) Calculate the period of the oscillations.',m:1},
+   {t:'d) State what the gradient of a graph of a against x would be.',m:1}],
+  p:[['A','Shows SHM',[`$a/x$ for each column: ${xs.map((x,i)=>Sig(as[i]/x,3)).join(', ')} s⁻² (the same, within rounding) (1)`,'a is proportional to x, and the minus sign shows a is always opposite to x (towards equilibrium), so the motion is SHM (1)']],
+     ['B','ω',[`$\\omega^2 = -\\dfrac{a}{x} = ${L(ratio,3)}\\text{ s}^{-2}$ (1)`,`$\\omega = ${L(Math.sqrt(ratio),3)}\\text{ rad s}^{-1}$ (1)`]],
+     ['C','Period',[`$T = \\dfrac{2\\pi}{\\omega} = ${L(T,3)}\\text{ s}$ (1)`]],
+     ['D','Gradient',[`$-\\omega^2 = ${L(-ratio,3)}\\text{ s}^{-2}$ (a straight line through the origin with negative gradient) (1)`]],
+     ['X','Mistakes and misconceptions',['Checking only that a gets bigger as x gets bigger. For SHM the ratio a/x must be constant and negative.','Forgetting to square root: the gradient is −ω², not −ω.','Mixing units: if x is in cm, a must be in cm s⁻² too. Then a/x has units s⁻².']]]};
 }},
 {id:'p_suvat1',subj:'phys',name:'SUVAT 1',sub:'Cyclist speeding up: distance and acceleration',gen(){
   let a1=0,a2=0;while(!(a2>a1)){a1=R(20)+10;a2=R(20)+30}
@@ -29333,13 +29648,14 @@ const PAREAS=[
  ["Youngs",[['p_youngs0','P'],['p_young1','P'],['p_young2','P'],['p_youngs3','P'],['p_youngs4','P'],['p_youngs5','P'],['p_youngs6','P'],['p_youngs7','P'],['p_youngs8','P'],['p_youngs9','P'],['p_youngs10','P']]],
  ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P']]],
  ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P'],['p_circular6','P'],['p_circular7','P'],['p_circular8','P'],['p_circular9','P']]],
- ["SHM",[['p_shm1','P'],['p_shm2','P'],['p_shm3','P'],['p_shm4','P']]],
+ ["SHM",[['p_shm1','P'],['p_shm2','P'],['p_shm3','P'],['p_shm4','P'],['p_shm5','P'],['p_shm6','P'],['p_shm7','P'],['p_shm8','P'],['p_shm9','P']]],
  ["Friction",[['p_friction1',''],['p_friction2',''],['p_friction3',''],['p_friction4',''],['p_friction5',''],['p_pp12q3friction',''],['p_friction7',''],['p_friction8',''],['p_friction9','']]],
  ["Circuits",[['p_elec1','P'],['p_elec2','P']]],
  ["Photoelectric Effect",[['p_photo1','P']]],
  ["Capacitors",[['p_cap1','P'],['p_cap2','P'],['p_cap3','P'],['p_cap4','P'],['p_cap5','P'],['p_cap6','P'],['p_cap7','P'],['p_cap8','P']]],
  ["Electric Fields",[['p_efield1','P'],['p_efield2','P'],['p_efield3','P'],['p_efield4','P'],['p_efield5','P'],['p_efield6','P'],['p_efield7','P'],['p_efield8','P']]],
  ["Magnetic Fields and Induction",[['p_mag1','P'],['p_mag2','P'],['p_mag3','P'],['p_mag4','P'],['p_mag5','P'],['p_mag6','P'],['p_mag7','P'],['p_mag8','P']]],
+ ["Gravitational Fields and Orbits",[['p_grav1','P'],['p_grav2','P'],['p_grav3','P'],['p_grav4','P'],['p_grav5','P'],['p_grav6','P'],['p_grav7','P']]],
  ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
 const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
  ['Year 13 June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
@@ -29374,7 +29690,7 @@ const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year
 const MKA={open:false,note:''}; // private tab state (see MKA section below)
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
-const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction']; // physics areas taught in Year 13; the rest are Year 12
+const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
