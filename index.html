@@ -917,6 +917,47 @@ const T=[
   p:[['A','Particular solution',[`$$\\frac{1}{y}\\,dy = \\frac{x + ${a1}}{${a2} - x^2}\\,dx$$`,`$$\\frac{1}{y}\\,dy = \\frac{x + ${a1}}{(x + ${a1})(${a1} - x)}\\,dx$$`,`$$\\int \\frac{1}{y}\\,dy = \\int \\frac{1}{${a1} - x}\\,dx$$`,
     `$$\\ln y = -\\ln(${a1} - x) + c$$`,`$$\\ln ${b1} = -\\ln(${a1} - ${b2}) + c = -\\ln 1 + c$$`,`$$c = \\ln ${b1}$$`,`$$\\ln y = -\\ln(${a1} - x) + \\ln ${b1} = \\ln\\frac{${b1}}{${a1} - x}$$`,`$$y = \\frac{${b1}}{${a1} - x}$$`]]]};
 }},
+{id:'diffeq3',name:'Differential Equations 3',sub:'Exponential growth model: find k and predict',gen(){
+  const ctx=[['bacteria','hours'],['rabbits','years'],['followers of a website','weeks'],['fish in a lake','months']][R(4)],P0=100*RI(2,50),ra=RI(12,25)/10,P1=Math.round(P0*ra),T1=RI(2,6),T2=T1+RI(2,6),k=Math.log(P1/P0)/T1;
+  const M=RI(3,8)*P0,tm=Math.log(M/P0)/k,fq=fr(P1,P0),fm=fr(M,P0),it=T1===1?'':`\\frac{1}{${T1}}`;
+  return{q:[`The number of ${ctx[0]}, $P$, at time $t$ ${ctx[1]} is modelled by`,'$$\\frac{dP}{dt} = kP$$',`where $k$ is a positive constant. Initially $P = ${P0}$.`,
+    {t:`a) Solve the differential equation to show that $P = ${P0}e^{kt}$`,m:4},{t:`b) Given that $P = ${P1}$ when $t = ${T1}$, find the exact value of $k$.`,m:2},
+    {t:`c) Use the model to predict the value of $P$ when $t = ${T2}$.`,m:1},{t:`d) Find the time when $P$ first reaches ${M}.`,m:2}],
+  p:[['A','Solve',['Separate the variables:','$$\\int \\frac{1}{P}\\,dP = \\int k\\,dt$$','$$\\ln P = kt + c$$','$$P = e^{kt + c} = Ae^{kt}$$',`When $t = 0$, $P = ${P0}$ so $A = ${P0}$`,`$$P = ${P0}e^{kt}$$`]],
+   ['B','Find k',[`$$${P1} = ${P0}e^{${T1}k}$$`,`$$e^{${T1}k} = ${fq}$$`,`$$k = ${it}\\ln ${fq.includes('frac')?`\\left(${fq}\\right)`:fq} = ${fmtD(k,4)}$$`]],
+   ['C','Predict',[`$$P = ${P0}e^{${fmtD(k,4)} \\times ${T2}} = ${Math.round(P0*Math.exp(k*T2))}$$`,'(to the nearest whole number)']],
+   ['D','Time',[`$$${P0}e^{kt} = ${M} \\;\\Rightarrow\\; e^{kt} = ${fm}$$`,`$$t = \\frac{\\ln ${fm}}{k} = ${fmtD(tm,2)}\\text{ ${ctx[1]}}$$`]]]};
+}},
+{id:'diffeq4',name:'Differential Equations 4',sub:'Cooling: θ = A + Be^(−kt)',gen(){
+  const A=RI(15,24),D0=RI(50,75),th0=A+D0,fr1=[0.8,0.75,0.6,0.5,0.4][R(5)],D1=Math.round(D0*fr1),th1=A+D1,t1=RI(4,12),k=Math.log(D0/D1)/t1,D2=Math.max(2,Math.round(D1*RI(2,6)/10)),th2=A+D2,t2=Math.log(D0/D2)/k;
+  return{q:[`A cup of tea is placed in a room where the temperature is ${A}°C. The temperature of the tea, $\\theta$°C, $t$ minutes later satisfies`,`$$\\frac{d\\theta}{dt} = -k(\\theta - ${A})$$`,
+    `where $k$ is a positive constant. Initially the tea is at ${th0}°C.`,{t:`a) Show that $\\theta = ${A} + ${D0}e^{-kt}$`,m:4},{t:`b) After ${t1} minutes the temperature is ${th1}°C. Find the value of $k$ to 4 decimal places.`,m:2},
+    {t:`c) Find how long it takes for the tea to cool to ${th2}°C.`,m:2},{t:'d) State the temperature the tea approaches in the long term.',m:1}],
+  p:[['A','Solve',['Separate the variables:',`$$\\int \\frac{1}{\\theta - ${A}}\\,d\\theta = \\int -k\\,dt$$`,`$$\\ln(\\theta - ${A}) = -kt + c$$`,`$$\\theta - ${A} = Be^{-kt}$$`,`When $t = 0$: $${th0} - ${A} = B$, so $B = ${D0}$`,`$$\\theta = ${A} + ${D0}e^{-kt}$$`]],
+   ['B','Find k',[`$$${th1} = ${A} + ${D0}e^{-${t1}k}$$`,`$$e^{-${t1}k} = ${fr(D1,D0)}$$`,`$$k = \\frac{1}{${t1}}\\ln\\left(${fr(D0,D1)}\\right) = ${fmtD(k,4)}$$`]],
+   ['C','Time',[`$$${A} + ${D0}e^{-kt} = ${th2} \\;\\Rightarrow\\; e^{-kt} = ${fr(D2,D0)}$$`,`$$t = \\frac{\\ln\\left(${fr(D0,D2)}\\right)}{k} = ${fmtD(t2,1)}\\text{ minutes}$$`]],
+   ['D','Long term',[`As $t \\to \\infty$, $e^{-kt} \\to 0$, so $\\theta \\to ${A}$°C (room temperature).`]]]};
+}},
+{id:'diffeq5',name:'Differential Equations 5',sub:'Separate variables: y² and 1/y solutions',gen(){
+  if(R(2)===0){let a,b,x0,y0,C;do{a=RI(1,6);b=RI(1,4);x0=RI(-3,3);y0=RI(1,6);C=b*y0*y0-a*x0*x0}while(!(a!==b&&C!==0));
+    const rhs=poly([[a,'x^2'],[C,'']]),g=gcd(gcd(a,C),b);
+    return{q:['Find the particular solution of the differential equation',`$$\\frac{dy}{dx} = \\frac{${a===1?'':a}x}{${b===1?'':b}y},\\quad y > 0$$`,{t:`for which $y = ${y0}$ when $x = ${x0}$. Give your answer in the form $y = f(x)$.`,m:5}],
+    p:[['A','Solve',['Separate the variables:',`$$\\int ${b===1?'':b}y\\,dy = \\int ${a===1?'':a}x\\,dx$$`,`$$${poly([[[b,2],'y^2']])} = ${poly([[[a,2],'x^2']])} + c$$`,`Multiply by 2: $${b===1?'':b}y^2 = ${a===1?'':a}x^2 + C$`,
+      `Use $(${x0}, ${y0})$: $${b*y0*y0} = ${a*x0*x0} + C \\Rightarrow C = ${C}$`,`$$${b===1?'':b}y^2 = ${rhs}$$`,`$$y = \\sqrt{${g===b?poly([[a/g,'x^2'],[C/g,'']]):`\\frac{${poly([[a/g,'x^2'],[C/g,'']])}}{${b/g}}`}}$$`]]]}}
+  let a,x0,y0;do{a=RI(1,6)*(R(2)?1:-1);x0=RI(0,3);y0=[1,2,-1,-2,4][R(5)]}while(!(true));
+  const c=fAdd(frc(-1,y0),frc(-a*x0*x0,2)),L=2*c[1]/gcd(2,c[1]);
+  return{q:['Find the particular solution of the differential equation',`$$\\frac{dy}{dx} = ${a===1?'':a===-1?'-':a}xy^2$$`,{t:`for which $y = ${y0}$ when $x = ${x0}$. Give your answer in the form $y = f(x)$.`,m:5}],
+  p:[['A','Solve',['Separate the variables:',`$$\\int y^{-2}\\,dy = \\int ${a===1?'':a===-1?'-':a}x\\,dx$$`,`$$-\\frac{1}{y} = ${poly([[[a,2],'x^2']])} + c$$`,`Use $(${x0}, ${y0})$: $${fTx(frc(-1,y0))} = ${fTx(frc(a*x0*x0,2))} + c \\Rightarrow c = ${fTx(c)}$`,
+    `$$-\\frac{1}{y} = ${poly([[[a,2],'x^2'],[c,'']])}$$`,`Multiply both sides by $-${L}$ to clear the fractions:`,`$$\\frac{${L}}{y} = ${poly([[-L*a/2,'x^2'],[-L*c[0]/c[1],'']])}$$`,`$$y = \\frac{${L}}{${poly([[-L*a/2,'x^2'],[-L*c[0]/c[1],'']])}}$$`]]]};
+}},
+{id:'diffeq6',name:'Differential Equations 6',sub:'Draining tank: dV/dt = −k√V',gen(){
+  const s0=RI(8,20),s1=RI(3,s0-3),t1=RI(2,12),V0=s0*s0,V1=s1*s1,k=frc(2*(s0-s1),t1),T=frc(s0*t1,s0-s1);
+  return{q:[`Water drains from a tank. The volume of water, $V$ m³, at time $t$ hours is modelled by`,'$$\\frac{dV}{dt} = -k\\sqrt{V}$$',`where $k$ is a positive constant. Initially $V = ${V0}$, and after ${t1} hours $V = ${V1}$.`,
+    {t:'a) Solve the differential equation to show that $2\\sqrt{V} = '+(2*s0)+' - kt$',m:4},{t:'b) Find the value of $k$.',m:2},{t:'c) Find how long it takes for the tank to empty, according to the model.',m:2}],
+  p:[['A','Solve',['Separate the variables:','$$\\int V^{-\\frac{1}{2}}\\,dV = \\int -k\\,dt$$','$$2V^{\\frac{1}{2}} = -kt + c$$',`When $t = 0$, $V = ${V0}$: $2 \\times ${s0} = c$, so $c = ${2*s0}$`,`$$2\\sqrt{V} = ${2*s0} - kt$$`]],
+   ['B','Find k',[`$$2\\sqrt{${V1}} = ${2*s0} - ${t1}k$$`,`$$${2*s1} = ${2*s0} - ${t1}k \\;\\Rightarrow\\; k = ${fTx(k)}$$`]],
+   ['C','Empty',['Empty when $V = 0$:',`$$0 = ${2*s0} - ${fTx(k)}t$$`,`$$t = ${fTx(T)}${T[1]===1?'':` = ${fmtD(T[0]/T[1],2)}`}\\text{ hours}$$`]]]};
+}},
 {id:'dirt12_q1',subj:'maths',name:'Year 12 Test DIRT: Rationalising surds (Q1)',sub:'Express a fraction with a surd denominator in the form a + b√n',gen(){
   let n,a,b,c,d,D,P,Q;
   do{n=[2,3,5,6,7][R(5)];c=R(6)+1;d=R(3)+1;a=R(8)+1;b=(R(4)+1)*(R(2)?1:-1);D=c*c-n*d*d;
@@ -2109,6 +2150,41 @@ const T=[
     `$$x_4 = \\sqrt[3]{${bA} - ${aA} \\times ${F4(it[2])}\\ldots} = ${F4(it[3])}$$`,'(use the full calculator value each time)']],
    ['C','Newton-Raphson',[`$$f'(x) = 3x^2 + ${aA}$$`,`$$x_1 = ${x1}$$`,`$$f(${x1}) = ${x1}^3 + ${aA} \\times ${x1} - ${bA} = ${+fx.toFixed(4)}$$`,`$$f'(${x1}) = 3 \\times ${x1}^2 + ${aA} = ${dfx}$$`,
     "$$x_2 = x_1 - \\frac{f(x_1)}{f'(x_1)}$$",`$$x_2 = ${x1} - \\frac{${+fx.toFixed(4)}}{${dfx}} = ${xn.toFixed(3)}$$`]]]};
+}},
+{id:'num4',name:'Numerical 4',sub:'Newton-Raphson: two iterations and a check',gen(){
+  const typ=R(2);let a,b,f,fp,fs,fps,x0,r;
+  for(;;){a=RI(1,6);b=RI(3,30);if(typ===0){f=x=>x**3+a*x-b;fp=x=>3*x*x+a;fs=`x^3 + ${a===1?'':a}x - ${b}`;fps=`3x^2 + ${a}`}else{f=x=>Math.exp(x)+a*x-b;fp=x=>Math.exp(x)+a;fs=`e^x + ${a===1?'':a}x - ${b}`;fps=`e^x + ${a}`}
+    r=1;for(let i=0;i<60;i++)r=r-f(r)/fp(r);x0=Math.round(r*2)/2;if(r>0.6&&ab(x0-r)>0.05&&ab(x0-r)<0.4&&x0>0)break}
+  const x1=x0-f(x0)/fp(x0),x1r=rd(x1,4),x2=x1r-f(x1r)/fp(x1r),r3=rd(r,3),lo=r3-0.0005,hi=r3+0.0005;
+  return{q:['$$f(x) = '+fs+'$$',`The equation $f(x) = 0$ has a root $\\alpha$ near $x = ${x0}$.`,{t:`a) Taking $x_0 = ${x0}$, apply the Newton-Raphson method twice to find $x_1$ and $x_2$, giving answers to 4 decimal places.`,m:4},
+    {t:`b) Show that $\\alpha = ${fmtD(r3,3)}$ correct to 3 decimal places.`,m:2}],
+  p:[['A','Newton-Raphson',[`$$f'(x) = ${fps}$$`,"$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$$",`$$x_1 = ${x0} - \\frac{f(${x0})}{f'(${x0})} = ${x0} - \\frac{${fmtD(f(x0),4)}}{${fmtD(fp(x0),4)}} = ${fmtD(x1,4)}$$`,
+    `$$x_2 = ${fmtD(x1r,4)} - \\frac{${fmtD(f(x1r),4)}}{${fmtD(fp(x1r),4)}} = ${fmtD(x2,4)}$$`]],
+   ['B','Check by sign change',[`Choose an interval either side: $[${fmtD(lo,4)},\\ ${fmtD(hi,4)}]$`,`$$f(${fmtD(lo,4)}) = ${fmtD(f(lo),5)}$$`,`$$f(${fmtD(hi,4)}) = ${fmtD(f(hi),5)}$$`,
+    `There is a change of sign and $f$ is continuous, so $\\alpha$ lies in the interval and $\\alpha = ${fmtD(r3,3)}$ (3 d.p.)`]]]};
+}},
+{id:'num5',name:'Numerical 5',sub:'Trapezium rule, then use the answer',gen(){
+  const F=[[x=>Math.sqrt(1+x**3),'\\sqrt{1 + x^3}'],[x=>Math.log(1+x*x),'\\ln(1 + x^2)'],[x=>x*Math.exp(-x/2),'xe^{-\\frac{x}{2}}'],[x=>1/(1+Math.sqrt(x)),'\\frac{1}{1 + \\sqrt{x}}'],[x=>Math.sqrt(x)*Math.log(x+1),'\\sqrt{x}\\ln(x + 1)']],[f,fs]=F[R(5)];
+  const n=[4,5,6][R(3)],h=[0.5,0.25][R(2)],b=n*h,xs=Array.from({length:n+1},(_,i)=>+(i*h).toFixed(2)),ys=xs.map(x=>rd(f(x),4)),I=h/2*(ys[0]+ys[n]+2*ys.slice(1,n).reduce((s,v)=>s+v,0));
+  const k=RI(2,5),c=RI(1,6),cell='style="border:1px solid currentColor;padding:4px 8px;text-align:center"';
+  const tb=full=>`<table style="border-collapse:collapse;margin:6px auto"><tr><td ${cell}><i>x</i></td>${xs.map(x=>`<td ${cell}>${x}</td>`).join('')}</tr><tr><td ${cell}><i>y</i></td>${ys.map((y,i)=>`<td ${cell}>${!full&&i%2===1&&i<n?'':fmtD(y,4)}</td>`).join('')}</tr></table>`;
+  return{q:['The table shows values of',`$$y = ${fs}$$`,'for some values of $x$, rounded to 4 decimal places.',{html:tb(false)},{t:'a) Complete the table.',m:1},
+    {t:`b) Use the trapezium rule with all the values in the table to find an estimate for $\\displaystyle\\int_0^{${b}} ${fs}\\,dx$, to 3 decimal places.`,m:3},
+    {t:'c) Explain how the estimate could be made more accurate.',m:1},{t:`d) Using your answer to b), estimate $\\displaystyle\\int_0^{${b}} \\left(${k} \\times ${fs} + ${c}\\right)dx$`,m:2}],
+  p:[['A','Table',[{html:tb(true)}]],
+   ['B','Trapezium rule',[`$h = ${h}$`,'$$\\int \\approx \\frac{h}{2}\\left[y_0 + y_n + 2(y_1 + \\dots + y_{n-1})\\right]$$',`$$= \\frac{${h}}{2}\\left[${fmtD(ys[0],4)} + ${fmtD(ys[n],4)} + 2(${ys.slice(1,n).map(y=>fmtD(y,4)).join(' + ')})\\right]$$`,`$$= ${fmtD(I,3)}$$`]],
+   ['C','Improve',['Use more strips (a smaller value of $h$).']],
+   ['D','Use the answer',[`$$${k} \\times ${fmtD(I,3)} + ${c} \\times ${b} = ${fmtD(k*rd(I,3)+c*b,3)}$$`,`(The integral of the constant ${c} from 0 to ${b} is $${c} \\times ${b}$.)`]]]};
+}},
+{id:'num6',name:'Numerical 6',sub:'Rearrange, iterate and confirm a root',gen(){
+  let a,b,r;do{a=RI(1,6);b=RI(2,15);r=3;for(let i=0;i<80;i++)r=Math.cbrt(a*r+b)}while(!(ab(r-Math.round(r))>0.08));
+  const f=x=>x**3-a*x-b,g=x=>Math.cbrt(a*x+b),x0=Math.round(r),it=[x0];for(let i=0;i<3;i++)it.push(rd(g(it[i]),4));const lo=Math.floor(r),r3=rd(r,3),aS=a===1?'':a;
+  return{q:[`$$f(x) = x^3 - ${aS}x - ${b}$$`,{t:`a) Show that $f(x) = 0$ has a root $\\alpha$ between $x = ${lo}$ and $x = ${lo+1}$.`,m:2},{t:`b) Show that $f(x) = 0$ can be written as $x = \\sqrt[3]{${aS}x + ${b}}$`,m:1},
+    {t:`c) Using $x_{n+1} = \\sqrt[3]{${aS}x_n + ${b}}$ with $x_0 = ${x0}$, find $x_1$, $x_2$ and $x_3$ to 4 decimal places.`,m:3},{t:`d) Show that $\\alpha = ${fmtD(r3,3)}$ to 3 decimal places.`,m:2}],
+  p:[['A','Sign change',[`$$f(${lo}) = ${f(lo)},\\quad f(${lo+1}) = ${f(lo+1)}$$`,'Change of sign and $f$ is continuous, so there is a root between them.']],
+   ['B','Rearrange',[`$$x^3 = ${aS}x + ${b} \\;\\Rightarrow\\; x = \\sqrt[3]{${aS}x + ${b}}$$`]],
+   ['C','Iterate',[`$$x_1 = \\sqrt[3]{${a===1?'':a+' \\times '}${x0} + ${b}} = ${fmtD(it[1],4)}$$`,`$$x_2 = ${fmtD(it[2],4)},\\quad x_3 = ${fmtD(it[3],4)}$$`]],
+   ['D','Confirm',[`$$f(${fmtD(r3-0.0005,4)}) = ${fmtD(f(r3-0.0005),5)},\\quad f(${fmtD(r3+0.0005,4)}) = ${fmtD(f(r3+0.0005),5)}$$`,`Change of sign, so $\\alpha = ${fmtD(r3,3)}$ (3 d.p.)`]]]};
 }},
 {id:'p_cap1',subj:'phys',name:'Capacitors 1',sub:'Discharging through a resistor',gen(){
   const sci=(x,d)=>{const e=Math.floor(Math.log10(Math.abs(x))+1e-9);let m=rd(x/10**e,d),ee=e;if(m>=10){m/=10;ee++}return `${m.toFixed(d)}\\times 10^{${ee}}`};
@@ -5471,6 +5547,37 @@ const T=[
     `$$\\text{Area} = \\int_0^{${mA}} ${kk}(${mA}t^2 - t^3)\\,dt,\\quad K = ${kk}$$`]],
    ['C','Exact area',[`$$${kk}\\left[${fr(mA,3)}t^3 - \\tfrac{1}{4}t^4\\right]_0^{${mA}}$$`,`$$= ${kk}\\left(${fr(mA**4,3)} - ${fr(mA**4,4)}\\right) - 0$$`,`$$= ${kk} \\times ${fr(mA**4,12)}$$`,`$$\\text{Area} = ${fr(pA*qA*mA**4,6)}$$`]]]};
 }},
+{id:'par4',name:'Parametric Equations 4',sub:'Trig parameters: Cartesian equation and gradient',gen(){
+  const a=RI(2,6),b=R(2)?a:RI(2,6),h=RI(-4,4),k=RI(-4,4);
+  const T=[['\\frac{\\pi}{6}','\\sqrt{3}',1,1,'\\sqrt{3}'],['\\frac{\\pi}{4}','1',1,1,''],['\\frac{\\pi}{3}','\\frac{\\sqrt{3}}{3}',1,3,'\\sqrt{3}']][R(3)];
+  const xs=`${a}\\cos t${h?(h<0?' - ':' + ')+ab(h):''}`,ys=`${b}\\sin t${k?(k<0?' - ':' + ')+ab(k):''}`,xh=poly([[1,'x'],[-h,'']]),yk=poly([[1,'y'],[-k,'']]),gr=frc(-b,a);
+  const cart=a===b?`(${xh})^2 + (${yk})^2 = ${a*a}`:`\\frac{(${xh})^2}{${a*a}} + \\frac{(${yk})^2}{${b*b}} = 1`;
+  return{q:['A curve has parametric equations',`$$x = ${xs},\\quad y = ${ys},\\quad 0 \\le t < 2\\pi$$`,{t:'a) Find a Cartesian equation of the curve.',m:3},{t:'b) Find $\\frac{dy}{dx}$ in terms of $t$.',m:2},
+    {t:`c) Find the exact gradient of the curve at the point where $t = ${T[0]}$.`,m:2}],
+  p:[['A','Cartesian',[`$$\\cos t = \\frac{${xh}}{${a}},\\quad \\sin t = \\frac{${yk}}{${b}}$$`,'Use $\\cos^2 t + \\sin^2 t = 1$:',`$$\\left(\\frac{${xh}}{${a}}\\right)^2 + \\left(\\frac{${yk}}{${b}}\\right)^2 = 1$$`,`$$${cart}$$`,
+    ...(a===b?[`This is a circle, centre $(${h}, ${k})$, radius ${a}.`]:[])]],
+   ['B','dy/dx',[`$$\\frac{dx}{dt} = -${a}\\sin t,\\quad \\frac{dy}{dt} = ${b}\\cos t$$`,`$$\\frac{dy}{dx} = \\frac{${b}\\cos t}{-${a}\\sin t} = ${poly([[gr,'\\cot t']])}$$`]],
+   ['C','Gradient',[`$$\\cot ${T[0]} = \\frac{\\cos ${T[0]}}{\\sin ${T[0]}} = ${T[1]}$$`,`$$\\frac{dy}{dx} = ${fTx(gr)} \\times ${T[1]} = ${T[4]?poly([[fMul(gr,[T[2],T[3]]),T[4]]]):fTx(gr)}$$`]]]};
+}},
+{id:'par5',name:'Parametric Equations 5',sub:'Where a parametric curve meets a line',gen(){
+  let m,p,t1,t2,q,c;do{m=RI(1,3);p=RI(-4,4);t1=RI(-4,3);t2=RI(-2,5);q=m*(t1+t2);c=m*t1*t2-m*p}while(!(t1<t2&&t1&&t2&&q!==0));
+  const P=t=>[t*t+p,q*t],line=poly([[m,'x'],[c,'']]),xt=poly([[1,'t^2'],[p,'']]);
+  return{q:['A curve C has parametric equations',`$$x = ${xt},\\quad y = ${poly([[q,'t']])}$$`,{t:'a) Find a Cartesian equation of C.',m:2},
+    {t:`b) The line $y = ${line}$ meets C at two points. Find their coordinates.`,m:5}],
+  p:[['A','Cartesian',[`$$t = \\frac{y}{${q}}$$`,`$$x = ${joinT([`\\left(\\frac{y}{${q}}\\right)^2`,`${p}`])}$$`,`$$x = ${joinT([`\\frac{y^2}{${q*q}}`,`${p}`])}$$`]],
+   ['B','Intersections',['Substitute the parametric equations into the line:',`$$${poly([[q,'t']])} = ${joinT([`${m===1?'':m}(${xt})`,`${c}`])}$$`,
+    `$$${poly([[m,'t^2'],[-q,'t'],[m*t1*t2,'']])} = 0$$`,`$$${m===1?'':m}(${poly([[1,'t'],[-t1,'']])})(${poly([[1,'t'],[-t2,'']])}) = 0 \\;\\Rightarrow\\; t = ${t1}\\text{ or }t = ${t2}$$`,
+    `$t = ${t1}$: $(${P(t1).join(', ')})$`,`$t = ${t2}$: $(${P(t2).join(', ')})$`]]]};
+}},
+{id:'par6',name:'Parametric Equations 6',sub:'Tangents parallel to the axes',gen(){
+  let a,b;do{a=RI(-3,3);b=RI(1,3)}while(!(ab(a)!==b));
+  const X=t=>t*t-2*a*t,Y=t=>t**3-3*b*b*t,xs=poly([[1,'t^2'],[-2*a,'t']]),ys=poly([[1,'t^3'],[-3*b*b,'t']]),dx=poly([[2,'t'],[-2*a,'']]),dy=poly([[3,'t^2'],[-3*b*b,'']]);
+  return{q:['A curve has parametric equations',`$$x = ${xs},\\quad y = ${ys}$$`,{t:'a) Find $\\frac{dy}{dx}$ in terms of $t$.',m:3},{t:'b) Find the coordinates of the points where the tangent to the curve is parallel to the $x$-axis.',m:3},
+    {t:'c) Find the coordinates of the point where the tangent is parallel to the $y$-axis.',m:2}],
+  p:[['A','dy/dx',[`$$\\frac{dx}{dt} = ${dx},\\quad \\frac{dy}{dt} = ${dy}$$`,`$$\\frac{dy}{dx} = \\frac{${dy}}{${dx}}$$`]],
+   ['B','Parallel to x-axis',['$\\frac{dy}{dt} = 0$ (and $\\frac{dx}{dt} \\ne 0$):',`$$3t^2 = ${3*b*b} \\;\\Rightarrow\\; t = \\pm ${b}$$`,`$t = ${b}$: $(${X(b)}, ${Y(b)})$`,`$t = ${-b}$: $(${X(-b)}, ${Y(-b)})$`]],
+   ['C','Parallel to y-axis',['$\\frac{dx}{dt} = 0$:',`$$${dx} = 0 \\;\\Rightarrow\\; t = ${a}$$`,`Point: $(${X(a)}, ${Y(a)})$`]]]};
+}},
 {id:'part1',name:'Partial Fractions 1',sub:'Two distinct linear factors',gen(){
   let a1,a2,a3,a4,b1,b2;
   do{do{a1=R(5)+3;a2=R(5)+3;a3=R(5)+3;a4=R(5)+3}while(!(a1!==a2&&a3!==a4));
@@ -5508,6 +5615,34 @@ const T=[
   return{q:['Given that',`$$\\frac{${N}}{(x - ${a1})(1 - 2x)} \\equiv A + \\frac{B}{x - ${a1}} + \\frac{C}{1 - 2x}$$`,{t:'find the values of $A$, $B$ and $C$.',m:4}],
   p:[['A','A, B and C',[`$$A(x - ${a1})(1 - 2x) + B(1 - 2x) + C(x - ${a1}) \\equiv ${N}$$`,`Let $x = ${a1}$:`,`$$${1-2*a1}B = ${c1}$$`,`$$B = ${b}$$`,
     'Let $x = \\tfrac{1}{2}$:',`$$${c2}C = ${c3}$$`,`$$C = ${c}$$`,'Let $x = 0$:',`$$-${a1}A + B - ${a1}C = ${b3}$$`,`$$-${a1}A + ${b} - ${ab(c4)} = ${b3}$$`,`$$-${a1}A = ${c5}$$`,`$$A = ${a}$$`]]]};
+}},
+{id:'part4',name:'Partial Fractions 4',sub:'Partial fractions, then a definite integral',gen(){
+  let A,B,a,b,x1,x2;do{A=RI(1,5)*(R(3)?1:-1);B=RI(1,5)*(R(3)?1:-1);a=RI(0,5);b=RI(0,5);x1=RI(0,2);x2=x1+RI(1,4)}while(!(a!==b&&a&&b&&A+B!==0&&x1+Math.min(a,b)>0));
+  const p=A+B,q=A*b+B*a,xa=poly([[1,'x'],[a,'']]),xb=poly([[1,'x'],[b,'']]),num=poly([[p,'x'],[q,'']]),r1=frc(x2+a,x1+a),r2=frc(x2+b,x1+b),val=A*Math.log((x2+a)/(x1+a))+B*Math.log((x2+b)/(x1+b));
+  const L=r=>r[1]===1?`\\ln ${r[0]}`:`\\ln\\left(${fTx(r)}\\right)`;
+  return{q:[`$$f(x) = \\frac{${num}}{(${xa})(${xb})}$$`,{t:'a) Express $f(x)$ in partial fractions.',m:3},{t:`b) Hence find the exact value of $\\displaystyle\\int_{${x1}}^{${x2}} f(x)\\,dx$, giving your answer in the form $p\\ln a + q\\ln b$.`,m:4}],
+  p:[['A','Partial fractions',[`$$${num} \\equiv A(${xb}) + B(${xa})$$`,`$x = ${-a}$: $\\; ${p*(-a)+q} = ${b-a}A \\Rightarrow A = ${A}$`,`$x = ${-b}$: $\\; ${p*(-b)+q} = ${a-b}B \\Rightarrow B = ${B}$`,
+    `$$f(x) = \\frac{${A}}{${xa}} + \\frac{${B}}{${xb}}$$`.replace('+ \\frac{-','- \\frac{')]],
+   ['B','Integrate',[`$$\\int_{${x1}}^{${x2}} f(x)\\,dx = \\Big[${poly([[A,`\\ln(${xa})`],[B,`\\ln(${xb})`]])}\\Big]_{${x1}}^{${x2}}$$`,
+    `$$= ${A===1?'':A===-1?'-':A}(\\ln ${x2+a} - \\ln ${x1+a}) ${B<0?'-':'+'} ${ab(B)===1?'':ab(B)}(\\ln ${x2+b} - \\ln ${x1+b})$$`,
+    `$$= ${joinT([`${A===1?'':A===-1?'-':A}${L(r1)}`,`${B===1?'':B===-1?'-':B}${L(r2)}`])}$$`,`$$\\approx ${fmtD(val,4)}$$`]]]};
+}},
+{id:'part5',name:'Partial Fractions 5',sub:'Three distinct linear factors',gen(){
+  let a,b,c,A,B,C;do{a=RI(-4,4);b=RI(-4,4);c=RI(-4,4);A=RI(-5,5);B=RI(-5,5);C=RI(-5,5)}while(!(new Set([a,b,c]).size===3&&A&&B&&C&&A+B+C!==0));
+  const n2=A+B+C,n1=-(A*(b+c)+B*(a+c)+C*(a+b)),n0=A*b*c+B*a*c+C*a*b,N=x=>n2*x*x+n1*x+n0,lx=v=>poly([[1,'x'],[-v,'']]),num=poly([[n2,'x^2'],[n1,'x'],[n0,'']]);
+  const cov=(v,o1,o2,K,L)=>`$x = ${v}$: $\\; ${N(v)} = ${L}(${v-o1})(${v-o2}) \\Rightarrow ${L} = ${K}$`;
+  return{q:[{t:`Express $\\dfrac{${num}}{(${lx(a)})(${lx(b)})(${lx(c)})}$ in partial fractions.`,m:4}],
+  p:[['A','Partial fractions',[`$$\\frac{${num}}{(${lx(a)})(${lx(b)})(${lx(c)})} \\equiv \\frac{A}{${lx(a)}} + \\frac{B}{${lx(b)}} + \\frac{C}{${lx(c)}}$$`,
+    `$$${num} \\equiv A(${lx(b)})(${lx(c)}) + B(${lx(a)})(${lx(c)}) + C(${lx(a)})(${lx(b)})$$`,cov(a,b,c,A,'A'),cov(b,a,c,B,'B'),cov(c,a,b,C,'C'),
+    `$$= ${joinT([`\\frac{${A}}{${lx(a)}}`,`\\frac{${B}}{${lx(b)}}`,`\\frac{${C}}{${lx(c)}}`]).replace(/\\frac\{-/g,'-\\frac{').replace(/\+ -\\frac/g,'- \\frac').replace(/- -\\frac/g,'+ \\frac')}$$`]]]};
+}},
+{id:'part6',name:'Partial Fractions 6',sub:'Non-unit coefficient: partial fractions and integrate',gen(){
+  let m,n,r,A,B;do{m=RI(2,3);n=RI(-5,5);r=RI(-5,5);A=RI(-6,6);B=RI(-4,4)}while(!(n!==0&&r!==0&&gcd(m,n)===1&&m*r!==n&&A&&B&&A+B*m!==0));
+  const p=A+B*m,q=A*r+B*n,mx=poly([[m,'x'],[n,'']]),xr=poly([[1,'x'],[r,'']]),num=poly([[p,'x'],[q,'']]),Am=frc(A,m);
+  return{q:[`$$f(x) = \\frac{${num}}{(${mx})(${xr})}$$`,{t:'a) Express $f(x)$ in partial fractions.',m:3},{t:'b) Hence find $\\displaystyle\\int f(x)\\,dx$.',m:3}],
+  p:[['A','Partial fractions',[`$$${num} \\equiv A(${xr}) + B(${mx})$$`,`$x = ${-r}$: $\\; ${-p*r+q} = ${n-m*r}B \\Rightarrow B = ${B}$`,`$x = ${fr(-n,m)}$: $\\; ${fTx(frc(-p*n+q*m,m))} = ${fTx(frc(r*m-n,m))}A \\Rightarrow A = ${A}$`,
+    `$$f(x) = \\frac{${A}}{${mx}} + \\frac{${B}}{${xr}}$$`.replace('+ \\frac{-','- \\frac{')]],
+   ['B','Integrate',[`$\\int \\frac{1}{${mx}}\\,dx = \\frac{1}{${m}}\\ln|${mx}|$ (divide by the coefficient of $x$)`,`$$\\int f(x)\\,dx = ${poly([[Am,`\\ln|${mx}|`],[B,`\\ln|${xr}|`]])} + c$$`]]]};
 }},
 {id:'proof1',name:'Proof 1',sub:'Counter-example, deduction and exhaustion',gen(){
   const p=[3,5,11,17,41][R(5)],n0=p-1,a=RI(2,9),m=4*a,b=RI(1,6),bb=2*b+1,c=2*RI(0,7)+1,kk=(bb+c)/2;
@@ -28097,11 +28232,11 @@ const AREAS=[
  [12,'Trigonometry','Trigonometry',[1,2,3,16,17,18,19]],[12,'Vectors','Vectors',[1,2,3,4,5]],
  [12,'Surds','Surds',[1,2,3,4,5]],[12,'SUVAT','SUVAT',[1,2,3,4]],[12,'Indices','Indices',[1,2,3,4,5]],[12,'Inequalities','Inequalities',[1,2,3,4]],
  [12,'Proof (Year 12 and 13)','Proof',[1,2,3,4]],
- [13,'Partial Fractions','Partial Fractions',[1,2,3]],[13,'Differentiation','Differentiation',[3,4,5,6,7,8,9,13,14,15,16]],
+ [13,'Partial Fractions','Partial Fractions',[1,2,3,4,5,6]],[13,'Differentiation','Differentiation',[3,4,5,6,7,8,9,13,14,15,16]],
  [13,'Integration','Integration',[5,6,7,8,9,10,11,12,13,14,20,23,24,25,26,27]],
- [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20]],[13,'Differential Equations','Differential Equations',[1,2]],
- [13,'Functions','Functions',[1,2,3,4,5,6,7,8,9,10,11]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8]],[13,'Numerical Methods','Numerical',[1,2,3]],
- [13,'Arcs and Sectors','Arcs and Sectors',[1,2,3,4,5,6,7,8,9,10]],[13,'Parametric Equations','Parametric Equations',[1,2,3]],[13,'Binomial','Binomial',[4,5,6,7,8,9,10]]];
+ [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20]],[13,'Differential Equations','Differential Equations',[1,2,3,4,5,6]],
+ [13,'Functions','Functions',[1,2,3,4,5,6,7,8,9,10,11]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8]],[13,'Numerical Methods','Numerical',[1,2,3,4,5,6]],
+ [13,'Arcs and Sectors','Arcs and Sectors',[1,2,3,4,5,6,7,8,9,10]],[13,'Parametric Equations','Parametric Equations',[1,2,3,4,5,6]],[13,'Binomial','Binomial',[4,5,6,7,8,9,10]]];
 const PAREAS=[
  ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P']]],
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
