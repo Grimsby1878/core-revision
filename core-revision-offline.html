@@ -6188,6 +6188,217 @@ const T=[
      ['C','Long and thin',['A thin wire has a large stress for a given load.','A long, thin wire has a large extension for a given stress.','So the percentage uncertainty in the extension is reduced.']],
      ['D','Young modulus',[`$$A = \\pi\\left(\\tfrac12 \\times ${a2}\\times 10^{-4}\\right)^2 = ${sci(A,3)}\\text{ m}^2$$`,'Gradient of the graph = Δx ÷ F. Using a large triangle (the line does not pass through the origin, so use the gradient, not one reading):','$$\\text{gradient} = \\frac{(4.35 - 0.25)\\times 10^{-3}}{39} \\approx 1.06\\times 10^{-4}\\text{ m N}^{-1}$$','$$E = \\frac{F/A}{\\Delta x/x} = \\frac{F}{\\Delta x} \\times \\frac{x}{A} = \\frac{1}{\\text{gradient}} \\times \\frac{x}{A}$$',`$$E = \\frac{1}{1.06\\times 10^{-4}} \\times \\frac{${a1}}{${sci(A,3)}} = ${sci(E,2)}\\text{ Pa}$$`]]]};
 }},
+{id:'p_part1',subj:'phys',name:'Particle Physics 1',sub:'de Broglie wavelength of electrons and protons',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const V=RS(100,5000,100),h=6.63e-34,p=Math.sqrt(2*ME*QE*V),lam=h/p,vp=h/(MP*lam),d=Pick(0.1,0.2,0.3)*1e-9;
+  return{q:[`Electrons are accelerated from rest through a p.d. of ${V} V and directed at a thin crystal, where the atoms are about ${Sci(d,1)} m apart. (h = 6.63 × 10⁻³⁴ J s, electron mass 9.11 × 10⁻³¹ kg, proton mass 1.67 × 10⁻²⁷ kg, e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Show that the momentum of each electron is p = √(2meV), and calculate it.',m:3},
+   {t:'b) Calculate the de Broglie wavelength of the electrons.',m:1},
+   {t:'c) Explain whether the electrons will be diffracted noticeably by the crystal.',m:1},
+   {t:'d) Calculate the speed a proton would need to have the same de Broglie wavelength.',m:2},
+   {t:'e) State what electron diffraction shows about the nature of electrons.',m:1}],
+  p:[['A','Momentum',['$eV = \\tfrac12mv^2 = \\dfrac{p^2}{2m}$, so $p = \\sqrt{2meV}$ (1)',`$p = \\sqrt{2\\times 9.11\\times 10^{-31}\\times 1.60\\times 10^{-19}\\times ${V}}$ (1)`,`$p = ${L(p,3)}\\text{ kg m s}^{-1}$ (1)`]],
+     ['B','Wavelength',[`$\\lambda = \\dfrac{h}{p} = \\dfrac{6.63\\times 10^{-34}}{${L(p,3)}} = ${L(lam,3)}\\text{ m}$ (1)`]],
+     ['C','Diffraction?',[`Yes: the wavelength (${Sci(lam,2)} m) is similar to (or smaller than but close to) the atomic spacing, so diffraction is noticeable (1)`]],
+     ['D','Proton speed',[`$v = \\dfrac{h}{m\\lambda} = \\dfrac{6.63\\times 10^{-34}}{1.67\\times 10^{-27}\\times ${L(lam,3)}} = ${L(vp,3)}\\text{ m s}^{-1}$ (1)(1)`]],
+     ['E','Nature',['Electrons (particles) also behave as waves: wave–particle duality (1)']],
+     ['X','Mistakes and misconceptions',['Using λ = h/(mv) with v found wrongly, e.g. from v = eV/m.','Thinking diffraction needs the wavelength to equal the gap exactly. It is strongest when they are of similar size.','Thinking faster electrons have longer wavelengths. Larger momentum means shorter wavelength.']]]};
+}},
+{id:'p_part2',subj:'phys',name:'Particle Physics 2',sub:'Linear accelerator: drift tubes and alternating p.d.',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const f=RS(5,50,5)*1e6,V0=RS(50,300,10)*1e3,KE1=RS(0.5,3.0,0.5)*1e6*QE,v=Math.sqrt(2*KE1/MP),Lt=v/(2*f),n=RI(5,20),KEn=KE1/QE/1e6+n*V0/1e6;
+  return{q:[`In a linear accelerator, protons travel through a line of metal drift tubes connected to an alternating p.d. of frequency ${Sig(f/1e6,3)} MHz and peak value ${Sig(V0/1000,3)} kV. A proton enters one tube with kinetic energy ${F(KE1/QE/1e6,1)} MeV. (proton mass 1.67 × 10⁻²⁷ kg)`,
+   {t:'a) Calculate the speed of the proton.',m:2},
+   {t:'b) Explain why the proton must spend half a period of the alternating p.d. inside each tube, and calculate the length of this tube.',m:3},
+   {t:`c) Calculate the maximum kinetic energy of the proton, in MeV, after it crosses ${n} more gaps.`,m:2},
+   {t:'d) Explain why the tubes get longer along the accelerator.',m:1}],
+  p:[['A','Speed',[`$E_k = ${F(KE1/QE/1e6,1)}\\times 1.60\\times 10^{-13} = ${L(KE1,3)}\\text{ J}$ (1)`,`$v = \\sqrt{\\dfrac{2E_k}{m}} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['B','Tube length',['Inside a tube there is no field; while the proton is inside, the p.d. reverses so that it is accelerated at the next gap (1)',`Time $= \\dfrac{1}{2f} = ${L(1/(2*f),3)}\\text{ s}$ (1)`,`$L = v\\times\\dfrac{1}{2f} = ${L(Lt,3)}\\text{ m}$ (1)`]],
+     ['C','Energy',[`Each gap adds up to ${Sig(V0/1000,3)} keV $= ${F(V0/1e6,3)}$ MeV (1)`,`$E_k = ${F(KE1/QE/1e6,1)} + ${n}\\times ${F(V0/1e6,3)} = ${F(KEn,2)}\\text{ MeV}$ (1)`]],
+     ['D','Longer tubes',['The protons go faster after each gap, but the time in each tube must stay at half a period, so each tube must be longer (1)']],
+     ['X','Mistakes and misconceptions',['Thinking the protons are accelerated inside the tubes. They are accelerated only in the gaps.','Using the whole period instead of half a period.','Forgetting that the energy gained per gap is eV in electronvolts: 1 V across a gap gives 1 eV.']]]};
+}},
+{id:'p_part3',subj:'phys',name:'Particle Physics 3',sub:'Cyclotron: frequency and maximum energy',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [nm,m,q]=Pick(['protons',MP,QE],['deuterons',3.34e-27,QE],['alpha particles',6.64e-27,2*QE]),B=RS(0.5,1.8,0.1),R=RS(0.3,1.0,0.1),f=B*q/(2*Math.PI*m),p=B*q*R,KE=p*p/(2*m);
+  return{q:[`A cyclotron accelerates ${nm} (mass ${Sci(m,3)} kg, charge ${Sci(q,3)} C). The magnetic flux density is ${F(B,1)} T and the radius of the dees is ${F(R,1)} m.`,
+   {t:'a) Show that the time for one revolution does not depend on the speed.',m:2},
+   {t:'b) Calculate the frequency of the alternating p.d. needed.',m:2},
+   {t:'c) Calculate the maximum kinetic energy of the particles, in MeV.',m:3},
+   {t:'d) Explain why a cyclotron cannot accelerate particles to speeds close to the speed of light.',m:1}],
+  p:[['A','Period',['$Bqv = \\dfrac{mv^2}{r}$ gives $r = \\dfrac{mv}{Bq}$ (1)','$T = \\dfrac{2\\pi r}{v} = \\dfrac{2\\pi m}{Bq}$, which does not contain v (1)']],
+     ['B','Frequency',[`$f = \\dfrac{Bq}{2\\pi m} = \\dfrac{${F(B,1)}\\times ${L(q,3)}}{2\\pi\\times ${L(m,3)}}$ (1)`,`$f = ${L(f,3)}\\text{ Hz}$ (1)`]],
+     ['C','Maximum energy',[`At the edge $p = BqR = ${F(B,1)}\\times ${L(q,3)}\\times ${F(R,1)} = ${L(p,3)}\\text{ kg m s}^{-1}$ (1)`,`$E_k = \\dfrac{p^2}{2m} = ${L(KE,3)}\\text{ J}$ (1)`,`$= ${F(KE/1.6e-13,1)}\\text{ MeV}$ (1)`]],
+     ['D','Limit',['At high speeds the mass increases (relativistic effects), so the period increases and the particles get out of step with the fixed-frequency p.d. (1)']],
+     ['X','Mistakes and misconceptions',['Thinking the magnetic field speeds the particles up. The electric field across the gap does that; the magnetic field only bends the path.','Forgetting that an alpha particle has charge 2e.','Using E = ½mv² with v from v = fR instead of v = 2πfR.']]]};
+}},
+{id:'p_part4',subj:'phys',name:'Particle Physics 4',sub:'Tracks in a detector: momentum from curvature',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const pG=RS(0.1,2.0,0.1),B=RS(0.5,3.0,0.5),p=pG*1e9*QE/3e8,r=p/(B*QE),sign=Pick('clockwise','anticlockwise'),fd=Pick('into','out of'),pos=(sign==='anticlockwise')===(fd==='into');
+  return{q:[`A charged particle with momentum ${F(pG,1)} GeV/c and charge of magnitude e moves at right angles to a magnetic field of ${F(B,1)} T in a detector. The field points ${fd} the page and the track curves ${sign} as seen from the front. (c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Convert the momentum to kg m s⁻¹.',m:2},
+   {t:'b) Calculate the radius of the track.',m:2},
+   {t:'c) Deduce the sign of the charge.',m:1},
+   {t:'d) The track is a spiral with decreasing radius. Explain why.',m:2},
+   {t:'e) Explain why neutral particles leave no tracks, and how their presence can be deduced.',m:2}],
+  p:[['A','Momentum in SI',[`1 GeV/c $= \\dfrac{1.60\\times 10^{-10}\\text{ J}}{3.00\\times 10^{8}} = 5.33\\times 10^{-19}\\text{ kg m s}^{-1}$ (1)`,`$p = ${F(pG,1)}\\times 5.33\\times 10^{-19} = ${L(p,3)}\\text{ kg m s}^{-1}$ (1)`]],
+     ['B','Radius',['$r = \\dfrac{p}{BQ}$ (1)',`$r = \\dfrac{${L(p,3)}}{${F(B,1)}\\times 1.60\\times 10^{-19}} = ${L(r,3)}\\text{ m}$ (1)`]],
+     ['C','Sign',[`${pos?'Positive':'Negative'}: Fleming's left-hand rule gives the force towards the centre of the curve for a ${pos?'positive':'negative'} charge moving this way (1)`]],
+     ['D','Spiral',['The particle loses kinetic energy (momentum) by ionising the material it passes through (1)','r = p/BQ, so as p decreases the radius decreases (1)']],
+     ['E','Neutral particles',['They do not ionise the material, so they leave no track (1)','They are inferred from conservation of momentum/charge, e.g. a V-shaped pair of tracks appearing from nowhere, or a gap between tracks (1)']],
+     ['X','Mistakes and misconceptions',['Treating GeV/c as an energy, or forgetting to divide by c.','Thinking a tighter curve means a faster particle. Tighter curves mean lower momentum.','Applying Fleming\'s rule to a negative particle without reversing the current direction.']]]};
+}},
+{id:'p_part5',subj:'phys',name:'Particle Physics 5',sub:'Pair production and annihilation',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [nm,anti,mMeV]=Pick(['electron','positron',0.511],['muon','antimuon',105.7],['proton','antiproton',938.3]),Emin=2*mMeV,EJ=Emin*1.6e-13,f=EJ/6.63e-34,lam=3e8/f,ex=RS(0.1,2.0,0.1)*mMeV;
+  return{q:[`A ${nm} has a rest mass of ${mMeV} MeV/c². (h = 6.63 × 10⁻³⁴ J s, c = 3.00 × 10⁸ m s⁻¹, 1 MeV = 1.60 × 10⁻¹³ J)`,
+   {t:`a) Calculate the minimum energy of a photon that can produce a ${nm}–${anti} pair.`,m:2},
+   {t:'b) Calculate the frequency and wavelength of this photon.',m:2},
+   {t:'c) Explain why pair production must happen near a nucleus.',m:1},
+   {t:`d) A ${nm} and an ${anti} at rest annihilate. State the energy of each photon produced and explain why two photons are needed.`,m:2}],
+  p:[['A','Minimum energy',[`The photon must supply the rest energy of both particles: $2\\times ${mMeV} = ${Sig(Emin,4)}\\text{ MeV}$ (1)`,`$= ${L(EJ,3)}\\text{ J}$ (1)`]],
+     ['B','Frequency and wavelength',[`$f = \\dfrac{E}{h} = ${L(f,3)}\\text{ Hz}$ (1)`,`$\\lambda = \\dfrac{c}{f} = ${L(lam,3)}\\text{ m}$ (1)`]],
+     ['C','Near a nucleus',['The nucleus takes some momentum, so that both energy and momentum can be conserved (1)']],
+     ['D','Annihilation',[`Each photon has energy ${mMeV} MeV (1)`,'The total momentum before is zero, so two photons moving in opposite directions are needed to conserve momentum (1)']],
+     ['X','Mistakes and misconceptions',['Using only one particle\'s rest energy for pair production.','Thinking the antiparticle has opposite mass. It has the same mass and opposite charge.','Thinking annihilation destroys energy. The mass is converted to photon energy.']]]};
+}},
+{id:'p_part6',subj:'phys',name:'Particle Physics 6',sub:'Conservation laws: is this interaction possible?',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const P_={'p':['p',1,1,0,0],'n':['n',0,1,0,0],'pi+':['π⁺',1,0,0,0],'pi-':['π⁻',-1,0,0,0],'pi0':['π⁰',0,0,0,0],'e-':['e⁻',-1,0,1,0],'e+':['e⁺',1,0,-1,0],'ve':['νₑ',0,0,1,0],'vbe':['ν̄ₑ',0,0,-1,0],'mu-':['μ⁻',-1,0,0,1],'mu+':['μ⁺',1,0,0,-1],'vm':['ν_μ',0,0,0,1],'vbm':['ν̄_μ',0,0,0,-1]};
+  const R=Pick([['n'],['p','e-','vbe']],[['p','p'],['p','p','pi0']],[['pi+'],['mu+','vm']],[['p','pi-'],['n','pi0']],[['n'],['p','e-']],[['p'],['pi+','pi0']],[['mu-'],['e-','vbe','vm']],[['p','p'],['p','n','pi+']],[['p','e-'],['n','ve']],[['pi-','p'],['n','e+']],[['mu-'],['e-','ve']]);
+  const sum=(s,k)=>s.reduce((a,x)=>a+P_[x][k],0),nm=s=>s.map(x=>P_[x][0]).join(' + '),lab=['charge','baryon number','electron lepton number','muon lepton number'];
+  const rows=[1,2,3,4].map(k=>[lab[k-1],sum(R[0],k),sum(R[1],k)]),ok=rows.every(r=>r[1]===r[2]),bad=rows.filter(r=>r[1]!==r[2]).map(r=>r[0]);
+  const f=x=>x>0?'+'+x:x<0?'−'+(-x):'0';
+  return{q:[`Consider the interaction: ${nm(R[0])} → ${nm(R[1])}`,
+   {t:'a) Show whether charge is conserved.',m:1},
+   {t:'b) Show whether baryon number is conserved.',m:1},
+   {t:'c) Show whether lepton number is conserved.',m:2},
+   {t:'d) State whether the interaction is possible, and give a reason.',m:1}],
+  p:[['A','Charge',[`Before ${f(rows[0][1])}, after ${f(rows[0][2])}: ${rows[0][1]===rows[0][2]?'conserved':'not conserved'} (1)`]],
+     ['B','Baryon number',[`Before ${f(rows[1][1])}, after ${f(rows[1][2])}: ${rows[1][1]===rows[1][2]?'conserved':'not conserved'} (1)`]],
+     ['C','Lepton number',[`Electron lepton number: before ${f(rows[2][1])}, after ${f(rows[2][2])} (1)`,`Muon lepton number: before ${f(rows[3][1])}, after ${f(rows[3][2])}; ${rows[2][1]===rows[2][2]&&rows[3][1]===rows[3][2]?'both conserved':'not conserved'} (1)`]],
+     ['D','Possible?',[ok?'Possible: charge, baryon number and lepton number are all conserved (1)':`Not possible: ${bad.join(' and ')} ${bad.length>1?'are':'is'} not conserved (1)`]],
+     ['X','Mistakes and misconceptions',['Giving antiparticles the same numbers as particles. Antiparticles have opposite charge, baryon number and lepton number.','Treating mesons as baryons: mesons (like pions) have baryon number 0.','Mixing electron and muon lepton numbers: each must be conserved separately.','Thinking a reaction is possible just because charge balances.']]]};
+}},
+{id:'p_part7',subj:'phys',name:'Particle Physics 7',sub:'Quarks: charge and type of hadrons',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Q={u:[2,1],d:[-1,1],s:[-1,1],U:[-2,-1],D:[1,-1],S:[1,-1]},nmq={u:'u',d:'d',s:'s',U:'ū',D:'d̄',S:'s̄'};
+  const [nm,qs]=Pick(['proton','uud'],['neutron','udd'],['Λ⁰ (lambda)','uds'],['Σ⁺ (sigma-plus)','uus'],['Ξ⁰ (xi-zero)','uss'],['Ω⁻ (omega-minus)','sss'],['π⁺ (pion)','uD'],['π⁻ (pion)','dU'],['K⁺ (kaon)','uS'],['K⁰ (kaon)','dS']);
+  const ch=[...qs].reduce((a,c)=>a+Q[c][0],0)/3,B=[...qs].reduce((a,c)=>a+Q[c][1],0)/3,ty=qs.length===3?'baryon':'meson',anti=[...qs].map(c=>nmq[c===c.toLowerCase()?c.toUpperCase():c.toLowerCase()]).join(''),qn=[...qs].map(c=>nmq[c]).join('');
+  const fr=x=>x===2?'+⅔':x===-1?'−⅓':x===-2?'−⅔':'+⅓';
+  return{q:[`The ${nm} has quark composition ${qn}. (Quark charges: u +⅔e, d −⅓e, s −⅓e; antiquarks have the opposite charge.)`,
+   {t:'a) Calculate the charge of the particle.',m:2},
+   {t:'b) State its baryon number and whether it is a baryon or a meson.',m:2},
+   {t:'c) Give the quark composition of its antiparticle.',m:1},
+   {t:'d) State why a particle cannot be made of exactly two quarks (rather than a quark and an antiquark).',m:1}],
+  p:[['A','Charge',[`${[...qs].map(c=>fr(Q[c][0])).join(' ')} (1)`,`Total charge $= ${ch===0?"0":(ch>0?"+":"-")+(Math.abs(ch)===1?"":Math.abs(ch))+"e"}$ (1)`]],
+     ['B','Type',[`Baryon number $= ${B}$ (each quark ⅓, each antiquark −⅓) (1)`,`It is a ${ty}: ${ty==='baryon'?'three quarks':'a quark and an antiquark'} (1)`]],
+     ['C','Antiparticle',[`${anti} (1)`]],
+     ['D','Two quarks',['Its charge would not be a whole number of e (and its baryon number would be ⅔), so it is not allowed (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting that antiquarks have the opposite charge (ū is −⅔e, d̄ is +⅓e).','Thinking mesons are made of two quarks. They are a quark–antiquark pair.','Thinking the neutron has no quarks with charge. It has charged quarks whose charges add to zero.']]]};
+}},
+{id:'p_part8',subj:'phys',name:'Particle Physics 8',sub:'Collider energies: MeV/c², TeV and colliding beams',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const E=Pick(3.5,4,6.5,6.8,7),mp=938.3,KEJ=E*1e12*QE,ratio=E*1e6/mp,[nm,mG]=Pick(['Higgs boson',125],['Z boson',91.2],['W boson',80.4],['top quark',173]),mkg=mG*1e9*QE/9e16;
+  return{q:[`In a collider, two beams of protons travel in opposite directions, each proton with kinetic energy ${E} TeV. The rest energy of a proton is 938.3 MeV. (c = 3.00 × 10⁸ m s⁻¹, e = 1.60 × 10⁻¹⁹ C)`,
+   {t:'a) Calculate the kinetic energy of one proton in joules.',m:1},
+   {t:'b) Calculate how many times greater this is than the proton\'s rest energy.',m:1},
+   {t:`c) The ${nm} has a mass of ${mG} GeV/c². Convert this to kg.`,m:2},
+   {t:'d) Explain why colliding two beams head-on makes more energy available for creating new particles than firing one beam at a stationary target.',m:2}],
+  p:[['A','Energy in J',[`$E = ${E}\\times 10^{12}\\times 1.60\\times 10^{-19} = ${L(KEJ,3)}\\text{ J}$ (1)`]],
+     ['B','Ratio',[`$\\dfrac{${E}\\times 10^{6}\\text{ MeV}}{938.3\\text{ MeV}} = ${L(ratio,3)}$ (1)`]],
+     ['C','Mass in kg',[`$E = ${mG}\\times 10^{9}\\times 1.60\\times 10^{-19} = ${L(mG*1e9*QE,3)}\\text{ J}$ (1)`,`$m = \\dfrac{E}{c^2} = ${L(mkg,3)}\\text{ kg}$ (1)`]],
+     ['D','Colliding beams',['In a head-on collision of equal beams the total momentum is zero, so the products can be at rest and all the kinetic energy is available to make new particles (1)','With a fixed target, momentum must be conserved, so the products must keep moving and much of the energy stays as their kinetic energy (1)']],
+     ['X','Mistakes and misconceptions',['Mixing up MeV, GeV and TeV (each is 1000 times the last).','Thinking a mass in GeV/c² is an energy. Multiply by c² (or use E = mc²) to switch between them.','Thinking energy is "used up" in creating particles. It becomes the rest energy of the new particles.']]]};
+}},
 {id:'p_photo1',subj:'phys',name:'Photoelectric Effect 1',sub:'Work function, maximum speed and threshold',gen(){
   const sci=(x,d)=>{const e=Math.floor(Math.log10(Math.abs(x))+1e-9);let m=rd(x/10**e,d);let ee=e;if(m>=10){m/=10;ee++}return `${m.toFixed(d)}\\times 10^{${ee}}`};
   const h=6.63e-34,e=1.6e-19,c=3e8,me=9.11e-31;
@@ -6787,6 +6998,201 @@ const T=[
      ['C','Period',[`$T = \\dfrac{2\\pi}{\\omega} = ${L(T,3)}\\text{ s}$ (1)`]],
      ['D','Gradient',[`$-\\omega^2 = ${L(-ratio,3)}\\text{ s}^{-2}$ (a straight line through the origin with negative gradient) (1)`]],
      ['X','Mistakes and misconceptions',['Checking only that a gets bigger as x gets bigger. For SHM the ratio a/x must be constant and negative.','Forgetting to square root: the gradient is −ω², not −ω.','Mixing units: if x is in cm, a must be in cm s⁻² too. Then a/x has units s⁻².']]]};
+}},
+{id:'p_space1',subj:'phys',name:'Space 1',sub:'Stefan–Boltzmann law: luminosity of a star',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const T=RS(3000,25000,500),rr=Pick(0.01,0.5,1,2,5,20,100)*RS(0.8,1.2,0.1),r=rr*6.96e8,s=5.67e-8,Lum=4*Math.PI*r*r*s*T**4,Ls=3.83e26,L2=Lum*RS(2,10,1);
+  return{q:[`A star has a surface temperature of ${T} K and a radius of ${Sci(r,3)} m. (σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴, luminosity of the Sun = 3.83 × 10²⁶ W)`,
+   {t:'a) Calculate the luminosity of the star.',m:2},
+   {t:'b) Express this as a multiple of the luminosity of the Sun.',m:1},
+   {t:`c) Another star has the same surface temperature and a luminosity of ${Sci(L2,3)} W. Calculate its radius.`,m:2},
+   {t:'d) State the assumption made in using the Stefan–Boltzmann law for a star.',m:1}],
+  p:[['A','Luminosity',['$L = \\sigma AT^4 = 4\\pi r^2\\sigma T^4$ (1)',`$L = 4\\pi(${L(r,3)})^2\\times 5.67\\times 10^{-8}\\times ${T}^4 = ${L(Lum,3)}\\text{ W}$ (1)`]],
+     ['B','Compared with the Sun',[`$\\dfrac{${L(Lum,3)}}{3.83\\times 10^{26}} = ${L(Lum/Ls,3)}$ (1)`]],
+     ['C','Radius',['Same T, so $L \\propto r^2$: $r = \\sqrt{\\dfrac{L}{4\\pi\\sigma T^4}}$ (1)',`$r = ${L(Math.sqrt(L2/(4*Math.PI*s*T**4)),3)}\\text{ m}$ (1)`]],
+     ['D','Assumption',['The star behaves as a black body (a perfect emitter) (1)']],
+     ['X','Mistakes and misconceptions',['Using πr² instead of 4πr² for the surface area of a sphere.','Forgetting to raise T to the fourth power.','Using °C instead of kelvin.','Thinking a hotter star is always more luminous. Size matters too: red giants are cool but very luminous.']]]};
+}},
+{id:'p_space2',subj:'phys',name:'Space 2',sub:"Wien's law: temperature and size from a spectrum",gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const lam=RS(150,1000,10)*1e-9,T=2.898e-3/lam,Lum=Pick(0.01,0.1,1,10,100,1000)*3.83e26*RS(1,9,1),r=Math.sqrt(Lum/(4*Math.PI*5.67e-8*T**4)),col=lam<400e-9?'ultraviolet':lam<500e-9?'blue/violet':lam<600e-9?'green/yellow':lam<750e-9?'red':'infrared';
+  return{q:[`The spectrum of a star has its peak intensity at a wavelength of ${Sig(lam*1e9,3)} nm. Its luminosity is ${Sci(Lum,2)} W. (Wien constant = 2.898 × 10⁻³ m K, σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴)`,
+   {t:'a) Calculate the surface temperature of the star.',m:2},
+   {t:'b) State the region of the spectrum in which the peak lies.',m:1},
+   {t:'c) Calculate the radius of the star.',m:3},
+   {t:'d) Describe how the peak wavelength and the area under the intensity–wavelength graph change for a hotter star of the same size.',m:2}],
+  p:[['A','Temperature',['$\\lambda_{max}T = 2.898\\times 10^{-3}$ (1)',`$T = \\dfrac{2.898\\times 10^{-3}}{${L(lam,3)}} = ${L(T,3)}\\text{ K}$ (1)`]],
+     ['B','Region',[`${col} (1)`]],
+     ['C','Radius',['$L = 4\\pi r^2\\sigma T^4$ (1)',`$r = \\sqrt{\\dfrac{${L(Lum,2)}}{4\\pi\\times 5.67\\times 10^{-8}\\times(${L(T,3)})^4}}$ (1)`,`$r = ${L(r,3)}\\text{ m}$ (1)`]],
+     ['D','Hotter star',['The peak moves to a shorter wavelength (1)','The area under the curve (total power) is much greater, since it depends on T⁴ (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting to convert nm to m.','Thinking a red star is hotter than a blue one. Shorter peak wavelength means a higher temperature.','Thinking the star only emits at the peak wavelength. It emits a continuous spectrum.']]]};
+}},
+{id:'p_space3',subj:'phys',name:'Space 3',sub:'Standard candles: distance from intensity',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [ty,Lum]=Pick(['Cepheid variable',RS(1,30,1)*1e3*3.83e26],['type Ia supernova',RS(3,6,0.5)*1e9*3.83e26]),dpc=ty[0]==='C'?RS(1,50,1)*1e3:RS(10,500,10)*1e6,d=dpc*3.09e16,I=Lum/(4*Math.PI*d*d),Ir=P(I,3),dc=Math.sqrt(Lum/(4*Math.PI*Ir));
+  return{q:[`A ${ty} is known to have a luminosity of ${Sci(Lum,3)} W. The intensity of its radiation measured at the Earth is ${Sci(Ir,3)} W m⁻². (1 pc = 3.09 × 10¹⁶ m, 1 ly = 9.46 × 10¹⁵ m)`,
+   {t:'a) Explain what is meant by a standard candle.',m:1},
+   {t:'b) Calculate the distance to the star.',m:3},
+   {t:'c) Express this distance in parsecs and in light years.',m:2},
+   {t:'d) Explain why the intensity follows an inverse square law.',m:1}],
+  p:[['A','Standard candle',['An object of known luminosity, so its distance can be found from its measured intensity (1)']],
+     ['B','Distance',['$I = \\dfrac{L}{4\\pi d^2}$ (1)',`$d = \\sqrt{\\dfrac{${L(Lum,3)}}{4\\pi\\times ${L(Ir,3)}}}$ (1)`,`$d = ${L(dc,3)}\\text{ m}$ (1)`]],
+     ['C','Other units',[`$\\dfrac{${L(dc,3)}}{3.09\\times 10^{16}} = ${L(dc/3.09e16,3)}\\text{ pc}$ (1)`,`$\\dfrac{${L(dc,3)}}{9.46\\times 10^{15}} = ${L(dc/9.46e15,3)}\\text{ ly}$ (1)`]],
+     ['D','Inverse square',['The power spreads out evenly over the surface of a sphere of area 4πd² (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting the square root at the end.','Thinking a fainter star is always further away. It may just be less luminous; that is why standard candles are needed.','Thinking a light year is a time. It is a distance.']]]};
+}},
+{id:'p_space4',subj:'phys',name:'Space 4',sub:'Trigonometric parallax',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const pa=RS(0.01,0.80,0.01),dpc=1/pa,d=dpc*3.09e16,AU=1.50e11,ang=pa/3600*Math.PI/180;
+  return{q:[`A nearby star has a parallax angle of ${F(pa,2)} arcseconds, measured from opposite sides of the Earth's orbit six months apart. (1 AU = 1.50 × 10¹¹ m, 1 pc = 3.09 × 10¹⁶ m, 1 arcsecond = 1/3600 degree)`,
+   {t:'a) Calculate the distance to the star in parsecs.',m:1},
+   {t:'b) Convert the parallax angle to radians, and use it to calculate the distance in metres.',m:3},
+   {t:'c) Explain why parallax can only be used for relatively nearby stars.',m:2}],
+  p:[['A','Parsecs',[`$d = \\dfrac{1}{p} = \\dfrac{1}{${F(pa,2)}} = ${L(dpc,3)}\\text{ pc}$ (1)`]],
+     ['B','Metres',[`$p = \\dfrac{${F(pa,2)}}{3600}\\times\\dfrac{\\pi}{180} = ${L(ang,3)}\\text{ rad}$ (1)`,'For small angles $\\tan p \\approx p$, so $d = \\dfrac{1\\text{ AU}}{p}$ (1)',`$d = \\dfrac{1.50\\times 10^{11}}{${L(ang,3)}} = ${L(AU/ang,3)}\\text{ m}$ (${L(AU/ang/3.09e16,3)} pc, a check) (1)`]],
+     ['C','Limit',['For distant stars the parallax angle is too small to measure accurately (1)','The uncertainty in the angle becomes a large percentage of the angle (atmospheric blurring limits ground-based telescopes) (1)']],
+     ['X','Mistakes and misconceptions',['Using the diameter of the Earth\'s orbit (2 AU) with the parallax angle as defined: the parallax angle uses the radius, 1 AU.','Leaving the angle in degrees or arcseconds when using d = 1 AU / p in metres.','Thinking a parsec is a time.']]]};
+}},
+{id:'p_space5',subj:'phys',name:'Space 5',sub:'Red shift and the Hubble law',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const [ln,l0]=Pick(['hydrogen-alpha',656.3],['hydrogen-beta',486.1],['calcium K',393.4]),H0=Pick(68,70,71,73),v=RS(1000,30000,500)*1e3,z=v/3e8,lo=RDv(l0*(1+z),1),zc=(lo-l0)/l0,vc=zc*3e8,dMpc=vc/1000/H0;
+  return{q:[`In the spectrum of a distant galaxy, the ${ln} line (laboratory wavelength ${l0} nm) is observed at ${lo} nm. Take the Hubble constant as ${H0} km s⁻¹ Mpc⁻¹. (c = 3.00 × 10⁸ m s⁻¹, 1 Mpc = 3.09 × 10²² m)`,
+   {t:'a) Calculate the red shift z.',m:1},
+   {t:'b) Calculate the speed at which the galaxy is moving away.',m:2},
+   {t:'c) Calculate the distance to the galaxy in Mpc and in metres.',m:2},
+   {t:'d) Explain why the observed wavelength is longer than the laboratory value.',m:1}],
+  p:[['A','Red shift',[`$z = \\dfrac{\\Delta\\lambda}{\\lambda} = \\dfrac{${F(lo-l0,1)}}{${l0}} = ${L(zc,3)}$ (1)`]],
+     ['B','Speed',['$z \\approx \\dfrac{v}{c}$ (1)',`$v = ${L(zc,3)}\\times 3.00\\times 10^{8} = ${L(vc,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','Distance',[`$d = \\dfrac{v}{H_0} = \\dfrac{${L(vc/1000,3)}\\text{ km s}^{-1}}{${H0}} = ${Sig(dMpc,3)}\\text{ Mpc}$ (1)`,`$= ${L(dMpc*3.09e22,3)}\\text{ m}$ (1)`]],
+     ['D','Why longer',['The galaxy is moving away (space is expanding), which stretches the waves we receive (1)']],
+     ['X','Mistakes and misconceptions',['Using the observed wavelength instead of the laboratory wavelength in z = Δλ/λ.','Mixing units of H₀: v must be in km s⁻¹ to give d in Mpc.','Thinking the galaxy is moving through space away from us at the centre. All distant galaxies recede because space itself expands.']]]};
+}},
+{id:'p_space6',subj:'phys',name:'Space 6',sub:'Age of the Universe from the Hubble constant',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const H0=RS(60,80,1),Hs=H0*1e3/3.09e22,t=1/Hs,ty=t/3.156e7;
+  return{q:[`Measurements give the Hubble constant as ${H0} km s⁻¹ Mpc⁻¹. (1 Mpc = 3.09 × 10²² m, 1 year = 3.156 × 10⁷ s)`,
+   {t:'a) Convert the Hubble constant to s⁻¹.',m:2},
+   {t:'b) Estimate the age of the Universe in years.',m:2},
+   {t:'c) State the assumption made in this estimate.',m:1},
+   {t:'d) Explain why there is uncertainty in the value of the Hubble constant.',m:2}],
+  p:[['A','H₀ in s⁻¹',[`$H_0 = \\dfrac{${H0}\\times 10^{3}\\text{ m s}^{-1}}{3.09\\times 10^{22}\\text{ m}}$ (1)`,`$H_0 = ${L(Hs,3)}\\text{ s}^{-1}$ (1)`]],
+     ['B','Age',[`$t = \\dfrac{1}{H_0} = ${L(t,3)}\\text{ s}$ (1)`,`$= ${L(ty,3)}\\text{ years}$ (1)`]],
+     ['C','Assumption',['The galaxies have been moving apart at a constant speed since the Big Bang (1)']],
+     ['D','Uncertainty',['Distances to distant galaxies are hard to measure (they rely on standard candles whose luminosities are uncertain) (1)','Galaxies also have their own motion, and the expansion rate may have changed over time (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting to convert km to m.','Thinking the Big Bang happened at a point in space. It happened everywhere; space itself expanded.','Thinking 1/H₀ is the exact age. It is an estimate assuming constant expansion.']]]};
+}},
+{id:'p_space7',subj:'phys',name:'Space 7',sub:'Hertzsprung–Russell diagram: placing stars from L and T',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const st=Pick(['red giant',RS(100,1000,50),RS(3500,4500,100)],['white dwarf',RS(0.001,0.01,0.001),RS(10000,25000,1000)],['main sequence',RS(0.5,5,0.5),RS(5000,7000,100)],['supergiant',RS(1e4,1e5,1e4),RS(3500,12000,500)]);
+  const [cls,Lr,T]=st,Ts=5800,rr=Math.sqrt(Lr)*(Ts/T)**2;
+  return{q:[`A star has a luminosity of ${Sig(Lr,3)} times that of the Sun and a surface temperature of ${T} K. The Sun's surface temperature is 5800 K.`,
+   {t:'a) Calculate the radius of the star as a multiple of the Sun\'s radius.',m:2},
+   {t:'b) State where the star would appear on a Hertzsprung–Russell diagram, and what type of star it is.',m:2},
+   {t:'c) Describe the life cycle of a star of about one solar mass after the main sequence.',m:3}],
+  p:[['A','Radius',['$L = 4\\pi r^2\\sigma T^4$, so $\\dfrac{r}{r_\\odot} = \\sqrt{\\dfrac{L}{L_\\odot}}\\left(\\dfrac{T_\\odot}{T}\\right)^2$ (1)',`$\\dfrac{r}{r_\\odot} = \\sqrt{${Sig(Lr,3)}}\\times\\left(\\dfrac{5800}{${T}}\\right)^2 = ${L(rr,3)}$ (1)`]],
+     ['B','On the diagram',[cls==='red giant'?'Top right: cool but very luminous (1)':cls==='white dwarf'?'Bottom left: hot but very dim (1)':cls==='main sequence'?'On the main sequence, near the Sun (the diagonal band) (1)':'Across the very top: extremely luminous (1)',`It is a ${cls}${cls==='main sequence'?' star':''} (radius ${Sig(rr,2)} × the Sun's) (1)`]],
+     ['C','Life cycle',['When hydrogen in the core runs out, the core contracts and heats up and the outer layers expand and cool: a red giant (1)','Helium fuses in the core; eventually the outer layers are lost as a planetary nebula (1)','The core remains as a hot, dense white dwarf which cools slowly (1)']],
+     ['X','Mistakes and misconceptions',['Reading the temperature axis the wrong way: on an HR diagram temperature increases to the left.','Thinking all bright stars are hot. Red giants are cool but huge.','Thinking the Sun will become a supernova or black hole. It is not massive enough.']]]};
+}},
+{id:'p_space8',subj:'phys',name:'Space 8',sub:'Galaxy rotation and dark matter',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const rk=RS(20,60,5),r=rk*3.09e19,v=RS(180,260,10)*1e3,M=v*v*r/GG,Ms=1.99e30,vis=RS(0.1,0.3,0.05)*M,vk=Math.sqrt(GG*vis/r);
+  return{q:[`A star orbits the centre of a spiral galaxy at a distance of ${rk} kpc, with an orbital speed of ${v/1000} km s⁻¹. (1 kpc = 3.09 × 10¹⁹ m, G = 6.67 × 10⁻¹¹ N m² kg⁻², solar mass = 1.99 × 10³⁰ kg)`,
+   {t:'a) Calculate the mass of the galaxy inside this orbit.',m:3},
+   {t:`b) The mass of the visible stars and gas inside the orbit is estimated as ${Sci(vis,2)} kg. Calculate the orbital speed this mass alone would produce.`,m:2},
+   {t:'c) Explain how these results support the idea of dark matter.',m:2}],
+  p:[['A','Mass',['$\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}$, so $M = \\dfrac{v^2r}{G}$ (1)',`$M = \\dfrac{(${L(v,3)})^2\\times ${L(r,3)}}{6.67\\times 10^{-11}}$ (1)`,`$M = ${L(M,3)}\\text{ kg}$ ($${L(M/Ms,3)}$ solar masses) (1)`]],
+     ['B','Speed from visible mass',['$v = \\sqrt{\\dfrac{GM}{r}}$ (1)',`$v = ${L(vk,3)}\\text{ m s}^{-1}$ (1)`]],
+     ['C','Dark matter',[`The measured speed needs about ${F(M/vis,0)} times more mass than we can see (1)`,'So there must be extra mass that does not emit light: dark matter (1)']],
+     ['X','Mistakes and misconceptions',['Forgetting to convert kpc and km s⁻¹ to SI units.','Thinking dark matter is just dust or dark gas clouds. Those would absorb or emit radiation we can detect.','Expecting all stars to orbit at the same speed as in a solar system. In galaxies the rotation curves stay flat far out.']]]};
 }},
 {id:'p_suvat1',subj:'phys',name:'SUVAT 1',sub:'Cyclist speeding up: distance and acceleration',gen(){
   let a1=0,a2=0;while(!(a2>a1)){a1=R(20)+10;a2=R(20)+30}
@@ -30264,6 +30670,8 @@ const PAREAS=[
  ["Gas Laws and Kinetic Theory",[['p_gas1','P'],['p_gas2','P'],['p_gas3','P'],['p_gas4','P'],['p_gas5','P'],['p_gas6','P']]],
  ["Radioactivity",[['p_rad1','P'],['p_rad2','P'],['p_rad3','P'],['p_rad4','P'],['p_rad5','P'],['p_rad6','P'],['p_rad7','P']]],
  ["Nuclear Energy",[['p_nuc1','P'],['p_nuc2','P'],['p_nuc3','P'],['p_nuc4','P'],['p_nuc5','P']]],
+ ["Particle Physics",[['p_part1','P'],['p_part2','P'],['p_part3','P'],['p_part4','P'],['p_part5','P'],['p_part6','P'],['p_part7','P'],['p_part8','P']]],
+ ["Space",[['p_space1','P'],['p_space2','P'],['p_space3','P'],['p_space4','P'],['p_space5','P'],['p_space6','P'],['p_space7','P'],['p_space8','P']]],
  ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
 const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
  ['Year 13 June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
@@ -30298,7 +30706,7 @@ const SUBJ={maths:'A level Maths',phys:'A level Physics',y10:'Year 10',y11:'Year
 const MKA={open:false,note:''}; // private tab state (see MKA section below)
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]]];
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
-const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy']; // physics areas taught in Year 13; the rest are Year 12
+const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy','Particle Physics','Space']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
