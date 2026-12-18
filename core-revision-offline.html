@@ -332,7 +332,7 @@ const mcRow=o=>`<div class="mcq">${o.map((x,i)=>`<span><b>${'ABCD'[i]}</b>${math
 function mcq(right,wrong){const o=shuf([right,...wrong]);return{html:mcRow(o),l:'ABCD'[o.indexOf(right)]}}
 const tbl=rows=>'<div class="scroll"><table class="gm">'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+math(String(c))+'</td>').join('')+'</tr>').join('')+'</table></div>';
 const T=[
-{id:'a25_1h_01',subj:'gcse',name:'Simultaneous Equations',sub:'Based on AQA June 2025 Paper 1H Q1 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_01',subj:'gcse',name:'Simultaneous Equations (AQA 2025 1H Q1)',sub:'Based on AQA June 2025 Paper 1H Q1 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -375,7 +375,7 @@ const T=[
   p:[['A','Solution',[`Subtract to remove $${v1}$: $${Pl([b-d,v2])} = ${c-e}$ M1`,`$${v2} = ${y}$ A1`,`Substitute: $${a}${v1} ${Sg(b*y)} = ${c}$ so $${v1} = ${x}$ A1`]],
      ['X','Mistakes and misconceptions',['Adding when the coefficients have the SAME sign. Same sign, subtract.','Sign slips when subtracting a negative number.','Not substituting back to find the second letter.']]]};
 }},
-{id:'a25_1h_02',subj:'gcse',name:'Inequalities with Decimals',sub:'Based on AQA June 2025 Paper 1H Q2 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_02',subj:'gcse',name:'Inequalities with Decimals (AQA 2025 1H Q2)',sub:'Based on AQA June 2025 Paper 1H Q2 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -417,7 +417,7 @@ const T=[
   p:[['A','Solution',[`Multiply each part by ${k}: $${Fx(lo*k)} < n < ${Fx(hi*k)}$ M1`,`$n = ${x}$ A1`]],
      ['X','Mistakes and misconceptions',['Multiplying only one side of the inequality.','Giving a decimal answer when n must be an integer.','Multiplying decimals wrongly: split it, e.g. 1.07 × 9 = 9 + 0.63.']]]};
 }},
-{id:'a25_1h_03',subj:'gcse',name:'Density',sub:'Based on AQA June 2025 Paper 1H Q3 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_03',subj:'gcse',name:'Density (AQA 2025 1H Q3)',sub:'Based on AQA June 2025 Paper 1H Q3 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -461,7 +461,7 @@ const T=[
   :{q:[{t:`A solid ${mat} has a mass of ${Fx(r*v)} g. Its density is ${Fx(r)} g/cm³. Work out the volume of the solid.`,m:2}],
   p:[['A','Volume',[`volume = mass ÷ density = $${Fx(r*v)}\\div ${Fx(r)}$ M1`,`${v} cm³ A1`]],['X','Mistakes and misconceptions',['Multiplying instead of dividing. Volume = mass ÷ density.','Use the formula triangle: m on top, d and v underneath.','Wrong units: the answer is in cm³.']]]};
 }},
-{id:'a25_1h_04',subj:'gcse',name:'Interquartile Range',sub:'Based on AQA June 2025 Paper 1H Q4 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_04',subj:'gcse',name:'Interquartile Range (AQA 2025 1H Q4)',sub:'Based on AQA June 2025 Paper 1H Q4 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -505,7 +505,7 @@ const T=[
      ['B','IQR',[`Lower quartile is the ${Od((n+1)/4)} value: ${q1}; upper quartile is the ${Od(3*(n+1)/4)} value: ${q3} M1`,`IQR = ${q3} − ${q1} = ${q3-q1} A1`]],
      ['X','Mistakes and misconceptions',['Not putting the numbers in order first.','Giving the range (largest − smallest) instead of UQ − LQ.','Using the (n+1)/4 position as the value itself.']]]};
 }},
-{id:'a25_1h_05',subj:'gcse',name:'Comparing Distributions',sub:'Based on AQA June 2025 Paper 1H Q5',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_05',subj:'gcse',name:'Comparing Distributions (AQA 2025 1H Q5)',sub:'Based on AQA June 2025 Paper 1H Q5',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -550,7 +550,7 @@ const T=[
   p:[['A','Answers',[...pick.map((s,i)=>`${'abc'[i]}) ${s[1]} B1`),'The mean compares averages; the range compares spread. The table gives no information about group sizes or single values.']],
      ['X','Mistakes and misconceptions',['Thinking a bigger range means a better result. Range measures spread (consistency), not average.','Saying "true" about the number of people: the table does not tell you.','A bigger range does not tell you which group had the highest single value.']]]};
 }},
-{id:'a25_1h_06',subj:'gcse',name:'Standard Form Calculations',sub:'Based on AQA June 2025 Paper 1H Q6 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_06',subj:'gcse',name:'Standard Form Calculations (AQA 2025 1H Q6)',sub:'Based on AQA June 2025 Paper 1H Q6 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -594,7 +594,7 @@ const T=[
      ['B','Part b',[`$${b}\\times ${c} = ${Nc(pr)}$ M1`,`$${Nc(pr)}\\times 10^{${p}} = ${Sci(Fx(m2),e2)}$ A1`]],
      ['X','Mistakes and misconceptions',['Writing 12 × 10⁷: the first number must be at least 1 and less than 10.','Moving the decimal point the wrong way when dividing by 100.','Adding the zeros from 40 × 30 and then forgetting them in the power.']]]};
 }},
-{id:'a25_1h_07',subj:'gcse',name:'Frequency Trees',sub:'Based on AQA June 2025 Paper 1H Q7',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_07',subj:'gcse',name:'Frequency Trees (AQA 2025 1H Q7)',sub:'Based on AQA June 2025 Paper 1H Q7',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -639,7 +639,7 @@ const T=[
   p:[['A','Frequency tree',[`${g1}: $${N}\\div ${r+1} = ${y1}$; ${g2}: ${y2} M1 A1`,`${g1}, ${w}: $${M} - ${m2} = ${M-m2}$; ${g1}, ${nw}: ${y1-(M-m2)} M1`,`${g2}, ${w}: ${m2}; ${g2}, ${nw}: ${y2-m2} A1`]],
      ['X','Mistakes and misconceptions',[`Dividing ${N} by ${r} instead of by ${r+1}: a ratio 1 : ${r} has ${r+1} parts.`,`Putting ${M} on a branch: it is the total for "${w}" across both groups.`,'Each pair of branches must add up to the number they come from.']]]};
 }},
-{id:'a25_1h_08',subj:'gcse',name:'Fractions and Order of Operations',sub:'Based on AQA June 2025 Paper 1H Q8 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_08',subj:'gcse',name:'Fractions and Order of Operations (AQA 2025 1H Q8)',sub:'Based on AQA June 2025 Paper 1H Q8 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -682,7 +682,7 @@ const T=[
   p:[['A','Solution',[`Divide first: $\\dfrac{${c}}{${d}}\\times\\dfrac{${f}}{${e}} = ${Fl(q)}$ M1`,`$\\dfrac{${a}}{${b}} + ${Fl(q)}$ with a common denominator M1`,`$${Fl(r)}$ A1`]],
      ['X','Mistakes and misconceptions',['Adding first. Division comes before addition (BIDMAS).','Flipping the wrong fraction when dividing: flip the one you divide BY.','Adding numerators and denominators: 1/2 + 1/3 is not 2/5.']]]};
 }},
-{id:'a25_1h_09',subj:'gcse',name:'Reciprocals',sub:'Based on AQA June 2025 Paper 1H Q9',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_09',subj:'gcse',name:'Reciprocals (AQA 2025 1H Q9)',sub:'Based on AQA June 2025 Paper 1H Q9',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -727,7 +727,7 @@ const T=[
   p:[['A','Answer',[greatest?`$x = \\dfrac{${ans[0]}}{${ans[1]}}$ gives $y = \\dfrac{${ans[1]}}{${ans[0]}}$, the largest B1`:`$x = ${ng}$ gives a negative $y$, the smallest B1`]],
      ['X','Mistakes and misconceptions',['Picking the biggest x. For positive x, a SMALLER x gives a BIGGER 1/x.','Forgetting that a negative x gives a negative y.','The reciprocal of a fraction flips it: 1 ÷ 2/5 = 5/2.']]]};
 }},
-{id:'a25_1h_10',subj:'gcse',name:'Area and Quadratic Equations',sub:'Based on AQA June 2025 Paper 1H Q10',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_10',subj:'gcse',name:'Area and Quadratic Equations (AQA 2025 1H Q10)',sub:'Based on AQA June 2025 Paper 1H Q10',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -770,7 +770,7 @@ const T=[
   p:[['A','Solution',[`$(x + ${a})(x - ${b}) = ${A}$ M1`,`$${Pl([1,'x^2'],[a-b,'x'],[-a*b-A,''])} = 0$ M1`,`$(x - ${x})(x ${Sg(-r2)}) = 0$ M1`,`$x = ${x}$ (the other solution makes a length negative) A1`]],
      ['X','Mistakes and misconceptions',['Not setting the quadratic equal to 0 before factorising.','Keeping the negative solution: a length cannot be negative.','Expanding (x + a)(x − b) with the wrong sign on the constant term.']]]};
 }},
-{id:'a25_1h_11',subj:'gcse',name:'Translations and Rotations',sub:'Based on AQA June 2025 Paper 1H Q11',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_11',subj:'gcse',name:'Translations and Rotations (AQA 2025 1H Q11)',sub:'Based on AQA June 2025 Paper 1H Q11',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -815,7 +815,7 @@ const T=[
      ['B','Rotation',[`Rotation 180° B1`,`about the point (${cx}, ${cy}), the midpoint of the centres of A and B B1`]],
      ['X','Mistakes and misconceptions',['Writing the vector upside down: top number is across (x), bottom is up (y).','Not saying the angle AND the centre for a rotation.','For 180° no direction is needed, but for 90° you must say clockwise or anticlockwise.']]]};
 }},
-{id:'a25_1h_12',subj:'gcse',name:'Ratio Difference Problems',sub:'Based on AQA June 2025 Paper 1H Q12',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_12',subj:'gcse',name:'Ratio Difference Problems (AQA 2025 1H Q12)',sub:'Based on AQA June 2025 Paper 1H Q12',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -858,7 +858,7 @@ const T=[
   p:[['A','Solution',[`Difference = ${a} − ${b} = ${a-b} parts = £${(a-b)*u} M1`,`1 part = £${u} M1`,`Total = ${a+b} × ${u} = £${(a+b)*u} A1`]],
      ['X','Mistakes and misconceptions',[`Dividing £${(a-b)*u} by ${a+b}: the £${(a-b)*u} is the DIFFERENCE, which is ${a-b} parts.`,'Giving one share instead of the total.','Writing the ratio the wrong way round.']]]};
 }},
-{id:'a25_1h_13',subj:'gcse',name:'Cube Numbers',sub:'Based on AQA June 2025 Paper 1H Q13 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_13',subj:'gcse',name:'Cube Numbers (AQA 2025 1H Q13)',sub:'Based on AQA June 2025 Paper 1H Q13 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -900,7 +900,7 @@ const T=[
   p:[['A','Solution',[`$${n}.5$ is between ${n} and ${n+1}, so $${n}.5^3$ is between $${n}^3 = ${n**3}$ and $${n+1}^3 = ${(n+1)**3}$ M1`,`$${d} - ${c} = ${(n+1)**3} - ${n**3} = ${(n+1)**3-n**3}$ A1`,`(Check: $${n}.5^3 = ${Fx(v)}$, but you do not need to work it out.)`]],
      ['X','Mistakes and misconceptions',[`Working out ${n}.5 × 3 instead of ${n}.5 cubed.`,'Spending time on the long multiplication: think about which whole numbers it lies between.','Using square numbers instead of cube numbers.']]]};
 }},
-{id:'a25_1h_14',subj:'gcse',name:'Exponential Graphs',sub:'Based on AQA June 2025 Paper 1H Q14',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_14',subj:'gcse',name:'Exponential Graphs (AQA 2025 1H Q14)',sub:'Based on AQA June 2025 Paper 1H Q14',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -942,7 +942,7 @@ const T=[
   p:[['A','Table',[`$y$ values: $${ys2.join(',\\ ')}$ B2`]],['B','Graph',['Plot the points and join with a smooth curve that gets steeper. It never touches the x-axis. B2']],['C','Estimate',[`$x \\approx ${Fx(Math.log(a===2?5:6)/Math.log(a),1)}$ (accept a reading from your graph) B1`]],
      ['X','Mistakes and misconceptions',[`Thinking $${a}^{-1}$ is negative: it is $\\tfrac{1}{${a}}$.`,`Thinking $${a}^0 = 0$: any number to the power 0 is 1.`,'Joining points with straight lines instead of a smooth curve.']]]};
 }},
-{id:'a25_1h_15',subj:'gcse',name:'Circle Theorems',sub:'Based on AQA June 2025 Paper 1H Q15',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_15',subj:'gcse',name:'Circle Theorems (AQA 2025 1H Q15)',sub:'Based on AQA June 2025 Paper 1H Q15',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -987,7 +987,7 @@ const T=[
   p:[['A','Solution',[`Angle BAC = ${b}° (base angles of an isosceles triangle) B1`,`Angle ACB = 180 − 2 × ${b} = ${180-2*b}°, so angle ACD = 180 − ${180-2*b} = ${2*b}° (angles on a straight line) M1`,`Angle ADC = 90° (angle in a semicircle) B1`,`$x = 180 - 90 - ${2*b} = ${90-2*b}$° A1`]],
      ['X','Mistakes and misconceptions',['Missing the angle in a semicircle: an angle at the circumference standing on a diameter is 90°.','Using the wrong equal angles: AC = BC, so the equal angles are at A and B.','Not giving reasons. Every step needs a geometric reason.']]]};
 }},
-{id:'a25_1h_16',subj:'gcse',name:'Venn Diagrams and Set Notation',sub:'Based on AQA June 2025 Paper 1H Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_16',subj:'gcse',name:'Venn Diagrams and Set Notation (AQA 2025 1H Q16)',sub:'Based on AQA June 2025 Paper 1H Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1030,7 +1030,7 @@ const T=[
   p:[['A','Answers',[...ch.map((c,i)=>`$${c[0]}$ → ${labs[order.indexOf(i)]}`),'B3 for all four correct (B2 for two or three, B1 for one)']],
      ['X','Mistakes and misconceptions',["∩ means AND (overlap); ∪ means OR (either or both).","A' means NOT in A: everything outside circle A, including outside both circles.",'Forgetting the region outside both circles.']]]};
 }},
-{id:'a25_1h_17',subj:'gcse',name:'Tree Diagrams',sub:'Based on AQA June 2025 Paper 1H Q17',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_17',subj:'gcse',name:'Tree Diagrams (AQA 2025 1H Q17)',sub:'Based on AQA June 2025 Paper 1H Q17',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1075,7 +1075,7 @@ const T=[
      ['B','Probability',[`$${Fr(1,rn)}\\times ${Fl(Fs([1,1],ph))}$ M1`,`$${Fl(Fm([1,rn],Fs([1,1],ph)))}$ A1`]],
      ['X','Mistakes and misconceptions',['Halving the wrong branch: it is the "on time" probability that halves, so "not on time" goes UP.','Adding along the branches instead of multiplying.','Each pair of branches must add up to 1.']]]};
 }},
-{id:'a25_1h_18',subj:'gcse',name:'Exact Trig Values',sub:'Based on AQA June 2025 Paper 1H Q18 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_18',subj:'gcse',name:'Exact Trig Values (AQA 2025 1H Q18)',sub:'Based on AQA June 2025 Paper 1H Q18 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1121,7 +1121,7 @@ const T=[
   p:[['A','Solution',[`$${n1} = ${vs(n1)}$, $${n2} = ${vs(n2)}$, $${dn} = ${vs(dn)}$ B1`,`Multiply the top, then divide by $${vs(dn)}$ (rationalise any surd in the denominator) M1`,`$= \\dfrac{\\sqrt{${res[2]}}}{${res[1]}}$ A1`]],
      ['X','Mistakes and misconceptions',['Mixing up sin 30° = 1/2 with sin 60° = √3/2.','Leaving a surd in the denominator: multiply top and bottom by that surd.','√2 × √3 = √6, not √5.']]]};
 }},
-{id:'a25_1h_19',subj:'gcse',name:'Fractional and Negative Indices',sub:'Based on AQA June 2025 Paper 1H Q19 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_19',subj:'gcse',name:'Fractional and Negative Indices (AQA 2025 1H Q19)',sub:'Based on AQA June 2025 Paper 1H Q19 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1165,7 +1165,7 @@ const T=[
      ['B','Part b',[`$${Nc(val)} = ${base}^{${k}}$ M1`,`$n = ${Fr(k,root)}$ A1`]],
      ['X','Mistakes and misconceptions',['Making the answer negative: a negative power means reciprocal, not negative.','Doing the 3 and 2 the wrong way: the denominator 2 is the square root.','Writing √ as power 2 instead of power 1/2.']]]};
 }},
-{id:'a25_1h_20',subj:'gcse',name:'Adding Surds',sub:'Based on AQA June 2025 Paper 1H Q20 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_20',subj:'gcse',name:'Adding Surds (AQA 2025 1H Q20)',sub:'Based on AQA June 2025 Paper 1H Q20 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1207,7 +1207,7 @@ const T=[
   p:[['A','Solution',[`$\\sqrt{${cs[0]**2*n}} = \\sqrt{${cs[0]**2}}\\sqrt{${n}} = ${cs[0]}\\sqrt{${n}}$ M1`,`$${cs[0]}\\sqrt{${n}} + ${cs[1]}\\sqrt{${n}} ${sg>0?'+':'-'} ${cs[2]}\\sqrt{${n}}$ M1`,`$${tot}\\sqrt{${n}}$ A1`]],
      ['X','Mistakes and misconceptions',['Adding the numbers under the roots: √a + √b is not √(a + b).','Using a factor that is not a square number.','Not simplifying fully: always look for the largest square factor.']]]};
 }},
-{id:'a25_1h_21',subj:'gcse',name:'Transforming Graphs',sub:'Based on AQA June 2025 Paper 1H Q21',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_21',subj:'gcse',name:'Transforming Graphs (AQA 2025 1H Q21)',sub:'Based on AQA June 2025 Paper 1H Q21',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1252,7 +1252,7 @@ const T=[
   p:[...T.map((t,i)=>['AB'[i],'y = '+t[0].replace(/-/g,'−'),[t[2]+' B1',`Corners: ${pts.map(t[1]).map(c).join(', ')} B1`]]),
      ['X','Mistakes and misconceptions',['f(x − 1) moves the graph RIGHT, not left. Changes inside the bracket act the "opposite" way on x.','−f(x) reflects in the x-axis; f(−x) reflects in the y-axis.','Moving only some of the points.']]]};
 }},
-{id:'a25_1h_22',subj:'gcse',name:'Dividing a Line Segment',sub:'Based on AQA June 2025 Paper 1H Q22',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_22',subj:'gcse',name:'Dividing a Line Segment (AQA 2025 1H Q22)',sub:'Based on AQA June 2025 Paper 1H Q22',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1295,7 +1295,7 @@ const T=[
   p:[['A','Solution',[`From E to G: $x$ changes by ${G[0]-E[0]}, $y$ changes by ${G[1]-E[1]} M1`,`$${Fr(r,k)}$ of these: ${(G[0]-E[0])*r/k} and ${(G[1]-E[1])*r/k} M1`,`F = $${c(Fp)}$ A1`]],
      ['X','Mistakes and misconceptions',['Finding the midpoint instead of the fraction of the way.','Starting from G instead of E.','Sign slips with negative coordinates: work out G − E carefully.']]]};
 }},
-{id:'a25_1h_23',subj:'gcse',name:'Completing the Square',sub:'Based on AQA June 2025 Paper 1H Q23',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_23',subj:'gcse',name:'Completing the Square (AQA 2025 1H Q23)',sub:'Based on AQA June 2025 Paper 1H Q23',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1337,7 +1337,7 @@ const T=[
   p:[['A','Part a',[`$(x ${Sg(a)})^2 - ${a*a}$ M1`,`$(x ${Sg(a)})^2 ${Sg(b)}$ A1`]],['B','Part b',[`$x = ${p}$ B1`,`$(${p}, ${q})$ B1`]],
      ['X','Mistakes and misconceptions',['Using the whole x coefficient in the bracket: halve it.','Adding the square instead of subtracting it.',`Turning point sign: $(x - ${Math.abs(p)})^2$ gives $x = ${Math.abs(p)}$, not $-${Math.abs(p)}$.`]]]};
 }},
-{id:'a25_1h_24',subj:'gcse',name:'Algebraic Fractions Proof',sub:'Based on AQA June 2025 Paper 1H Q24',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_24',subj:'gcse',name:'Algebraic Fractions Proof (AQA 2025 1H Q24)',sub:'Based on AQA June 2025 Paper 1H Q24',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1379,7 +1379,7 @@ const T=[
   p:[['A','Proof',[`Numerator: $${m}x^2(${p*p}x^2 - 1) = ${m}x^2(${p}x + 1)(${p}x - 1)$ M1`,`Denominators: $-(${p}x + 1)$ and $${n}(${p}x - 1)$ M1`,`Cancel: $\\dfrac{${m}x^2}{-${n}} = ${-k===-1?'-':-k}x^2$ A1`,`$x^2 \\ge 0$ for all $x$, so $${-k===-1?'-':-k}x^2 \\le 0$: never positive A1`]],
      ['X','Mistakes and misconceptions',['Missing the difference of two squares in the numerator.','Losing the minus sign from −2x − 1 = −(2x + 1).','Ending without the reason: x² is never negative.']]]};
 }},
-{id:'a25_1h_25',subj:'gcse',name:'Probability with Algebra',sub:'Based on AQA June 2025 Paper 1H Q25',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_1h_25',subj:'gcse',name:'Probability with Algebra (AQA 2025 1H Q25)',sub:'Based on AQA June 2025 Paper 1H Q25',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1422,7 +1422,7 @@ const T=[
   p:[['A','Solution',[`$\\dfrac{${b}}{n}\\times\\dfrac{${b-1}}{n-1} = \\dfrac{1}{${k}}$ M1`,`$${b*(b-1)}\\times ${k} = n(n-1)$ M1`,`$n^2 - n - ${c0} = 0$ A1`,`$(n - ${n})(n ${Sg(n-1)}) = 0$ M1`,`$n = ${n}$ A1`]],
      ['X','Mistakes and misconceptions',['Using n for both picks: the second pick is out of n − 1.','Keeping the negative solution: n is a number of counters.','Forgetting to multiply out n(n − 1) to get a quadratic.']]]};
 }},
-{id:'a25_2h_01',subj:'gcse',name:'HCF, LCM and Prime Factors',sub:'Based on AQA June 2025 Paper 2H Q1',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_01',subj:'gcse',name:'HCF, LCM and Prime Factors (AQA 2025 2H Q1)',sub:'Based on AQA June 2025 Paper 2H Q1',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1464,7 +1464,7 @@ const T=[
   p:[['A','HCF',[`${gcd(a,b)} B1`]],['B','LCM',[`${lcm(c,d)} B1`]],['C','Prime factors',[`$${PFs(PF(n))}$ B1`]],
      ['X','Mistakes and misconceptions',['Mixing up HCF and LCM: the HCF is at most the smaller number; the LCM is at least the larger.','Multiplying the two numbers to get the LCM: that only works if they share no factors.','Including 1 or a non-prime in a prime factor product.']]]};
 }},
-{id:'a25_2h_02',subj:'gcse',name:'Horizontal and Vertical Lines',sub:'Based on AQA June 2025 Paper 2H Q2',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_02',subj:'gcse',name:'Horizontal and Vertical Lines (AQA 2025 2H Q2)',sub:'Based on AQA June 2025 Paper 2H Q2',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1509,7 +1509,7 @@ const T=[
   p:[['A',`Line ${lA}`,[`$x = ${k}$ B1`]],['B',`Line ${lB}`,[ask?'Gradient 0 (it is horizontal) B1':`$y = ${c}$ B1`]],
      ['X','Mistakes and misconceptions',['Mixing up x = k and y = k. A vertical line has every x-value the same, so it is x = k.','Saying a horizontal line has gradient 1 or "no gradient": it is 0.','A vertical line is infinitely steep, so its gradient cannot be written as a number.']]]};
 }},
-{id:'a25_2h_03',subj:'gcse',name:'Time Series',sub:'Based on AQA June 2025 Paper 2H Q3',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_03',subj:'gcse',name:'Time Series (AQA 2025 2H Q3)',sub:'Based on AQA June 2025 Paper 2H Q3',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1553,7 +1553,7 @@ const T=[
      ['B','Estimate',[`From day 2 the views fall by about ${Nt(dr)} a day, so day 7 ≈ ${Nt(est)} views (accept ${Nt(est-5000)} to ${Nt(est+5000)}) M1`,`$${Nc(est)}\\times ${pp} = ${Fx(est*pp)}$p M1`,`£${F(est*pp/100,2)} A1`]],
      ['X','Mistakes and misconceptions',['Forgetting to convert pence to pounds: divide by 100.','Using day 1 in the trend: it does not follow the pattern.','Joining points with a curve or a line of best fit: a time series joins points with straight lines.']]]};
 }},
-{id:'a25_2h_04',subj:'gcse',name:'Percentages of Percentages',sub:'Based on AQA June 2025 Paper 2H Q4',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_04',subj:'gcse',name:'Percentages of Percentages (AQA 2025 2H Q4)',sub:'Based on AQA June 2025 Paper 2H Q4',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1596,7 +1596,7 @@ const T=[
   p:[['A','Solution',[`${c1}: $${a}\\%$ of $${r}\\% = ${Fx(r*a/100)}\\%$ M1`,`${c2}: $${b}\\%$ of $${100-r}\\% = ${Fx((100-r)*b/100)}\\%$ M1`,`$${Fx(tot)}\\%$ A1`]],
      ['X','Mistakes and misconceptions',[`Adding ${a}% and ${b}% or averaging them: the groups are different sizes.`,`Forgetting the ${c2} ${it} are ${100-r}%, not ${r}%.`,'Tip: imagine 100 items to make the percentages into numbers.']]]};
 }},
-{id:'a25_2h_05',subj:'gcse',name:'Error Intervals',sub:'Based on AQA June 2025 Paper 2H Q5',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_05',subj:'gcse',name:'Error Intervals (AQA 2025 2H Q5)',sub:'Based on AQA June 2025 Paper 2H Q5',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1638,7 +1638,7 @@ const T=[
   p:[['A','Error interval',[`${L-5} cm ≤ length < ${L+5} cm B2`]],['B','Upper bound',[`Upper bound of one: ${m} m + 5 cm = ${Fx(m+0.05)} m M1`,`$${k}\\times ${Fx(m+0.05)} = ${Fx(ub)}$ m, which is less than ${th} m A1`]],
      ['X','Mistakes and misconceptions',['Using ± 10 instead of ± half of 10.','Writing ≤ for the upper bound: the upper bound itself would round up.','Working in mixed units: convert 5 cm to 0.05 m.']]]};
 }},
-{id:'a25_2h_06',subj:'gcse',name:'Factors of Expressions',sub:'Based on AQA June 2025 Paper 2H Q6',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_06',subj:'gcse',name:'Factors of Expressions (AQA 2025 2H Q6)',sub:'Based on AQA June 2025 Paper 2H Q6',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1680,7 +1680,7 @@ const T=[
   p:[['A','Answer',[`$${a}x + ${a*b} = ${a}(x + ${b})$, so $x + ${b}$ is a factor B1`]],
      ['X','Mistakes and misconceptions',[`Choosing $${a}x$: it divides the first term but not the whole expression.`,`Choosing $x + ${a*b}$ because the number matches.`,'Factorise first, then look for the bracket.']]]};
 }},
-{id:'a25_2h_07',subj:'gcse',name:'Probability Tables',sub:'Based on AQA June 2025 Paper 2H Q7',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_07',subj:'gcse',name:'Probability Tables (AQA 2025 2H Q7)',sub:'Based on AQA June 2025 Paper 2H Q7',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1722,7 +1722,7 @@ const T=[
   p:[['A','Solution',[`P(C) = ${Fx(pb)} + 0.1 = ${Fx(pc)} M1`,`P(D) + P(E) = 1 − (${Fx(pa)} + ${Fx(pb)} + ${Fx(pc)}) = ${Fx(1-pa-pb-pc)} M1`,`P(D) = ${Fx(pd,4)} A1`]],
      ['X','Mistakes and misconceptions',['Forgetting that all the probabilities add up to 1.','Not halving at the end: D and E share what is left.','Decimal slips: line the decimal points up when subtracting from 1.']]]};
 }},
-{id:'a25_2h_08',subj:'gcse',name:'Circles and Sectors',sub:'Based on AQA June 2025 Paper 2H Q8',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_08',subj:'gcse',name:'Circles and Sectors (AQA 2025 2H Q8)',sub:'Based on AQA June 2025 Paper 2H Q8',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1765,7 +1765,7 @@ const T=[
   p:[['A','Area',[`$r = ${C}\\div 2\\pi = ${F(r,3)}$ M1`,`Area $= \\tfrac{1}{4}\\pi r^2$ M1`,`${F(A,1)} cm² A1`]],['B','Effect',[`The area is ${dir} than the answer to part a B1`]],
      ['X','Mistakes and misconceptions',['Using the circumference as the radius.','Using C ÷ π (the diameter) as the radius.','Finding the whole circle and forgetting to divide by 4.']]]};
 }},
-{id:'a25_2h_09',subj:'gcse',name:'Percentage Increase Misconceptions',sub:'Based on AQA June 2025 Paper 2H Q9',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_09',subj:'gcse',name:'Percentage Increase Misconceptions (AQA 2025 2H Q9)',sub:'Based on AQA June 2025 Paper 2H Q9',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1807,7 +1807,7 @@ const T=[
   p:[['A','Answer',[`No. The increase is ${Nt(a*k-a)}, which is ${k-1} × ${Nt(a)}, so it is a ${(k-1)*100}% increase B1`]],
      ['X','Mistakes and misconceptions',[`Multiplying by ${k} means the new amount is ${k*100}% of the old amount, not a ${k*100}% increase.`,'Percentage increase = increase ÷ original × 100.','Doubling is a 100% increase.']]]};
 }},
-{id:'a25_2h_10',subj:'gcse',name:'Trigonometry',sub:'Based on AQA June 2025 Paper 2H Q10',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_10',subj:'gcse',name:'Trigonometry (AQA 2025 2H Q10)',sub:'Based on AQA June 2025 Paper 2H Q10',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1855,7 +1855,7 @@ const T=[
   p:[['A','Solution',[ty==='tan'?'Opposite and adjacent: tan M1':ty==='sin'?'Opposite and hypotenuse: sin M1':'Adjacent and hypotenuse: cos M1',`$x = ${s}\\${ty} ${ang}^\\circ$ M1`,`$x = ${F(val,1)}$ A1`]],
      ['X','Mistakes and misconceptions',['Labelling opposite and adjacent from the wrong angle.','Dividing when x is on top: if x is the side being found and it is on top, multiply.','Calculator in radians mode.']]]};
 }},
-{id:'a25_2h_11',subj:'gcse',name:'Angles in Regular Polygons',sub:'Based on AQA June 2025 Paper 2H Q11',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_11',subj:'gcse',name:'Angles in Regular Polygons (AQA 2025 2H Q11)',sub:'Based on AQA June 2025 Paper 2H Q11',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1900,7 +1900,7 @@ const T=[
   p:[['A','Solution',[`Interior angle = $180 - 360\\div ${n} = ${Fx(I)}$° M1`,k===2?`The triangle cut off is isosceles: $x = (180 - ${Fx(I)})\\div 2$ M1`:`The quadrilateral cut off has angles ${Fx(I)}°, ${Fx(I)}°, $x$, $x$: $x = (360 - 2\\times ${Fx(I)})\\div 2$ M1`,`$x = ${Fx(x)}$° A1`]],
      ['X','Mistakes and misconceptions',['Using the exterior angle where the interior angle is needed.','Not spotting the isosceles shape: the sides of a regular polygon are equal.','Angles in a quadrilateral add to 360°, in a triangle 180°.']]]};
 }},
-{id:'a25_2h_12',subj:'gcse',name:'Sampling and Percentages',sub:'Based on AQA June 2025 Paper 2H Q12',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_12',subj:'gcse',name:'Sampling and Percentages (AQA 2025 2H Q12)',sub:'Based on AQA June 2025 Paper 2H Q12',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1943,7 +1943,7 @@ const T=[
   p:[['A','Bias',[`They already go to a club, so they are more likely to say yes (or: the sample is too small) B1`]],['B','Not sure',[`1% = ${N*p1/100} ÷ ${p1} = ${Fx(N/100)} M1`,`Not sure = 100 − ${p1} − ${p2} = ${100-p1-p2}% M1`,`$${100-p1-p2}\\times ${Fx(N/100)} = ${N*(100-p1-p2)/100}$ A1`]],
      ['X','Mistakes and misconceptions',['Saying "it is not random" without saying WHY it is biased.',`Treating ${N*p1/100} as the total number of students.`,'Forgetting to find the "rest" percentage first.']]]};
 }},
-{id:'a25_2h_13',subj:'gcse',name:'Speed and Time Comparisons',sub:'Based on AQA June 2025 Paper 2H Q13',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_13',subj:'gcse',name:'Speed and Time Comparisons (AQA 2025 2H Q13)',sub:'Based on AQA June 2025 Paper 2H Q13',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -1986,7 +1986,7 @@ const T=[
   p:[['A','Solution',[`${A}: $${d}\\div ${s1} = ${F(t1,3)}$ hours M1`,`${B}: $${d1}\\div ${s2} + ${d-d1}\\div ${s3}$ M1`,`$= ${F(d1/s2,3)} + ${F((d-d1)/s3,3)} = ${F(t2,3)}$ hours A1`,`${t1<t2?A:B} takes less time A1`]],
      ['X','Mistakes and misconceptions',[`Averaging ${s2} and ${s3}: the distances are different, so the average speed is not their mean.`,'Converting decimal hours to minutes wrongly: 0.5 hours is 30 minutes, not 50.',`Forgetting ${B}'s second distance is ${d} − ${d1}.`]]]};
 }},
-{id:'a25_2h_14',subj:'gcse',name:'Identities',sub:'Based on AQA June 2025 Paper 2H Q14',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_14',subj:'gcse',name:'Identities (AQA 2025 2H Q14)',sub:'Based on AQA June 2025 Paper 2H Q14',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2028,7 +2028,7 @@ const T=[
   p:[['A','Solution',[`Compare $x$ terms: $${p}a = ${a*p}$, so $a = ${a}$ B1`,`Numbers: $${k}b + c = ${a*q}$ M1`,`For example $b = 1$, $c = ${a*q-k}$ (any positive integers with $${k}b + c = ${a*q}$) A1`]],
      ['X','Mistakes and misconceptions',['Expanding the bracket wrongly: multiply BOTH terms by a.','Choosing c = 0: c must be a positive integer.','≡ means true for every value of x, so match the coefficients.']]]};
 }},
-{id:'a25_2h_15',subj:'gcse',name:'Quadratic Formula',sub:'Based on AQA June 2025 Paper 2H Q15',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_15',subj:'gcse',name:'Quadratic Formula (AQA 2025 2H Q15)',sub:'Based on AQA June 2025 Paper 2H Q15',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2071,7 +2071,7 @@ const T=[
   p:[['A','Solution',[`$x = \\dfrac{${-b}\\pm\\sqrt{${b<0?'('+b+')':b}^2 - 4\\times ${a}\\times ${c<0?'('+c+')':c}}}{2\\times ${a}} = \\dfrac{${-b}\\pm\\sqrt{${D}}}{${2*a}}$ M1`,`$x = ${F(x1,2)}$ and $x = ${F(x2,2)}$ A1`]],
      ['X','Mistakes and misconceptions',['Sign errors with −b when b is negative.','Only dividing the square root by 2a, not the whole top.','Squaring a negative b without brackets on a calculator.']]]};
 }},
-{id:'a25_2h_16',subj:'gcse',name:'Depreciation',sub:'Based on AQA June 2025 Paper 2H Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_16',subj:'gcse',name:'Depreciation (AQA 2025 2H Q16)',sub:'Based on AQA June 2025 Paper 2H Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2114,7 +2114,7 @@ const T=[
   p:[['A','Solution',[`Multiplier ${Fx(m,4)} M1`,`$${Fx(m,4)}^{${n-1}} = ${F(m**(n-1),4)}$ (more than 0.5) and $${Fx(m,4)}^{${n}} = ${F(m**n,4)}$ (less than 0.5) M1`,`${n} years A1`]],
      ['X','Mistakes and misconceptions',[`Subtracting ${Fx(r)}% of the ORIGINAL value each year: each year it is ${Fx(r)}% of the new value.`,`Using ${Fx(1+r/100,4)} instead of ${Fx(m,4)}.`,'Stopping when the value is exactly half: you need MORE than half lost.']]]};
 }},
-{id:'a25_2h_17',subj:'gcse',name:'Biased Coins and Ratio',sub:'Based on AQA June 2025 Paper 2H Q17',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_17',subj:'gcse',name:'Biased Coins and Ratio (AQA 2025 2H Q17)',sub:'Based on AQA June 2025 Paper 2H Q17',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2157,7 +2157,7 @@ const T=[
   p:[['A','Solution',[`P(H) $= ${Fr(a,a+b)}$, P(T) $= ${Fr(b,a+b)}$ M1`,nH===4?`Way 1: $(${Fr(a,a+b)})^4$; way 2: $(${Fr(a,a+b)})^2(${Fr(b,a+b)})^2$ M1`:`Way 1: $(${Fr(a,a+b)})^3$; way 2: $${Fr(a,a+b)}(${Fr(b,a+b)})^2$ M1`,`Ratio $= \\left(\\dfrac{${a}}{${b}}\\right)^2 = ${Fl(r)}${r[1]>1?' = '+Fx(r[0]/r[1],3):''}$ A1`]],
      ['X','Mistakes and misconceptions',[`Using P(H) = ${a}/${b}: the ratio has ${a+b} parts, so P(H) = ${a}/${a+b}.`,'Adding the probabilities of the spins instead of multiplying.','Subtracting the two probabilities: "how many times" means divide.']]]};
 }},
-{id:'a25_2h_18',subj:'gcse',name:'Cosine Rule in Crossed Triangles',sub:'Based on AQA June 2025 Paper 2H Q18',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_18',subj:'gcse',name:'Cosine Rule in Crossed Triangles (AQA 2025 2H Q18)',sub:'Based on AQA June 2025 Paper 2H Q18',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2200,7 +2200,7 @@ const T=[
   p:[['A','Solution',[`Triangle CXB is isosceles, so angle XBC = ${c}° and angle CXB = 180 − 2 × ${c} = ${X}° M1`,`Angle AXD = ${X}° (vertically opposite) M1`,`$AD^2 = ${ax}^2 + ${xd}^2 - 2\\times ${ax}\\times ${xd}\\cos ${X}^\\circ$ M1`,`AD = ${F(AD,2)} cm A1`]],
      ['X','Mistakes and misconceptions',['Not spotting the isosceles triangle CXB.','Missing vertically opposite angles at X.','Calculator slip: work out the whole right-hand side, then square root.']]]};
 }},
-{id:'a25_2h_19',subj:'gcse',name:'Histograms and Estimates',sub:'Based on AQA June 2025 Paper 2H Q19',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_19',subj:'gcse',name:'Histograms and Estimates (AQA 2025 2H Q19)',sub:'Based on AQA June 2025 Paper 2H Q19',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2246,7 +2246,7 @@ const T=[
   p:[['A','Solution',[`60 to 80 bar: frequency density ${fd[4]}, so ${cut} to 80 has about $${fd[4]}\\times ${80-cut} = ${f2}$ members M1`,`Under ${cut}: ${N} − ${f2} = ${f1} M1`,`$${f1}\\times ${fee1} + ${f2}\\times ${fee2}$ M1`,`£${Nt(f1*fee1+f2*fee2)} A1`]],
      ['X','Mistakes and misconceptions',['Reading the height as the frequency: frequency = frequency density × class width.',`Using the whole 60–80 bar for ${cut} or over.`,'Assuming members are spread evenly in a class is what makes it an estimate.']]]};
 }},
-{id:'a25_2h_20',subj:'gcse',name:'Quadratic Inequalities on a Number Line',sub:'Based on AQA June 2025 Paper 2H Q20',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_20',subj:'gcse',name:'Quadratic Inequalities on a Number Line (AQA 2025 2H Q20)',sub:'Based on AQA June 2025 Paper 2H Q20',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2291,7 +2291,7 @@ const T=[
   p:[['A','Reason',[reason+' B1',`Correct: $-${k} ${strict?'<':'\\le'} x ${strict?'<':'\\le'} ${k}$`]],
      ['X','Mistakes and misconceptions',[`Only giving $x < ${k}$: negative numbers squared are positive too.`,'Open circle for < or >, filled circle for ≤ or ≥.',`Writing $x < \\pm${k}$: write it as a double inequality.`]]]};
 }},
-{id:'a25_2h_21',subj:'gcse',name:'Tangents to Circles',sub:'Based on AQA June 2025 Paper 2H Q21',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_21',subj:'gcse',name:'Tangents to Circles (AQA 2025 2H Q21)',sub:'Based on AQA June 2025 Paper 2H Q21',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2334,7 +2334,7 @@ const T=[
   p:[['A','Circle',[`$x^2 + y^2 = ${r2}$ B1`]],['B','Tangent',[`Gradient of OP $= ${Fr(b,a)}$ M1`,`Tangent gradient $= ${Fl(m)}$ (negative reciprocal) M1`,`$${b} = ${Fl(m)}\\times ${a<0?'('+a+')':a} + c$ M1`,`$y = ${m[1]===1&&Math.abs(m[0])===1?(m[0]<0?'-':''):Fl(m)}x ${c[0]<0?'-':'+'} ${Fl([Math.abs(c[0]),c[1]])}$ A1`]],
      ['X','Mistakes and misconceptions',[`Writing $r^2$ as $${sq(r2)}$ instead of ${r2}.`,'Using the gradient of OP for the tangent: the tangent is perpendicular to the radius.','Negative reciprocal: flip AND change the sign.']]]};
 }},
-{id:'a25_2h_22',subj:'gcse',name:'Enlargement',sub:'Based on AQA June 2025 Paper 2H Q22',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_22',subj:'gcse',name:'Enlargement (AQA 2025 2H Q22)',sub:'Based on AQA June 2025 Paper 2H Q22',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2378,7 +2378,7 @@ const T=[
   p:[['A','Answer',['Enlargement B1',`Scale factor $${kk}$ B1`,`Centre (${cx}, ${cy}) B1`]],
      ['X','Mistakes and misconceptions',['Giving two transformations: the question asks for a single one.','Missing the negative: if B is upside down and on the other side of the centre, the scale factor is negative.','Scale factor 1/2 makes the shape smaller; it is still called an enlargement.']]]};
 }},
-{id:'a25_2h_23',subj:'gcse',name:'Vectors and Ratio',sub:'Based on AQA June 2025 Paper 2H Q23',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_23',subj:'gcse',name:'Vectors and Ratio (AQA 2025 2H Q23)',sub:'Based on AQA June 2025 Paper 2H Q23',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2423,7 +2423,7 @@ const T=[
   p:[['A','Solution',[`$\\overrightarrow{BD} = \\overrightarrow{BC} + \\overrightarrow{CD} = ${r}\\mathbf{a} - ${s}\\mathbf{b}$ M1`,`$\\overrightarrow{AP} = \\overrightarrow{AB} + ${Fr(m,m+n)}\\overrightarrow{BD}$ M1`,`$\\overrightarrow{AP} = ${Fr(1,T)}\\left(${Pl([ca,'\\mathbf{a}'],[cb,'\\mathbf{b}'])}\\right)$ A1`,`$\\overrightarrow{AC} = ${Pl([r-q,'\\mathbf{a}'],[p,'\\mathbf{b}'])}$, and $\\overrightarrow{AP} = ${Fl(lm)}\\overrightarrow{AC}$ M1`,`AP : AC $= ${Fl(lm)} : 1$, so AP : PC $= ${cb} : ${m*s} = 1 : ${Fl(kk)}$, so $k = ${Fl(kk)}$ A1`]],
      ['X','Mistakes and misconceptions',['Using DC instead of CD: going against the arrow changes the sign.',`Using ${m}/${n} instead of ${m}/${m+n} for the fraction of BD.`,'Not writing AP as a multiple of AC to compare.']]]};
 }},
-{id:'a25_2h_24',subj:'gcse',name:'Proportion with Roots',sub:'Based on AQA June 2025 Paper 2H Q24',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_24',subj:'gcse',name:'Proportion with Roots (AQA 2025 2H Q24)',sub:'Based on AQA June 2025 Paper 2H Q24',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2466,7 +2466,7 @@ const T=[
   p:[['A','Solution',[`$${m} = k\\${ty==='cube'?'sqrt[3]':'sqrt'}{${t}}$ M1`,`New $${m} = k\\${ty==='cube'?'sqrt[3]':'sqrt'}{${f}${t}} = ${F(ty==='cube'?Math.cbrt(f):Math.sqrt(f),4)}\\times$ old M1`,`${F(pc,1)}% A1`]],
      ['X','Mistakes and misconceptions',[`Saying ${m} also ${ch}: it is the ${ty} root that changes.`,`Giving ${F(pc/100+1,3)} as the answer: change the multiplier into a percentage increase.`,'Trying to find k: it cancels, so you do not need it.']]]};
 }},
-{id:'a25_2h_25',subj:'gcse',name:'Functions Proof',sub:'Based on AQA June 2025 Paper 2H Q25',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_25',subj:'gcse',name:'Functions Proof (AQA 2025 2H Q25)',sub:'Based on AQA June 2025 Paper 2H Q25',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2508,7 +2508,7 @@ const T=[
   p:[['A','Proof',[`$\\mathrm{fg}(x) = a\\cdot\\dfrac{x + ${k===1?'':k}b}{a} + b = x + ${k+1}b$ M1`,`$\\mathrm{f}^{-1}(x) = \\dfrac{x - b}{a}$ M1`,`$a\\,\\mathrm{f}^{-1}(x) = x - b$ A1`,`$x + ${k+1}b - (x - b) = ${M}b$, which is a multiple of ${M} since $b$ is an integer A1`]],
      ['X','Mistakes and misconceptions',['Doing f first: fg(x) means g first, then f.','Writing the inverse as 1/(ax + b): an inverse function undoes f.','Losing the bracket: −(x − b) = −x + b.']]]};
 }},
-{id:'a25_3h_01',subj:'gcse',name:'Converting Units',sub:'Based on AQA June 2025 Paper 3H Q1',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_01',subj:'gcse',name:'Converting Units (AQA 2025 3H Q1)',sub:'Based on AQA June 2025 Paper 3H Q1',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2551,7 +2551,7 @@ const T=[
   else{const g=RI(3,20)*4.5;q=`Convert ${Fx(g)} litres into gallons. Use 1 gallon = 4.5 litres.`;a=[`$${Fx(g)}\\div 4.5$ M1`,`${Fx(g/4.5)} gallons A1`]}
   return{q:[{t:q,m:2}],p:[['A','Solution',a],['X','Mistakes and misconceptions',['Multiplying when you should divide: check whether the answer should be a bigger or smaller number.','Using the conversion the wrong way round.','Rounding too early.']]]};
 }},
-{id:'a25_3h_02',subj:'gcse',name:'Outliers',sub:'Based on AQA June 2025 Paper 3H Q2',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_02',subj:'gcse',name:'Outliers (AQA 2025 3H Q2)',sub:'Based on AQA June 2025 Paper 3H Q2',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2593,7 +2593,7 @@ const T=[
   p:[['A','Answer',[`${out<0?'−'+(-out):out}°C: it is much further from the other values than they are from each other B1`]],
      ['X','Mistakes and misconceptions',['Picking the smallest or largest value without checking it is far from the rest.','Thinking 0 or a negative number must be an outlier.','An outlier is a value that does not fit the pattern of the rest of the data.']]]};
 }},
-{id:'a25_3h_03',subj:'gcse',name:'Parts of a Circle',sub:'Based on AQA June 2025 Paper 3H Q3',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_03',subj:'gcse',name:'Parts of a Circle (AQA 2025 3H Q3)',sub:'Based on AQA June 2025 Paper 3H Q3',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2637,7 +2637,7 @@ const T=[
   p:[['A','Answers',[parts.map((p,i)=>`${L[i]}: ${p[0]}`).join(';  ')+' B3']],
      ['X','Mistakes and misconceptions',['Mixing up sector (a "pizza slice" between two radii) and segment (cut off by a chord).','A tangent touches the circle at one point; a chord joins two points on the circle.','An arc is part of the circumference, not a region.']]]};
 }},
-{id:'a25_3h_04',subj:'gcse',name:'Equilateral Triangle Algebra',sub:'Based on AQA June 2025 Paper 3H Q4',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_04',subj:'gcse',name:'Equilateral Triangle Algebra (AQA 2025 3H Q4)',sub:'Based on AQA June 2025 Paper 3H Q4',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2680,7 +2680,7 @@ const T=[
   p:[['A','Solution',[`Equal sides: $${a}x - ${b} = ${c}x + ${d}$ M1`,`$${a-c}x = ${b+d}$, $x = ${x}$ A1`,`Side $= ${a}\\times ${x} - ${b} = ${s}$ cm M1`,`Perimeter $= 3\\times ${s} = ${3*s}$ cm A1`]],
      ['X','Mistakes and misconceptions',['Giving x as the answer: the question asks for the perimeter.','Adding the two expressions instead of setting them equal.','Forgetting to multiply by 3 for the perimeter.']]]};
 }},
-{id:'a25_3h_05',subj:'gcse',name:'Pie Charts',sub:'Based on AQA June 2025 Paper 3H Q5',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_05',subj:'gcse',name:'Pie Charts (AQA 2025 3H Q5)',sub:'Based on AQA June 2025 Paper 3H Q5',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2723,7 +2723,7 @@ const T=[
   p:[['A','Solution',[`${w}° stands for ${W} matches M1`,`1 match = ${Fx(w/W)}° M1`,`Lost: $${l}\\div ${Fx(w/W)} = ${l*W/w}$ A1`]],
      ['X','Mistakes and misconceptions',['Assuming the pie chart shows 360 matches.','Using the angle itself as the number of matches.',`Dividing by the wrong angle: ${W} matches go with the Won angle.`]]]};
 }},
-{id:'a25_3h_06',subj:'gcse',name:'Scale Diagrams and Bearings',sub:'Based on AQA June 2025 Paper 3H Q6',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_06',subj:'gcse',name:'Scale Diagrams and Bearings (AQA 2025 3H Q6)',sub:'Based on AQA June 2025 Paper 3H Q6',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2768,7 +2768,7 @@ const T=[
   p:[['A','Distance',[`B to C is ${d} cm on the diagram M1`,`$${d}\\times ${Nc(sc)} = ${Nc(d*sc)}$ cm M1`,`$= ${Fx(km)}$ km (÷ 100 000) A1`]],['B','Bearing',[`${String(dir[1]).padStart(3,'0')}° B1`]],
      ['X','Mistakes and misconceptions',['Converting cm to km wrongly: 1 km = 100 000 cm.','Not giving a bearing as three figures, measured clockwise from North.',`${dir[0]} is halfway between the two compass points, so it is a multiple of 45°.`]]]};
 }},
-{id:'a25_3h_07',subj:'gcse',name:'Fractions and Ratios of Quantities',sub:'Based on AQA June 2025 Paper 3H Q7',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_07',subj:'gcse',name:'Fractions and Ratios of Quantities (AQA 2025 3H Q7)',sub:'Based on AQA June 2025 Paper 3H Q7',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2811,7 +2811,7 @@ const T=[
   p:[['A','Part a',[`$${Fr(7*w,d)}$ (${7*w} days out of ${d}) B1`]],['B','Part b',[`${cm} : ${Fx(m*100)}, so 1 : ${Fx(m*100/cm,4)} B1`]],['C','Part c',[`A ÷ B $= ${Fr(p1,q1)}\\div ${Fr(p2,q2)}$ M1`,`$${Fl(r)}$ A1`]],
      ['X','Mistakes and misconceptions',['Not converting to the same units first (weeks to days, metres to centimetres).','Putting the fraction upside down: "A as a fraction of B" is A ÷ B.','In 1 : n, n can be a decimal.']]]};
 }},
-{id:'a25_3h_08',subj:'gcse',name:'Linear Sequences from Two Terms',sub:'Based on AQA June 2025 Paper 3H Q8',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_08',subj:'gcse',name:'Linear Sequences from Two Terms (AQA 2025 3H Q8)',sub:'Based on AQA June 2025 Paper 3H Q8',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2853,7 +2853,7 @@ const T=[
   p:[['A','Solution',[`${j-i} steps add ${d*(j-i)}, so the common difference is ${d} M1`,`Zero term: ${d*i+c} − ${i} × ${d<0?'('+d+')':d} = ${c} M1`,`$${Pl([d,'n'],[c,''])}$ A1`]],
      ['X','Mistakes and misconceptions',[`Dividing by ${j} − ${i} + 1: there are ${j-i} steps between the terms.`,'Using the first given term as the zero term.','Checking is easy: substitute n back in.']]]};
 }},
-{id:'a25_3h_09',subj:'gcse',name:'Fractions and Ratio Problems',sub:'Based on AQA June 2025 Paper 3H Q9',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_09',subj:'gcse',name:'Fractions and Ratio Problems (AQA 2025 3H Q9)',sub:'Based on AQA June 2025 Paper 3H Q9',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2896,7 +2896,7 @@ const T=[
   p:[['A','Solution',[`${n2}: $${C}\\div ${a}\\times ${b} = ${B}$ M1`,`${n1}: $${B}\\div ${r2}\\times ${r1}$ M1`,`£${Nt(A)} A1`]],
      ['X','Mistakes and misconceptions',[`Finding $${Fr(a,b)}$ of £${C}: ${n3}'s amount is the fraction, so divide to go back.`,'Using the ratio the wrong way round.','Dividing by the total parts when you already know one part.']]]};
 }},
-{id:'a25_3h_10',subj:'gcse',name:'Venn Diagrams with Algebra',sub:'Based on AQA June 2025 Paper 3H Q10',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_10',subj:'gcse',name:'Venn Diagrams with Algebra (AQA 2025 3H Q10)',sub:'Based on AQA June 2025 Paper 3H Q10',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2939,7 +2939,7 @@ const T=[
   p:[['A','Solution',[`A contains ${a} + ${ab} = ${a+ab} items, which is $${Fr(p,q)}$ of the total, so the total is ${(a+ab)*q/p} M1`,`$x = ${(a+ab)*q/p} - ${a} - ${ab} - ${o} = ${x}$ A1`]],
      ['X','Mistakes and misconceptions',[`Using only ${a} for A: A includes the overlap.`,`Forgetting the ${o} outside both circles.`,'P(A) is the fraction of ALL the items that are in A.']]]};
 }},
-{id:'a25_3h_11',subj:'gcse',name:'Equations of Straight Lines',sub:'Based on AQA June 2025 Paper 3H Q11',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_11',subj:'gcse',name:'Equations of Straight Lines (AQA 2025 3H Q11)',sub:'Based on AQA June 2025 Paper 3H Q11',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -2982,7 +2982,7 @@ const T=[
   p:[['A','Parallel',[`Rearrange: $y = ${Pl([m,'x'],[c,''])}$, so any line $y = ${Pl([m,'x'])} + k$ (with $k \\ne ${c}$), e.g. $y = ${Pl([m,'x'],[c+1,''])}$ B1`]],['B','Line',[`$y = ${Pl([g,'x'],[cc,''])}$ ($${y0} = ${g}\\times ${x0} ${Sg(cc)}$) B1`]],
      ['X','Mistakes and misconceptions',['Reading the gradient before making y the subject.','Thinking parallel lines have the same y-intercept: they have the same GRADIENT.','Using the point as the gradient and intercept.']]]};
 }},
-{id:'a25_3h_12',subj:'gcse',name:'Grouped Mean and Percentage Change',sub:'Based on AQA June 2025 Paper 3H Q12',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_12',subj:'gcse',name:'Grouped Mean and Percentage Change (AQA 2025 3H Q12)',sub:'Based on AQA June 2025 Paper 3H Q12',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3025,7 +3025,7 @@ const T=[
   p:[['A','Solution',[`Midpoints ${cls.map(([a,b])=>(a+b)/2).join(', ')} M1`,`$\\sum fx = ${cls.map(([a,b],i)=>`${(a+b)/2}\\times ${f[i]}`).join(' + ')} = ${Fx(mean*N)}$ M1`,`Mean $= ${Fx(mean*N)}\\div ${N} = ${F(mean,3)}$ M1`,`Increase $= \\dfrac{${F(mean,3)} - ${old}}{${old}}\\times 100 = ${F((mean-old)/old*100,1)}\\%$ A1`]],
      ['X','Mistakes and misconceptions',['Dividing by the number of classes instead of the total frequency.','Using the class width or upper limit instead of the midpoint.','Dividing the increase by the NEW mean.']]]};
 }},
-{id:'a25_3h_13',subj:'gcse',name:'Cumulative Frequency',sub:'Based on AQA June 2025 Paper 3H Q13',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_13',subj:'gcse',name:'Cumulative Frequency (AQA 2025 3H Q13)',sub:'Based on AQA June 2025 Paper 3H Q13',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3069,7 +3069,7 @@ const T=[
      ['C','Estimate',[`£${Nt(v)} is ${Fx((v-20000)/20000)} of the way through the second class M1`,`About $${cf[0]} + ${Fx((v-20000)/20000)}\\times ${f[1]} \\approx ${Math.round(est)}$ (accept a reading from your graph) A1`]],
      ['X','Mistakes and misconceptions',['Plotting at the midpoints: cumulative frequency is plotted at the upper bound.','Not adding up: each cumulative frequency is a running total.','Forgetting to start the curve at zero.']]]};
 }},
-{id:'a25_3h_14',subj:'gcse',name:'Bounds and Speed-Time Graphs',sub:'Based on AQA June 2025 Paper 3H Q14',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_14',subj:'gcse',name:'Bounds and Speed-Time Graphs (AQA 2025 3H Q14)',sub:'Based on AQA June 2025 Paper 3H Q14',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3112,7 +3112,7 @@ const T=[
   p:[['A','Bounds',[`Upper bounds: ${m1+50}, ${Fx(f+2.5)}, ${Fx(p+0.5)} M1 M1`,`Total upper bound = ${Fx(ub)} kg M1`,`${ok?'Yes':'No'}: ${Fx(ub)} is ${ok?'not more than':'more than'} ${Nt(lim)} A1`]],['B','Graph',[`Speed = ${Nt(d)} ÷ ${t} = ${Nt(sp)} mph M1 A1`,`A horizontal line at ${Nt(sp)} mph from 0 to ${t} hours B1`]],
      ['X','Mistakes and misconceptions',['Using the given values instead of the upper bounds: "definitely" means check the worst case.','Using ±100 instead of ±50 for "nearest 100".','Writing 2 hours 30 minutes as 2.3 hours: it is 2.5 hours.']]]};
 }},
-{id:'a25_3h_15',subj:'gcse',name:'Product Rule for Counting',sub:'Based on AQA June 2025 Paper 3H Q15',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_15',subj:'gcse',name:'Product Rule for Counting (AQA 2025 3H Q15)',sub:'Based on AQA June 2025 Paper 3H Q15',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3155,7 +3155,7 @@ const T=[
   p:[['A','Solution',[`${A}: $${9-k}${n>2?'\\times 10'.repeat(n-2):''}\\times 5 = ${amy}$ M1`,`${B}: $9${n>2?'\\times 10'.repeat(n-2):''}\\times 5 = ${ben}$ M1`,`${ben} − ${amy} = ${ben-amy} A1`]],
      ['X','Mistakes and misconceptions',[`Counting ${10-k} first digits for "greater than ${k}": it is ${k+1} to 9, which is ${9-k} digits.`,'Forgetting 0 can be used in the middle positions.','Adding the choices instead of multiplying.']]]};
 }},
-{id:'a25_3h_16',subj:'gcse',name:'Reasoning with Factorised Expressions',sub:'Based on AQA June 2025 Paper 3H Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_16',subj:'gcse',name:'Reasoning with Factorised Expressions (AQA 2025 3H Q16)',sub:'Based on AQA June 2025 Paper 3H Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3198,7 +3198,7 @@ const T=[
   p:[['A','Explanation',[`$x + ${c}$ is always positive since $x$ is positive B1`,`$y < 0$ only when exactly one of $(x - ${a})$, $(x - ${b})$ is negative, i.e. $${a} < x < ${b}$ M1`,`The only even number between ${a} and ${b} is ${mid}, so there is only one value A1`]],
      ['X','Mistakes and misconceptions',['Expanding: the question says not to, and it hides the signs.','Forgetting that two negatives multiply to a positive.',`Forgetting x is even: ${a} and ${b} are odd, so they cannot be used.`]]]};
 }},
-{id:'a25_3h_17',subj:'gcse',name:'The Sine Rule',sub:'Based on AQA June 2025 Paper 3H Q17',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_17',subj:'gcse',name:'The Sine Rule (AQA 2025 3H Q17)',sub:'Based on AQA June 2025 Paper 3H Q17',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3241,7 +3241,7 @@ const T=[
   p:[['A','Solution',[`$\\dfrac{x}{\\sin ${B}^\\circ} = \\dfrac{${a}}{\\sin ${A}^\\circ}$ M1`,`$x = ${F(x,2)}$ cm A1`]],
      ['X','Mistakes and misconceptions',['Pairing a side with an angle that is not opposite it.','Rearranging wrongly: multiply both sides by sin of the angle opposite x.','Calculator in radians mode.']]]};
 }},
-{id:'a25_3h_18',subj:'gcse',name:'Quadratic Sequences',sub:'Based on AQA June 2025 Paper 3H Q18',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_18',subj:'gcse',name:'Quadratic Sequences (AQA 2025 3H Q18)',sub:'Based on AQA June 2025 Paper 3H Q18',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3283,7 +3283,7 @@ const T=[
   p:[['A','Solution',[`First differences ${d1.join(', ')}; second difference ${2*a}, so $${a===1?'':a}n^2$ M1`,`Subtract $${a===1?'':a}n^2$: ${t.map((v,i)=>v-a*(i+1)**2).join(', ')}, which is $${Pl([b,'n'],[c,''])}$ M1`,`$${Pl([a,'n^2'],[b,'n'],[c,''])}$ A1`]],
      ['X','Mistakes and misconceptions',['Using the second difference as the coefficient of n²: halve it.','Subtracting n² instead of an² from the terms.','Check: put n = 1 back in to get the first term.']]]};
 }},
-{id:'a25_3h_19',subj:'gcse',name:'Regions and Inequalities',sub:'Based on AQA June 2025 Paper 3H Q19',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_19',subj:'gcse',name:'Regions and Inequalities (AQA 2025 3H Q19)',sub:'Based on AQA June 2025 Paper 3H Q19',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3326,7 +3326,7 @@ const T=[
   p:[['A','Lines',[`Draw $x + y = ${s}$ (dashed), through (0, ${s}) and (${s}, 0) B1`,`Draw $y = ${m===1?'':m}x + ${c}$ (dashed), through (0, ${c}) with gradient ${m} B1`,`Draw $y = ${k}$ (solid) B1`,`R is the triangle below both dashed lines and on or above $y = ${k}$, with corners near (${Fx((k-c)/m,2)}, ${k}), (${s-k}, ${k}) and (${Fx((s-c)/(m+1),2)}, ${Fx(s-(s-c)/(m+1),2)}) B1`]],
      ['X','Mistakes and misconceptions',['Solid lines for < and >: they should be dashed.','Shading the wrong side: test a point such as (0, 0) in each inequality.','Drawing x = k instead of y = k.']]]};
 }},
-{id:'a25_3h_20',subj:'gcse',name:'Factorising and Primes',sub:'Based on AQA June 2025 Paper 3H Q20',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_20',subj:'gcse',name:'Factorising and Primes (AQA 2025 3H Q20)',sub:'Based on AQA June 2025 Paper 3H Q20',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3369,7 +3369,7 @@ const T=[
   p:[['A','Factorise',[`$(${a}n + ${b})(n + ${d})$ M1 A1`]],['B','Primes',[`No: for $n \\ge 1$ both $${a}n + ${b}$ and $n + ${d}$ are greater than 1, so every term is a product of two integers greater than 1 B1`]],
      ['X','Mistakes and misconceptions',['Saying "no" without a reason based on the factors.','Testing a few terms is not a proof.','Sign or pairing errors when factorising ax² + bx + c: expand to check.']]]};
 }},
-{id:'a25_3h_21',subj:'gcse',name:'Volume Problems with Spheres',sub:'Based on AQA June 2025 Paper 3H Q21',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_21',subj:'gcse',name:'Volume Problems with Spheres (AQA 2025 3H Q21)',sub:'Based on AQA June 2025 Paper 3H Q21',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3413,7 +3413,7 @@ const T=[
   p:[['A','Solution',[`Spheres: $${n}\\times\\tfrac{4}{3}\\pi r^3 = ${Fl(Fn(4*n,3))}\\pi r^3$ M1`,ty==='cylinder'?`Cylinder: radius $r$, height $${2*n}r$, volume $${2*n}\\pi r^3$ M1`:`Box: $2r\\times 2r\\times ${2*n}r = ${8*n}r^3$ M1`,`Fraction $= ${Fl(Fn(4*n,3))}\\pi r^3 \\div ${ty==='cylinder'?2*n+'\\pi r^3':8*n+'r^3'}$ M1`,`$${ans}$ A1`]],
      ['X','Mistakes and misconceptions',[`Using height ${n}r: each sphere is 2r tall, so the height is ${2*n}r.`,'Using diameter in the volume formula instead of radius.',ty==='cylinder'?'The answer does not depend on the number of spheres: try it with 1 sphere.':'π does not cancel for a box, so the answer contains π.']]]};
 }},
-{id:'a25_3h_22',subj:'gcse',name:'Quadratic Inequalities',sub:'Based on AQA June 2025 Paper 3H Q22',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_22',subj:'gcse',name:'Quadratic Inequalities (AQA 2025 3H Q22)',sub:'Based on AQA June 2025 Paper 3H Q22',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3458,7 +3458,7 @@ const T=[
   p:[['A','Solution',[`$${Pl([a,'x^2'],[B,'x'],[C,''])} ${gt?'>':'<'} 0$ M1`,`$(${Pl([a,'x'],[b,''])})(${Pl([1,'x'],[q,''])}) ${gt?'>':'<'} 0$, critical values $${Fl(v1)}$ and $${-q}$ M1 A1`,gt?`$x < ${Fl(lo)}$ or $x > ${Fl(hi)}$ A1`:`$${Fl(lo)} < x < ${Fl(hi)}$ A1`]],
      ['X','Mistakes and misconceptions',['Stopping at the critical values: the answer is a set of x values.','Choosing the inside region for > 0: sketch the parabola.','Not moving everything to one side first.']]]};
 }},
-{id:'a25_3h_23',subj:'gcse',name:'Interpreting Quadratic Models',sub:'Based on AQA June 2025 Paper 3H Q23',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_23',subj:'gcse',name:'Interpreting Quadratic Models (AQA 2025 3H Q23)',sub:'Based on AQA June 2025 Paper 3H Q23',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -3504,7 +3504,7 @@ const T=[
   p:[['A','Criticisms',[...errs.slice(0,2).map(e=>e+' B1'),'Other valid points: it should be a symmetrical parabola; it should return to h = 0 at t = '+2*a+'.']],
      ['X','Mistakes and misconceptions',['Criticising the scale or neatness instead of the mathematics.',`Thinking the maximum of $${M} - (t - ${a})^2$ is at t = 0: it is when the bracket is zero.`,'Check the start: put t = 0 into the formula.']]]};
 }},
-{id:'a25_3h_24',subj:'gcse',name:'Similar Triangles and Area',sub:'Based on AQA June 2025 Paper 3H Q24',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_3h_24',subj:'gcse',name:'Similar Triangles and Area (AQA 2025 3H Q24)',sub:'Based on AQA June 2025 Paper 3H Q24',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
@@ -43294,30 +43294,28 @@ const MKA={open:false,note:''}; // private tab state (see MKA section below)
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]],
   ['Nov 2022 1H',['n22h1_menu','n22h1_01','n22h1_02','n22h1_03','n22h1_04','n22h1_05','n22h1_06','n22h1_07','n22h1_08','n22h1_09','n22h1_10','n22h1_11','n22h1_12','n22h1_13','n22h1_15','n22h1_17','n22h1_18','n22h1_19','n22h1_20','n22h1_21'],'class']]; // third item 'class' puts an area under In Class
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
-const GGRADES=[['4','Grade 4'],['5','Grade 5'],['6','Grade 6'],['7','Grade 7'],['8/9','Grade 8/9'],['aqa','AQA past papers']];
+const GGRADES=[['4','Grade 4'],['5','Grade 5'],['6','Grade 6'],['7','Grade 7'],['8/9','Grade 8/9']];
 const GSTRANDS=[['num','Number'],['alg','Algebra'],['rat','Ratio and Proportion'],['geo','Geometry and Measures'],['prob','Probability'],['stat','Statistics']];
-const GPAPERS=[ // GCSE questions based on AQA past papers (reworded, randomised): [paper heading, id prefix, [[question no, name, [Sparx codes]]]]
- ['June 2025 Paper 1H (non-calculator)','a25_1h_',[[1,'Simultaneous Equations',['U760']],[2,'Inequalities with Decimals',['U145']],[3,'Density',['U910']],[4,'Interquartile Range',['U961']],[5,'Comparing Distributions',['U520']],[6,'Standard Form Calculations',['U534','U264']],[7,'Frequency Trees',['U280']],[8,'Fractions and Order of Operations',['U736','U538']],[9,'Reciprocals',[]],[10,'Area and Quadratic Equations',['U228']],[11,'Translations and Rotations',['U196','U696']],[12,'Ratio Difference Problems',['U753']],[13,'Cube Numbers',[]],[14,'Exponential Graphs',['U229']],[15,'Circle Theorems',['U459','U251']],[16,'Venn Diagrams and Set Notation',['U748']],[17,'Tree Diagrams',['U558']],[18,'Exact Trig Values',['U627']],[19,'Fractional and Negative Indices',['U694','U772']],[20,'Adding Surds',['U338']],[21,'Transforming Graphs',['U455']],[22,'Dividing a Line Segment',['U848']],[23,'Completing the Square',['U397','U589']],[24,'Algebraic Fractions Proof',['U294','U582']],[25,'Probability with Algebra',['U806','U821']]]],
- ['June 2025 Paper 2H (calculator)','a25_2h_',[[1,'HCF, LCM and Prime Factors',['U250','U739']],[2,'Horizontal and Vertical Lines',['U315']],[3,'Time Series',[]],[4,'Percentages of Percentages',['U349']],[5,'Error Intervals',['U657','U301']],[6,'Factors of Expressions',['U365']],[7,'Probability Tables',['U683']],[8,'Circles and Sectors',['U604','U221']],[9,'Percentage Increase Misconceptions',['U671']],[10,'Trigonometry',['U283']],[11,'Angles in Regular Polygons',['U427']],[12,'Sampling and Percentages',['U162','U349']],[13,'Speed and Time Comparisons',['U151']],[14,'Identities',[]],[15,'Quadratic Formula',['U665']],[16,'Depreciation',['U988','U332']],[17,'Biased Coins and Ratio',['U558']],[18,'Cosine Rule in Crossed Triangles',['U591']],[19,'Histograms and Estimates',['U814','U983']],[20,'Quadratic Inequalities on a Number Line',['U133']],[21,'Tangents to Circles',['U567','U758']],[22,'Enlargement',['U134']],[23,'Vectors and Ratio',['U781']],[24,'Proportion with Roots',['U407','U640']],[25,'Functions Proof',['U448','U996']]]],
- ['June 2025 Paper 3H (calculator)','a25_3h_',[[1,'Converting Units',['U388']],[2,'Outliers',['U526']],[3,'Parts of a Circle',['U767']],[4,'Equilateral Triangle Algebra',['U325']],[5,'Pie Charts',['U172']],[6,'Scale Diagrams and Bearings',['U257','U107']],[7,'Fractions and Ratios of Quantities',['U176','U687']],[8,'Linear Sequences from Two Terms',['U498']],[9,'Fractions and Ratio Problems',['U753','U916']],[10,'Venn Diagrams with Algebra',['U476']],[11,'Equations of Straight Lines',['U377','U848']],[12,'Grouped Mean and Percentage Change',['U877','U671']],[13,'Cumulative Frequency',['U182','U642']],[14,'Bounds and Speed-Time Graphs',['U587','U151']],[15,'Product Rule for Counting',['U369']],[16,'Reasoning with Factorised Expressions',['U582']],[17,'The Sine Rule',['U952']],[18,'Quadratic Sequences',['U206']],[19,'Regions and Inequalities',['U747']],[20,'Factorising and Primes',['U858']],[21,'Volume Problems with Spheres',['U617']],[22,'Quadratic Inequalities',['U133']],[23,'Interpreting Quadratic Models',['U681']],[24,'Similar Triangles and Area',['U630','U592']]]]];
-const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [Sparx codes from the GCSE column of Mike's Sparx topic list]]
+const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [homework task codes from Mike's GCSE topic list]]
  ['num','4','Prime Factor Decomposition',['g_pfd1','g_pfd2'],['U739']],
- ['num','4','HCF and LCM',['g_hcf1','g_hcf2'],['U250','U125']],
+ ['num','4','HCF and LCM',['g_hcf1','g_hcf2','a25_2h_01'],['U250','U125']],
  ['num','4','Adding and Subtracting Fractions',['g_fadd1'],['U793','U736']],
- ['num','4','Multiplying and Dividing Fractions',['g_fmul1'],['U224','U538']],
+ ['num','4','Multiplying and Dividing Fractions',['g_fmul1','a25_1h_08'],['U224','U538']],
  ['num','4','Rounding',['g_rnd1'],['U965','U298']],
  ['num','4','Estimating Calculations',['g_rnd2'],['U225']],
- ['num','4','Percentage Change',['g_pct1'],['U671','U278']],
- ['num','5','Standard Form',['g_std1','g_std2'],['U534','U264']],
+ ['num','4','Percentage Change',['g_pct1','a25_2h_04','a25_2h_09'],['U671','U278']],
+ ['num','4','Powers and Roots',['a25_1h_13'],[]],
+ ['num','5','Standard Form',['g_std1','g_std2','a25_1h_06'],['U534','U264']],
  ['num','5','Reverse Percentages',['g_rev1'],['U286']],
- ['num','5','Compound Interest and Depreciation',['g_ci1','g_ci2'],['U332','U988']],
- ['num','5','Error Intervals',['g_err1'],['U657','U301']],
+ ['num','5','Compound Interest and Depreciation',['g_ci1','g_ci2','a25_2h_16'],['U332','U988']],
+ ['num','5','Error Intervals',['g_err1','a25_2h_05'],['U657','U301']],
  ['num','5','Index Laws',['g_idx1'],['U235']],
- ['num','5','Product Rule for Counting',['g_cnt1'],['U369']],
- ['num','6','Negative and Fractional Indices',['g_negi1','g_negi2'],['U694','U772']],
+ ['num','5','Product Rule for Counting',['g_cnt1','a25_3h_15'],['U369']],
+ ['num','5','Reciprocals',['a25_1h_09'],[]],
+ ['num','6','Negative and Fractional Indices',['g_negi1','g_negi2','a25_1h_19'],['U694','U772']],
  ['num','6','Repeated Percentage Change',['g_rpc1'],['U988']],
- ['num','6','Simplifying Surds',['g_surd1'],['U338','U872']],
- ['num','7','Upper and Lower Bounds',['g_bnd1','g_bnd2'],['U587']],
+ ['num','6','Simplifying Surds',['g_surd1','a25_1h_20'],['U338','U872']],
+ ['num','7','Upper and Lower Bounds',['g_bnd1','g_bnd2','a25_3h_14'],['U587']],
  ['num','7','Recurring Decimals',['g_rec1'],['U689']],
  ['num','7','Rationalising Denominators',['g_rat1'],['U707']],
  ['num','8/9','Surds: Brackets and Conjugates',['g_surd2'],['U499','U281']],
@@ -43325,95 +43323,104 @@ const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [
  ['num','8/9','Recurring Decimal Proofs',['g_rec2'],['U689','U550']],
  ['num','8/9','Equations with Powers',['g_expeq'],['U772','U235']],
  ['alg','4','Substitution',['g_sub1'],['U201','U585']],
- ['alg','4','Single Brackets',['g_exp1'],['U179','U365']],
+ ['alg','4','Single Brackets',['g_exp1','a25_2h_06','a25_2h_14'],['U179','U365']],
  ['alg','4','Double Brackets',['g_dbl1'],['U768']],
- ['alg','4','Solving Linear Equations',['g_eq1'],['U325','U870']],
+ ['alg','4','Solving Linear Equations',['g_eq1','a25_3h_04'],['U325','U870']],
  ['alg','4','Linear Inequalities',['g_ineq1'],['U759','U509']],
- ['alg','4','Arithmetic Sequences',['g_seq1'],['U498','U530']],
- ['alg','4','Straight Line Graphs',['g_line1'],['U315','U669']],
- ['alg','5','Factorising Quadratics',['g_fq1'],['U228','U963']],
- ['alg','5','Simultaneous Equations',['g_sim1'],['U760','U137']],
+ ['alg','4','Arithmetic Sequences',['g_seq1','a25_3h_08'],['U498','U530']],
+ ['alg','4','Straight Line Graphs',['g_line1','a25_2h_02'],['U315','U669']],
+ ['alg','5','Factorising Quadratics',['g_fq1','a25_1h_10'],['U228','U963']],
+ ['alg','5','Simultaneous Equations',['g_sim1','a25_1h_01'],['U760','U137']],
  ['alg','5','Changing the Subject',['g_subj1'],['U181']],
- ['alg','5','Double Inequalities',['g_ineq2'],['U145','U738']],
+ ['alg','5','Double Inequalities',['g_ineq2','a25_1h_02'],['U145','U738']],
  ['alg','5','Index Laws in Algebra',['g_idxa'],['U662']],
- ['alg','5','Lines Through Two Points',['g_lin2'],['U848','U933']],
- ['alg','6','Harder Factorising',['g_fq2'],['U858','U960']],
- ['alg','6','Quadratic Formula',['g_qf1'],['U665','U150']],
+ ['alg','5','Lines Through Two Points',['g_lin2','a25_1h_22','a25_3h_11'],['U848','U933']],
+ ['alg','6','Harder Factorising',['g_fq2','a25_3h_20'],['U858','U960']],
+ ['alg','6','Quadratic Formula',['g_qf1','a25_2h_15'],['U665','U150']],
  ['alg','6','Perpendicular Lines',['g_par1'],['U898']],
  ['alg','6','Triple Brackets',['g_trip'],['U606']],
  ['alg','6','Geometric and Special Sequences',['g_geo1'],['U958','U680']],
- ['alg','7','Completing the Square',['g_cts1'],['U397','U589']],
- ['alg','7','Simplifying Algebraic Fractions',['g_alf1'],['U294','U457']],
- ['alg','7','Composite and Inverse Functions',['g_fun1'],['U448','U996']],
- ['alg','7','Quadratic Sequences',['g_qseq'],['U206']],
- ['alg','7','Quadratic Inequalities',['g_qineq'],['U133']],
+ ['alg','6','Exponential Graphs',['a25_1h_14'],['U229']],
+ ['alg','6','Graphical Inequalities',['a25_3h_19'],['U747']],
+ ['alg','6','Quadratic Graphs',['a25_3h_23'],['U681','U310']],
+ ['alg','7','Completing the Square',['g_cts1','a25_1h_23'],['U397','U589']],
+ ['alg','7','Simplifying Algebraic Fractions',['g_alf1','a25_1h_24'],['U294','U457']],
+ ['alg','7','Composite and Inverse Functions',['g_fun1','a25_2h_25'],['U448','U996']],
+ ['alg','7','Quadratic Sequences',['g_qseq','a25_3h_18'],['U206']],
+ ['alg','7','Quadratic Inequalities',['g_qineq','a25_2h_20','a25_3h_22'],['U133']],
  ['alg','7','Changing the Subject (Harder)',['g_subj2'],['U191']],
  ['alg','8/9','Algebraic Fraction Equations',['g_alf2'],['U685','U505']],
  ['alg','8/9','Simultaneous Equations with a Quadratic',['g_simq'],['U547','U269']],
- ['alg','8/9','Algebraic Proof',['g_proof'],['U582']],
+ ['alg','8/9','Algebraic Proof',['g_proof','a25_3h_16'],['U582']],
  ['alg','8/9','Iteration',['g_iter'],['U168','U434']],
- ['alg','8/9','Circle Equations and Tangents',['g_circ'],['U567','U758']],
- ['rat','4','Simplifying Ratios',['g_ra1'],['U687','U176']],
+ ['alg','8/9','Circle Equations and Tangents',['g_circ','a25_2h_21'],['U567','U758']],
+ ['alg','8/9','Transforming Graphs',['a25_1h_21'],['U455']],
+ ['rat','4','Simplifying Ratios',['g_ra1','a25_3h_07'],['U687','U176']],
  ['rat','4','Sharing in a Ratio',['g_ra2'],['U577']],
  ['rat','4','Best Buys and Currency',['g_bbuy'],['U610','U721']],
  ['rat','4','Direct Proportion',['g_dp1'],['U721']],
- ['rat','4','Speed, Distance and Time',['g_spd'],['U151']],
- ['rat','5','Ratio Problems',['g_ra3'],['U753']],
- ['rat','5','Density and Pressure',['g_dens'],['U910','U527']],
+ ['rat','4','Speed, Distance and Time',['g_spd','a25_2h_13'],['U151']],
+ ['rat','4','Converting Units',['a25_3h_01'],['U388']],
+ ['rat','5','Ratio Problems',['g_ra3','a25_1h_12','a25_3h_09'],['U753']],
+ ['rat','5','Density and Pressure',['g_dens','a25_1h_03'],['U910','U527']],
  ['rat','5','Converting Area and Volume Units',['g_unit'],['U248','U468']],
  ['rat','5','Inverse Proportion',['g_inv1'],['U357']],
  ['rat','5','Combining Ratios',['g_ra4'],['U921']],
  ['rat','6','Compound Measures and Rates',['g_cm'],['U256','U842']],
- ['rat','7','Direct Proportion Equations',['g_dpe'],['U407','U640']],
+ ['rat','7','Direct Proportion Equations',['g_dpe','a25_2h_24'],['U407','U640']],
  ['rat','7','Inverse Proportion Equations',['g_ipe'],['U138','U364']],
  ['rat','7','Changing Ratios',['g_ra6'],['U865']],
  ['rat','7','Ratio and Algebra',['g_ra7'],['U676']],
  ['rat','8/9','Proportion and Percentage Change',['g_pch'],['U407']],
  ['rat','8/9','Harder Ratio Problems',['g_ra8'],['U595']],
  ['geo','4','Area of 2D Shapes',['g_area1'],['U945','U265']],
- ['geo','4','Circles',['g_circ1'],['U604','U950']],
+ ['geo','4','Circles',['g_circ1','a25_3h_03'],['U604','U950']],
  ['geo','4','Angles in Parallel Lines',['g_ang1'],['U826','U655']],
- ['geo','4','Angles in Polygons',['g_poly'],['U427']],
+ ['geo','4','Angles in Polygons',['g_poly','a25_2h_11'],['U427']],
  ['geo','4',"Pythagoras' Theorem",['g_pyth'],['U385','U828']],
  ['geo','4','Prisms: Volume and Surface Area',['g_vol1'],['U174','U259']],
- ['geo','4','Bearings',['g_brg'],['U107']],
- ['geo','5','Trigonometry: Finding Sides',['g_trig1'],['U283']],
+ ['geo','4','Bearings',['g_brg','a25_3h_06'],['U107']],
+ ['geo','4','Transformations',['a25_1h_11'],['U196','U696']],
+ ['geo','5','Trigonometry: Finding Sides',['g_trig1','a25_2h_10'],['U283']],
  ['geo','5','Trigonometry: Finding Angles',['g_trig2'],['U545']],
  ['geo','5','Cylinders',['g_cyl'],['U915','U464']],
- ['geo','5','Arcs and Sectors',['g_sec'],['U221','U373']],
+ ['geo','5','Arcs and Sectors',['g_sec','a25_2h_08'],['U221','U373']],
  ['geo','5','Column Vectors',['g_vec1'],['U903','U564']],
- ['geo','5','Exact Trig Values',['g_exact'],['U627']],
+ ['geo','5','Exact Trig Values',['g_exact','a25_1h_18'],['U627']],
  ['geo','6','Similar Shapes',['g_simt'],['U578']],
- ['geo','6','Cones, Spheres and Pyramids',['g_cone'],['U116','U617']],
+ ['geo','6','Cones, Spheres and Pyramids',['g_cone','a25_3h_21'],['U116','U617']],
  ['geo','6','Angles of Elevation and Depression',['g_elev'],['U967']],
- ['geo','7','The Sine Rule',['g_sine'],['U952']],
- ['geo','7','The Cosine Rule',['g_cos'],['U591']],
+ ['geo','7','The Sine Rule',['g_sine','a25_3h_17'],['U952']],
+ ['geo','7','The Cosine Rule',['g_cos','a25_2h_18'],['U591']],
  ['geo','7','Area of a Triangle using Sine',['g_aab'],['U592']],
- ['geo','7','Similar Areas and Volumes',['g_sim2'],['U630','U110']],
- ['geo','7','Circle Theorems',['g_ct1'],['U459','U251']],
+ ['geo','7','Similar Areas and Volumes',['g_sim2','a25_3h_24'],['U630','U110']],
+ ['geo','7','Circle Theorems',['g_ct1','a25_1h_15'],['U459','U251']],
+ ['geo','7','Enlargement',['a25_2h_22'],['U134']],
  ['geo','8/9','Pythagoras and Trigonometry in 3D',['g_3d'],['U541','U170']],
- ['geo','8/9','Vector Proof',['g_vec2'],['U781','U560']],
+ ['geo','8/9','Vector Proof',['g_vec2','a25_2h_23'],['U781','U560']],
  ['geo','8/9','Frustums',['g_frus'],['U350']],
  ['geo','8/9','Circle Theorems: Tangents',['g_ct2'],['U489','U130']],
- ['prob','4','Probability Basics',['g_pr1'],['U683','U166']],
+ ['prob','4','Probability Basics',['g_pr1','a25_2h_07'],['U683','U166']],
  ['prob','4','Sample Space Diagrams',['g_pr2'],['U104']],
  ['prob','4','Relative Frequency',['g_pr3'],['U580','U280']],
- ['prob','5','Venn Diagrams',['g_venn'],['U476','U748']],
- ['prob','5','Tree Diagrams',['g_tree1'],['U558']],
+ ['prob','4','Frequency Trees',['a25_1h_07'],['U280']],
+ ['prob','5','Venn Diagrams',['g_venn','a25_1h_16','a25_3h_10'],['U476','U748']],
+ ['prob','5','Tree Diagrams',['g_tree1','a25_1h_17','a25_2h_17'],['U558']],
  ['prob','6','Tree Diagrams Without Replacement',['g_tree2'],['U729']],
  ['prob','7','Conditional Probability',['g_cond'],['U246','U699']],
- ['prob','8/9','Probability with Algebra',['g_cond2'],['U806','U821']],
- ['stat','4','Averages and Range',['g_avg1'],['U291','U456']],
+ ['prob','8/9','Probability with Algebra',['g_cond2','a25_1h_25'],['U806','U821']],
+ ['stat','4','Averages and Range',['g_avg1','a25_1h_05','a25_3h_02'],['U291','U456']],
  ['stat','4','Averages from Frequency Tables',['g_ftab'],['U569']],
- ['stat','4','Pie Charts',['g_pie'],['U508','U172']],
- ['stat','5','Grouped Data',['g_grp'],['U877']],
+ ['stat','4','Pie Charts',['g_pie','a25_3h_05'],['U508','U172']],
+ ['stat','4','Time Series',['a25_2h_03'],[]],
+ ['stat','5','Grouped Data',['g_grp','a25_3h_12'],['U877']],
  ['stat','5','Scatter Graphs',['g_scat'],['U277','U128']],
- ['stat','5','Sampling and Data',['g_samp'],['U162','U322']],
- ['stat','6','Quartiles and Interquartile Range',['g_q1'],['U961']],
+ ['stat','5','Sampling and Data',['g_samp','a25_2h_12'],['U162','U322']],
+ ['stat','6','Quartiles and Interquartile Range',['g_q1','a25_1h_04'],['U961']],
  ['stat','6','Box Plots',['g_box'],['U879','U837']],
- ['stat','7','Cumulative Frequency',['g_cf'],['U182','U642']],
+ ['stat','7','Cumulative Frequency',['g_cf','a25_3h_13'],['U182','U642']],
  ['stat','7','Histograms',['g_hist1'],['U814']],
- ['stat','8/9','Interpreting Histograms',['g_hist2'],['U983','U267']],
+ ['stat','8/9','Interpreting Histograms',['g_hist2','a25_2h_19'],['U983','U267']],
  ['stat','8/9','Capture-Recapture',['g_cap'],['U328']]];
 const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy','Particle Physics','Space']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
@@ -43424,7 +43431,6 @@ const MENU=[...AREAS.map(([y,label,p,ns,sect])=>({subj:'maths',label,group:y,sec
   ...DEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'dirt',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...MEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'pp',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...GAREAS.map(([s,gr,label,ids,sx])=>({subj:'gcse',label,group:gr,sect:(GSTRANDS.find(x=>x[0]===s)||[,''])[1],sparx:sx||[],items:ids.map(id=>{const t=byId[id];if(t){t.grade=gr;t.sparx=sx||[];t.strand=s}return t}).filter(Boolean)})),
-  ...GPAPERS.flatMap(([pp,pre,qs])=>qs.map(([n,label,sx])=>{const t=byId[pre+String(n).padStart(2,'0')];if(t){t.grade='aqa';t.sparx=sx;t.strand='aqa'}return{subj:'gcse',label:`Q${n} ${label}`,group:'aqa',sect:pp,sparx:sx,items:t?[t]:[]}})),
   ...Y10AREAS.map(([label,ids,ex])=>({subj:'y10',exam:!!ex,label,items:ids.map(id=>{const t=byId[id];if(t&&ex)t.paper=label;return t}).filter(Boolean)})),
   ...Y11AREAS.map(([label,ids,grp])=>({subj:'y11',exam:true,group:grp||'rev',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...EXAMS.map(([label,ids])=>({subj:'phys',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t){t.paper=label;t.tag='P'}return t}).filter(Boolean)})),
@@ -43433,7 +43439,7 @@ for(const a of MENU)for(const t of a.items)if(a.group&&!t.year)t.year=a.group;
 const order=[];for(const a of MENU)for(const t of a.items)if(!order.includes(t))order.push(t);
 T.sort((x,y)=>order.indexOf(x)-order.indexOf(y));
 const paperOf=t=>MENU.find(a=>a.exam&&a.label===t.paper);
-const label=t=>t.subj==='mka'&&!t.paper?'MKA':t.paper?`${t.paper} · page ${paperOf(t).items.indexOf(t)+1} of ${paperOf(t).items.length}`:t.subj==='y10'?'Year 10':t.subj==='gcse'?`GCSE ${t.grade==='aqa'?'AQA past papers':'Grade '+t.grade}${t.sparx&&t.sparx.length?' · Sparx '+t.sparx.join(', '):''}`:`Year ${t.year}`;
+const label=t=>t.subj==='mka'&&!t.paper?'MKA':t.paper?`${t.paper} · page ${paperOf(t).items.indexOf(t)+1} of ${paperOf(t).items.length}`:t.subj==='y10'?'Year 10':t.subj==='gcse'?`GCSE Grade ${t.grade}${t.sparx&&t.sparx.length?' · '+t.sparx.join(', '):''}`:`Year ${t.year}`;
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function math(s){
@@ -43459,7 +43465,7 @@ const qzSave=()=>{try{QZ?sessionStorage.setItem('cr-quiz',JSON.stringify(QZ)):se
 function drawQbar(){const t=topic(),on=!!(t&&QZ&&QZ.ids.includes(t.id));$('qbar').hidden=!on;if(!on)return;const i=QZ.ids.indexOf(t.id),n=QZ.ids.length,pv=byId[QZ.ids[i-1]],nx=byId[QZ.ids[i+1]];
   $('qbar').innerHTML=`<span>${esc(QZ.title||'Mixed quiz')}: page ${i+1} of ${n}</span><button type="button" id="qzend">End quiz</button>`;$('qzend').onclick=()=>{QZ=null;qzSave();render()};
   $('nav2').innerHTML=(pv?`<a class="pv" href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}">${nx.name} →</a>`:`<a class="nx" href="#quizdone">Finish quiz →</a>`)}
-const grpName=a=>a.subj==='gcse'?(a.group==='aqa'?'AQA past papers':'Grade '+a.group):a.subj==='y10'?'Year 10':a.subj==='y11'?(a.group==='class'?'Year 11 In Class':'Year 11 Revision'):a.subj==='phys'?(a.exam?'Exam papers':`Year ${a.group}`):((GROUPS.maths.find(g=>g[0]===a.group)||[,''])[1]);
+const grpName=a=>a.subj==='gcse'?'Grade '+a.group:a.subj==='y10'?'Year 10':a.subj==='y11'?(a.group==='class'?'Year 11 In Class':'Year 11 Revision'):a.subj==='phys'?(a.exam?'Exam papers':`Year ${a.group}`):((GROUPS.maths.find(g=>g[0]===a.group)||[,''])[1]);
 let qSubj=null;
 function toolShow(html){st.topic=null;$('menu').hidden=$('view').hidden=true;$('foot').hidden=true;$('tool').hidden=false;$('tool').innerHTML=html;document.title="Mr Allen's Revision Pages";scrollTo(0,0)}
 function toolRoute(id){
@@ -43529,14 +43535,14 @@ function drawMenu(){
   $('subj').innerHTML=Object.entries(SUBJ).map(([k,v])=>{const n=T.filter(t=>t.subj===k).length+(k==='mka'||k==='gcse');return(k==='mka'?`<a class="tl first" href="#practice">★ My practice list${np0?` <b>${np0}</b>`:''}</a>`:'')+`<button type="button" data-s="${k}" class="${k===mSubj?'on':''}"${n?'':' disabled'}>${v}${k==='mka'&&!MKA.open?' 🔒':''}${n?'':' <small>coming soon</small>'}</button>`}).join('');
   $('yrs').innerHTML=GROUPS[mSubj].map(([g,l])=>`<button type="button" data-y="${g}" aria-pressed="${g===mGroup[mSubj]}">${l}</button>`).join('');
   const secOn=mSubj==='gcse'||(mSubj==='maths'&&MENU.some(a=>a.subj==='maths'&&a.group===mGroup.maths&&a.sect&&a.sect!=='Pure'));let lastSec=null;
-  $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;let h='';if(n&&secOn&&a.sect!==lastSec){lastSec=a.sect;h=`<h4>${a.sect}</h4>`}return n?h+`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.sparx&&a.sparx.length?`<span>${a.label}<em class="sx">Sparx ${a.sparx.join(' ')}</em></span>`:a.label}<small>${n}</small></button>`:''}).join('');
+  $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;let h='';if(n&&secOn&&a.sect!==lastSec){lastSec=a.sect;h=`<h4>${a.sect}</h4>`}return n?h+`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.sparx&&a.sparx.length?`<span>${a.label}<em class="sx">${a.sparx.join(' ')}</em></span>`:a.label}<small>${n}</small></button>`:''}).join('');
   $('mka').hidden=mSubj!=='mka';
   $('tools').hidden=true;
   if(mSubj==='mka'){drawMKA();if(!MKA.open){$('areas').innerHTML='';$('count').textContent='';return}$('count').textContent=MKA.note||'';return}
   const rlOn=mSubj==='maths'&&mGroup.maths==='rl';$('rl').hidden=!rlOn;$('areas').hidden=rlOn;
   if(rlOn){drawRL();$('count').textContent='Download the revision PowerPoints and student notes. The PowerPoints use macros: open one, click Enable Content if PowerPoint asks, then start the slide show to use the question buttons.';return}
   const n=T.filter(t=>t.subj===mSubj&&!t.paper).length;
-  if(mSubj==='gcse'){if(mGroup.gcse==='aqa'){const k=MENU.filter(a=>a.subj==='gcse'&&a.group==='aqa'&&a.items.length).length;$('count').textContent=`${k} randomised questions based on AQA GCSE Higher papers, reworded with new numbers each time. Each button is one question from the paper, named by its topic, with the matching Sparx codes.`;return}const sn='Grade '+mGroup.gcse,as=MENU.filter(a=>a.subj==='gcse'&&a.group===mGroup.gcse),k=as.reduce((s,a)=>s+a.items.length,0);$('count').textContent=as.length?`${sn}: ${as.length} mini topics, ${k} randomised pages, grouped by topic area (the grades are a rough guide). The codes on each button are the matching Sparx tasks. Every page has new numbers each time, worked answers and a mistakes and misconceptions box.`:`${sn} pages are coming soon.`;return}
+  if(mSubj==='gcse'){const sn='Grade '+mGroup.gcse,as=MENU.filter(a=>a.subj==='gcse'&&a.group===mGroup.gcse),k=as.reduce((s,a)=>s+a.items.length,0);$('count').textContent=as.length?`${sn}: ${as.length} mini topics, ${k} randomised pages, grouped by topic area (the grades are a rough guide). The codes on each button are the matching homework task codes. Every page has new numbers each time, worked answers and a mistakes and misconceptions box.`:`${sn} pages are coming soon.`;return}
   if(mSubj==='maths'&&mGroup.maths==='dirt'){$('count').textContent='DIRT (Directed Improvement and Reflection Time): practise the questions from your test with new numbers each time. Choose your test, then use the arrows at the bottom of each page (or the ← and → keys) to move through the questions.';return}
   if(mSubj==='maths'&&mGroup.maths==='pp'){const k=MENU.filter(a=>a.subj==='maths'&&a.exam).length;$('count').textContent=`${k} past paper lesson${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
   if(mSubj==='y11'&&mGroup.y11==='class'){$('count').textContent=MENU.some(a=>a.subj==='y11'&&a.group==='class')?'In Class: practise the papers we do in lessons. Choose a paper, then pick a question. Every question has new numbers each time and worked answers.':'In Class lessons are coming soon.';return}

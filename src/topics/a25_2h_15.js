@@ -1,4 +1,4 @@
-{id:'a25_2h_15',subj:'gcse',name:'Quadratic Formula',sub:'Based on AQA June 2025 Paper 2H Q15',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+{id:'a25_2h_15',subj:'gcse',name:'Quadratic Formula (AQA 2025 2H Q15)',sub:'Based on AQA June 2025 Paper 2H Q15',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;

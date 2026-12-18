@@ -491,30 +491,28 @@ const MKA={open:false,note:''}; // private tab state (see MKA section below)
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]],
   ['Nov 2022 1H',['n22h1_menu','n22h1_01','n22h1_02','n22h1_03','n22h1_04','n22h1_05','n22h1_06','n22h1_07','n22h1_08','n22h1_09','n22h1_10','n22h1_11','n22h1_12','n22h1_13','n22h1_15','n22h1_17','n22h1_18','n22h1_19','n22h1_20','n22h1_21'],'class']]; // third item 'class' puts an area under In Class
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
-const GGRADES=[['4','Grade 4'],['5','Grade 5'],['6','Grade 6'],['7','Grade 7'],['8/9','Grade 8/9'],['aqa','AQA past papers']];
+const GGRADES=[['4','Grade 4'],['5','Grade 5'],['6','Grade 6'],['7','Grade 7'],['8/9','Grade 8/9']];
 const GSTRANDS=[['num','Number'],['alg','Algebra'],['rat','Ratio and Proportion'],['geo','Geometry and Measures'],['prob','Probability'],['stat','Statistics']];
-const GPAPERS=[ // GCSE questions based on AQA past papers (reworded, randomised): [paper heading, id prefix, [[question no, name, [Sparx codes]]]]
- ['June 2025 Paper 1H (non-calculator)','a25_1h_',[[1,'Simultaneous Equations',['U760']],[2,'Inequalities with Decimals',['U145']],[3,'Density',['U910']],[4,'Interquartile Range',['U961']],[5,'Comparing Distributions',['U520']],[6,'Standard Form Calculations',['U534','U264']],[7,'Frequency Trees',['U280']],[8,'Fractions and Order of Operations',['U736','U538']],[9,'Reciprocals',[]],[10,'Area and Quadratic Equations',['U228']],[11,'Translations and Rotations',['U196','U696']],[12,'Ratio Difference Problems',['U753']],[13,'Cube Numbers',[]],[14,'Exponential Graphs',['U229']],[15,'Circle Theorems',['U459','U251']],[16,'Venn Diagrams and Set Notation',['U748']],[17,'Tree Diagrams',['U558']],[18,'Exact Trig Values',['U627']],[19,'Fractional and Negative Indices',['U694','U772']],[20,'Adding Surds',['U338']],[21,'Transforming Graphs',['U455']],[22,'Dividing a Line Segment',['U848']],[23,'Completing the Square',['U397','U589']],[24,'Algebraic Fractions Proof',['U294','U582']],[25,'Probability with Algebra',['U806','U821']]]],
- ['June 2025 Paper 2H (calculator)','a25_2h_',[[1,'HCF, LCM and Prime Factors',['U250','U739']],[2,'Horizontal and Vertical Lines',['U315']],[3,'Time Series',[]],[4,'Percentages of Percentages',['U349']],[5,'Error Intervals',['U657','U301']],[6,'Factors of Expressions',['U365']],[7,'Probability Tables',['U683']],[8,'Circles and Sectors',['U604','U221']],[9,'Percentage Increase Misconceptions',['U671']],[10,'Trigonometry',['U283']],[11,'Angles in Regular Polygons',['U427']],[12,'Sampling and Percentages',['U162','U349']],[13,'Speed and Time Comparisons',['U151']],[14,'Identities',[]],[15,'Quadratic Formula',['U665']],[16,'Depreciation',['U988','U332']],[17,'Biased Coins and Ratio',['U558']],[18,'Cosine Rule in Crossed Triangles',['U591']],[19,'Histograms and Estimates',['U814','U983']],[20,'Quadratic Inequalities on a Number Line',['U133']],[21,'Tangents to Circles',['U567','U758']],[22,'Enlargement',['U134']],[23,'Vectors and Ratio',['U781']],[24,'Proportion with Roots',['U407','U640']],[25,'Functions Proof',['U448','U996']]]],
- ['June 2025 Paper 3H (calculator)','a25_3h_',[[1,'Converting Units',['U388']],[2,'Outliers',['U526']],[3,'Parts of a Circle',['U767']],[4,'Equilateral Triangle Algebra',['U325']],[5,'Pie Charts',['U172']],[6,'Scale Diagrams and Bearings',['U257','U107']],[7,'Fractions and Ratios of Quantities',['U176','U687']],[8,'Linear Sequences from Two Terms',['U498']],[9,'Fractions and Ratio Problems',['U753','U916']],[10,'Venn Diagrams with Algebra',['U476']],[11,'Equations of Straight Lines',['U377','U848']],[12,'Grouped Mean and Percentage Change',['U877','U671']],[13,'Cumulative Frequency',['U182','U642']],[14,'Bounds and Speed-Time Graphs',['U587','U151']],[15,'Product Rule for Counting',['U369']],[16,'Reasoning with Factorised Expressions',['U582']],[17,'The Sine Rule',['U952']],[18,'Quadratic Sequences',['U206']],[19,'Regions and Inequalities',['U747']],[20,'Factorising and Primes',['U858']],[21,'Volume Problems with Spheres',['U617']],[22,'Quadratic Inequalities',['U133']],[23,'Interpreting Quadratic Models',['U681']],[24,'Similar Triangles and Area',['U630','U592']]]]];
-const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [Sparx codes from the GCSE column of Mike's Sparx topic list]]
+const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [homework task codes from Mike's GCSE topic list]]
  ['num','4','Prime Factor Decomposition',['g_pfd1','g_pfd2'],['U739']],
- ['num','4','HCF and LCM',['g_hcf1','g_hcf2'],['U250','U125']],
+ ['num','4','HCF and LCM',['g_hcf1','g_hcf2','a25_2h_01'],['U250','U125']],
  ['num','4','Adding and Subtracting Fractions',['g_fadd1'],['U793','U736']],
- ['num','4','Multiplying and Dividing Fractions',['g_fmul1'],['U224','U538']],
+ ['num','4','Multiplying and Dividing Fractions',['g_fmul1','a25_1h_08'],['U224','U538']],
  ['num','4','Rounding',['g_rnd1'],['U965','U298']],
  ['num','4','Estimating Calculations',['g_rnd2'],['U225']],
- ['num','4','Percentage Change',['g_pct1'],['U671','U278']],
- ['num','5','Standard Form',['g_std1','g_std2'],['U534','U264']],
+ ['num','4','Percentage Change',['g_pct1','a25_2h_04','a25_2h_09'],['U671','U278']],
+ ['num','4','Powers and Roots',['a25_1h_13'],[]],
+ ['num','5','Standard Form',['g_std1','g_std2','a25_1h_06'],['U534','U264']],
  ['num','5','Reverse Percentages',['g_rev1'],['U286']],
- ['num','5','Compound Interest and Depreciation',['g_ci1','g_ci2'],['U332','U988']],
- ['num','5','Error Intervals',['g_err1'],['U657','U301']],
+ ['num','5','Compound Interest and Depreciation',['g_ci1','g_ci2','a25_2h_16'],['U332','U988']],
+ ['num','5','Error Intervals',['g_err1','a25_2h_05'],['U657','U301']],
  ['num','5','Index Laws',['g_idx1'],['U235']],
- ['num','5','Product Rule for Counting',['g_cnt1'],['U369']],
- ['num','6','Negative and Fractional Indices',['g_negi1','g_negi2'],['U694','U772']],
+ ['num','5','Product Rule for Counting',['g_cnt1','a25_3h_15'],['U369']],
+ ['num','5','Reciprocals',['a25_1h_09'],[]],
+ ['num','6','Negative and Fractional Indices',['g_negi1','g_negi2','a25_1h_19'],['U694','U772']],
  ['num','6','Repeated Percentage Change',['g_rpc1'],['U988']],
- ['num','6','Simplifying Surds',['g_surd1'],['U338','U872']],
- ['num','7','Upper and Lower Bounds',['g_bnd1','g_bnd2'],['U587']],
+ ['num','6','Simplifying Surds',['g_surd1','a25_1h_20'],['U338','U872']],
+ ['num','7','Upper and Lower Bounds',['g_bnd1','g_bnd2','a25_3h_14'],['U587']],
  ['num','7','Recurring Decimals',['g_rec1'],['U689']],
  ['num','7','Rationalising Denominators',['g_rat1'],['U707']],
  ['num','8/9','Surds: Brackets and Conjugates',['g_surd2'],['U499','U281']],
@@ -522,95 +520,104 @@ const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [
  ['num','8/9','Recurring Decimal Proofs',['g_rec2'],['U689','U550']],
  ['num','8/9','Equations with Powers',['g_expeq'],['U772','U235']],
  ['alg','4','Substitution',['g_sub1'],['U201','U585']],
- ['alg','4','Single Brackets',['g_exp1'],['U179','U365']],
+ ['alg','4','Single Brackets',['g_exp1','a25_2h_06','a25_2h_14'],['U179','U365']],
  ['alg','4','Double Brackets',['g_dbl1'],['U768']],
- ['alg','4','Solving Linear Equations',['g_eq1'],['U325','U870']],
+ ['alg','4','Solving Linear Equations',['g_eq1','a25_3h_04'],['U325','U870']],
  ['alg','4','Linear Inequalities',['g_ineq1'],['U759','U509']],
- ['alg','4','Arithmetic Sequences',['g_seq1'],['U498','U530']],
- ['alg','4','Straight Line Graphs',['g_line1'],['U315','U669']],
- ['alg','5','Factorising Quadratics',['g_fq1'],['U228','U963']],
- ['alg','5','Simultaneous Equations',['g_sim1'],['U760','U137']],
+ ['alg','4','Arithmetic Sequences',['g_seq1','a25_3h_08'],['U498','U530']],
+ ['alg','4','Straight Line Graphs',['g_line1','a25_2h_02'],['U315','U669']],
+ ['alg','5','Factorising Quadratics',['g_fq1','a25_1h_10'],['U228','U963']],
+ ['alg','5','Simultaneous Equations',['g_sim1','a25_1h_01'],['U760','U137']],
  ['alg','5','Changing the Subject',['g_subj1'],['U181']],
- ['alg','5','Double Inequalities',['g_ineq2'],['U145','U738']],
+ ['alg','5','Double Inequalities',['g_ineq2','a25_1h_02'],['U145','U738']],
  ['alg','5','Index Laws in Algebra',['g_idxa'],['U662']],
- ['alg','5','Lines Through Two Points',['g_lin2'],['U848','U933']],
- ['alg','6','Harder Factorising',['g_fq2'],['U858','U960']],
- ['alg','6','Quadratic Formula',['g_qf1'],['U665','U150']],
+ ['alg','5','Lines Through Two Points',['g_lin2','a25_1h_22','a25_3h_11'],['U848','U933']],
+ ['alg','6','Harder Factorising',['g_fq2','a25_3h_20'],['U858','U960']],
+ ['alg','6','Quadratic Formula',['g_qf1','a25_2h_15'],['U665','U150']],
  ['alg','6','Perpendicular Lines',['g_par1'],['U898']],
  ['alg','6','Triple Brackets',['g_trip'],['U606']],
  ['alg','6','Geometric and Special Sequences',['g_geo1'],['U958','U680']],
- ['alg','7','Completing the Square',['g_cts1'],['U397','U589']],
- ['alg','7','Simplifying Algebraic Fractions',['g_alf1'],['U294','U457']],
- ['alg','7','Composite and Inverse Functions',['g_fun1'],['U448','U996']],
- ['alg','7','Quadratic Sequences',['g_qseq'],['U206']],
- ['alg','7','Quadratic Inequalities',['g_qineq'],['U133']],
+ ['alg','6','Exponential Graphs',['a25_1h_14'],['U229']],
+ ['alg','6','Graphical Inequalities',['a25_3h_19'],['U747']],
+ ['alg','6','Quadratic Graphs',['a25_3h_23'],['U681','U310']],
+ ['alg','7','Completing the Square',['g_cts1','a25_1h_23'],['U397','U589']],
+ ['alg','7','Simplifying Algebraic Fractions',['g_alf1','a25_1h_24'],['U294','U457']],
+ ['alg','7','Composite and Inverse Functions',['g_fun1','a25_2h_25'],['U448','U996']],
+ ['alg','7','Quadratic Sequences',['g_qseq','a25_3h_18'],['U206']],
+ ['alg','7','Quadratic Inequalities',['g_qineq','a25_2h_20','a25_3h_22'],['U133']],
  ['alg','7','Changing the Subject (Harder)',['g_subj2'],['U191']],
  ['alg','8/9','Algebraic Fraction Equations',['g_alf2'],['U685','U505']],
  ['alg','8/9','Simultaneous Equations with a Quadratic',['g_simq'],['U547','U269']],
- ['alg','8/9','Algebraic Proof',['g_proof'],['U582']],
+ ['alg','8/9','Algebraic Proof',['g_proof','a25_3h_16'],['U582']],
  ['alg','8/9','Iteration',['g_iter'],['U168','U434']],
- ['alg','8/9','Circle Equations and Tangents',['g_circ'],['U567','U758']],
- ['rat','4','Simplifying Ratios',['g_ra1'],['U687','U176']],
+ ['alg','8/9','Circle Equations and Tangents',['g_circ','a25_2h_21'],['U567','U758']],
+ ['alg','8/9','Transforming Graphs',['a25_1h_21'],['U455']],
+ ['rat','4','Simplifying Ratios',['g_ra1','a25_3h_07'],['U687','U176']],
  ['rat','4','Sharing in a Ratio',['g_ra2'],['U577']],
  ['rat','4','Best Buys and Currency',['g_bbuy'],['U610','U721']],
  ['rat','4','Direct Proportion',['g_dp1'],['U721']],
- ['rat','4','Speed, Distance and Time',['g_spd'],['U151']],
- ['rat','5','Ratio Problems',['g_ra3'],['U753']],
- ['rat','5','Density and Pressure',['g_dens'],['U910','U527']],
+ ['rat','4','Speed, Distance and Time',['g_spd','a25_2h_13'],['U151']],
+ ['rat','4','Converting Units',['a25_3h_01'],['U388']],
+ ['rat','5','Ratio Problems',['g_ra3','a25_1h_12','a25_3h_09'],['U753']],
+ ['rat','5','Density and Pressure',['g_dens','a25_1h_03'],['U910','U527']],
  ['rat','5','Converting Area and Volume Units',['g_unit'],['U248','U468']],
  ['rat','5','Inverse Proportion',['g_inv1'],['U357']],
  ['rat','5','Combining Ratios',['g_ra4'],['U921']],
  ['rat','6','Compound Measures and Rates',['g_cm'],['U256','U842']],
- ['rat','7','Direct Proportion Equations',['g_dpe'],['U407','U640']],
+ ['rat','7','Direct Proportion Equations',['g_dpe','a25_2h_24'],['U407','U640']],
  ['rat','7','Inverse Proportion Equations',['g_ipe'],['U138','U364']],
  ['rat','7','Changing Ratios',['g_ra6'],['U865']],
  ['rat','7','Ratio and Algebra',['g_ra7'],['U676']],
  ['rat','8/9','Proportion and Percentage Change',['g_pch'],['U407']],
  ['rat','8/9','Harder Ratio Problems',['g_ra8'],['U595']],
  ['geo','4','Area of 2D Shapes',['g_area1'],['U945','U265']],
- ['geo','4','Circles',['g_circ1'],['U604','U950']],
+ ['geo','4','Circles',['g_circ1','a25_3h_03'],['U604','U950']],
  ['geo','4','Angles in Parallel Lines',['g_ang1'],['U826','U655']],
- ['geo','4','Angles in Polygons',['g_poly'],['U427']],
+ ['geo','4','Angles in Polygons',['g_poly','a25_2h_11'],['U427']],
  ['geo','4',"Pythagoras' Theorem",['g_pyth'],['U385','U828']],
  ['geo','4','Prisms: Volume and Surface Area',['g_vol1'],['U174','U259']],
- ['geo','4','Bearings',['g_brg'],['U107']],
- ['geo','5','Trigonometry: Finding Sides',['g_trig1'],['U283']],
+ ['geo','4','Bearings',['g_brg','a25_3h_06'],['U107']],
+ ['geo','4','Transformations',['a25_1h_11'],['U196','U696']],
+ ['geo','5','Trigonometry: Finding Sides',['g_trig1','a25_2h_10'],['U283']],
  ['geo','5','Trigonometry: Finding Angles',['g_trig2'],['U545']],
  ['geo','5','Cylinders',['g_cyl'],['U915','U464']],
- ['geo','5','Arcs and Sectors',['g_sec'],['U221','U373']],
+ ['geo','5','Arcs and Sectors',['g_sec','a25_2h_08'],['U221','U373']],
  ['geo','5','Column Vectors',['g_vec1'],['U903','U564']],
- ['geo','5','Exact Trig Values',['g_exact'],['U627']],
+ ['geo','5','Exact Trig Values',['g_exact','a25_1h_18'],['U627']],
  ['geo','6','Similar Shapes',['g_simt'],['U578']],
- ['geo','6','Cones, Spheres and Pyramids',['g_cone'],['U116','U617']],
+ ['geo','6','Cones, Spheres and Pyramids',['g_cone','a25_3h_21'],['U116','U617']],
  ['geo','6','Angles of Elevation and Depression',['g_elev'],['U967']],
- ['geo','7','The Sine Rule',['g_sine'],['U952']],
- ['geo','7','The Cosine Rule',['g_cos'],['U591']],
+ ['geo','7','The Sine Rule',['g_sine','a25_3h_17'],['U952']],
+ ['geo','7','The Cosine Rule',['g_cos','a25_2h_18'],['U591']],
  ['geo','7','Area of a Triangle using Sine',['g_aab'],['U592']],
- ['geo','7','Similar Areas and Volumes',['g_sim2'],['U630','U110']],
- ['geo','7','Circle Theorems',['g_ct1'],['U459','U251']],
+ ['geo','7','Similar Areas and Volumes',['g_sim2','a25_3h_24'],['U630','U110']],
+ ['geo','7','Circle Theorems',['g_ct1','a25_1h_15'],['U459','U251']],
+ ['geo','7','Enlargement',['a25_2h_22'],['U134']],
  ['geo','8/9','Pythagoras and Trigonometry in 3D',['g_3d'],['U541','U170']],
- ['geo','8/9','Vector Proof',['g_vec2'],['U781','U560']],
+ ['geo','8/9','Vector Proof',['g_vec2','a25_2h_23'],['U781','U560']],
  ['geo','8/9','Frustums',['g_frus'],['U350']],
  ['geo','8/9','Circle Theorems: Tangents',['g_ct2'],['U489','U130']],
- ['prob','4','Probability Basics',['g_pr1'],['U683','U166']],
+ ['prob','4','Probability Basics',['g_pr1','a25_2h_07'],['U683','U166']],
  ['prob','4','Sample Space Diagrams',['g_pr2'],['U104']],
  ['prob','4','Relative Frequency',['g_pr3'],['U580','U280']],
- ['prob','5','Venn Diagrams',['g_venn'],['U476','U748']],
- ['prob','5','Tree Diagrams',['g_tree1'],['U558']],
+ ['prob','4','Frequency Trees',['a25_1h_07'],['U280']],
+ ['prob','5','Venn Diagrams',['g_venn','a25_1h_16','a25_3h_10'],['U476','U748']],
+ ['prob','5','Tree Diagrams',['g_tree1','a25_1h_17','a25_2h_17'],['U558']],
  ['prob','6','Tree Diagrams Without Replacement',['g_tree2'],['U729']],
  ['prob','7','Conditional Probability',['g_cond'],['U246','U699']],
- ['prob','8/9','Probability with Algebra',['g_cond2'],['U806','U821']],
- ['stat','4','Averages and Range',['g_avg1'],['U291','U456']],
+ ['prob','8/9','Probability with Algebra',['g_cond2','a25_1h_25'],['U806','U821']],
+ ['stat','4','Averages and Range',['g_avg1','a25_1h_05','a25_3h_02'],['U291','U456']],
  ['stat','4','Averages from Frequency Tables',['g_ftab'],['U569']],
- ['stat','4','Pie Charts',['g_pie'],['U508','U172']],
- ['stat','5','Grouped Data',['g_grp'],['U877']],
+ ['stat','4','Pie Charts',['g_pie','a25_3h_05'],['U508','U172']],
+ ['stat','4','Time Series',['a25_2h_03'],[]],
+ ['stat','5','Grouped Data',['g_grp','a25_3h_12'],['U877']],
  ['stat','5','Scatter Graphs',['g_scat'],['U277','U128']],
- ['stat','5','Sampling and Data',['g_samp'],['U162','U322']],
- ['stat','6','Quartiles and Interquartile Range',['g_q1'],['U961']],
+ ['stat','5','Sampling and Data',['g_samp','a25_2h_12'],['U162','U322']],
+ ['stat','6','Quartiles and Interquartile Range',['g_q1','a25_1h_04'],['U961']],
  ['stat','6','Box Plots',['g_box'],['U879','U837']],
- ['stat','7','Cumulative Frequency',['g_cf'],['U182','U642']],
+ ['stat','7','Cumulative Frequency',['g_cf','a25_3h_13'],['U182','U642']],
  ['stat','7','Histograms',['g_hist1'],['U814']],
- ['stat','8/9','Interpreting Histograms',['g_hist2'],['U983','U267']],
+ ['stat','8/9','Interpreting Histograms',['g_hist2','a25_2h_19'],['U983','U267']],
  ['stat','8/9','Capture-Recapture',['g_cap'],['U328']]];
 const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy','Particle Physics','Space']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
@@ -621,7 +628,6 @@ const MENU=[...AREAS.map(([y,label,p,ns,sect])=>({subj:'maths',label,group:y,sec
   ...DEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'dirt',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...MEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'pp',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...GAREAS.map(([s,gr,label,ids,sx])=>({subj:'gcse',label,group:gr,sect:(GSTRANDS.find(x=>x[0]===s)||[,''])[1],sparx:sx||[],items:ids.map(id=>{const t=byId[id];if(t){t.grade=gr;t.sparx=sx||[];t.strand=s}return t}).filter(Boolean)})),
-  ...GPAPERS.flatMap(([pp,pre,qs])=>qs.map(([n,label,sx])=>{const t=byId[pre+String(n).padStart(2,'0')];if(t){t.grade='aqa';t.sparx=sx;t.strand='aqa'}return{subj:'gcse',label:`Q${n} ${label}`,group:'aqa',sect:pp,sparx:sx,items:t?[t]:[]}})),
   ...Y10AREAS.map(([label,ids,ex])=>({subj:'y10',exam:!!ex,label,items:ids.map(id=>{const t=byId[id];if(t&&ex)t.paper=label;return t}).filter(Boolean)})),
   ...Y11AREAS.map(([label,ids,grp])=>({subj:'y11',exam:true,group:grp||'rev',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...EXAMS.map(([label,ids])=>({subj:'phys',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t){t.paper=label;t.tag='P'}return t}).filter(Boolean)})),
@@ -630,7 +636,7 @@ for(const a of MENU)for(const t of a.items)if(a.group&&!t.year)t.year=a.group;
 const order=[];for(const a of MENU)for(const t of a.items)if(!order.includes(t))order.push(t);
 T.sort((x,y)=>order.indexOf(x)-order.indexOf(y));
 const paperOf=t=>MENU.find(a=>a.exam&&a.label===t.paper);
-const label=t=>t.subj==='mka'&&!t.paper?'MKA':t.paper?`${t.paper} · page ${paperOf(t).items.indexOf(t)+1} of ${paperOf(t).items.length}`:t.subj==='y10'?'Year 10':t.subj==='gcse'?`GCSE ${t.grade==='aqa'?'AQA past papers':'Grade '+t.grade}${t.sparx&&t.sparx.length?' · Sparx '+t.sparx.join(', '):''}`:`Year ${t.year}`;
+const label=t=>t.subj==='mka'&&!t.paper?'MKA':t.paper?`${t.paper} · page ${paperOf(t).items.indexOf(t)+1} of ${paperOf(t).items.length}`:t.subj==='y10'?'Year 10':t.subj==='gcse'?`GCSE Grade ${t.grade}${t.sparx&&t.sparx.length?' · '+t.sparx.join(', '):''}`:`Year ${t.year}`;
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function math(s){
@@ -656,7 +662,7 @@ const qzSave=()=>{try{QZ?sessionStorage.setItem('cr-quiz',JSON.stringify(QZ)):se
 function drawQbar(){const t=topic(),on=!!(t&&QZ&&QZ.ids.includes(t.id));$('qbar').hidden=!on;if(!on)return;const i=QZ.ids.indexOf(t.id),n=QZ.ids.length,pv=byId[QZ.ids[i-1]],nx=byId[QZ.ids[i+1]];
   $('qbar').innerHTML=`<span>${esc(QZ.title||'Mixed quiz')}: page ${i+1} of ${n}</span><button type="button" id="qzend">End quiz</button>`;$('qzend').onclick=()=>{QZ=null;qzSave();render()};
   $('nav2').innerHTML=(pv?`<a class="pv" href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}">${nx.name} →</a>`:`<a class="nx" href="#quizdone">Finish quiz →</a>`)}
-const grpName=a=>a.subj==='gcse'?(a.group==='aqa'?'AQA past papers':'Grade '+a.group):a.subj==='y10'?'Year 10':a.subj==='y11'?(a.group==='class'?'Year 11 In Class':'Year 11 Revision'):a.subj==='phys'?(a.exam?'Exam papers':`Year ${a.group}`):((GROUPS.maths.find(g=>g[0]===a.group)||[,''])[1]);
+const grpName=a=>a.subj==='gcse'?'Grade '+a.group:a.subj==='y10'?'Year 10':a.subj==='y11'?(a.group==='class'?'Year 11 In Class':'Year 11 Revision'):a.subj==='phys'?(a.exam?'Exam papers':`Year ${a.group}`):((GROUPS.maths.find(g=>g[0]===a.group)||[,''])[1]);
 let qSubj=null;
 function toolShow(html){st.topic=null;$('menu').hidden=$('view').hidden=true;$('foot').hidden=true;$('tool').hidden=false;$('tool').innerHTML=html;document.title="Mr Allen's Revision Pages";scrollTo(0,0)}
 function toolRoute(id){
@@ -726,14 +732,14 @@ function drawMenu(){
   $('subj').innerHTML=Object.entries(SUBJ).map(([k,v])=>{const n=T.filter(t=>t.subj===k).length+(k==='mka'||k==='gcse');return(k==='mka'?`<a class="tl first" href="#practice">★ My practice list${np0?` <b>${np0}</b>`:''}</a>`:'')+`<button type="button" data-s="${k}" class="${k===mSubj?'on':''}"${n?'':' disabled'}>${v}${k==='mka'&&!MKA.open?' 🔒':''}${n?'':' <small>coming soon</small>'}</button>`}).join('');
   $('yrs').innerHTML=GROUPS[mSubj].map(([g,l])=>`<button type="button" data-y="${g}" aria-pressed="${g===mGroup[mSubj]}">${l}</button>`).join('');
   const secOn=mSubj==='gcse'||(mSubj==='maths'&&MENU.some(a=>a.subj==='maths'&&a.group===mGroup.maths&&a.sect&&a.sect!=='Pure'));let lastSec=null;
-  $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;let h='';if(n&&secOn&&a.sect!==lastSec){lastSec=a.sect;h=`<h4>${a.sect}</h4>`}return n?h+`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.sparx&&a.sparx.length?`<span>${a.label}<em class="sx">Sparx ${a.sparx.join(' ')}</em></span>`:a.label}<small>${n}</small></button>`:''}).join('');
+  $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;let h='';if(n&&secOn&&a.sect!==lastSec){lastSec=a.sect;h=`<h4>${a.sect}</h4>`}return n?h+`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.sparx&&a.sparx.length?`<span>${a.label}<em class="sx">${a.sparx.join(' ')}</em></span>`:a.label}<small>${n}</small></button>`:''}).join('');
   $('mka').hidden=mSubj!=='mka';
   $('tools').hidden=true;
   if(mSubj==='mka'){drawMKA();if(!MKA.open){$('areas').innerHTML='';$('count').textContent='';return}$('count').textContent=MKA.note||'';return}
   const rlOn=mSubj==='maths'&&mGroup.maths==='rl';$('rl').hidden=!rlOn;$('areas').hidden=rlOn;
   if(rlOn){drawRL();$('count').textContent='Download the revision PowerPoints and student notes. The PowerPoints use macros: open one, click Enable Content if PowerPoint asks, then start the slide show to use the question buttons.';return}
   const n=T.filter(t=>t.subj===mSubj&&!t.paper).length;
-  if(mSubj==='gcse'){if(mGroup.gcse==='aqa'){const k=MENU.filter(a=>a.subj==='gcse'&&a.group==='aqa'&&a.items.length).length;$('count').textContent=`${k} randomised questions based on AQA GCSE Higher papers, reworded with new numbers each time. Each button is one question from the paper, named by its topic, with the matching Sparx codes.`;return}const sn='Grade '+mGroup.gcse,as=MENU.filter(a=>a.subj==='gcse'&&a.group===mGroup.gcse),k=as.reduce((s,a)=>s+a.items.length,0);$('count').textContent=as.length?`${sn}: ${as.length} mini topics, ${k} randomised pages, grouped by topic area (the grades are a rough guide). The codes on each button are the matching Sparx tasks. Every page has new numbers each time, worked answers and a mistakes and misconceptions box.`:`${sn} pages are coming soon.`;return}
+  if(mSubj==='gcse'){const sn='Grade '+mGroup.gcse,as=MENU.filter(a=>a.subj==='gcse'&&a.group===mGroup.gcse),k=as.reduce((s,a)=>s+a.items.length,0);$('count').textContent=as.length?`${sn}: ${as.length} mini topics, ${k} randomised pages, grouped by topic area (the grades are a rough guide). The codes on each button are the matching homework task codes. Every page has new numbers each time, worked answers and a mistakes and misconceptions box.`:`${sn} pages are coming soon.`;return}
   if(mSubj==='maths'&&mGroup.maths==='dirt'){$('count').textContent='DIRT (Directed Improvement and Reflection Time): practise the questions from your test with new numbers each time. Choose your test, then use the arrows at the bottom of each page (or the ← and → keys) to move through the questions.';return}
   if(mSubj==='maths'&&mGroup.maths==='pp'){const k=MENU.filter(a=>a.subj==='maths'&&a.exam).length;$('count').textContent=`${k} past paper lesson${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
   if(mSubj==='y11'&&mGroup.y11==='class'){$('count').textContent=MENU.some(a=>a.subj==='y11'&&a.group==='class')?'In Class: practise the papers we do in lessons. Choose a paper, then pick a question. Every question has new numbers each time and worked answers.':'In Class lessons are coming soon.';return}
