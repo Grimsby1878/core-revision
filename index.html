@@ -2094,6 +2094,78 @@ const T=[
    ['C','Inequality',[`$$${a}|${bx}| - ${c} < ${k}$$`,`$$|${bx}| < ${fr(c+k,a)}$$`,`$$-${fr(c+k,a)} < ${bx} < ${fr(c+k,a)}$$`,`$$${fTx(il)} < x < ${fTx(ir)}$$`]],
    ['D','Two solutions',['A horizontal line $y = m$ crosses the V twice when it is above the vertex.',`$$m > ${-c}$$`]]]};
 }},
+{id:'g_alf1',subj:'gcse',name:'Simplifying Algebraic Fractions',sub:'Factorising to simplify, multiply and divide algebraic fractions',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let p,q,k;do{p=NZ(-7,7);q=NZ(-7,7);k=RI(2,7)}while(p===q||Math.abs(p)===k||Math.abs(q)===k||p===-q||(-k===p));
+  const fac=(a,b)=>`(x ${Sg(a)})(x ${Sg(b)})`;
+  const m=RI(2,6);let s,t,u;do{s=NZ(-6,6);t=NZ(-6,6);u=NZ(-6,6)}while(u===s||u===t||s===t);
+  return{q:['Simplify fully.',
+   {t:`a) $\\dfrac{${Pl([1,'x^2'],[p+k,'x'],[p*k,''])}}{x^2 - ${k*k}}$`,m:3},
+   {t:`b) $\\dfrac{${m}x ${Sg(m*s)}}{${Pl([1,'x^2'],[s+t,'x'],[s*t,''])}}\\times\\dfrac{x ${Sg(t)}}{x ${Sg(u)}}$`,m:3}],
+  p:[['A','Cancel a common factor',[`Top: $${fac(p,k)}$ M1`,`Bottom: $(x + ${k})(x - ${k})$ M1`,`$\\dfrac{x ${Sg(p)}}{x - ${k}}$ A1`]],
+     ['B','Multiplying',[`$\\dfrac{${m}(x ${Sg(s)})}{${fac(s,t)}}\\times\\dfrac{x ${Sg(t)}}{x ${Sg(u)}}$ M1`,`Cancel $(x ${Sg(s)})$ and $(x ${Sg(t)})$ M1`,`$\\dfrac{${m}}{x ${Sg(u)}}$ A1`]],
+     ['X','Mistakes and misconceptions',['Cancelling terms instead of factors: in $\\tfrac{x + 3}{x + 5}$ nothing cancels.','Not factorising both the top and the bottom first.','Cancelling $x^2$ on top with $x^2$ on the bottom before factorising.']]]};
+}},
+{id:'g_alf2',subj:'gcse',name:'Algebraic Fraction Equations',sub:'Adding algebraic fractions and solving equations with them',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let a,b,p,q;do{a=RI(1,6);b=RI(1,6);p=NZ(-5,5);q=NZ(-5,5)}while(p===q);const sub=Math.random()<0.5,s=sub?-1:1,nx=a+s*b,nc=a*q+s*b*p;
+  let A,B,P,Q,D,r1,r2;for(;;){A=RI(1,6);B=RI(1,6);P=NZ(-4,4);Q=NZ(-4,4);if(P===Q)continue;const bb=P+Q-A-B,cc=P*Q-A*Q-B*P;D=bb*bb-4*cc;if(D>0&&Number.isInteger(Math.sqrt(D))){r1=(-bb-Math.sqrt(D))/2;r2=(-bb+Math.sqrt(D))/2;if(Number.isInteger(r1)&&Number.isInteger(r2)&&r1!==-P&&r1!==-Q&&r2!==-P&&r2!==-Q&&r1!==r2)break}}
+  const bb=P+Q-A-B,cc=P*Q-A*Q-B*P;
+  return{q:['Show clear algebraic working.',
+   {t:`a) Write $\\dfrac{${a}}{x ${Sg(p)}} ${sub?'-':'+'} \\dfrac{${b}}{x ${Sg(q)}}$ as a single fraction in its simplest form.`,m:3},
+   {t:`b) Solve $\\dfrac{${A}}{x ${Sg(P)}} + \\dfrac{${B}}{x ${Sg(Q)}} = 1$`,m:4}],
+  p:[['A','Single fraction',[`Common denominator $(x ${Sg(p)})(x ${Sg(q)})$ M1`,`$\\dfrac{${a}(x ${Sg(q)}) ${sub?'-':'+'} ${b}(x ${Sg(p)})}{(x ${Sg(p)})(x ${Sg(q)})}$ M1`,`$\\dfrac{${Pl([nx,'x'],[nc,''])}}{(x ${Sg(p)})(x ${Sg(q)})}$ A1`]],
+     ['B','Solving',[`Multiply by $(x ${Sg(P)})(x ${Sg(Q)})$: $${A}(x ${Sg(Q)}) + ${B}(x ${Sg(P)}) = (x ${Sg(P)})(x ${Sg(Q)})$ M1`,`$${Pl([1,'x^2'],[bb,'x'],[cc,''])} = 0$ M1`,`$(x ${Sg(-r1)})(x ${Sg(-r2)}) = 0$ M1`,`$x = ${r1}$ or $x = ${r2}$ A1`]],
+     ['X','Mistakes and misconceptions',['Adding the denominators: $\\tfrac{1}{x} + \\tfrac{1}{y}$ is not $\\tfrac{2}{x + y}$.','Forgetting to multiply the right-hand side (here 1) by the common denominator.','Sign errors when subtracting the second numerator: put it in brackets.']]]};
+}},
 {id:'g_bnd1',subj:'gcse',name:'Upper and Lower Bounds 1',sub:'Bounds of perimeters, areas and differences',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -2260,6 +2332,43 @@ const T=[
      ['B','Below half',[`Half the value is £${Nt(F(W/2,2))}. Multiply by ${Fx(1-d/100)} each year M1`,rows.slice(-2).join(';  ')+' M1',`After ${y} years A1`]],
      ['X','Mistakes and misconceptions',['Taking off the same amount each year. Depreciation is a percentage of the CURRENT value, so the amount lost gets smaller.','Using the first-year rate for every year when the rate changes.','Stopping at the year it is still above half, or giving the value instead of the number of years.']]]};
 }},
+{id:'g_circ',subj:'gcse',name:'Circle Equations and Tangents',sub:'Equation of a circle centre the origin and tangents to it',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const [r2,pts]=Pick([25,[[3,4],[4,3],[-3,4],[4,-3],[-4,-3],[3,-4]]],[100,[[6,8],[8,6],[-6,8],[8,-6],[-8,-6]]],[169,[[5,12],[12,5],[-5,12],[12,-5]]],[13,[[2,3],[3,2],[-2,3],[3,-2]]]);
+  const [a,b]=Pick(...pts),r=Math.sqrt(r2),ins=[RI(-3,3),RI(-3,3)],d2=ins[0]**2+ins[1]**2;const c=r2/b;
+  return{q:[`A circle has equation $x^2 + y^2 = ${r2}$.`,
+   {t:'a) Write down the centre and the radius of the circle.',m:2},
+   {t:`b) The point $P(${a}, ${b})$ lies on the circle. Find the equation of the tangent to the circle at $P$. Give your answer in the form $y = mx + c$.`,m:4},
+   {t:`c) Is the point $(${ins[0]}, ${ins[1]})$ inside, on or outside the circle? Give a reason.`,m:1}],
+  p:[['A','Centre and radius',[`Centre $(0, 0)$ B1`,`Radius $= ${Number.isInteger(r)?r:'\\sqrt{'+r2+'}'}$ B1`]],
+     ['B','Tangent',[`Gradient of $OP = ${Fr(b,a)}$ M1`,`Tangent is perpendicular: gradient $= ${Fr(-a,b)}$ M1`,`$${b} = ${Fr(-a,b)}\\times(${a}) + c$ M1`,`$y = ${Fr(-a,b)}x ${Number.isInteger(c)?Sg(c):(c<0?'- ':'+ ')+Fr(Math.abs(r2),Math.abs(b))}$ A1`]],
+     ['C','Inside or outside',[`$(${ins[0]})^2 + (${ins[1]})^2 = ${d2}$, which is ${d2<r2?'less than':d2===r2?'equal to':'more than'} ${r2}, so the point is ${d2<r2?'inside':d2===r2?'on':'outside'} the circle B1`]],
+     ['X','Mistakes and misconceptions',[`Giving the radius as ${r2}. The equation uses $r^2$, so the radius is $\\sqrt{${r2}}$.`,'Using the gradient of the radius for the tangent. The tangent is PERPENDICULAR to the radius.','Using the centre instead of $P$ when finding $c$.']]]};
+}},
 {id:'g_cnt1',subj:'gcse',name:'Product Rule for Counting',sub:'Counting combinations, codes and arrangements',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -2296,6 +2405,120 @@ const T=[
      ['D','Captain and vice-captain',[`${n} choices for captain, then ${n-1} for vice-captain M1`,`$${n}\\times ${n-1} = ${n*(n-1)}$ A1`]],
      ['X','Mistakes and misconceptions',['Adding the numbers of choices instead of multiplying.','Forgetting that once a book (or player) is used it cannot be used again, so the number of choices goes down by 1 each time.','Allowing 0 as a first digit when the question rules it out.']]]};
 }},
+{id:'g_cts1',subj:'gcse',name:'Completing the Square',sub:'Completing the square, turning points and solving',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const h=NZ(-6,6),k=NZ(-12,12),b=2*h,c=h*h+k;let H,R;do{H=NZ(-5,5);R=Pick(2,3,5,6,7,10,11)}while(false);const B=2*H,C=H*H-R;
+  const A=Pick(2,3),h2=NZ(-4,4),k2=NZ(-9,9);
+  return{q:['Answer each part.',
+   {t:`a) Write $${Pl([1,'x^2'],[b,'x'],[c,''])}$ in the form $(x + p)^2 + q$.`,m:2},
+   {t:`b) Write down the coordinates of the turning point of $y = ${Pl([1,'x^2'],[b,'x'],[c,''])}$.`,m:1},
+   {t:`c) Solve $${Pl([1,'x^2'],[B,'x'],[C,''])} = 0$ by completing the square. Give your answers in surd form.`,m:3},
+   {t:`d) Write $${Pl([A,'x^2'],[2*A*h2,'x'],[A*h2*h2+k2,''])}$ in the form $a(x + p)^2 + q$.`,m:3}],
+  p:[['A','Completing the square',[`Halve the $x$ coefficient: $(x ${Sg(h)})^2 - ${h*h}$ M1`,`$(x ${Sg(h)})^2 ${Sg(k)}$ A1`]],
+     ['B','Turning point',[`$(${-h}, ${k})$ B1`]],
+     ['C','Solving',[`$(x ${Sg(H)})^2 - ${H*H} ${Sg(C)} = 0$ so $(x ${Sg(H)})^2 = ${R}$ M1`,`$x ${Sg(H)} = \\pm\\sqrt{${R}}$ M1`,`$x = ${-H} \\pm \\sqrt{${R}}$ A1`]],
+     ['D','With a coefficient',[`$${A}[x^2 ${Sg(2*h2)}x] ${Sg(A*h2*h2+k2)}$ M1`,`$${A}[(x ${Sg(h2)})^2 - ${h2*h2}] ${Sg(A*h2*h2+k2)}$ M1`,`$${A}(x ${Sg(h2)})^2 ${Sg(k2)}$ A1`]],
+     ['X','Mistakes and misconceptions',['Forgetting to subtract $p^2$ after writing $(x + p)^2$.','Giving the turning point as $(p, q)$ instead of $(-p, q)$.','Forgetting the $\\pm$ when taking the square root, so losing one solution.']]]};
+}},
+{id:'g_dbl1',subj:'gcse',name:'Double Brackets',sub:'Expanding double brackets and squares of brackets',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const a=NZ(-9,9),b=NZ(-9,9),c=RI(1,9),p=RI(2,5),q=NZ(-7,7),r=RI(1,4),s=NZ(-7,7);
+  return{q:['Expand and simplify.',
+   {t:`a) $(x ${Sg(a)})(x ${Sg(b)})$`,m:2},
+   {t:`b) $(x - ${c})^2$`,m:2},
+   {t:`c) $${Bk(p,q)}${Bk(r,s)}$`,m:2}],
+  p:[['A','Two brackets',[`$x^2 ${Sg(b)}x ${Sg(a)}x ${Sg(a*b)}$ M1`,`$${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ A1`]],
+     ['B','Squaring a bracket',[`$(x - ${c})(x - ${c}) = x^2 - ${c}x - ${c}x + ${c*c}$ M1`,`$${Pl([1,'x^2'],[-2*c,'x'],[c*c,''])}$ A1`]],
+     ['C','Coefficients of x',[`$${p*r}x^2 ${Sg(p*s)}x ${Sg(q*r)}x ${Sg(q*s)}$ M1`,`$${Pl([p*r,'x^2'],[p*s+q*r,'x'],[q*s,''])}$ A1`]],
+     ['X','Mistakes and misconceptions',['Writing $(x - 3)^2 = x^2 + 9$ or $x^2 - 9$. Write the bracket out twice and expand.','Missing one of the four products. Use a grid or FOIL so every term meets every other term.','Sign errors when multiplying two negatives.']]]};
+}},
+{id:'g_eq1',subj:'gcse',name:'Solving Linear Equations',sub:'Two-step equations, brackets and unknowns on both sides',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const x1=NZ(-6,12),a=RI(2,9),b=NZ(-15,15),x2=NZ(-5,9),k=RI(2,6),bb=RI(1,8),x3=NZ(-8,10);let p,r;do{p=RI(2,9);r=RI(1,8)}while(p===r);const q=NZ(-12,12),s=(p-r)*x3+q;
+  const x4=RI(1,10)*Pick(1,1,-1),m=RI(2,5),dd=NZ(-8,8);
+  return{q:['Solve each equation. Show your working.',
+   {t:`a) $${a}x ${Sg(b)} = ${a*x1+b}$`,m:2},
+   {t:`b) $${k}(x - ${bb}) = ${k*(x2-bb)}$`,m:2},
+   {t:`c) $${p}x ${Sg(q)} = ${Pl([r,'x'],[s,''])}$`,m:3},
+   {t:`d) $\\dfrac{x ${Sg(dd)}}{${m}} = ${Fr(x4+dd,m)}$`,m:2}],
+  p:[['A','Two steps',[`$${a}x = ${a*x1+b} ${Sg(-b)} = ${a*x1}$ M1`,`$x = ${x1}$ A1`]],
+     ['B','Brackets',[`$${k}x - ${k*bb} = ${k*(x2-bb)}$ or $x - ${bb} = ${x2-bb}$ M1`,`$x = ${x2}$ A1`]],
+     ['C','Both sides',[`Subtract $${r}x$ from both sides: $${p-r===1?'':p-r}x ${Sg(q)} = ${s}$ M1`,...(p-r===1?[]:[`$${p-r}x = ${s-q}$ M1`]),`$x = ${x3}$ A1`]],
+     ['D','Fraction',[`Multiply both sides by ${m}: $x ${Sg(dd)} = ${x4+dd}$ M1`,`$x = ${x4}$ A1`]],
+     ['X','Mistakes and misconceptions',['Doing different things to each side. Whatever you do to one side, do to the other.','Moving a term across and forgetting to change its sign: subtract it from both sides instead.','With a fraction, multiplying only one term by the denominator.']]]};
+}},
 {id:'g_err1',subj:'gcse',name:'Error Intervals',sub:'Rounding and truncation error intervals',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -2331,6 +2554,45 @@ const T=[
      ['C','Truncation',[`Truncating cuts off digits, so $z$ could be anything up to (not including) ${Fx(c+0.1)} M1`,`$${Fx(c)} \\le z < ${Fx(c+0.1)}$ A1`]],
      ['D','Nearest thousand',[`Half of 1000 is 500 M1`,`$${Nc(e-500)} \\le n < ${Nc(e+500)}$ (or $\\le ${Nc(e+499)}$ as $n$ is a whole number) A1`]],
      ['X','Mistakes and misconceptions',['Using $\\le$ at both ends. The upper bound itself would round UP, so it needs $<$.','Treating truncation like rounding: truncating 2.79 gives 2.7, so the interval starts at the value given.','Using the full rounding unit either side instead of half of it.']]]};
+}},
+{id:'g_exp1',subj:'gcse',name:'Single Brackets',sub:'Expanding and factorising single brackets',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const k=RI(2,7),a=RI(2,6),b=NZ(-9,9),m=RI(2,6),n=RI(2,5),c=RI(1,9),d=RI(1,9);let h,p,q;do{h=RI(2,6);p=RI(1,7);q=RI(1,9)}while(gcd(p,q)>1);
+  let H,P,Q;do{H=RI(2,6);P=RI(1,5);Q=RI(1,5)}while(gcd(P,Q)>1||P===Q);
+  return{q:['Answer each part.',
+   {t:`a) Expand $${k}${Bk(a,b)}$`,m:1},
+   {t:`b) Expand and simplify $${m}(x + ${c}) - ${n}(x - ${d})$`,m:2},
+   {t:`c) Factorise $${h*p}x + ${h*q}$`,m:1},
+   {t:`d) Factorise fully $${H*P}x^2y - ${H*Q}xy^2$`,m:2}],
+  p:[['A','Expanding',[`$${Pl([k*a,'x'],[k*b,''])}$ B1`]],
+     ['B','Expand and simplify',[`$${m}x + ${m*c} - ${n}x + ${n*d}$ M1`,`$${Pl([m-n,'x'],[m*c+n*d,''])}$ A1`]],
+     ['C','Factorising',[`HCF is ${h}: $${h}(${Pl([p,'x'],[q,''])})$ B1`]],
+     ['D','Factorising fully',[`Common factor $${H}xy$ M1`,`$${H}xy(${Pl([P,'x'],[-Q,'y'])})$ A1`]],
+     ['X','Mistakes and misconceptions',['Only multiplying the first term in the bracket: $3(x+4)$ is $3x + 12$, not $3x + 4$.','Getting $-2(x - 5)$ wrong: it is $-2x + 10$ because negative times negative is positive.','Not factorising fully: take out the HIGHEST common factor, including letters.']]]};
 }},
 {id:'g_expeq',subj:'gcse',name:'Equations with Powers',sub:'Solving equations where the unknown is a power',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2442,6 +2704,159 @@ const T=[
      ['C','Pieces',[`$${Mx(Ln)} \\div ${Fl(pc)} = ${Fl(Ln)} \\times \\dfrac{${pc[1]}}{${pc[0]}} = ${Mx(Fd(Ln,pc))}$ M1`,`${k} whole pieces A1`,`Left over: $${Fl(Ln)} - ${k}\\times ${Fl(pc)} = ${Fl(rem)}$ m A1`]],
      ['X','Mistakes and misconceptions',['Multiplying the whole numbers and the fractions separately: $2\\tfrac{1}{2}\\times 3\\tfrac{1}{3}$ is not $6\\tfrac{1}{6}$.','Flipping the first fraction instead of the second when dividing.','In part c, giving the remainder as a number of pieces instead of a length in metres.']]]};
 }},
+{id:'g_fq1',subj:'gcse',name:'Factorising Quadratics',sub:'Factorising x² + bx + c, difference of two squares, solving by factorising',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let p,q;do{p=NZ(-9,9);q=NZ(-9,9)}while(p===-q);let r,s;do{r=NZ(-9,9);s=NZ(-9,9)}while(r===s||r===-s);const k=RI(2,12),m=NZ(-9,9);
+  const fac=(a,b)=>`(x ${Sg(a)})(x ${Sg(b)})`;
+  return{q:['Answer each part.',
+   {t:`a) Factorise $${Pl([1,'x^2'],[p+q,'x'],[p*q,''])}$`,m:2},
+   {t:`b) Factorise $x^2 - ${k*k}$`,m:1},
+   {t:`c) Solve $${Pl([1,'x^2'],[r+s,'x'],[r*s,''])} = 0$`,m:3},
+   {t:`d) Solve $${Pl([1,'x^2'],[m,'x'])} = 0$`,m:2}],
+  p:[['A','Factorising',[`Two numbers that multiply to ${p*q} and add to ${p+q}: ${p} and ${q} M1`,`$${fac(p,q)}$ A1`]],
+     ['B','Difference of two squares',[`$(x + ${k})(x - ${k})$ B1`]],
+     ['C','Solving',[`$${fac(r,s)} = 0$ M1`,`$x ${Sg(r)} = 0$ or $x ${Sg(s)} = 0$ M1`,`$x = ${-r}$ or $x = ${-s}$ A1`]],
+     ['D','Common factor',[`$x(x ${Sg(m)}) = 0$ M1`,`$x = 0$ or $x = ${-m}$ A1`]],
+     ['X','Mistakes and misconceptions',['Getting the signs of the solutions wrong: $(x + 3)(x - 5) = 0$ gives $x = -3$ or $x = 5$.','Dividing both sides by $x$ in $x^2 + 5x = 0$ and losing the solution $x = 0$.','Thinking $x^2 - 16$ cannot be factorised because there is no $x$ term.']]]};
+}},
+{id:'g_fq2',subj:'gcse',name:'Harder Factorising',sub:'Factorising and solving ax² + bx + c',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const mk=()=>{let p,q,r,s;do{p=RI(2,5);q=NZ(-7,7);r=1;s=NZ(-7,7)}while(gcd(p,Math.abs(q))>1||p*s+q*r===0);return[p,q,r,s]};
+  const [p,q,r,s]=mk();let P,Q,R,S;do{P=RI(2,4);Q=NZ(-6,6);R=RI(1,3);S=NZ(-6,6)}while(gcd(P,Math.abs(Q))>1||gcd(R,Math.abs(S))>1||P*S+Q*R===0||(P===R&&Q===S));
+  const ex=(a,b,c,d)=>Pl([a*c,'x^2'],[a*d+b*c,'x'],[b*d,'']);
+  return{q:['Show your working.',
+   {t:`a) Factorise $${ex(p,q,r,s)}$`,m:2},
+   {t:`b) Solve $${ex(P,Q,R,S)} = 0$`,m:3}],
+  p:[['A','Factorising',[`$ac = ${p*r*q*s}$: find two numbers multiplying to ${p*r*q*s} and adding to ${p*s+q*r}: ${p*s} and ${q*r} M1`,`$${Bk(p,q)}${Bk(r,s)}$ A1`]],
+     ['B','Solving',[`Split the middle term using ${P*S} and ${Q*R}, or use a grid M1`,`$${Bk(P,Q)}${Bk(R,S)} = 0$ M1`,`$x = ${Fr(-Q,P)}$ or $x = ${Fr(-S,R)}$ A1`]],
+     ['X','Mistakes and misconceptions',['Using $c$ instead of $a\\times c$ when looking for the pair of numbers.','Solving $(3x - 2) = 0$ as $x = 2$ or $x = -\\tfrac{2}{3}$. It is $x = \\tfrac{2}{3}$.','Not checking by expanding the brackets again.']]]};
+}},
+{id:'g_fun1',subj:'gcse',name:'Composite and Inverse Functions',sub:'Evaluating functions, composite functions and inverses',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const a=RI(2,6),b=NZ(-9,9),c=NZ(-8,8),k=NZ(-4,5),m=NZ(-3,4);
+  const f=x=>a*x+b,g=x=>x*x+c;
+  return{q:[`$f(x) = ${Pl([a,'x'],[b,''])}$ and $g(x) = ${Pl([1,'x^2'],[c,''])}$`,
+   {t:`a) Find $f(${k})$.`,m:1},
+   {t:`b) Find $fg(${m})$.`,m:2},
+   {t:'c) Find an expression for $gf(x)$. Give your answer in its simplest form.',m:2},
+   {t:'d) Find $f^{-1}(x)$.',m:2}],
+  p:[['A','f(k)',[`$${a}\\times(${k}) ${Sg(b)} = ${f(k)}$ B1`]],
+     ['B','fg',[`$g(${m}) = ${g(m)}$ M1`,`$f(${g(m)}) = ${f(g(m))}$ A1`]],
+     ['C','gf(x)',[`$g(f(x)) = (${Pl([a,'x'],[b,''])})^2 ${Sg(c)}$ M1`,`$${Pl([a*a,'x^2'],[2*a*b,'x'],[b*b+c,''])}$ A1`]],
+     ['D','Inverse',[`$y = ${Pl([a,'x'],[b,''])}$, swap and rearrange: $x = \\dfrac{y ${Sg(-b)}}{${a}}$ M1`,`$f^{-1}(x) = \\dfrac{x ${Sg(-b)}}{${a}}$ A1`]],
+     ['X','Mistakes and misconceptions',['Doing $fg$ in the wrong order: $fg(x)$ means do $g$ FIRST, then $f$.','Thinking $f^{-1}(x) = \\tfrac{1}{f(x)}$. The inverse undoes the function.','Squaring a bracket as $a^2x^2 + b^2$, missing the middle term.']]]};
+}},
+{id:'g_geo1',subj:'gcse',name:'Geometric and Special Sequences',sub:'Geometric sequences, Fibonacci-type sequences and special sequences',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const a=RI(1,6),r=Pick(2,3,-2,0.5),t=n=>a*r**(n-1),N=RI(6,8);
+  const p=RI(1,6),q=RI(1,8),s3=p+q,s4=q+s3,s5=s3+s4;
+  return{q:[`Here are the first four terms of a geometric sequence: $${[1,2,3,4].map(n=>Fx(t(n))).join(',\\;')},\\;\\ldots$`,
+   {t:'a) Write down the common ratio.',m:1},
+   {t:`b) Work out the ${N}th term.`,m:1},
+   {t:`c) A sequence follows the rule "add the two previous terms". The 3rd term is ${s3} and the 5th term is ${s5}. Find the first two terms.`,m:3},
+   {t:'d) Write down the next two terms of $1,\\;3,\\;6,\\;10,\\;15,\\;\\ldots$ and name the sequence.',m:2}],
+  p:[['A','Common ratio',[`$${Fx(t(2))} \\div ${Fx(t(1))} = ${Fx(r)}$ B1`]],
+     ['B',`The ${N}th term`,[`$${a}\\times (${Fx(r)})^{${N-1}} = ${Fx(t(N))}$ B1`]],
+     ['C','Fibonacci-type',[`Let the 4th term be $x$: then $${s3} + x = ${s5}$ M1`,`4th term $= ${s4}$, 2nd term $= ${s4} - ${s3} = ${q}$ M1`,`1st term $= ${s3} - ${q} = ${p}$ A1`]],
+     ['D','Triangle numbers',['21, 28 B1','Triangle numbers B1']],
+     ['X','Mistakes and misconceptions',['Finding a difference instead of a ratio for a geometric sequence.','Using $r^n$ instead of $r^{n-1}$ for the $n$th term.','Confusing triangle numbers (1, 3, 6, 10) with square numbers (1, 4, 9, 16).']]]};
+}},
 {id:'g_hcf1',subj:'gcse',name:'HCF and LCM 1',sub:'Using prime factors (and a Venn diagram) to find HCF and LCM',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -2551,6 +2966,236 @@ const T=[
      ['E','Zero power',['Anything (except 0) to the power 0 is 1 B1']],
      ['X','Mistakes and misconceptions',['Multiplying the bases as well: $3^2\\times 3^4$ is $3^6$, not $9^6$.','Thinking $a^0 = 0$. It is 1, because $a^n \\div a^n = a^0 = 1$.','Adding the powers for a power of a power: $(2^3)^4 = 2^{12}$, not $2^7$.']]]};
 }},
+{id:'g_idxa',subj:'gcse',name:'Index Laws in Algebra',sub:'Simplifying algebraic expressions with powers',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const a=RI(2,9),b=RI(2,9),k=RI(2,5),m=RI(1,4),n=RI(1,4),e=RI(2,3),P=RI(2,4)*RI(2,5),Q=RI(2,4),x1=RI(4,9),x2=RI(1,x1-1),y1=RI(2,6),y2=RI(1,y1),pw=RI(2,5),tot=pw*RI(2,6),E=(v,e)=>e===1?v:`${v}^{${e}}`;
+  return{q:['Simplify fully.',
+   {t:`a) $x^{${a}}\\times x^{${b}}$`,m:1},
+   {t:`b) $(${k}${E('x',m)}${E('y',n)})^{${e}}$`,m:2},
+   {t:`c) $\\dfrac{${P*Q}${E('x',x1)}${E('y',y1)}}{${Q}${E('x',x2)}${E('y',y2)}}$`,m:2},
+   {t:`d) $(x^{${pw}})^{n} = x^{${tot}}$. Find the value of $n$.`,m:1}],
+  p:[['A','Multiplying',[`$x^{${a+b}}$ B1`]],
+     ['B','Power of a product',[`$${k}^{${e}} = ${k**e}$ M1`,`$${k**e}${E('x',m*e)}${E('y',n*e)}$ A1`]],
+     ['C','Dividing',[`$${P*Q}\\div ${Q} = ${P}$, subtract the powers M1`,`$${P}${E('x',x1-x2)}${y1-y2===0?'':y1-y2===1?'y':`y^{${y1-y2}}`}$ A1`]],
+     ['D','Finding n',[`$${pw}n = ${tot}$, $n = ${tot/pw}$ B1`]],
+     ['X','Mistakes and misconceptions',['Not raising the number to the power: $(3x^2)^3 = 27x^6$, not $3x^6$.','Dividing the powers instead of subtracting them.','Writing $y^0$ in an answer. $y^0 = 1$, so leave it out.']]]};
+}},
+{id:'g_ineq1',subj:'gcse',name:'Linear Inequalities',sub:'Solving inequalities and reading number lines',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const a=RI(2,7),b=NZ(-10,10),c=RI(-10,25),A=RI(2,5),B=RI(1,12),C=RI(-12,12);
+  const lo=RI(-4,0),hi=RI(lo+2,4),lc=Math.random()<0.5,hc=Math.random()<0.5,X=x=>20+(x+5)*36;
+  const nl=SV(400,60,`<line x1="20" y1="30" x2="380" y2="30"/>${[-5,-4,-3,-2,-1,0,1,2,3,4,5].map(v=>`<line x1="${X(v)}" y1="24" x2="${X(v)}" y2="36"/>${TX(X(v),54,v<0?'−'+(-v):v)}`).join('')}<line x1="${X(lo)}" y1="16" x2="${X(hi)}" y2="16" stroke-width="3"/><circle cx="${X(lo)}" cy="16" r="6" fill="${lc?'currentColor':'white'}"/><circle cx="${X(hi)}" cy="16" r="6" fill="${hc?'currentColor':'white'}"/>`);
+  const ints=[];for(let v=lo;v<=hi;v++)if((v>lo||lc)&&(v<hi||hc))ints.push(v);
+  return{q:['Answer each part.',
+   {t:`a) Solve $${a}x ${Sg(b)} < ${c}$`,m:2},
+   {t:`b) Solve $${B} - ${A}x \\ge ${C}$`,m:2},
+   {t:'c) Write down the inequality shown on the number line, using $x$.',m:2},nl,
+   {t:'d) Write down all the integers that satisfy the inequality in part c.',m:1}],
+  p:[['A','Solving',[`$${a}x < ${c-b}$ M1`,`$x < ${Fr(c-b,a)}$ A1`]],
+     ['B','Negative coefficient',[`$-${A}x \\ge ${C-B}$, divide by $-${A}$ and reverse the sign M1`,`$x \\le ${Fr(B-C,A)}$ A1`]],
+     ['C','Number line',[`Filled circle means the end is included ($\\le$); open circle means it is not ($<$) M1`,`$${lo} ${lc?'\\le':'<'} x ${hc?'\\le':'<'} ${hi}$ A1`]],
+     ['D','Integers',[`${ints.join(', ')} B1`]],
+     ['X','Mistakes and misconceptions',['Forgetting to reverse the inequality sign when multiplying or dividing by a negative number.','Writing the answer as an equation ($x = 3$) instead of an inequality.','Mixing up open and filled circles on a number line.']]]};
+}},
+{id:'g_ineq2',subj:'gcse',name:'Double Inequalities',sub:'Double inequalities, unknowns on both sides and integer solutions',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const a=RI(2,5),b=NZ(-8,8),lo=RI(-4,1),hi=RI(lo+2,lo+5),L=a*lo+b-Pick(0,1),H=a*hi+b;const xL=(L-b)/a,xH=(H-b)/a;
+  const ints=[];for(let v=Math.floor(xL)-1;v<=xH;v++)if(v>xL&&v<=xH)ints.push(v);
+  let p,r,q,s;do{p=RI(3,9);r=RI(1,p-1);q=NZ(-10,10);s=NZ(-10,10)}while(s===q);
+  const n1=RI(-8,-2),n2=RI(3,10),nInts=[];for(let n=-20;n<=20;n++)if(n1<=3*n&&3*n<n2)nInts.push(n);
+  return{q:['Answer each part.',
+   {t:`a) Solve $${L} < ${Pl([a,'x'],[b,''])} \\le ${H}$`,m:2},
+   {t:'b) Write down the integers that satisfy your answer to part a.',m:1},
+   {t:`c) Solve $${Pl([p,'x'],[q,''])} > ${Pl([r,'x'],[s,''])}$`,m:2},
+   {t:`d) $n$ is an integer and $${n1} \\le 3n < ${n2}$. List all the possible values of $n$.`,m:2}],
+  p:[['A','Double inequality',[`${b>0?'Subtract':'Add'} ${Math.abs(b)} throughout: $${L-b} < ${a}x \\le ${H-b}$ M1`,`$${Fr(L-b,a)} < x \\le ${Fr(H-b,a)}$ A1`]],
+     ['B','Integers',[`${ints.join(', ')} B1`]],
+     ['C','Both sides',[`$${p-r===1?'':p-r}x > ${s-q}$ M1`,`$x > ${Fr(s-q,p-r)}$ A1`]],
+     ['D','Integer values',[`$${Fr(n1,3)} \\le n < ${Fr(n2,3)}$ M1`,`${nInts.join(', ')} A1`]],
+     ['X','Mistakes and misconceptions',['Only doing the operation to two of the three parts of a double inequality.','Including an end value when the sign is strict ($<$), or leaving it out when it is $\\le$.','Forgetting negative integers and zero when listing values.']]]};
+}},
+{id:'g_iter',subj:'gcse',name:'Iteration',sub:'Showing a root lies in an interval and using an iterative formula',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let p,q;do{p=RI(1,4);q=RI(3+p,7+2*p)}while(false);const f=x=>x**3+p*x-q,it=x=>Math.cbrt(q-p*x);const x0=Pick(1,1.5,2);let xs=[x0];for(let i=0;i<3;i++)xs.push(it(xs[i]));
+  return{q:[`$x^3 + ${p}x - ${q} = 0$`,
+   {t:'a) Show that this equation has a solution between $x = 1$ and $x = 2$.',m:2},
+   {t:`b) Show that the equation can be rearranged to give $x = \\sqrt[3]{${q} - ${p}x}$.`,m:1},
+   {t:`c) Starting with $x_0 = ${x0}$, use the iteration formula $x_{n+1} = \\sqrt[3]{${q} - ${p}x_n}$ three times to find an estimate for the solution. Give your answer to 3 decimal places.`,m:3}],
+  p:[['A','Sign change',[`$x = 1$: $1 + ${p} - ${q} = ${f(1)}$; $x = 2$: $8 + ${2*p} - ${q} = ${f(2)}$ M1`,'There is a change of sign, so there is a solution between 1 and 2 A1']],
+     ['B','Rearranging',[`$x^3 = ${q} - ${p}x$, so $x = \\sqrt[3]{${q} - ${p}x}$ B1`]],
+     ['C','Iterating',[`$x_1 = ${F(xs[1],5)}\\ldots$ M1`,`$x_2 = ${F(xs[2],5)}\\ldots$ M1`,`$x_3 = ${F(xs[3],3)}$ A1`]],
+     ['X','Mistakes and misconceptions',['Showing the two values but not saying there is a SIGN CHANGE.','Rounding each iteration before using it. Use the full calculator value (ANS key).','Giving $x_1$ or $x_2$ when the question asks for $x_3$.']]]};
+}},
+{id:'g_lin2',subj:'gcse',name:'Lines Through Two Points',sub:'Gradient, equation and midpoint from two points; parallel lines',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let x1,y1,x2,y2,m;do{x1=RI(-5,5);x2=RI(-5,7);m=NZ(-4,4);y1=RI(-6,6);y2=y1+m*(x2-x1)}while(x1===x2||Math.abs(y2)>20);const c=y1-m*x1,px=RI(-4,5),py=RI(-8,8),c2=py-m*px;
+  return{q:[`$A$ is the point $(${x1}, ${y1})$ and $B$ is the point $(${x2}, ${y2})$.`,
+   {t:'a) Work out the gradient of the line $AB$.',m:2},
+   {t:'b) Find the equation of the line $AB$ in the form $y = mx + c$.',m:2},
+   {t:'c) Find the midpoint of $AB$.',m:2},
+   {t:`d) Find the equation of the line parallel to $AB$ that passes through $(${px}, ${py})$.`,m:2}],
+  p:[['A','Gradient',[`$\\dfrac{${y2} - (${y1})}{${x2} - (${x1})} = \\dfrac{${y2-y1}}{${x2-x1}}$ M1`,`$= ${m}$ A1`]],
+     ['B','Equation',[`$${y1} = ${m}\\times(${x1}) + c$ M1`,`$y = ${Pl([m,'x'],[c,''])}$ A1`]],
+     ['C','Midpoint',[`$\\left(\\dfrac{${x1} + ${x2<0?`(${x2})`:x2}}{2}, \\dfrac{${y1} + ${y2<0?`(${y2})`:y2}}{2}\\right)$ M1`,`$(${Fr(x1+x2,2)}, ${Fr(y1+y2,2)})$ A1`]],
+     ['D','Parallel line',[`Same gradient ${m}: $${py} = ${m}\\times(${px}) + c$ M1`,`$y = ${Pl([m,'x'],[c2,''])}$ A1`]],
+     ['X','Mistakes and misconceptions',['Putting the $x$ difference on top: gradient is change in $y$ ÷ change in $x$.','Subtracting the coordinates in a different order on the top and bottom.','For a parallel line, changing the gradient. Parallel lines have the SAME gradient.']]]};
+}},
+{id:'g_line1',subj:'gcse',name:'Straight Line Graphs',sub:'Gradient, y-intercept and points on a line',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const m=NZ(-5,5),c=NZ(-9,9),k=Pick(2,3,4),px=RI(-4,6),on=Math.random()<0.5,py=m*px+c+(on?0:Pick(-2,-1,1,2));
+  return{q:[`A line has equation $${k}y = ${Pl([k*m,'x'],[k*c,''])}$`,
+   {t:'a) Write down the gradient and the $y$-intercept of the line.',m:2},
+   {t:`b) Does the point $(${px}, ${py})$ lie on the line? Show how you decide.`,m:2},
+   {t:'c) Find the coordinates of the point where the line crosses the $x$-axis.',m:2}],
+  p:[['A','Gradient and intercept',[`Divide by ${k}: $y = ${Pl([m,'x'],[c,''])}$ M1`,`Gradient $${m}$, $y$-intercept $${c}$ (the point $(0, ${c})$) A1`]],
+     ['B','Checking a point',[`When $x = ${px}$: $y = ${m}\\times ${px} ${Sg(c)} = ${m*px+c}$ M1`,on?`Yes, $y = ${py}$ C1`:`No, $${m*px+c} \\ne ${py}$ C1`]],
+     ['C','Crossing the x-axis',[`$y = 0$: $${Pl([m,'x'],[c,''])} = 0$ M1`,`$x = ${Fr(-c,m)}$, so $(${Fr(-c,m)}, 0)$ A1`]],
+     ['X','Mistakes and misconceptions',['Reading the gradient before making $y$ the subject: in $2y = 6x + 4$ the gradient is 3, not 6.','Mixing up the $x$-intercept and $y$-intercept. On the $x$-axis, $y = 0$.','Substituting the point the wrong way round ($x$ and $y$ swapped).']]]};
+}},
 {id:'g_negi1',subj:'gcse',name:'Negative and Fractional Indices 1',sub:'Evaluating negative, zero and fractional powers',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -2624,6 +3269,46 @@ const T=[
      ['C','Powers of 2',[`$4 = 2^2$ and $8 = 2^3$: $2^{${2*x}}\\times 2^{${3*y}}$ M1`,`$= 2^{${2*x+3*y}}$ A1`]],
      ['D',`Powers of ${B}`,[`$\\sqrt{${B}} = ${B}^{\\frac{1}{2}}$ and $${B**nn} = ${B}^{${nn}}$ M1`,`$${B}^{\\frac{1}{2}-${nn}} = ${B}^{${Fr(1-2*nn,2).replace('dfrac','frac')}}$ A1`]],
      ['X','Mistakes and misconceptions',['Dealing with the negative sign by making the answer negative instead of taking the reciprocal.','Leaving 4 and 8 as bases: they must be rewritten as powers of 2 before the index laws can be used.','Writing $\\sqrt{2}$ as $2^2$ or $2^{-2}$. A square root is a power of one half.']]]};
+}},
+{id:'g_par1',subj:'gcse',name:'Perpendicular Lines',sub:'Gradients and equations of parallel and perpendicular lines',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const m=Pick(2,3,4,-2,-3,-4,0.5,-0.5),c=NZ(-6,6),pm=-1/m,mt=v=>Number.isInteger(v)?`${v}`:(v<0?'-':'')+'\\frac{1}{'+Math.abs(Math.round(1/v))+'}';
+  let px,py;do{px=RI(-6,6);py=RI(-6,6)}while(!Number.isInteger(py-pm*px));const c2=py-pm*px;
+  const a1=RI(1,5),b1=NZ(-5,5),k=Pick(1,2,3),perp=Math.random()<0.5,a2=perp?k*b1:k*a1,b2=perp?-k*a1:k*b1;
+  const g1=-a1/b1,g2=-a2/b2;
+  const eq=(mm,cc)=>`y = ${Number.isInteger(mm)?Pl([mm,'x'],[cc,'']):(mm<0?'-':'')+'\\frac{1}{'+Math.abs(1/mm)+'}x '+(cc===0?'':Sg(cc))}`;
+  return{q:[`Line $L$ has equation $${eq(m,c)}$`,
+   {t:'a) Write down the gradient of a line perpendicular to $L$.',m:1},
+   {t:`b) Find the equation of the line perpendicular to $L$ that passes through $(${px}, ${py})$.`,m:3},
+   {t:`c) Are the lines $${Pl([a1,'x'],[b1,'y'])} = 5$ and $${Pl([a2,'x'],[b2,'y'])} = 1$ parallel, perpendicular or neither? Show how you decide.`,m:2}],
+  p:[['A','Perpendicular gradient',[`Negative reciprocal of $${mt(m)}$: $${mt(pm)}$ B1`]],
+     ['B','Equation',[`$${py} = ${mt(pm)}\\times(${px}) + c$ M1`,`$c = ${c2}$ M1`,`$${eq(pm,c2)}$ A1`]],
+     ['C','Comparing gradients',[`Gradients: $${Fr(-a1,b1)}$ and $${Fr(-a2,b2)}$ M1`,Math.abs(g1*g2+1)<1e-9?'They multiply to $-1$, so the lines are perpendicular C1':Math.abs(g1-g2)<1e-9?'The gradients are equal, so the lines are parallel C1':'Neither C1']],
+     ['X','Mistakes and misconceptions',['Only taking the reciprocal (or only changing the sign). Perpendicular gradients multiply to $-1$.','Reading the gradient of $2x + 3y = 5$ as 2. Rearrange to $y = \\ldots$ first.','Using the original gradient instead of the perpendicular one when finding $c$.']]]};
 }},
 {id:'g_pct1',subj:'gcse',name:'Percentage Change',sub:'Increase, decrease and percentage change with multipliers',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2731,6 +3416,154 @@ const T=[
      ['C','A squared',[`Double every power: $A^2 = ${PFs(fA2)}$ B1`]],
      ['D','Square root',[`Halve every power: $\\sqrt{${Nc(N)}} = ${PFs(fs)}$ M1`,`$= ${s}$ A1`]],
      ['X','Mistakes and misconceptions',['Multiplying the powers instead of adding them when two numbers are multiplied.','Squaring the primes instead of doubling the powers: $(2^3)^2 = 2^6$, not $4^3$ written as $4^6$.','Halving the primes instead of the powers when finding a square root.']]]};
+}},
+{id:'g_proof',subj:'gcse',name:'Algebraic Proof',sub:'Proving results about integers, odd and even numbers',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const k=RI(2,6),c=RI(2,5);
+  const bank=[
+   [`Prove that the sum of any three consecutive integers is a multiple of 3.`,['Let the integers be $n$, $n + 1$, $n + 2$ M1','Sum $= 3n + 3$ M1','$= 3(n + 1)$, which is a multiple of 3 C1']],
+   [`Prove that $(n + ${k})^2 - (n - ${k})^2$ is a multiple of ${4*k} for all integers $n$.`,[`$n^2 + ${2*k}n + ${k*k} - (n^2 - ${2*k}n + ${k*k})$ M1`,`$= ${4*k}n$ M1`,`${4*k}n is ${4*k} times an integer, so a multiple of ${4*k} C1`]],
+   [`Prove that the difference between the squares of any two consecutive odd numbers is a multiple of 8.`,['Let the odd numbers be $2n + 1$ and $2n + 3$ M1','$(2n + 3)^2 - (2n + 1)^2 = 4n^2 + 12n + 9 - 4n^2 - 4n - 1$ M1','$= 8n + 8 = 8(n + 1)$, a multiple of 8 C1']],
+   [`Prove that the product of two odd numbers is always odd.`,['Let the odd numbers be $2m + 1$ and $2n + 1$ M1','$(2m + 1)(2n + 1) = 4mn + 2m + 2n + 1$ M1','$= 2(2mn + m + n) + 1$, which is one more than an even number, so odd C1']],
+   [`Prove that $(${c}n + 1)^2 - (${c}n - 1)^2$ is a multiple of 4 for all integers $n$.`,[`$${c*c}n^2 + ${2*c}n + 1 - (${c*c}n^2 - ${2*c}n + 1)$ M1`,`$= ${4*c}n$ M1`,`$= 4\\times ${c}n$, a multiple of 4 C1`]],
+   [`Prove that the sum of the squares of two consecutive integers is always odd.`,['Let the integers be $n$ and $n + 1$ M1','$n^2 + (n + 1)^2 = 2n^2 + 2n + 1$ M1','$= 2(n^2 + n) + 1$, which is odd C1']],
+   [`Prove that $${k}(n + ${c}) + ${k}(n - ${c})$ is always even when $n$ is an integer.`,[`$${k}n + ${k*c} + ${k}n - ${k*c}$ M1`,`$= ${2*k}n$ M1`,`$= 2(${k}n)$, a multiple of 2, so even C1`]]];
+  const ch=Shuf(bank).slice(0,2);
+  return{q:['Use algebra in each proof.',...ch.map(([t],i)=>({t:`${'ab'[i]}) ${t}`,m:3}))],
+  p:[...ch.map(([t,w],i)=>['AB'[i],'Proof',w]),
+     ['X','Mistakes and misconceptions',['Testing a few numbers. Examples are not a proof: you must use algebra for ALL integers.','Using $n$ and $n$ for two different odd numbers, which proves it only for two equal numbers.','Not writing a conclusion: show the factor (e.g. $8(n + 1)$) and say why that proves the statement.']]]};
+}},
+{id:'g_qf1',subj:'gcse',name:'Quadratic Formula',sub:'Solving quadratics with the formula, to 2 decimal places',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let a,b,c,D;do{a=RI(1,5);b=NZ(-9,9);c=NZ(-9,9);D=b*b-4*a*c}while(D<=0||Number.isInteger(Math.sqrt(D)));
+  let w,ex;do{w=RI(3,9);ex=RI(2,6)}while(false);const A2=Pick(24,30,40,45,60),D2=ex*ex+4*A2,x2=(-ex+Math.sqrt(D2))/2;
+  return{q:['Give your answers correct to 2 decimal places.',
+   {t:`a) Solve $${Pl([a,'x^2'],[b,'x'],[c,''])} = 0$`,m:3},
+   {t:`b) A rectangle is $x$ cm wide and $(x + ${ex})$ cm long. Its area is ${A2} cm². Show that $x^2 + ${ex}x - ${A2} = 0$, and find the width.`,m:4}],
+  p:[['A','Formula',[`$x = \\dfrac{${-b} \\pm \\sqrt{(${b})^2 - 4\\times ${a}\\times (${c})}}{2\\times ${a}}$ M1`,`$= \\dfrac{${-b} \\pm \\sqrt{${D}}}{${2*a}}$ M1`,`$x = ${F((-b+Math.sqrt(D))/(2*a),2)}$ or $x = ${F((-b-Math.sqrt(D))/(2*a),2)}$ A1`]],
+     ['B','Rectangle',[`$x(x + ${ex}) = ${A2}$, so $x^2 + ${ex}x - ${A2} = 0$ M1`,`$x = \\dfrac{-${ex} \\pm \\sqrt{${D2}}}{2}$ M1`,`$x = ${F(x2,2)}$ or $${F((-ex-Math.sqrt(D2))/2,2)}$ A1`,`A width must be positive: ${F(x2,2)} cm C1`]],
+     ['X','Mistakes and misconceptions',['Only dividing the square root by $2a$, instead of the whole top line.','Getting the sign wrong when $b$ is negative: $-b$ is then positive.','Keeping a negative length in a context question.']]]};
+}},
+{id:'g_qineq',subj:'gcse',name:'Quadratic Inequalities',sub:'Solving quadratic inequalities using a sketch',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let p,q;do{p=NZ(-7,7);q=NZ(-7,7)}while(p>=q);const k=RI(2,9),lt=Math.random()<0.5;let r,s,m;do{r=NZ(-6,6);s=NZ(-6,6);m=NZ(-8,8)}while(r>=s);
+  const B=-(r+s),C=r*s-m;
+  return{q:['Solve each inequality. Show your working.',
+   {t:`a) $${Pl([1,'x^2'],[-(p+q),'x'],[p*q,''])} ${lt?'<':'\\ge'} 0$`,m:3},
+   {t:`b) $x^2 > ${k*k}$`,m:2},
+   {t:`c) $${Pl([1,'x^2'],[B,'x'])} \\le ${-r*s}$`,m:3}],
+  p:[['A','Part a',[`$(x ${Sg(-p)})(x ${Sg(-q)})$, critical values $${p}$ and $${q}$ M1`,'Sketch: a U-shaped curve crossing the $x$-axis at these values M1',lt?`Below the axis between the roots: $${p} < x < ${q}$ A1`:`On or above the axis: $x \\le ${p}$ or $x \\ge ${q}$ A1`]],
+     ['B','Part b',[`Critical values $\\pm ${k}$ M1`,`$x < -${k}$ or $x > ${k}$ A1`]],
+     ['C','Part c',[`Rearrange: $${Pl([1,'x^2'],[B,'x'],[r*s,''])} \\le 0$, so $(x ${Sg(-r)})(x ${Sg(-s)}) \\le 0$ M1`,`Critical values $${r}$ and $${s}$ M1`,`$${r} \\le x \\le ${s}$ A1`]],
+     ['X','Mistakes and misconceptions',['Solving $x^2 > 9$ as just $x > 3$. Negative values like $-4$ also work.','Writing $3 > x > -2$ style answers the wrong way round, or writing "$x > -3$ and $x > 3$" as one statement.','Not sketching the graph, so choosing the wrong region.']]]};
+}},
+{id:'g_qseq',subj:'gcse',name:'Quadratic Sequences',sub:'Finding the nth term of a quadratic sequence',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const a=Pick(1,2,3,-1,0.5),b=NZ(-6,6),c=NZ(-6,8),t=n=>a*n*n+b*n+c,T=[1,2,3,4,5].map(t),d1=[1,2,3,4].map(i=>T[i]-T[i-1]),N=RI(10,20);
+  const af=Number.isInteger(a)?(a===1?'':a===-1?'-':a):'\\tfrac{1}{2}';
+  const rest=[1,2,3,4,5].map(n=>t(n)-a*n*n);
+  return{q:[`Here are the first five terms of a quadratic sequence: $${T.map(v=>Fx(v)).join(',\\;')},\\;\\ldots$`,
+   {t:'a) Find an expression, in terms of $n$, for the $n$th term.',m:3},
+   {t:`b) Work out the ${N}th term.`,m:1}],
+  p:[['A','nth term',[`First differences: ${d1.map(v=>Fx(v)).join(', ')}; second difference ${Fx(2*a)}, so $${af}n^2$ M1`,`Subtract $${af}n^2$: ${rest.map(v=>Fx(v)).join(', ')}, which is $${Pl([b,'n'],[c,''])}$ M1`,`$${af}n^2 ${b?Pl([b,'n'],[c,'']).replace(/^(-?)/,m=>m?'- ':'+ '):Sg(c)}$ A1`]],
+     ['B',`The ${N}th term`,[`$${Fx(t(N))}$ B1`]],
+     ['X','Mistakes and misconceptions',['Using the second difference as the coefficient of $n^2$. It is HALF the second difference.','Forgetting to subtract the $an^2$ part before finding the linear part.','Arithmetic slips with negative differences. Check your formula gives the first term.']]]};
 }},
 {id:'g_rat1',subj:'gcse',name:'Rationalising Denominators',sub:'Removing a single surd from the denominator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2980,6 +3813,115 @@ const T=[
      ['C','Finding the rate',[`$${A}\\times m^{${nn}} = ${Bv}$, so $m^{${nn}} = ${F(Bv/A,4)}$ M1`,`$m = \\sqrt[${nn}]{${F(Bv/A,4)}} = ${F((Bv/A)**(1/nn),4)}$ M1`,`Rate $= ${rr}\\%$ A1`]],
      ['X','Mistakes and misconceptions',['Adding the percentages: +20% then −20% is not 0%. It is a 4% decrease ($1.2\\times 0.8 = 0.96$).','Multiplying by $r\\times n$ (simple interest) instead of raising the multiplier to the power $n$.','In part c, dividing the total growth by the number of years instead of taking the $n$th root.']]]};
 }},
+{id:'g_seq1',subj:'gcse',name:'Arithmetic Sequences',sub:'Finding and using the nth term of a linear sequence',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const d=NZ(-7,9),a=RI(-5,15),t=n=>a+(n-1)*d,c=a-d,N=RI(15,40),k=RI(20,60);let test;do{test=RI(Math.min(t(k),t(k+3)),Math.max(t(k),t(k+3)))}while(false);
+  const isT=Number.isInteger((test-c)/d)&&(test-c)/d>0;
+  return{q:[`Here are the first five terms of a sequence: $${[1,2,3,4,5].map(t).join(',\\;')},\\;\\ldots$`,
+   {t:'a) Find an expression, in terms of $n$, for the $n$th term of the sequence.',m:2},
+   {t:`b) Work out the ${Od(N)} term.`,m:1},
+   {t:`c) Is ${test} a term of the sequence? Give a reason.`,m:2}],
+  p:[['A','nth term',[`Common difference ${d}, so $${d===1?'':d===-1?'-':d}n$ M1`,`$${Pl([d,'n'],[c,''])}$ A1`]],
+     ['B',`The ${Od(N)} term`,[`$${d}\\times ${N} ${Sg(c)} = ${t(N)}$ B1`]],
+     ['C','Checking a term',[`$${Pl([d,'n'],[c,''])} = ${test}$ gives $n = ${Fx((test-c)/d,3)}$ M1`,isT?`Yes: $n = ${(test-c)/d}$ is a whole number, so it is the ${Od((test-c)/d)} term C1`:`No: $n$ is not a positive whole number C1`]],
+     ['X','Mistakes and misconceptions',['Writing $n + d$ instead of $dn$, e.g. "$n + 3$" for a sequence going up in 3s.','Using the first term as the constant. The constant is the "zero term": first term minus the difference.','Saying a number is a term because it is between two terms. Solve for $n$ and check it is a whole number.']]]};
+}},
+{id:'g_sim1',subj:'gcse',name:'Simultaneous Equations',sub:'Solving linear simultaneous equations and problems',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let a,b,d,e,x,y;do{a=RI(2,6);b=NZ(-5,5);d=RI(1,6);e=NZ(-5,5);x=NZ(-6,8);y=NZ(-6,8)}while(a*e-b*d===0||a*e===b*d||Math.abs(b)===Math.abs(e)&&a===d);const c=a*x+b*y,f=d*x+e*y;
+  let A1,C1,A2,C2,pa,pc;do{A1=RI(2,5);C1=RI(1,5);A2=RI(1,5);C2=RI(2,6);pa=RI(6,16);pc=RI(3,pa-1)}while(A1*C2-C1*A2===0);
+  const [ev,ad,ch]=Pick(['cinema','adult','child'],['theme park','adult','child'],['zoo','adult','student']);
+  const L=Math.abs(lcm(Math.abs(b),Math.abs(e))),mb=L/Math.abs(b),me=L/Math.abs(e),same=Math.sign(b)===Math.sign(e);
+  return{q:['Show clear algebraic working.',
+   {t:`a) Solve the simultaneous equations $\\;${Pl([a,'x'],[b,'y'])} = ${c}\\;$ and $\\;${Pl([d,'x'],[e,'y'])} = ${f}$`,m:4},
+   {t:`b) At a ${ev}, ${A1} ${ad} tickets and ${C1} ${ch} ticket${C1>1?'s':''} cost £${A1*pa+C1*pc}. ${A2} ${ad} ticket${A2>1?'s':''} and ${C2} ${ch} tickets cost £${A2*pa+C2*pc}. Work out the cost of each ticket.`,m:4}],
+  p:[['A','Elimination',[mb===1&&me===1?'The $y$ coefficients are already the same size M1':`Make the $y$ coefficients equal: multiply the first by ${mb} and the second by ${me} M1`,`${same?'Subtract':'Add'} to eliminate $y$: $${a*mb+(same?-1:1)*d*me}x = ${c*mb+(same?-1:1)*f*me}$ M1`,`$x = ${x}$ A1`,`Substitute: $y = ${y}$ A1`]],
+     ['B','Tickets',[`$${A1}a + ${C1===1?'':C1}c = ${A1*pa+C1*pc}$ and $${A2===1?'':A2}a + ${C2}c = ${A2*pa+C2*pc}$ M1`,`Eliminate one letter M1`,`${ad[0].toUpperCase()+ad.slice(1)} ticket £${pa} A1`,`${ch[0].toUpperCase()+ch.slice(1)} ticket £${pc} A1`]],
+     ['X','Mistakes and misconceptions',['Adding when the signs are the same (or subtracting when they differ), so nothing cancels.','Multiplying only one term of an equation instead of every term.','Not checking: substitute both values into the OTHER equation.']]]};
+}},
+{id:'g_simq',subj:'gcse',name:'Simultaneous Equations with a Quadratic',sub:'Solving a linear and a quadratic equation together',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let m,k,x1,x2;do{m=NZ(-3,3);k=NZ(-6,6);x1=NZ(-5,5);x2=NZ(-5,5)}while(x1===x2);const p=m-(x1+x2),q=k+x1*x2;
+  const pts=[[1,2],[2,1],[3,4],[4,3]];let r2=25,P1,P2;[P1,P2]=Pick([[3,4],[-4,-3]],[[4,3],[-3,-4]],[[0,5],[5,0]],[[-3,4],[4,-3]]);const gm=(P2[1]-P1[1])/(P2[0]-P1[0]),gc=P1[1]-gm*P1[0];
+  return{q:['Show clear algebraic working.',
+   {t:`a) Solve the simultaneous equations $\\;y = ${Pl([1,'x^2'],[p,'x'],[q,''])}\\;$ and $\\;y = ${Pl([m,'x'],[k,''])}$`,m:5},
+   {t:`b) Solve the simultaneous equations $\\;x^2 + y^2 = 25\\;$ and $\\;y = ${Pl([gm,'x'],[gc,''])}$`,m:5}],
+  p:[['A','Line and parabola',[`$${Pl([1,'x^2'],[p,'x'],[q,''])} = ${Pl([m,'x'],[k,''])}$ M1`,`$${Pl([1,'x^2'],[p-m,'x'],[q-k,''])} = 0$ M1`,`$(x ${Sg(-x1)})(x ${Sg(-x2)}) = 0$, $x = ${x1}$ or $x = ${x2}$ M1`,`$x = ${x1}, y = ${m*x1+k}$ A1`,`$x = ${x2}, y = ${m*x2+k}$ A1`]],
+     ['B','Line and circle',[`$x^2 + (${Pl([gm,'x'],[gc,''])})^2 = 25$ M1`,`$${Pl([1+gm*gm,'x^2'],[2*gm*gc,'x'],[gc*gc-25,''])} = 0$ M1`,`$x = ${P1[0]}$ or $x = ${P2[0]}$ M1`,`$(${P1[0]}, ${P1[1]})$ and $(${P2[0]}, ${P2[1]})$ A2`]],
+     ['X','Mistakes and misconceptions',['Squaring the bracket as $(mx + c)^2 = m^2x^2 + c^2$, missing the middle term.','Finding the $x$ values but not the matching $y$ values.','Pairing each $x$ with the wrong $y$. Substitute each $x$ into the LINEAR equation.']]]};
+}},
 {id:'g_std1',subj:'gcse',name:'Standard Form 1',sub:'Converting and ordering numbers in standard form',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -3054,6 +3996,122 @@ const T=[
      ['C','In context',[`$${Sci(Fx(mass[0]),mass[1])}\\times ${Sci(Fx(cnt[0]),cnt[1])}$ M1`,`$= ${SciX(tot,3)}$ ${u} A1`]],
      ['X','Mistakes and misconceptions',['Multiplying the powers of 10 instead of adding them (or subtracting when dividing).','Leaving an answer like $42\\times 10^5$ instead of $4.2\\times 10^6$.','Subtracting a negative power wrongly: $10^{4}\\div 10^{-3} = 10^{7}$.']]]};
 }},
+{id:'g_sub1',subj:'gcse',name:'Substitution',sub:'Substituting positive and negative numbers into expressions and formulae',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const a=-RI(1,6),b=NZ(-6,6),p=RI(2,5),q=RI(2,7),u=RI(2,20),acc=Pick(2,3,4,5,9.8),t=RI(2,8);let x,y,z,Tv;do{x=NZ(-5,6);y=NZ(-9,9);z=NZ(-4,5);Tv=(x*x+y)/z}while(!Number.isInteger(Tv)||x*x+y===0||Math.abs(z)<2);
+  return{q:[`$a = ${a}$ and $b = ${b}$.`,
+   {t:`a) Work out the value of $${p}a + ${q}b$`,m:2},
+   {t:`b) Work out the value of $a^2 - ${p}b$`,m:2},
+   {t:`c) $v = u + at$. Work out $v$ when $u = ${u}$, $a = ${acc}$ and $t = ${t}$.`,m:2},
+   {t:`d) $T = \\dfrac{x^2 + y}{z}$. Work out $T$ when $x = ${x}$, $y = ${y}$ and $z = ${z}$.`,m:2}],
+  p:[['A','Part a',[`$${p}\\times (${a}) + ${q}\\times (${b}) = ${p*a} + (${q*b})$ M1`,`$= ${p*a+q*b}$ A1`]],
+     ['B','Part b',[`$(${a})^2 - ${p}\\times(${b}) = ${a*a} - (${p*b})$ M1`,`$= ${a*a-p*b}$ A1`]],
+     ['C','Part c',[`$v = ${u} + ${acc}\\times ${t}$ M1`,`$v = ${Fx(u+acc*t)}$ A1`]],
+     ['D','Part d',[`$T = \\dfrac{(${x})^2 + (${y})}{${z}} = \\dfrac{${x*x+y}}{${z}}$ M1`,`$T = ${Tv}$ A1`]],
+     ['X','Mistakes and misconceptions',['Squaring a negative number and getting a negative answer: $(-3)^2 = 9$.','Typing $-3^2$ into a calculator without brackets gives $-9$. Use brackets.','Adding before multiplying: in $u + at$ work out $at$ first.']]]};
+}},
+{id:'g_subj1',subj:'gcse',name:'Changing the Subject',sub:'Rearranging formulae in two or more steps',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const bank=[
+   ['y = mx + c','x',['$y - c = mx$ M1','$x = \\dfrac{y - c}{m}$ A1']],
+   ['P = 2(l + w)','w',['$\\dfrac{P}{2} = l + w$ M1','$w = \\dfrac{P}{2} - l$ (or $\\dfrac{P - 2l}{2}$) A1']],
+   ['A = \\pi r^2','r',['$r^2 = \\dfrac{A}{\\pi}$ M1','$r = \\sqrt{\\dfrac{A}{\\pi}}$ A1']],
+   ['v^2 = u^2 + 2as','s',['$v^2 - u^2 = 2as$ M1','$s = \\dfrac{v^2 - u^2}{2a}$ A1']],
+   ['v^2 = u^2 + 2as','u',['$u^2 = v^2 - 2as$ M1','$u = \\sqrt{v^2 - 2as}$ A1']],
+   ['C = \\dfrac{5(F - 32)}{9}','F',['$9C = 5(F - 32)$, so $\\dfrac{9C}{5} = F - 32$ M1','$F = \\dfrac{9C}{5} + 32$ A1']],
+   ['T = \\dfrac{a + b}{c}','b',['$Tc = a + b$ M1','$b = Tc - a$ A1']],
+   ['E = \\dfrac{1}{2}mv^2','v',['$2E = mv^2$, $v^2 = \\dfrac{2E}{m}$ M1','$v = \\sqrt{\\dfrac{2E}{m}}$ A1']],
+   ['y = 3 - \\dfrac{x}{k}','x',['$\\dfrac{x}{k} = 3 - y$ M1','$x = k(3 - y)$ A1']],
+   ['s = \\dfrac{(u + v)t}{2}','t',['$2s = (u + v)t$ M1','$t = \\dfrac{2s}{u + v}$ A1']]];
+  const ch=Shuf(bank).slice(0,4);
+  return{q:['Make the letter shown the subject of each formula.',...ch.map(([f,l],i)=>({t:`${'abcd'[i]}) $${f}$. Make $${l}$ the subject.`,m:2}))],
+  p:[...ch.map(([f,l,w],i)=>['ABCD'[i],`$${l}$ the subject`,w]),
+     ['X','Mistakes and misconceptions',['Undoing operations in the wrong order. Undo the LAST thing done to the letter first.','Taking a square root of each term separately: $\\sqrt{v^2 - 2as}$ is not $v - \\sqrt{2as}$.','Dividing only one term by a number instead of the whole side.']]]};
+}},
+{id:'g_subj2',subj:'gcse',name:'Changing the Subject (Harder)',sub:'Rearranging when the subject appears twice',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const p=RI(1,4),a=RI(1,9),b=RI(1,9),k=RI(2,9),c=RI(2,6),d=RI(1,9);
+  return{q:['Make $x$ the subject of each formula.',
+   {t:`a) $y = \\dfrac{${p===1?'':p}x + ${a}}{x - ${b}}$`,m:4},
+   {t:`b) $\\sqrt{\\dfrac{x + ${k}}{x}} = y$`,m:3},
+   {t:`c) $${c}(x - y) = ax + ${d}$`,m:3}],
+  p:[['A','Fraction',[`$y(x - ${b}) = ${p===1?'':p}x + ${a}$, so $xy - ${b}y = ${p===1?'':p}x + ${a}$ M1`,`$xy - ${p===1?'':p}x = ${a} + ${b}y$ M1`,`$x(y - ${p}) = ${a} + ${b}y$ M1`,`$x = \\dfrac{${a} + ${b}y}{y - ${p}}$ A1`]],
+     ['B','Square root',[`$\\dfrac{x + ${k}}{x} = y^2$, so $x + ${k} = xy^2$ M1`,`$${k} = xy^2 - x = x(y^2 - 1)$ M1`,`$x = \\dfrac{${k}}{y^2 - 1}$ A1`]],
+     ['C','Letters on both sides',[`$${c}x - ${c}y = ax + ${d}$ M1`,`$${c}x - ax = ${c}y + ${d}$, so $x(${c} - a) = ${c}y + ${d}$ M1`,`$x = \\dfrac{${c}y + ${d}}{${c} - a}$ A1`]],
+     ['X','Mistakes and misconceptions',['Not collecting all the $x$ terms on ONE side before factorising.','Forgetting to factorise: $x$ must appear only once in the final answer.','Squaring only part of a side when removing a square root.']]]};
+}},
 {id:'g_surd1',subj:'gcse',name:'Simplifying Surds',sub:'Simplifying, adding, multiplying and expanding surds',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -3127,6 +4185,42 @@ const T=[
      ['B','Two brackets',[`$${c*d} - ${c===1?'':c}\\sqrt{${m}} + ${d}\\sqrt{${m}} - ${m}$ M1`,`$= ${fmt(t1,t2,m)}$ A1`]],
      ['C','Conjugate',[`Multiply top and bottom by $${p} - \\sqrt{${q}}$ M1`,`Denominator: $${p}^2 - (\\sqrt{${q}})^2 = ${den}$ M1`,`$${rat}$${den/g0===1||k/g0===1?'':''} A1`]],
      ['X','Mistakes and misconceptions',['Squaring each term: $(a+\\sqrt{b})^2$ is not $a^2 + b$. The middle term $2a\\sqrt{b}$ is needed.','Using $\\sqrt{q}$ instead of the conjugate $p - \\sqrt{q}$ to rationalise.','Sign errors with $-\\sqrt{m}\\times\\sqrt{m}$, which is $-m$.']]]};
+}},
+{id:'g_trip',subj:'gcse',name:'Triple Brackets',sub:'Expanding three brackets',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const a=NZ(-5,5),b=NZ(-5,5),c=NZ(-5,5),p=RI(2,3),q=NZ(-4,4),r=NZ(-4,4),s=NZ(-4,4);
+  const t2=[1,a+b,a*b],B2=[p,p*s+r*0,0];
+  const pq=[1,q+r,q*r],res=[p*pq[0],p*pq[1]+s*pq[0],p*pq[2]+s*pq[1],s*pq[2]];
+  return{q:['Expand and simplify.',
+   {t:`a) $(x ${Sg(a)})(x ${Sg(b)})(x ${Sg(c)})$`,m:3},
+   {t:`b) $(x ${Sg(q)})(x ${Sg(r)})${Bk(p,s)}$`,m:3}],
+  p:[['A','Three brackets',[`First two: $${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ M1`,`Multiply by $(x ${Sg(c)})$: $x^3 ${Sg(a+b)}x^2 ${Sg(a*b)}x ${Sg(c)}x^2 ${Sg(c*(a+b))}x ${Sg(a*b*c)}$ M1`,`$${Pl([1,'x^3'],[a+b+c,'x^2'],[a*b+b*c+c*a,'x'],[a*b*c,''])}$ A1`]],
+     ['B','With a coefficient',[`First two: $${Pl([1,'x^2'],[q+r,'x'],[q*r,''])}$ M1`,`Multiply each term by $${p}x$ and by $${s}$ M1`,`$${Pl([res[0],'x^3'],[res[1],'x^2'],[res[2],'x'],[res[3],''])}$ A1`]],
+     ['X','Mistakes and misconceptions',['Trying to multiply all three brackets at once. Expand two first, then multiply by the third.','Losing terms: multiplying a three-term bracket by a two-term bracket gives SIX terms before simplifying.','Sign errors when collecting like terms.']]]};
 }},
 {id:'hyp1',name:'Hypothesis Testing 1',sub:'One-tailed test for the mean of a normal distribution',gen(){
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
@@ -36306,7 +37400,36 @@ const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [
  ['num','8/9','Surds: Brackets and Conjugates',['g_surd2'],['U499','U281']],
  ['num','8/9','Bounds: Suitable Accuracy',['g_bnd3'],['U587']],
  ['num','8/9','Recurring Decimal Proofs',['g_rec2'],['U689','U550']],
- ['num','8/9','Equations with Powers',['g_expeq'],['U772','U235']]];
+ ['num','8/9','Equations with Powers',['g_expeq'],['U772','U235']],
+ ['alg','4','Substitution',['g_sub1'],['U201','U585']],
+ ['alg','4','Single Brackets',['g_exp1'],['U179','U365']],
+ ['alg','4','Double Brackets',['g_dbl1'],['U768']],
+ ['alg','4','Solving Linear Equations',['g_eq1'],['U325','U870']],
+ ['alg','4','Linear Inequalities',['g_ineq1'],['U759','U509']],
+ ['alg','4','Arithmetic Sequences',['g_seq1'],['U498','U530']],
+ ['alg','4','Straight Line Graphs',['g_line1'],['U315','U669']],
+ ['alg','5','Factorising Quadratics',['g_fq1'],['U228','U963']],
+ ['alg','5','Simultaneous Equations',['g_sim1'],['U760','U137']],
+ ['alg','5','Changing the Subject',['g_subj1'],['U181']],
+ ['alg','5','Double Inequalities',['g_ineq2'],['U145','U738']],
+ ['alg','5','Index Laws in Algebra',['g_idxa'],['U662']],
+ ['alg','5','Lines Through Two Points',['g_lin2'],['U848','U933']],
+ ['alg','6','Harder Factorising',['g_fq2'],['U858','U960']],
+ ['alg','6','Quadratic Formula',['g_qf1'],['U665','U150']],
+ ['alg','6','Perpendicular Lines',['g_par1'],['U898']],
+ ['alg','6','Triple Brackets',['g_trip'],['U606']],
+ ['alg','6','Geometric and Special Sequences',['g_geo1'],['U958','U680']],
+ ['alg','7','Completing the Square',['g_cts1'],['U397','U589']],
+ ['alg','7','Simplifying Algebraic Fractions',['g_alf1'],['U294','U457']],
+ ['alg','7','Composite and Inverse Functions',['g_fun1'],['U448','U996']],
+ ['alg','7','Quadratic Sequences',['g_qseq'],['U206']],
+ ['alg','7','Quadratic Inequalities',['g_qineq'],['U133']],
+ ['alg','7','Changing the Subject (Harder)',['g_subj2'],['U191']],
+ ['alg','8/9','Algebraic Fraction Equations',['g_alf2'],['U685','U505']],
+ ['alg','8/9','Simultaneous Equations with a Quadratic',['g_simq'],['U547','U269']],
+ ['alg','8/9','Algebraic Proof',['g_proof'],['U582']],
+ ['alg','8/9','Iteration',['g_iter'],['U168','U434']],
+ ['alg','8/9','Circle Equations and Tangents',['g_circ'],['U567','U758']]];
 const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy','Particle Physics','Space']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
