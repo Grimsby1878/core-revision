@@ -31,6 +31,7 @@
    return b};
   const NDA={html:'<p class="ln" style="font-size:13px;opacity:.75">Diagram not drawn accurately</p>'};
   const R2D=Math.PI/180,sinD=x=>Math.sin(x*R2D),cosD=x=>Math.cos(x*R2D),tanD=x=>Math.tan(x*R2D),asinD=x=>Math.asin(x)/R2D,acosD=x=>Math.acos(x)/R2D,atanD=x=>Math.atan(x)/R2D;
+  const ORI=(pts,pad=45)=>{const k=RI(0,7),m=pts.map(([x,y])=>{let a=x,b=y;if(k&1)a=-a;if(k&2)b=-b;if(k&4)[a,b]=[b,a];return[a,b]}),mx=Math.min(...m.map(p=>p[0])),my=Math.min(...m.map(p=>p[1])),r=m.map(([a,b])=>[a-mx+pad+30,b-my+pad]);r.w=Math.max(...r.map(p=>p[0]))+pad+50;r.h=Math.max(...r.map(p=>p[1]))+pad;return r};
 
   const T={sin:{0:'0',30:'\\tfrac{1}{2}',45:'\\tfrac{\\sqrt{2}}{2}',60:'\\tfrac{\\sqrt{3}}{2}',90:'1'},cos:{0:'1',30:'\\tfrac{\\sqrt{3}}{2}',45:'\\tfrac{\\sqrt{2}}{2}',60:'\\tfrac{1}{2}',90:'0'},tan:{0:'0',30:'\\tfrac{\\sqrt{3}}{3}',45:'1',60:'\\sqrt{3}'}};
   const qs=Shuf([['sin',30],['sin',60],['cos',60],['cos',30],['tan',45],['tan',60],['sin',90],['cos',0],['tan',30],['sin',45]]).slice(0,4);

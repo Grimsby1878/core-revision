@@ -587,7 +587,27 @@ const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [
  ['geo','8/9','Pythagoras and Trigonometry in 3D',['g_3d'],['U541','U170']],
  ['geo','8/9','Vector Proof',['g_vec2'],['U781','U560']],
  ['geo','8/9','Frustums',['g_frus'],['U350']],
- ['geo','8/9','Circle Theorems: Tangents',['g_ct2'],['U489','U130']]];
+ ['geo','8/9','Circle Theorems: Tangents',['g_ct2'],['U489','U130']],
+ ['prob','4','Probability Basics',['g_pr1'],['U683','U166']],
+ ['prob','4','Sample Space Diagrams',['g_pr2'],['U104']],
+ ['prob','4','Relative Frequency',['g_pr3'],['U580','U280']],
+ ['prob','5','Venn Diagrams',['g_venn'],['U476','U748']],
+ ['prob','5','Tree Diagrams',['g_tree1'],['U558']],
+ ['prob','6','Tree Diagrams Without Replacement',['g_tree2'],['U729']],
+ ['prob','7','Conditional Probability',['g_cond'],['U246','U699']],
+ ['prob','8/9','Probability with Algebra',['g_cond2'],['U806','U821']],
+ ['stat','4','Averages and Range',['g_avg1'],['U291','U456']],
+ ['stat','4','Averages from Frequency Tables',['g_ftab'],['U569']],
+ ['stat','4','Pie Charts',['g_pie'],['U508','U172']],
+ ['stat','5','Grouped Data',['g_grp'],['U877']],
+ ['stat','5','Scatter Graphs',['g_scat'],['U277','U128']],
+ ['stat','5','Sampling and Data',['g_samp'],['U162','U322']],
+ ['stat','6','Quartiles and Interquartile Range',['g_q1'],['U961']],
+ ['stat','6','Box Plots',['g_box'],['U879','U837']],
+ ['stat','7','Cumulative Frequency',['g_cf'],['U182','U642']],
+ ['stat','7','Histograms',['g_hist1'],['U814']],
+ ['stat','8/9','Interpreting Histograms',['g_hist2'],['U983','U267']],
+ ['stat','8/9','Capture-Recapture',['g_cap'],['U328']]];
 const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy','Particle Physics','Space']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
@@ -624,7 +644,7 @@ const isGrid=t=>!(t.split||t.game||t.slide||t.boost||t.intro);
 const usable=t=>!!t&&!(t.game||t.intro)&&t.subj!=='mka';
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function setProg(v){const id=st.topic;if(!id)return;if(PROG[id]===v)delete PROG[id];else PROG[id]=v;progSave();drawProg()}
-function drawProg(){const t=topic(),on=usable(t);$('pg').hidden=$('pn').hidden=!on;if(!on)return;const v=PROG[t.id];$('pg').setAttribute('aria-pressed',v==='g');$('pn').setAttribute('aria-pressed',v==='p')}
+function drawProg(){const t=topic(),on=usable(t);$('pg').hidden=true;$('pn').hidden=!on;if(!on)return;const v=PROG[t.id];$('pg').setAttribute('aria-pressed',v==='g');$('pn').setAttribute('aria-pressed',v==='p')}
 $('pg').addEventListener('click',()=>setProg('g'));$('pn').addEventListener('click',()=>setProg('p'));
 let QZ=(()=>{try{return JSON.parse(sessionStorage.getItem('cr-quiz')||'null')}catch(e){return null}})();
 const qzSave=()=>{try{QZ?sessionStorage.setItem('cr-quiz',JSON.stringify(QZ)):sessionStorage.removeItem('cr-quiz')}catch(e){}};
@@ -645,12 +665,11 @@ function toolRoute(id){
   return false}
 const tlink=t=>`<a href="#${t.id}">${t.name}</a> <small>${t.paper?esc(t.paper):SUBJ[t.subj]+(t.subj==='y10'?'':' · '+label(t))}</small>`;
 function drawPractice(){const need=Object.keys(PROG).filter(k=>PROG[k]==='p'&&usable(byId[k])),got=Object.keys(PROG).filter(k=>PROG[k]==='g'&&usable(byId[k]));
-  const row=k=>`<li>${tlink(byId[k])}<button type="button" data-rm="${k}">Remove</button></li>`,ng=need.filter(k=>isGrid(byId[k]));
-  toolShow(`<a class="back noprint" href="#menu">← All topics</a><h2>My practice list</h2><p class="lead">On any question page, press <b>Need practice</b> to add it here or <b>✓ Got it</b> when you are confident. Your list is saved on this device only.</p>
+  const row=k=>`<li>${tlink(byId[k])}</li>`,ng=need.filter(k=>isGrid(byId[k]));
+  toolShow(`<a class="back noprint" href="#menu">← All topics</a><h2>My practice list</h2><p class="lead">On any question page, press <b>Need practice</b> to add it here. Press it again on that page to take it off the list. Your list is saved on this device only.</p>
   ${need.length?`<div class="tbar"><a class="go" href="#quiz=${shuffle(need).slice(0,20).join(',')};t=${encodeURIComponent('Practice list quiz')}">Practise these (mixed order)</a>${ng.length?`<a class="go" href="#sheet=${shuffle(ng).slice(0,12).join(',')}">Make a worksheet</a>`:''}</div>
   <h3>Need practice (${need.length})</h3><ul class="plist">${need.map(row).join('')}</ul>`:'<p>Nothing on your list yet.</p>'}
-  ${got.length?`<details><summary>✓ Got it (${got.length})</summary><ul class="plist">${got.map(row).join('')}</ul></details>`:''}
-  ${need.length||got.length?'<p class="tbar"><button type="button" id="pclr">Clear my list</button></p>':''}`);
+  ${need.length?'<p class="tbar"><button type="button" id="pclr">Clear my list</button></p>':''}`);
   $('tool').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){delete PROG[b.dataset.rm];progSave();drawPractice()}if(e.target.id==='pclr'&&confirmClear()){for(const k in PROG)delete PROG[k];progSave();drawPractice()}}}
 function confirmClear(){const b=$('pclr');if(b.dataset.sure)return true;b.dataset.sure='1';b.textContent='Click again to clear everything';return false}
 function drawQuizSetup(){const subs=['maths','phys','gcse','y11','y10'].filter(k=>MENU.some(a=>a.subj===k));qSubj=subs.includes(qSubj)?qSubj:(subs.includes(mSubj)?mSubj:subs[0]);
@@ -667,8 +686,8 @@ function drawQuizSetup(){const subs=['maths','phys','gcse','y11','y10'].filter(k
       if(!pool.length){$('qmsg').textContent=sel.length?'None of those topics have printable questions. Try a quiz instead, or tick other topics.':'Tick at least one topic first.';return}
       const pick=shuffle(pool).slice(0,n).map(t=>t.id);location.hash=ws?'sheet='+pick.join(','):'quiz='+pick.join(',')+';t='+encodeURIComponent('Mixed quiz')}}}
 function drawQuizDone(){const ids=QZ?QZ.ids.filter(k=>byId[k]):[];
-  toolShow(`<a class="back noprint" href="#menu">← All topics</a><h2>Quiz finished</h2><p class="lead">Well done. Mark each page so your practice list knows what to bring back.</p>
-  ${ids.length?`<ul class="plist">${ids.map(k=>`<li>${tlink(byId[k])}<button type="button" class="pg" data-pk="${k}" data-v="g" aria-pressed="${PROG[k]==='g'}">✓ Got it</button><button type="button" class="pn" data-pk="${k}" data-v="p" aria-pressed="${PROG[k]==='p'}">Need practice</button></li>`).join('')}</ul>`:''}
+  toolShow(`<a class="back noprint" href="#menu">← All topics</a><h2>Quiz finished</h2><p class="lead">Well done. Press Need practice on any page you found hard to add it to your practice list.</p>
+  ${ids.length?`<ul class="plist">${ids.map(k=>`<li>${tlink(byId[k])}<button type="button" class="pn" data-pk="${k}" data-v="p" aria-pressed="${PROG[k]==='p'}">Need practice</button></li>`).join('')}</ul>`:''}
   <div class="tbar"><a class="go" href="#practice">My practice list</a><a class="go" href="#quiz">Another quiz</a></div>`);
   $('tool').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;const k=b.dataset.pk,v=b.dataset.v;if(PROG[k]===v)delete PROG[k];else PROG[k]=v;progSave();drawQuizDone()}}
 let SHEET=null;
@@ -693,7 +712,7 @@ function showCard(id){mSel=id;const t=byId[id];const c=$('card');
   c.innerHTML=`<i>${label(t)}</i><b>${t.name}</b><span>${t.sub}</span><em>Open →</em>`;
   for(const a of $('ddl').querySelectorAll('a'))a.classList.toggle('sel',a.dataset.t===id)}
 function openDD(list,anchor){const dd=$('dd');if(!list){dd.hidden=true;return}
-  $('ddl').innerHTML=list.length?list.map(t=>`<li><a href="#${t.id}" data-t="${t.id}">${t.name}${t.subj==='phys'&&t.tag?` <small class="tg">${t.tag}</small>`:''}${PROG[t.id]==='p'?' <small class="ddmark">practise</small>':PROG[t.id]==='g'?' <small class="ddmark ok">✓</small>':''}</a></li>`).join(''):'<li class="none">No question matches that.</li>';
+  $('ddl').innerHTML=list.length?list.map(t=>`<li><a href="#${t.id}" data-t="${t.id}">${t.name}${t.subj==='phys'&&t.tag?` <small class="tg">${t.tag}</small>`:''}${PROG[t.id]==='p'?' <small class="ddmark">practise</small>':''}</a></li>`).join(''):'<li class="none">No question matches that.</li>';
   dd.hidden=false;showCard(list[0]?.id);
   const r=anchor.getBoundingClientRect(),m=$('menu').getBoundingClientRect();
   dd.style.top=(r.bottom-m.top+6)+'px';let left=r.left-m.left;const w=dd.offsetWidth;if(left+w>m.width)left=Math.max(0,m.width-w);dd.style.left=left+'px'}
@@ -949,7 +968,7 @@ function drawSetWork(){if(!MKA.open){toolShow('<a class="back" href="#menu">← 
   const subs=['maths','phys','gcse','y11','y10'].filter(k=>MENU.some(a=>a.subj===k));SW.subj=subs.includes(SW.subj)?SW.subj:subs[0];
   const areas=MENU.filter(a=>a.subj===SW.subj&&a.items.some(usable)),base=location.origin.startsWith('http')?location.origin+location.pathname:'https://grimsby1878.github.io/core-revision/';
   const t=SW.title.trim()||'Set work',q=SW.ids.length?`${base}#quiz=${SW.ids.join(',')};t=${encodeURIComponent(t)}`:'',w=SW.ids.filter(k=>isGrid(byId[k])),ws=w.length?`${base}#sheet=${w.join(',')}`:'';
-  toolShow(`<a class="back" href="#menu">← All topics</a><h2>Set work for a class</h2><p class="lead">Tick the pages you want, in the order you want them. Students who open the quiz link go through those pages with fresh numbers, then mark each one Got it or Need practice. The worksheet link gives a printable sheet (question pages only).</p>
+  toolShow(`<a class="back" href="#menu">← All topics</a><h2>Set work for a class</h2><p class="lead">Tick the pages you want, in the order you want them. Students who open the quiz link go through those pages with fresh numbers, then can add any they found hard to their practice list. The worksheet link gives a printable sheet (question pages only).</p>
   <div class="tbar"><label>Title: <input id="swt" value="${esc(SW.title)}" placeholder="e.g. Homework: Circles" style="font:inherit;padding:8px;min-width:260px"></label></div>
   <div class="qsub">${subs.map(k=>`<button type="button" data-ss="${k}" aria-pressed="${k===SW.subj}">${SUBJ[k]}</button>`).join('')}</div>
   ${areas.map(a=>{const its=a.items.filter(usable),n=its.filter(x=>SW.ids.includes(x.id)).length;return`<details${n?' open':''}><summary><b>${esc(a.label)}</b> <small>${esc(grpName(a))} · ${its.length} pages${n?` · ${n} ticked`:''}</small></summary><div class="qareas">${its.map(x=>`<label><input type="checkbox" data-sw="${x.id}"${SW.ids.includes(x.id)?' checked':''}> ${esc(x.name.replace(/^Year 1\d June \d+ P\d: /,''))}</label>`).join('')}</div></details>`}).join('')}

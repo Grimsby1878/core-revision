@@ -31,10 +31,11 @@
    return b};
   const NDA={html:'<p class="ln" style="font-size:13px;opacity:.75">Diagram not drawn accurately</p>'};
   const R2D=Math.PI/180,sinD=x=>Math.sin(x*R2D),cosD=x=>Math.cos(x*R2D),tanD=x=>Math.tan(x*R2D),asinD=x=>Math.asin(x)/R2D,acosD=x=>Math.acos(x)/R2D,atanD=x=>Math.atan(x)/R2D;
+  const ORI=(pts,pad=45)=>{const k=RI(0,7),m=pts.map(([x,y])=>{let a=x,b=y;if(k&1)a=-a;if(k&2)b=-b;if(k&4)[a,b]=[b,a];return[a,b]}),mx=Math.min(...m.map(p=>p[0])),my=Math.min(...m.map(p=>p[1])),r=m.map(([a,b])=>[a-mx+pad+30,b-my+pad]);r.w=Math.max(...r.map(p=>p[0]))+pad+50;r.h=Math.max(...r.map(p=>p[1]))+pad;return r};
 
   const ang=RI(20,70),hyp=RI(6,25),opp=hyp*sinD(ang),adj=hyp*cosD(ang),k=Pick('opp','adj','hypo');
   const lab=k==='opp'?['x cm',`${hyp} cm`,'']:k==='adj'?['',`${hyp} cm`,'x cm']:['',`x cm`,`${F(adj,1)} cm`];
-  const t=SV(280,180,PG([[30,140],[210,140],[210,40]],{s:[lab[2],lab[0],lab[1]],a:[`${ang}°`],ra:1}));
+  const o1=ORI([[30,140],[210,140],[210,40]]),t=SV(o1.w,o1.h,PG(o1,{s:[lab[2],lab[0],lab[1]],a:[`${ang}°`],ra:1}));
   const a2=RI(25,65),adj2=RI(5,20),o2=adj2*tanD(a2);
   const ans=k==='opp'?opp:k==='adj'?adj:Number(F(adj,1))/cosD(ang);
   return{q:['Give answers to 1 decimal place.',t,NDA,

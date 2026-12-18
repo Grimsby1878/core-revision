@@ -31,6 +31,7 @@
    return b};
   const NDA={html:'<p class="ln" style="font-size:13px;opacity:.75">Diagram not drawn accurately</p>'};
   const R2D=Math.PI/180,sinD=x=>Math.sin(x*R2D),cosD=x=>Math.cos(x*R2D),tanD=x=>Math.tan(x*R2D),asinD=x=>Math.asin(x)/R2D,acosD=x=>Math.acos(x)/R2D,atanD=x=>Math.atan(x)/R2D;
+  const ORI=(pts,pad=45)=>{const k=RI(0,7),m=pts.map(([x,y])=>{let a=x,b=y;if(k&1)a=-a;if(k&2)b=-b;if(k&4)[a,b]=[b,a];return[a,b]}),mx=Math.min(...m.map(p=>p[0])),my=Math.min(...m.map(p=>p[1])),r=m.map(([a,b])=>[a-mx+pad+30,b-my+pad]);r.w=Math.max(...r.map(p=>p[0]))+pad+50;r.h=Math.max(...r.map(p=>p[1]))+pad;return r};
 
   const b=RI(5,15),c=RI(5,15),A=RI(30,130),a=Math.sqrt(b*b+c*c-2*b*c*cosD(A));let x,y,z;do{x=RI(4,14);y=RI(4,14);z=RI(4,14)}while(x+y<=z+1||x+z<=y+1||y+z<=x+1);const Z=acosD((x*x+y*y-z*z)/(2*x*y));
   return{q:['Give answers to 3 significant figures.',

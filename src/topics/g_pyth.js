@@ -31,10 +31,11 @@
    return b};
   const NDA={html:'<p class="ln" style="font-size:13px;opacity:.75">Diagram not drawn accurately</p>'};
   const R2D=Math.PI/180,sinD=x=>Math.sin(x*R2D),cosD=x=>Math.cos(x*R2D),tanD=x=>Math.tan(x*R2D),asinD=x=>Math.asin(x)/R2D,acosD=x=>Math.acos(x)/R2D,atanD=x=>Math.atan(x)/R2D;
+  const ORI=(pts,pad=45)=>{const k=RI(0,7),m=pts.map(([x,y])=>{let a=x,b=y;if(k&1)a=-a;if(k&2)b=-b;if(k&4)[a,b]=[b,a];return[a,b]}),mx=Math.min(...m.map(p=>p[0])),my=Math.min(...m.map(p=>p[1])),r=m.map(([a,b])=>[a-mx+pad+30,b-my+pad]);r.w=Math.max(...r.map(p=>p[0]))+pad+50;r.h=Math.max(...r.map(p=>p[1]))+pad;return r};
 
   const a=RI(3,15),b=RI(3,15),c=Math.sqrt(a*a+b*b),h=RI(10,25),s=RI(4,h-2),o=Math.sqrt(h*h-s*s),L=RI(5,10),W=RI(2,L-1);
   const lx=Pick(4,5,6,7)*0.5,lh=RDv(lx+RI(30,60)/10,1);
-  const t1=SV(260,170,PG([[60,130],[230,130],[60,30]],{s:[`${a} cm`,'x cm',`${b} cm`],v:['A','B','C'],ra:0}));
+  const o1=ORI([[60,130],[230,130],[60,30]]),t1=SV(o1.w,o1.h,PG(o1,{s:[`${a} cm`,'x cm',`${b} cm`],v:['A','B','C'],ra:0}));
   return{q:['Give answers to 1 decimal place where needed.',t1,NDA,
    {t:'a) Work out the length $x$ (side BC).',m:3},
    {t:`b) A right-angled triangle has hypotenuse ${h} cm and one other side ${s} cm. Work out the length of the third side.`,m:3},

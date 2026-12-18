@@ -31,9 +31,10 @@
    return b};
   const NDA={html:'<p class="ln" style="font-size:13px;opacity:.75">Diagram not drawn accurately</p>'};
   const R2D=Math.PI/180,sinD=x=>Math.sin(x*R2D),cosD=x=>Math.cos(x*R2D),tanD=x=>Math.tan(x*R2D),asinD=x=>Math.asin(x)/R2D,acosD=x=>Math.acos(x)/R2D,atanD=x=>Math.atan(x)/R2D;
+  const ORI=(pts,pad=45)=>{const k=RI(0,7),m=pts.map(([x,y])=>{let a=x,b=y;if(k&1)a=-a;if(k&2)b=-b;if(k&4)[a,b]=[b,a];return[a,b]}),mx=Math.min(...m.map(p=>p[0])),my=Math.min(...m.map(p=>p[1])),r=m.map(([a,b])=>[a-mx+pad+30,b-my+pad]);r.w=Math.max(...r.map(p=>p[0]))+pad+50;r.h=Math.max(...r.map(p=>p[1]))+pad;return r};
 
   let o,h;do{o=RI(3,15);h=RI(5,20)}while(o>=h);const a=RI(3,15),b=RI(3,15);
-  const t=SV(280,180,PG([[30,140],[210,140],[210,40]],{s:['',`${o} cm`,`${h} cm`],a:['θ'],ra:1}));
+  const o1=ORI([[30,140],[210,140],[210,40]]),t=SV(o1.w,o1.h,PG(o1,{s:['',`${o} cm`,`${h} cm`],a:['θ'],ra:1}));
   return{q:['Give angles to 1 decimal place.',t,NDA,
    {t:'a) Work out the size of angle θ.',m:3},
    {t:`b) A ramp rises ${a} m over a horizontal distance of ${b*2} m. Work out the angle the ramp makes with the horizontal.`,m:3}],
