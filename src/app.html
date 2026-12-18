@@ -562,7 +562,32 @@ const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [
  ['rat','7','Changing Ratios',['g_ra6'],['U865']],
  ['rat','7','Ratio and Algebra',['g_ra7'],['U676']],
  ['rat','8/9','Proportion and Percentage Change',['g_pch'],['U407']],
- ['rat','8/9','Harder Ratio Problems',['g_ra8'],['U595']]];
+ ['rat','8/9','Harder Ratio Problems',['g_ra8'],['U595']],
+ ['geo','4','Area of 2D Shapes',['g_area1'],['U945','U265']],
+ ['geo','4','Circles',['g_circ1'],['U604','U950']],
+ ['geo','4','Angles in Parallel Lines',['g_ang1'],['U826','U655']],
+ ['geo','4','Angles in Polygons',['g_poly'],['U427']],
+ ['geo','4',"Pythagoras' Theorem",['g_pyth'],['U385','U828']],
+ ['geo','4','Prisms: Volume and Surface Area',['g_vol1'],['U174','U259']],
+ ['geo','4','Bearings',['g_brg'],['U107']],
+ ['geo','5','Trigonometry: Finding Sides',['g_trig1'],['U283']],
+ ['geo','5','Trigonometry: Finding Angles',['g_trig2'],['U545']],
+ ['geo','5','Cylinders',['g_cyl'],['U915','U464']],
+ ['geo','5','Arcs and Sectors',['g_sec'],['U221','U373']],
+ ['geo','5','Column Vectors',['g_vec1'],['U903','U564']],
+ ['geo','5','Exact Trig Values',['g_exact'],['U627']],
+ ['geo','6','Similar Shapes',['g_simt'],['U578']],
+ ['geo','6','Cones, Spheres and Pyramids',['g_cone'],['U116','U617']],
+ ['geo','6','Angles of Elevation and Depression',['g_elev'],['U967']],
+ ['geo','7','The Sine Rule',['g_sine'],['U952']],
+ ['geo','7','The Cosine Rule',['g_cos'],['U591']],
+ ['geo','7','Area of a Triangle using Sine',['g_aab'],['U592']],
+ ['geo','7','Similar Areas and Volumes',['g_sim2'],['U630','U110']],
+ ['geo','7','Circle Theorems',['g_ct1'],['U459','U251']],
+ ['geo','8/9','Pythagoras and Trigonometry in 3D',['g_3d'],['U541','U170']],
+ ['geo','8/9','Vector Proof',['g_vec2'],['U781','U560']],
+ ['geo','8/9','Frustums',['g_frus'],['U350']],
+ ['geo','8/9','Circle Theorems: Tangents',['g_ct2'],['U489','U130']]];
 const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy','Particle Physics','Space']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
