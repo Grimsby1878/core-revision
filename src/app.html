@@ -30,8 +30,15 @@ main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 .subj button.on{border-bottom-color:var(--band)}
 .subj button:disabled{color:var(--soft);cursor:default;font-weight:400}
 .subj small{font-size:13px}
+.subj a.tl{display:inline-flex;align-items:center;gap:5px;padding:0 6px;margin-bottom:-2px;border-bottom:4px solid transparent;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;min-height:44px}
+.subj a.tl:hover{border-bottom-color:var(--edge)}
+.subj a.tl.first{margin-left:auto}
+.subj a.tl b{background:#b06a00;color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+#areas h4.gr{margin-top:14px}
+#areas .sx{display:block;font-style:normal;font-size:12px;font-weight:600;opacity:.7;margin-top:3px;font-family:ui-monospace,Consolas,monospace}
 .mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.yrs{display:flex;gap:8px}
+.yrs{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.subj a.tl.first{margin-left:0}.subj a.tl{font-size:14px}}
 .yrs button[aria-pressed=true]{background:var(--band);border-color:var(--band)}
 #find[hidden]{display:none}
 #find{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:2px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:360px;margin-left:auto}
@@ -484,6 +491,31 @@ const MKA={open:false,note:''}; // private tab state (see MKA section below)
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]],
   ['Nov 2022 1H',['n22h1_menu','n22h1_01','n22h1_02','n22h1_03','n22h1_04','n22h1_05','n22h1_06','n22h1_07','n22h1_08','n22h1_09','n22h1_10','n22h1_11','n22h1_12','n22h1_13','n22h1_15','n22h1_17','n22h1_18','n22h1_19','n22h1_20','n22h1_21'],'class']]; // third item 'class' puts an area under In Class
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
+const GSTRANDS=[['num','Number'],['alg','Algebra'],['rat','Ratio and Proportion'],['geo','Geometry and Measures'],['prob','Probability'],['stat','Statistics']];
+const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [Sparx codes from the GCSE column of Mike's Sparx topic list]]
+ ['num','4','Prime Factor Decomposition',['g_pfd1','g_pfd2'],['U739']],
+ ['num','4','HCF and LCM',['g_hcf1','g_hcf2'],['U250','U125']],
+ ['num','4','Adding and Subtracting Fractions',['g_fadd1'],['U793','U736']],
+ ['num','4','Multiplying and Dividing Fractions',['g_fmul1'],['U224','U538']],
+ ['num','4','Rounding',['g_rnd1'],['U965','U298']],
+ ['num','4','Estimating Calculations',['g_rnd2'],['U225']],
+ ['num','4','Percentage Change',['g_pct1'],['U671','U278']],
+ ['num','5','Standard Form',['g_std1','g_std2'],['U534','U264']],
+ ['num','5','Reverse Percentages',['g_rev1'],['U286']],
+ ['num','5','Compound Interest and Depreciation',['g_ci1','g_ci2'],['U332','U988']],
+ ['num','5','Error Intervals',['g_err1'],['U657','U301']],
+ ['num','5','Index Laws',['g_idx1'],['U235']],
+ ['num','5','Product Rule for Counting',['g_cnt1'],['U369']],
+ ['num','6','Negative and Fractional Indices',['g_negi1','g_negi2'],['U694','U772']],
+ ['num','6','Repeated Percentage Change',['g_rpc1'],['U988']],
+ ['num','6','Simplifying Surds',['g_surd1'],['U338','U872']],
+ ['num','7','Upper and Lower Bounds',['g_bnd1','g_bnd2'],['U587']],
+ ['num','7','Recurring Decimals',['g_rec1'],['U689']],
+ ['num','7','Rationalising Denominators',['g_rat1'],['U707']],
+ ['num','8/9','Surds: Brackets and Conjugates',['g_surd2'],['U499','U281']],
+ ['num','8/9','Bounds: Suitable Accuracy',['g_bnd3'],['U587']],
+ ['num','8/9','Recurring Decimal Proofs',['g_rec2'],['U689','U550']],
+ ['num','8/9','Equations with Powers',['g_expeq'],['U772','U235']]];
 const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy','Particle Physics','Space']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
@@ -492,6 +524,7 @@ const byId=Object.fromEntries(T.map(t=>[t.id,t]));
 const MENU=[...AREAS.map(([y,label,p,ns,sect])=>({subj:'maths',label,group:y,sect:sect||'Pure',items:ns.map(n=>byName[p+' '+n]).filter(Boolean)})),
   ...DEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'dirt',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...MEXAMS.map(([label,ids])=>({subj:'maths',exam:true,group:'pp',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
+  ...GAREAS.map(([s,gr,label,ids,sx])=>({subj:'gcse',label,group:s,sect:'Grade '+gr,sparx:sx||[],items:ids.map(id=>{const t=byId[id];if(t){t.grade=gr;t.sparx=sx||[];t.strand=s}return t}).filter(Boolean)})),
   ...Y10AREAS.map(([label,ids,ex])=>({subj:'y10',exam:!!ex,label,items:ids.map(id=>{const t=byId[id];if(t&&ex)t.paper=label;return t}).filter(Boolean)})),
   ...Y11AREAS.map(([label,ids,grp])=>({subj:'y11',exam:true,group:grp||'rev',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...EXAMS.map(([label,ids])=>({subj:'phys',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t){t.paper=label;t.tag='P'}return t}).filter(Boolean)})),
@@ -500,7 +533,7 @@ for(const a of MENU)for(const t of a.items)if(a.group&&!t.year)t.year=a.group;
 const order=[];for(const a of MENU)for(const t of a.items)if(!order.includes(t))order.push(t);
 T.sort((x,y)=>order.indexOf(x)-order.indexOf(y));
 const paperOf=t=>MENU.find(a=>a.exam&&a.label===t.paper);
-const label=t=>t.subj==='mka'&&!t.paper?'MKA':t.paper?`${t.paper} · page ${paperOf(t).items.indexOf(t)+1} of ${paperOf(t).items.length}`:t.subj==='y10'?'Year 10':`Year ${t.year}`;
+const label=t=>t.subj==='mka'&&!t.paper?'MKA':t.paper?`${t.paper} · page ${paperOf(t).items.indexOf(t)+1} of ${paperOf(t).items.length}`:t.subj==='y10'?'Year 10':t.subj==='gcse'?`GCSE Grade ${t.grade}${t.sparx&&t.sparx.length?' · Sparx '+t.sparx.join(', '):''}`:`Year ${t.year}`;
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function math(s){
@@ -526,7 +559,7 @@ const qzSave=()=>{try{QZ?sessionStorage.setItem('cr-quiz',JSON.stringify(QZ)):se
 function drawQbar(){const t=topic(),on=!!(t&&QZ&&QZ.ids.includes(t.id));$('qbar').hidden=!on;if(!on)return;const i=QZ.ids.indexOf(t.id),n=QZ.ids.length,pv=byId[QZ.ids[i-1]],nx=byId[QZ.ids[i+1]];
   $('qbar').innerHTML=`<span>${esc(QZ.title||'Mixed quiz')}: page ${i+1} of ${n}</span><button type="button" id="qzend">End quiz</button>`;$('qzend').onclick=()=>{QZ=null;qzSave();render()};
   $('nav2').innerHTML=(pv?`<a class="pv" href="#${pv.id}">← ${pv.name}</a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}">${nx.name} →</a>`:`<a class="nx" href="#quizdone">Finish quiz →</a>`)}
-const grpName=a=>a.subj==='y10'?'Year 10':a.subj==='y11'?(a.group==='class'?'Year 11 In Class':'Year 11 Revision'):a.subj==='phys'?(a.exam?'Exam papers':`Year ${a.group}`):((GROUPS.maths.find(g=>g[0]===a.group)||[,''])[1]);
+const grpName=a=>a.subj==='gcse'?(GSTRANDS.find(g=>g[0]===a.group)||[,''])[1]:a.subj==='y10'?'Year 10':a.subj==='y11'?(a.group==='class'?'Year 11 In Class':'Year 11 Revision'):a.subj==='phys'?(a.exam?'Exam papers':`Year ${a.group}`):((GROUPS.maths.find(g=>g[0]===a.group)||[,''])[1]);
 let qSubj=null;
 function toolShow(html){st.topic=null;$('menu').hidden=$('view').hidden=true;$('foot').hidden=true;$('tool').hidden=false;$('tool').innerHTML=html;document.title="Mr Allen's Revision Pages";scrollTo(0,0)}
 function toolRoute(id){
@@ -548,7 +581,7 @@ function drawPractice(){const need=Object.keys(PROG).filter(k=>PROG[k]==='p'&&us
   ${need.length||got.length?'<p class="tbar"><button type="button" id="pclr">Clear my list</button></p>':''}`);
   $('tool').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){delete PROG[b.dataset.rm];progSave();drawPractice()}if(e.target.id==='pclr'&&confirmClear()){for(const k in PROG)delete PROG[k];progSave();drawPractice()}}}
 function confirmClear(){const b=$('pclr');if(b.dataset.sure)return true;b.dataset.sure='1';b.textContent='Click again to clear everything';return false}
-function drawQuizSetup(){const subs=['maths','phys','y10','y11'].filter(k=>MENU.some(a=>a.subj===k));qSubj=subs.includes(qSubj)?qSubj:(subs.includes(mSubj)?mSubj:subs[0]);
+function drawQuizSetup(){const subs=['maths','phys','gcse','y11','y10'].filter(k=>MENU.some(a=>a.subj===k));qSubj=subs.includes(qSubj)?qSubj:(subs.includes(mSubj)?mSubj:subs[0]);
   const areas=MENU.map((a,i)=>[a,i]).filter(([a])=>a.subj===qSubj&&a.items.some(usable)),grps=[];for(const [a,i] of areas){const g=grpName(a);let G=grps.find(x=>x[0]===g);if(!G)grps.push(G=[g,[]]);G[1].push([a,i])}
   toolShow(`<a class="back noprint" href="#menu">← All topics</a><h2>Mixed quiz or worksheet</h2><p class="lead">Tick the topics to revise. A quiz takes you through random pages one at a time; a worksheet puts fresh questions on one printable page, with the answers on a separate page.</p>
   <div class="qsub">${subs.map(k=>`<button type="button" data-qs="${k}" aria-pressed="${k===qSubj}">${SUBJ[k]}</button>`).join('')}</div>
@@ -578,10 +611,10 @@ function drawSheet(ids,again){const ts=ids.map(k=>byId[k]).filter(t=>usable(t)&&
   $('tool').onclick=e=>{if(e.target.id==='shp')print();if(e.target.id==='shn')drawSheet(ids,true)};
   $('shx').onchange=e=>{SHEET.mis=e.target.checked;drawSheet(ids)}}
 
-let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:(g=>g==='rl'||g==='pp'||g==='dirt'?g:+g)(localStorage.getItem('cr-year')||'12'),phys:(g=>g==='exam'?g:g==='13'?13:12)(localStorage.getItem('cr-pf')),y11:localStorage.getItem('cr-y11')==='class'?'class':'rev'},mArea=null,mSel=null,lastTouch=false;
+let mSubj=localStorage.getItem('cr-subj')||'maths',mGroup={maths:(g=>g==='rl'||g==='pp'||g==='dirt'?g:+g)(localStorage.getItem('cr-year')||'12'),phys:(g=>g==='exam'?g:g==='13'?13:12)(localStorage.getItem('cr-pf')),y11:localStorage.getItem('cr-y11')==='class'?'class':'rev',gcse:localStorage.getItem('cr-gcse')||'num'},mArea=null,mSel=null,lastTouch=false;
 if(mSubj!=='mka'&&mSubj!=='gcse'&&!T.some(t=>t.subj===mSubj))mSubj='maths';
-const GROUPS={maths:[[12,'Year 12'],[13,'Year 13'],['pp','Past papers'],['rl','Revision lessons'],['dirt','DIRT']],phys:[[12,'Year 12'],[13,'Year 13'],['exam','Exam papers']],y10:[],y11:[['rev','Revision'],['class','In Class']],gcse:[],mka:[]};
-const shows=(a,t)=>a.subj==='y11'?(a.group||'rev')===mGroup.y11:a.subj==='maths'?a.group===mGroup.maths:a.subj==='phys'?(mGroup.phys==='exam'?!!a.exam:!a.exam&&a.group===mGroup.phys):true;
+const GROUPS={maths:[[12,'Year 12'],[13,'Year 13'],['pp','Past papers'],['rl','Revision lessons'],['dirt','DIRT']],phys:[[12,'Year 12'],[13,'Year 13'],['exam','Exam papers']],y10:[],y11:[['rev','Revision'],['class','In Class']],gcse:GSTRANDS,mka:[]};
+const shows=(a,t)=>a.subj==='gcse'?a.group===mGroup.gcse:a.subj==='y11'?(a.group||'rev')===mGroup.y11:a.subj==='maths'?a.group===mGroup.maths:a.subj==='phys'?(mGroup.phys==='exam'?!!a.exam:!a.exam&&a.group===mGroup.phys):true;
 const topicsOf=a=>a.items.filter(t=>shows(a,t));
 function showCard(id){mSel=id;const t=byId[id];const c=$('card');
   if(!t){c.hidden=true;return}c.hidden=false;c.href='#'+t.id;
@@ -593,17 +626,18 @@ function openDD(list,anchor){const dd=$('dd');if(!list){dd.hidden=true;return}
   const r=anchor.getBoundingClientRect(),m=$('menu').getBoundingClientRect();
   dd.style.top=(r.bottom-m.top+6)+'px';let left=r.left-m.left;const w=dd.offsetWidth;if(left+w>m.width)left=Math.max(0,m.width-w);dd.style.left=left+'px'}
 function drawMenu(){
-  $('subj').innerHTML=Object.entries(SUBJ).map(([k,v])=>{const n=T.filter(t=>t.subj===k).length+(k==='mka'||k==='gcse');return`<button type="button" data-s="${k}" class="${k===mSubj?'on':''}"${n?'':' disabled'}>${v}${k==='mka'&&!MKA.open?' 🔒':''}${n?'':' <small>coming soon</small>'}</button>`}).join('');
+  const np0=Object.keys(PROG).filter(k=>PROG[k]==='p'&&byId[k]).length;
+  $('subj').innerHTML=Object.entries(SUBJ).map(([k,v])=>{const n=T.filter(t=>t.subj===k).length+(k==='mka'||k==='gcse');return(k==='mka'?`<a class="tl first" href="#quiz">🔀 Mixed quiz or worksheet</a><a class="tl" href="#practice">★ My practice list${np0?` <b>${np0}</b>`:''}</a>`:'')+`<button type="button" data-s="${k}" class="${k===mSubj?'on':''}"${n?'':' disabled'}>${v}${k==='mka'&&!MKA.open?' 🔒':''}${n?'':' <small>coming soon</small>'}</button>`}).join('');
   $('yrs').innerHTML=GROUPS[mSubj].map(([g,l])=>`<button type="button" data-y="${g}" aria-pressed="${g===mGroup[mSubj]}">${l}</button>`).join('');
-  const secOn=mSubj==='maths'&&MENU.some(a=>a.subj==='maths'&&a.group===mGroup.maths&&a.sect&&a.sect!=='Pure');let lastSec=null;
-  $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;let h='';if(n&&secOn&&a.sect!==lastSec){lastSec=a.sect;h=`<h4>${a.sect}</h4>`}return n?h+`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.label}<small>${n}</small></button>`:''}).join('');
+  const secOn=mSubj==='gcse'||(mSubj==='maths'&&MENU.some(a=>a.subj==='maths'&&a.group===mGroup.maths&&a.sect&&a.sect!=='Pure'));let lastSec=null;
+  $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj)return'';const n=topicsOf(a).length;let h='';if(n&&secOn&&a.sect!==lastSec){lastSec=a.sect;h=`<h4>${a.sect}</h4>`}return n?h+`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.sparx&&a.sparx.length?`<span>${a.label}<em class="sx">Sparx ${a.sparx.join(' ')}</em></span>`:a.label}<small>${n}</small></button>`:''}).join('');
   $('mka').hidden=mSubj!=='mka';
-  {const np=Object.keys(PROG).filter(k=>PROG[k]==='p'&&byId[k]).length;$('tools').hidden=mSubj==='mka';$('tools').innerHTML=`<a href="#quiz">🔀 Mixed quiz or worksheet</a><a href="#practice">★ My practice list${np?` <b>${np}</b>`:''}</a>`}
+  $('tools').hidden=true;
   if(mSubj==='mka'){drawMKA();if(!MKA.open){$('areas').innerHTML='';$('count').textContent='';return}$('count').textContent=MKA.note||'';return}
   const rlOn=mSubj==='maths'&&mGroup.maths==='rl';$('rl').hidden=!rlOn;$('areas').hidden=rlOn;
   if(rlOn){drawRL();$('count').textContent='Download the revision PowerPoints and student notes. The PowerPoints use macros: open one, click Enable Content if PowerPoint asks, then start the slide show to use the question buttons.';return}
   const n=T.filter(t=>t.subj===mSubj&&!t.paper).length;
-  if(mSubj==='gcse'&&!MENU.some(a=>a.subj==='gcse')){$('count').textContent='GCSE Revision is coming soon.';return}
+  if(mSubj==='gcse'){const sn=(GSTRANDS.find(g=>g[0]===mGroup.gcse)||[,''])[1],as=MENU.filter(a=>a.subj==='gcse'&&a.group===mGroup.gcse),k=as.reduce((s,a)=>s+a.items.length,0);$('count').textContent=as.length?`${sn}: ${as.length} mini topics, ${k} randomised pages, grouped by grade (the grades are a rough guide). The codes on each button are the matching Sparx tasks. Every page has new numbers each time, worked answers and a mistakes and misconceptions box.`:`${sn} pages are coming soon.`;return}
   if(mSubj==='maths'&&mGroup.maths==='dirt'){$('count').textContent='DIRT (Directed Improvement and Reflection Time): practise the questions from your test with new numbers each time. Choose your test, then use the arrows at the bottom of each page (or the ← and → keys) to move through the questions.';return}
   if(mSubj==='maths'&&mGroup.maths==='pp'){const k=MENU.filter(a=>a.subj==='maths'&&a.exam).length;$('count').textContent=`${k} past paper lesson${k>1?'s':''}. Choose a paper to start at its first page, then move through it one question at a time with the arrows at the bottom of each page (or the ← and → keys).`;return}
   if(mSubj==='y11'&&mGroup.y11==='class'){$('count').textContent=MENU.some(a=>a.subj==='y11'&&a.group==='class')?'In Class: practise the papers we do in lessons. Choose a paper, then pick a question. Every question has new numbers each time and worked answers.':'In Class lessons are coming soon.';return}
@@ -620,13 +654,13 @@ function drawRL(){const yrs={};for(const [p,fs] of RL){const [y,...rest]=p.split
   $('rl').innerHTML=Object.keys(yrs).sort().map(y=>`<h3>${esc(y)}</h3><div class="rlg">${yrs[y].sort((a,b)=>(a[0]===''?-1:b[0]===''?1:0)||(/^(M |Mechanics)/.test(a[0].replace(/^Y1. /,''))-/^(M |Mechanics)/.test(b[0].replace(/^Y1. /,'')))||a[0].localeCompare(b[0])).map(([t,fs])=>
     `<div class="rlc"><b>${esc(t?rlName(t):'Other files')}</b>${fs.map(([f,b])=>`<a href="${RLBASE}revision-lessons/${[y,...(t?t.split(' / '):[]),f].map(encodeURIComponent).join('/')}" download title="${esc(f)}">${t?rlKind(f):esc(f)}<small>${rlSize(b)}</small></a>`).join('')}</div>`).join('')}</div>`).join('')}
 function closeDD(){mArea=null;$('dd').hidden=true;drawMenu()}
-$('yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;e.stopPropagation();const g=b.dataset.y;mGroup[mSubj]=(mSubj==='maths'||mSubj==='phys')&&!isNaN(+g)?+g:g;localStorage.setItem(mSubj==='maths'?'cr-year':mSubj==='y11'?'cr-y11':'cr-pf',g);$('find').value='';closeDD()});
+$('yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;e.stopPropagation();const g=b.dataset.y;mGroup[mSubj]=(mSubj==='maths'||mSubj==='phys')&&!isNaN(+g)?+g:g;localStorage.setItem(mSubj==='maths'?'cr-year':mSubj==='y11'?'cr-y11':mSubj==='gcse'?'cr-gcse':'cr-pf',g);$('find').value='';closeDD()});
 $('subj').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;e.stopPropagation();mSubj=b.dataset.s;localStorage.setItem('cr-subj',mSubj);$('find').value='';closeDD()});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.stopPropagation();const i=+b.dataset.a;if(MENU[i].exam){location.hash=MENU[i].items[0].id;return}
   if(mArea===i){closeDD();return}mArea=i;$('find').value='';drawMenu();openDD(topicsOf(MENU[i]),$('areas').querySelector(`[data-a="${i}"]`))});
 $('find').addEventListener('input',()=>{const q=$('find').value.trim().toLowerCase();mArea=null;drawMenu();
   if(!q){$('dd').hidden=true;return}const w=q.split(/\s+/);
-  openDD(T.filter(t=>{const s=(t.name+' '+t.sub).toLowerCase();return w.every(x=>new RegExp('(^|\\W)'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(s))}),$('find'))});
+  openDD(T.filter(t=>{const s=(t.name+' '+t.sub+' '+(t.sparx||[]).join(' ')).toLowerCase();return w.every(x=>new RegExp('(^|\\W)'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(s))}),$('find'))});
 $('find').addEventListener('keydown',e=>{if(e.key==='Enter'&&mSel&&!$('dd').hidden)location.hash=mSel});
 $('ddl').addEventListener('pointerover',e=>{const a=e.target.closest('a[data-t]');if(a&&e.pointerType!=='touch')showCard(a.dataset.t)});
 $('ddl').addEventListener('focusin',e=>{const a=e.target.closest('a[data-t]');if(a&&!lastTouch)showCard(a.dataset.t)});
@@ -840,7 +874,7 @@ function toggle(k){if(!st.q||!st.q.p.some(p=>p[0]===k))return;st.open=st.open.in
 // Set work (MKA only): Mike ticks pages and gets a link that opens them as a quiz (or a worksheet) for his class.
 let SW={subj:null,ids:[],title:''};
 function drawSetWork(){if(!MKA.open){toolShow('<a class="back" href="#menu">← All topics</a><h2>Set work</h2><p class="lead">Open the MKA tab with your password first, then come back here.</p>');return}
-  const subs=['maths','phys','y10','y11'].filter(k=>MENU.some(a=>a.subj===k));SW.subj=subs.includes(SW.subj)?SW.subj:subs[0];
+  const subs=['maths','phys','gcse','y11','y10'].filter(k=>MENU.some(a=>a.subj===k));SW.subj=subs.includes(SW.subj)?SW.subj:subs[0];
   const areas=MENU.filter(a=>a.subj===SW.subj&&a.items.some(usable)),base=location.origin.startsWith('http')?location.origin+location.pathname:'https://grimsby1878.github.io/core-revision/';
   const t=SW.title.trim()||'Set work',q=SW.ids.length?`${base}#quiz=${SW.ids.join(',')};t=${encodeURIComponent(t)}`:'',w=SW.ids.filter(k=>isGrid(byId[k])),ws=w.length?`${base}#sheet=${w.join(',')}`:'';
   toolShow(`<a class="back" href="#menu">← All topics</a><h2>Set work for a class</h2><p class="lead">Tick the pages you want, in the order you want them. Students who open the quiz link go through those pages with fresh numbers, then mark each one Got it or Need practice. The worksheet link gives a printable sheet (question pages only).</p>
