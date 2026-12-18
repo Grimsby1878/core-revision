@@ -545,7 +545,24 @@ const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [
  ['alg','8/9','Simultaneous Equations with a Quadratic',['g_simq'],['U547','U269']],
  ['alg','8/9','Algebraic Proof',['g_proof'],['U582']],
  ['alg','8/9','Iteration',['g_iter'],['U168','U434']],
- ['alg','8/9','Circle Equations and Tangents',['g_circ'],['U567','U758']]];
+ ['alg','8/9','Circle Equations and Tangents',['g_circ'],['U567','U758']],
+ ['rat','4','Simplifying Ratios',['g_ra1'],['U687','U176']],
+ ['rat','4','Sharing in a Ratio',['g_ra2'],['U577']],
+ ['rat','4','Best Buys and Currency',['g_bbuy'],['U610','U721']],
+ ['rat','4','Direct Proportion',['g_dp1'],['U721']],
+ ['rat','4','Speed, Distance and Time',['g_spd'],['U151']],
+ ['rat','5','Ratio Problems',['g_ra3'],['U753']],
+ ['rat','5','Density and Pressure',['g_dens'],['U910','U527']],
+ ['rat','5','Converting Area and Volume Units',['g_unit'],['U248','U468']],
+ ['rat','5','Inverse Proportion',['g_inv1'],['U357']],
+ ['rat','5','Combining Ratios',['g_ra4'],['U921']],
+ ['rat','6','Compound Measures and Rates',['g_cm'],['U256','U842']],
+ ['rat','7','Direct Proportion Equations',['g_dpe'],['U407','U640']],
+ ['rat','7','Inverse Proportion Equations',['g_ipe'],['U138','U364']],
+ ['rat','7','Changing Ratios',['g_ra6'],['U865']],
+ ['rat','7','Ratio and Algebra',['g_ra7'],['U676']],
+ ['rat','8/9','Proportion and Percentage Change',['g_pch'],['U407']],
+ ['rat','8/9','Harder Ratio Problems',['g_ra8'],['U595']]];
 const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy','Particle Physics','Space']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));

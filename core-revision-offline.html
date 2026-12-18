@@ -2165,6 +2165,44 @@ const T=[
      ['B','Solving',[`Multiply by $(x ${Sg(P)})(x ${Sg(Q)})$: $${A}(x ${Sg(Q)}) + ${B}(x ${Sg(P)}) = (x ${Sg(P)})(x ${Sg(Q)})$ M1`,`$${Pl([1,'x^2'],[bb,'x'],[cc,''])} = 0$ M1`,`$(x ${Sg(-r1)})(x ${Sg(-r2)}) = 0$ M1`,`$x = ${r1}$ or $x = ${r2}$ A1`]],
      ['X','Mistakes and misconceptions',['Adding the denominators: $\\tfrac{1}{x} + \\tfrac{1}{y}$ is not $\\tfrac{2}{x + y}$.','Forgetting to multiply the right-hand side (here 1) by the common denominator.','Sign errors when subtracting the second numerator: put it in brackets.']]]};
 }},
+{id:'g_bbuy',subj:'gcse',name:'Best Buys and Currency',sub:'Comparing value for money and converting currencies',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const s1=Pick(250,300,400,500),s2=Pick(600,750,800,1000),u1=RI(80,300)/100,u2=RDv(u1/s1*s2*(1+Pick(-0.12,-0.06,0.06,0.12)),2),[it,un]=Pick(['cereal','g'],['shampoo','ml'],['juice','ml']);
+  const better=u1/s1<u2/s2?'smaller':'larger';
+  const rate=Pick(1.14,1.16,1.18,1.12),gbp=RI(12,60)*10,eur=RI(30,150),uk=Math.round(eur/rate+Pick(-6,-3,3,6)),inE=eur/rate;
+  return{q:['Show your working.',
+   {t:`a) A ${s1} ${un} pack of ${it} costs £${F(u1,2)}. A ${s2} ${un} pack costs £${F(u2,2)}. Which is the better value? Show how you decide.`,m:3},
+   {t:`b) The exchange rate is £1 = €${rate}. Change £${gbp} into euros.`,m:1},
+   {t:`c) A pair of shoes costs €${eur} in Spain and £${uk} in the UK. Where are they cheaper, and by how much in pounds?`,m:3}],
+  p:[['A','Best buy',[`Smaller: £${F(u1,2)} ÷ ${s1} = ${F(u1/s1*100,3)}p per ${un} M1`,`Larger: £${F(u2,2)} ÷ ${s2} = ${F(u2/s2*100,3)}p per ${un} M1`,`The ${better} pack is better value (cheaper per ${un}) C1`]],
+     ['B','Pounds to euros',[`$${gbp}\\times ${rate} = ${F(gbp*rate,2)}$ euros B1`]],
+     ['C','Comparing prices',[`€${eur} ÷ ${rate} = £${F(inE,2)} M1`,`Compare with £${uk} M1`,`${inE<uk?'Spain':'The UK'} is cheaper by £${F(Math.abs(uk-inE),2)} A1`]],
+     ['X','Mistakes and misconceptions',['Comparing the prices without taking the sizes into account.','Multiplying when you should divide (or the other way round) when changing currency. Check whether the answer should be bigger or smaller.','Rounding too early when working out the cost per unit.']]]};
+}},
 {id:'g_bnd1',subj:'gcse',name:'Upper and Lower Bounds 1',sub:'Bounds of perimeters, areas and differences',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -2368,6 +2406,45 @@ const T=[
      ['C','Inside or outside',[`$(${ins[0]})^2 + (${ins[1]})^2 = ${d2}$, which is ${d2<r2?'less than':d2===r2?'equal to':'more than'} ${r2}, so the point is ${d2<r2?'inside':d2===r2?'on':'outside'} the circle B1`]],
      ['X','Mistakes and misconceptions',[`Giving the radius as ${r2}. The equation uses $r^2$, so the radius is $\\sqrt{${r2}}$.`,'Using the gradient of the radius for the tangent. The tangent is PERPENDICULAR to the radius.','Using the centre instead of $P$ when finding $c$.']]]};
 }},
+{id:'g_cm',subj:'gcse',name:'Compound Measures and Rates',sub:'Rates of flow, unit changes and mixed compound measure problems',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const kmh=Pick(36,54,72,90,108),ms=Pick(5,10,15,20,25),V=RI(12,40)*50,r=Pick(5,8,10,12,15,20,25),mins=Math.round(V/r),hmS=`${Math.floor(mins/60)} hour${Math.floor(mins/60)===1?'':'s'}${mins%60?' '+(mins%60)+' minutes':''}`;
+  const sA=RI(40,70),tA=Pick(1,1.5,2),sB=RI(30,60),tB=Pick(0.5,1,1.5),av=(sA*tA+sB*tB)/(tA+tB);
+  return{q:['Show your working.',
+   {t:`a) Change ${kmh} km/h into m/s.`,m:2},
+   {t:`b) Change ${ms} m/s into km/h.`,m:2},
+   {t:`c) A tank holds ${V} litres. Water flows in at ${r} litres per minute. How long does it take to fill the empty tank? Give your answer in hours and minutes.`,m:2},
+   {t:`d) A car travels at ${sA} km/h for ${tA} hour${tA===1?'':'s'}, then at ${sB} km/h for ${tB} hour${tB===1?'':'s'}. Work out its average speed for the whole journey.`,m:3}],
+  p:[['A','km/h to m/s',[`${kmh} km/h = ${kmh*1000} m per 3600 s M1`,`${kmh*1000} ÷ 3600 = ${Fx(kmh/3.6,3)} m/s A1`]],
+     ['B','m/s to km/h',[`${ms} × 3600 = ${ms*3600} m per hour M1`,`= ${Fx(ms*3.6)} km/h A1`]],
+     ['C','Filling time',[`${V} ÷ ${r} = ${Fx(V/r,3)} minutes M1`,`${hmS}${Number.isInteger(V/r)?'':' (to the nearest minute)'} A1`]],
+     ['D','Average speed',[`Distances: ${Fx(sA*tA)} km and ${Fx(sB*tB)} km M1`,`Total ${Fx(sA*tA+sB*tB)} km in ${Fx(tA+tB)} hours M1`,`${Fx(av,2)} km/h A1`]],
+     ['X','Mistakes and misconceptions',['Averaging the two speeds. Average speed = TOTAL distance ÷ TOTAL time.','Multiplying by 60 only once when changing km/h to m/s. There are 3600 seconds in an hour.','Writing 1.6 hours as 1 hour 6 minutes.']]]};
+}},
 {id:'g_cnt1',subj:'gcse',name:'Product Rule for Counting',sub:'Counting combinations, codes and arrangements',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -2478,6 +2555,119 @@ const T=[
      ['B','Squaring a bracket',[`$(x - ${c})(x - ${c}) = x^2 - ${c}x - ${c}x + ${c*c}$ M1`,`$${Pl([1,'x^2'],[-2*c,'x'],[c*c,''])}$ A1`]],
      ['C','Coefficients of x',[`$${p*r}x^2 ${Sg(p*s)}x ${Sg(q*r)}x ${Sg(q*s)}$ M1`,`$${Pl([p*r,'x^2'],[p*s+q*r,'x'],[q*s,''])}$ A1`]],
      ['X','Mistakes and misconceptions',['Writing $(x - 3)^2 = x^2 + 9$ or $x^2 - 9$. Write the bracket out twice and expand.','Missing one of the four products. Use a grid or FOIL so every term meets every other term.','Sign errors when multiplying two negatives.']]]};
+}},
+{id:'g_dens',subj:'gcse',name:'Density and Pressure',sub:'Density = mass ÷ volume and pressure = force ÷ area',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const m=RI(120,900),V=RI(20,150),dn=RI(2,19)/2,V2=RI(30,200),Fo=RI(20,200)*10,A=Pick(0.5,1.2,1.5,2,2.5,4),P2=RI(10,60)*10,A2=Pick(0.25,0.5,0.8,1.5);
+  return{q:['Show your working.',
+   {t:`a) A block has mass ${m} g and volume ${V} cm³. Work out its density. Give your answer to 3 significant figures.`,m:2},
+   {t:`b) A metal has density ${Fx(dn)} g/cm³. Work out the mass of ${V2} cm³ of it.`,m:2},
+   {t:`c) A force of ${Fo} N acts on an area of ${A} m². Work out the pressure.`,m:2},
+   {t:`d) A pressure of ${P2} N/m² acts on an area of ${A2} m². Work out the force.`,m:2}],
+  p:[['A','Density',[`$\\dfrac{${m}}{${V}}$ M1`,`$= ${Sig(m/V,3)}$ g/cm³ A1`]],
+     ['B','Mass',[`mass = density × volume = $${Fx(dn)}\\times ${V2}$ M1`,`$= ${Fx(dn*V2,2)}$ g A1`]],
+     ['C','Pressure',[`$\\dfrac{${Fo}}{${A}}$ M1`,`$= ${Fx(Fo/A,2)}$ N/m² A1`]],
+     ['D','Force',[`force = pressure × area = $${P2}\\times ${A2}$ M1`,`$= ${Fx(P2*A2,2)}$ N A1`]],
+     ['X','Mistakes and misconceptions',['Dividing the wrong way round. Use a formula triangle or check the units (g/cm³ means grams ÷ cm³).','Mixing units, such as kg with cm³, without converting.','Leaving out units in the answer.']]]};
+}},
+{id:'g_dp1',subj:'gcse',name:'Direct Proportion',sub:'Recipes, unit costs and direct proportion problems',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const n0=Pick(4,6,8,12),n1=Pick(3,5,9,10,15,18).valueOf(),ing=Shuf([['flour','g',RI(4,12)*25],['butter','g',RI(2,8)*25],['sugar','g',RI(2,8)*25],['milk','ml',RI(2,8)*50],['oats','g',RI(2,8)*25]]).slice(0,3);
+  const m=RI(3,9),cost=RI(150,900)/100,m2=RI(10,25);const h=RI(3,8),w=RI(20,90)*h,h2=RI(9,20);
+  return{q:[`A recipe for ${n0} people uses: ${ing.map(([x,u,v])=>`${v}${u?' '+u:''} ${x}`).join(', ')}.`,
+   {t:`a) How much of each ingredient is needed for ${n1} people?`,m:2},
+   {t:`b) ${m} identical books cost £${F(m*cost,2)}. Work out the cost of ${m2} of these books.`,m:2},
+   {t:`c) A worker earns £${w} for ${h} hours. How much do they earn for ${h2} hours?`,m:2}],
+  p:[['A','Recipe',[`Multiply by $\\dfrac{${n1}}{${n0}}$ (or find the amount for 1 person) M1`,ing.map(([x,u,v])=>`${x}: ${Fx(v*n1/n0,2)}${u?' '+u:''}`).join(';  ')+(ing.some(([x,u])=>x==='eggs')&&ing.some(([x,u,v])=>x==='eggs'&&!Number.isInteger(v*n1/n0))?' (round eggs sensibly)':'')+' A1']],
+     ['B','Unit cost',[`One book: £${F(m*cost,2)} ÷ ${m} = £${F(cost,2)} M1`,`${m2} books: £${F(cost*m2,2)} A1`]],
+     ['C','Pay',[`Per hour: £${w} ÷ ${h} = £${F(w/h,2)} M1`,`£${F(w/h*h2,2)} A1`]],
+     ['X','Mistakes and misconceptions',['Adding instead of multiplying: going from 4 to 6 people is NOT "add 2 of everything".','Multiplying by the wrong scale factor, e.g. $\\tfrac{4}{6}$ instead of $\\tfrac{6}{4}$.','Rounding the cost of one item before multiplying.']]]};
+}},
+{id:'g_dpe',subj:'gcse',name:'Direct Proportion Equations',sub:'Forming and using equations for y ∝ x, x², x³ or √x',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const [pw,lab,f]=Pick([2,'the square of $x$',x=>x*x],[3,'the cube of $x$',x=>x**3],[0.5,'the square root of $x$',x=>Math.sqrt(x)],[1,'$x$',x=>x]);
+  const x1=pw===0.5?Pick(4,9,16,25):RI(2,5),k=RI(2,9)*Pick(1,1,0.5),y1=k*f(x1),x2=pw===0.5?Pick(36,49,64,81,100):RI(6,10),y3=k*f(pw===0.5?Pick(4,9,16,25,36):RI(2,6));
+  const ex=pw===1?'x':pw===0.5?'\\sqrt{x}':`x^{${pw}}`,inv=v=>pw===1?v/k:pw===2?Math.sqrt(v/k):pw===3?Math.cbrt(v/k):(v/k)**2;
+  return{q:[`$y$ is directly proportional to ${lab}. When $x = ${x1}$, $y = ${Fx(y1)}$.`,
+   {t:'a) Find a formula for $y$ in terms of $x$.',m:3},
+   {t:`b) Find $y$ when $x = ${x2}$.`,m:1},
+   {t:`c) Find $x$ when $y = ${Fx(y3)}$ (with $x > 0$).`,m:2}],
+  p:[['A','Formula',[`$y = k${ex}$ M1`,`$${Fx(y1)} = k\\times ${pw===0.5?'\\sqrt{'+x1+'}':pw===1?x1:x1+'^{'+pw+'}'}$, $k = ${Fx(k)}$ M1`,`$y = ${Fx(k)}${ex}$ A1`]],
+     ['B','Finding y',[`$y = ${Fx(k)}\\times ${pw===0.5?'\\sqrt{'+x2+'}':pw===1?x2:x2+'^{'+pw+'}'} = ${Fx(k*f(x2),3)}$ B1`]],
+     ['C','Finding x',[`$${pw===1?'x':pw===0.5?'\\sqrt{x}':`x^{${pw}}`} = ${Fx(y3)}\\div ${Fx(k)} = ${Fx(y3/k,4)}$ M1`,`$x = ${Fx(inv(y3),3)}$ A1`]],
+     ['X','Mistakes and misconceptions',['Writing $y = x^2 + k$ instead of $y = kx^2$.','Forgetting to square (or cube) the value of $x$ when finding $k$.','In part c, forgetting to undo the power at the end (take the square root or cube root).']]]};
 }},
 {id:'g_eq1',subj:'gcse',name:'Solving Linear Equations',sub:'Two-step equations, brackets and unknowns on both sides',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3085,6 +3275,81 @@ const T=[
      ['D','Integer values',[`$${Fr(n1,3)} \\le n < ${Fr(n2,3)}$ M1`,`${nInts.join(', ')} A1`]],
      ['X','Mistakes and misconceptions',['Only doing the operation to two of the three parts of a double inequality.','Including an end value when the sign is strict ($<$), or leaving it out when it is $\\le$.','Forgetting negative integers and zero when listing values.']]]};
 }},
+{id:'g_inv1',subj:'gcse',name:'Inverse Proportion',sub:'Inverse proportion word problems',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let w,dy,w2;do{w=RI(2,9);dy=RI(4,24);w2=RI(2,12)}while(w2===w||(w*dy)%w2!==0);const tot=w*dy;
+  const sp=Pick(40,50,60,70),tm=Pick(2,3,4,6),sp2=Pick(30,40,45,60,80,90).valueOf();
+  const [job]=Pick(['paint a school'],['build a wall'],['harvest a field']);
+  return{q:['Show your working.',
+   {t:`a) ${w} workers take ${dy} days to ${job}. How long would ${w2} workers take, working at the same rate?`,m:2},
+   {t:`b) A journey takes ${tm} hours at an average speed of ${sp} km/h. How long would it take at ${sp2} km/h? Give your answer in hours and minutes.`,m:3},
+   {t:`c) Explain why these situations are inverse proportion.`,m:1}],
+  p:[['A','Workers',[`Total work = ${w} × ${dy} = ${tot} worker-days M1`,`${tot} ÷ ${w2} = ${tot/w2} days A1`]],
+     ['B','Journey',[`Distance = ${sp} × ${tm} = ${sp*tm} km M1`,`${sp*tm} ÷ ${sp2} = ${Fx(sp*tm/sp2,4)} hours M1`,(()=>{const mm=Math.round(sp*tm/sp2*60),h=Math.floor(mm/60);return `${h?h+' hour'+(h===1?'':'s'):''}${h&&mm%60?' ':''}${mm%60?(mm%60)+' minutes':''}${Number.isInteger(sp*tm/sp2*60)?'':' (to the nearest minute)'} A1`})()]],
+     ['C','Inverse proportion',['As one quantity increases, the other decreases so that their product stays the same C1']],
+     ['X','Mistakes and misconceptions',['Treating it as direct proportion: more workers means FEWER days.','Converting decimal hours to minutes wrongly (0.4 hours = 24 minutes).','Assuming any "one goes up, other goes down" is inverse proportion. The product must stay constant.']]]};
+}},
+{id:'g_ipe',subj:'gcse',name:'Inverse Proportion Equations',sub:'Forming and using equations for y ∝ 1/x or 1/x²',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const sq=Math.random()<0.5,x1=RI(2,5),k=RI(2,12)*(sq?x1*x1:x1)*Pick(1,2),y1=sq?k/(x1*x1):k/x1,x2=Pick(...[2,3,4,5,6,8,10].filter(v=>v!==x1)),y3=Pick(...(sq?[1,4,9,16,25,36].map(s=>k/s):[2,3,4,5,6,8].map(s=>k/s)));
+  const ex=sq?'x^2':'x';
+  return{q:[`$y$ is inversely proportional to ${sq?'the square of $x$':'$x$'}. When $x = ${x1}$, $y = ${Fx(y1)}$.`,
+   {t:'a) Find a formula for $y$ in terms of $x$.',m:3},
+   {t:`b) Find $y$ when $x = ${x2}$.`,m:1},
+   {t:`c) Find the positive value of $x$ when $y = ${Fx(y3,3)}$.`,m:2}],
+  p:[['A','Formula',[`$y = \\dfrac{k}{${ex}}$ M1`,`$${Fx(y1)} = \\dfrac{k}{${sq?x1*x1:x1}}$, $k = ${k}$ M1`,`$y = \\dfrac{${k}}{${ex}}$ A1`]],
+     ['B','Finding y',[`$y = \\dfrac{${k}}{${sq?x2*x2:x2}} = ${Fx(k/(sq?x2*x2:x2),3)}$ B1`]],
+     ['C','Finding x',[`$${ex} = \\dfrac{${k}}{${Fx(y3,3)}} = ${Fx(k/y3,3)}$ M1`,`$x = ${Fx(sq?Math.sqrt(k/y3):k/y3,3)}$ A1`]],
+     ['X','Mistakes and misconceptions',['Using $y = kx$ (direct proportion) instead of $y = \\tfrac{k}{x}$.','Forgetting to square $x$ when the question says "the square of $x$".','Dividing $y$ by $k$ instead of $k$ by $y$ when finding $x$.']]]};
+}},
 {id:'g_iter',subj:'gcse',name:'Iteration',sub:'Showing a root lies in an interval and using an iterative formula',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -3308,6 +3573,41 @@ const T=[
      ['B','Equation',[`$${py} = ${mt(pm)}\\times(${px}) + c$ M1`,`$c = ${c2}$ M1`,`$${eq(pm,c2)}$ A1`]],
      ['C','Comparing gradients',[`Gradients: $${Fr(-a1,b1)}$ and $${Fr(-a2,b2)}$ M1`,Math.abs(g1*g2+1)<1e-9?'They multiply to $-1$, so the lines are perpendicular C1':Math.abs(g1-g2)<1e-9?'The gradients are equal, so the lines are parallel C1':'Neither C1']],
      ['X','Mistakes and misconceptions',['Only taking the reciprocal (or only changing the sign). Perpendicular gradients multiply to $-1$.','Reading the gradient of $2x + 3y = 5$ as 2. Rearrange to $y = \\ldots$ first.','Using the original gradient instead of the perpendicular one when finding $c$.']]]};
+}},
+{id:'g_pch',subj:'gcse',name:'Proportion and Percentage Change',sub:'Effect of changing x on y when y is proportional to a power of x',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const [pw,nm]=Pick([2,'the square of $x$'],[3,'the cube of $x$'],[-2,'the square of $x$']),inv=pw<0,ch=Pick(10,20,25,30,50),up=Math.random()<0.6,mlt=up?1+ch/100:1-ch/100,fac=mlt**pw,pct=(fac-1)*100;
+  const sc=Pick(2,3),f2=sc**pw;
+  return{q:[`$y$ is ${inv?'inversely':'directly'} proportional to ${nm}.`,
+   {t:`a) $x$ is ${up?'increased':'decreased'} by ${ch}%. Work out the percentage change in $y$.`,m:3},
+   {t:`b) $x$ is multiplied by ${sc}. What is $y$ multiplied by?`,m:1}],
+  p:[['A','Percentage change',[`$x$ is multiplied by ${Fx(mlt)} M1`,`$y$ is multiplied by $${Fx(mlt)}^{${pw}} = ${Fx(fac,4)}$ M1`,`${pct>=0?'An increase':'A decrease'} of ${Fx(Math.abs(pct),2)}% A1`]],
+     ['B','Scale factor',[`$${sc}^{${pw}} = ${Fl(Fn(pw<0?1:f2,pw<0?sc**(-pw):1))}$ B1`]],
+     ['X','Mistakes and misconceptions',['Applying the percentage directly to $y$ (or doubling it for a square).','For inverse proportion, multiplying by the factor instead of dividing.','Writing the multiplier as the percentage change: a multiplier of 1.44 is a 44% increase.']]]};
 }},
 {id:'g_pct1',subj:'gcse',name:'Percentage Change',sub:'Increase, decrease and percentage change with multipliers',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3563,6 +3863,266 @@ const T=[
   p:[['A','nth term',[`First differences: ${d1.map(v=>Fx(v)).join(', ')}; second difference ${Fx(2*a)}, so $${af}n^2$ M1`,`Subtract $${af}n^2$: ${rest.map(v=>Fx(v)).join(', ')}, which is $${Pl([b,'n'],[c,''])}$ M1`,`$${af}n^2 ${b?Pl([b,'n'],[c,'']).replace(/^(-?)/,m=>m?'- ':'+ '):Sg(c)}$ A1`]],
      ['B',`The ${N}th term`,[`$${Fx(t(N))}$ B1`]],
      ['X','Mistakes and misconceptions',['Using the second difference as the coefficient of $n^2$. It is HALF the second difference.','Forgetting to subtract the $an^2$ part before finding the linear part.','Arithmetic slips with negative differences. Check your formula gives the first term.']]]};
+}},
+{id:'g_ra1',subj:'gcse',name:'Simplifying Ratios',sub:'Simplifying ratios, mixed units and ratios as fractions',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let a,b,c,h;do{h=RI(2,12);a=RI(1,9);b=RI(1,9);c=RI(1,9)}while(gcd(gcd(a,b),c)>1||a===b);
+  const [u1,u2,f]=Pick(['cm','m',100],['g','kg',1000],['ml','litres',1000],['minutes','hours',60]);let p,q;do{p=RI(1,9);q=RI(1,9)}while(gcd(p,q)>1||p===q);const k=f/Pick(...[2,4,5,10,20].filter(d=>f%d===0));const big=q*k;
+  let r,s;do{r=RI(1,9);s=RI(1,9)}while(gcd(r,s)>1);const [x,y]=Pick(['boys','girls'],['red counters','blue counters'],['cats','dogs']);
+  const g0=gcd(p*f,big),L=p*f/g0,R=big/g0;
+  return{q:['Answer each part.',
+   {t:`a) Write $${h*a} : ${h*b} : ${h*c}$ in its simplest form.`,m:1},
+   {t:`b) Write ${p} ${u2} : ${big} ${u1} in its simplest form.`,m:2},
+   {t:`c) The ratio of ${x} to ${y} in a group is $${r} : ${s}$. What fraction of the group are ${x}?`,m:1},
+   {t:`d) What percentage of the group are ${y}? Give your answer to 1 decimal place where needed.`,m:1}],
+  p:[['A','Simplifying',[`Divide by ${h}: $${a} : ${b} : ${c}$ B1`]],
+     ['B','Mixed units',[`Same units: ${p*f} ${u1} : ${big} ${u1} M1`,`$${L} : ${R}$ A1`]],
+     ['C','Ratio to fraction',[`Total parts $= ${r+s}$, so $${Fr(r,r+s)}$ B1`]],
+     ['D','Ratio to percentage',[`$\\dfrac{${s}}{${r+s}}\\times 100 = ${Fx(s/(r+s)*100,1)}\\%$ B1`]],
+     ['X','Mistakes and misconceptions',['Simplifying with different units: change both quantities into the same unit first.','Writing $\\tfrac{3}{5}$ for the ratio 3 : 5. The fraction is $\\tfrac{3}{8}$ because there are 8 parts altogether.','Not fully simplifying: divide by the HIGHEST common factor.']]]};
+}},
+{id:'g_ra2',subj:'gcse',name:'Sharing in a Ratio',sub:'Sharing amounts in a ratio of two or three parts',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let a,b;do{a=RI(1,9);b=RI(1,9)}while(gcd(a,b)>1||a===b);const u=RI(3,40)*Pick(1,5),T=u*(a+b);
+  let p,q,r;do{p=RI(1,6);q=RI(1,6);r=RI(1,6)}while(gcd(gcd(p,q),r)>1);const v=RI(2,30),T3=v*(p+q+r);
+  const [n1,n2]=Pick(['Amy','Ben'],['Kai','Lola'],['Sam','Priya']);const [w1,w2,w3]=Pick(['cement','sand','gravel'],['red','yellow','blue']);
+  return{q:['Show your working.',
+   {t:`a) ${n1} and ${n2} share £${T} in the ratio $${a} : ${b}$. How much does each get?`,m:2},
+   {t:`b) A mix of ${w1}, ${w2} and ${w3} is made in the ratio $${p} : ${q} : ${r}$. The total mass is ${T3} kg. Work out the mass of ${w2}.`,m:2}],
+  p:[['A','Two-part ratio',[`${a+b} parts: £${T} ÷ ${a+b} = £${u} per part M1`,`${n1} £${a*u}, ${n2} £${b*u} A1`]],
+     ['B','Three-part ratio',[`${p+q+r} parts: ${T3} ÷ ${p+q+r} = ${v} kg per part M1`,`${w2}: $${q}\\times ${v} = ${q*v}$ kg A1`]],
+     ['X','Mistakes and misconceptions',['Dividing by one part of the ratio instead of the TOTAL number of parts.','Dividing the amount by 2 because there are two people.','Not checking: the shares must add up to the total.']]]};
+}},
+{id:'g_ra3',subj:'gcse',name:'Ratio Problems',sub:'Using one part or the difference to find amounts',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let a,b;do{a=RI(1,9);b=RI(1,9)}while(gcd(a,b)>1||a===b);const u=RI(3,25),diff=Math.abs(a-b)*u;let p,q;do{p=RI(1,7);q=RI(1,7)}while(gcd(p,q)>1||p===q);const v=RI(4,30);
+  const [x,y]=Pick(['adults','children'],['red beads','blue beads'],['oak trees','beech trees']);
+  return{q:['Show your working.',
+   {t:`a) The ratio of ${x} to ${y} is $${a} : ${b}$. There are ${diff} more ${a>b?x:y} than ${a>b?y:x}. How many ${x} and ${y} are there altogether?`,m:3},
+   {t:`b) Paint is mixed from red and white in the ratio $${p} : ${q}$. ${p*v} ml of red is used. How much white is needed, and what is the total amount of paint?`,m:2},
+   {t:`c) Write the ratio $${a} : ${b}$ in the form $1 : n$.`,m:1}],
+  p:[['A','Using the difference',[`Difference of ${Math.abs(a-b)} parts = ${diff}, so 1 part = ${u} M1`,`${x}: ${a*u}, ${y}: ${b*u} M1`,`Total ${(a+b)*u} A1`]],
+     ['B','Using one part',[`1 part = ${p*v} ÷ ${p} = ${v} ml; white = ${q*v} ml M1`,`Total ${(p+q)*v} ml A1`]],
+     ['C','Form 1 : n',[`Divide both by ${a}: $1 : ${Fx(b/a,3)}${Number.isInteger(b/a*1000)?'':'\\ldots'}$ B1`]],
+     ['X','Mistakes and misconceptions',['Treating the difference as the total and sharing it in the ratio.','Finding one part and forgetting to multiply by the number of parts.','In $1 : n$ form, dividing by the second number instead of the first.']]]};
+}},
+{id:'g_ra4',subj:'gcse',name:'Combining Ratios',sub:'Combining two ratios into one',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let a,b,c,d;do{a=RI(1,7);b=RI(2,7);c=RI(2,7);d=RI(1,7)}while(gcd(a,b)>1||gcd(c,d)>1||b===c);const L=lcm(b,c),A=a*L/b,B=L,C=d*L/c,g0=gcd(gcd(A,B),C);
+  const u=RI(2,9),[x,y,z]=Pick(['apples','pears','plums'],['cats','dogs','rabbits'],['red','green','blue']);
+  return{q:[`In a box, the ratio of ${x} to ${y} is $${a} : ${b}$ and the ratio of ${y} to ${z} is $${c} : ${d}$.`,
+   {t:`a) Find the ratio of ${x} to ${y} to ${z} in its simplest form.`,m:2},
+   {t:`b) There are ${(A+B+C)/g0*u} items altogether. How many ${z} are there?`,m:2}],
+  p:[['A','Combining',[`Make the ${y} parts equal (LCM ${L}): $${A} : ${B}$ and $${B} : ${C}$ M1`,`$${A/g0} : ${B/g0} : ${C/g0}$ A1`]],
+     ['B','Using the ratio',[`${(A+B+C)/g0} parts: 1 part = ${u} M1`,`${z}: ${C/g0*u} A1`]],
+     ['X','Mistakes and misconceptions',['Just writing the numbers next to each other ($2 : 3 : 4 : 5$) without matching the shared quantity.','Scaling only one number in a ratio instead of both.','Forgetting to simplify the combined ratio.']]]};
+}},
+{id:'g_ra6',subj:'gcse',name:'Changing Ratios',sub:'Problems where a ratio changes after items are added or removed',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let a,b,c,d,u,n,ok=false;for(let t=0;t<500&&!ok;t++){a=RI(1,6);b=RI(1,6);c=RI(1,6);d=RI(1,6);n=RI(2,12);if(gcd(a,b)>1||gcd(c,d)>1||a*d===b*c)continue;
+   // x:y = a:b ; (x+n):y = c:d  -> x=a u, y=b u, (a u + n)/ (b u) = c/d -> d a u + d n = c b u -> u = d n/(c b - d a)
+   const den=c*b-d*a;if(den<=0)continue;u=d*n/den;if(Number.isInteger(u)&&u>0&&u<40)ok=true}
+  const [x,y,who]=Pick(['red sweets','green sweets','Lily'],['boys','girls','The club'],['fiction books','non-fiction books','Raj']);
+  return{q:[`The ratio of ${x} to ${y} is $${a} : ${b}$. ${n} more ${x} are added. The ratio of ${x} to ${y} is now $${c} : ${d}$.`,
+   {t:`a) How many ${x} were there at the start?`,m:4},
+   {t:`b) How many ${x} and ${y} are there now altogether?`,m:1}],
+  p:[['A','Forming an equation',[`Start: ${x} $= ${a}u$, ${y} $= ${b}u$ M1`,`$\\dfrac{${a}u + ${n}}{${b}u} = \\dfrac{${c}}{${d}}$ M1`,`$${d*a}u + ${d*n} = ${c*b}u$, so $${c*b-d*a===1?'':c*b-d*a}u = ${d*n}$ M1`,`$u = ${u}$, so ${a*u} ${x} A1`]],
+     ['B','Total now',[`${a*u+n} + ${b*u} = ${a*u+n+b*u} B1`]],
+     ['X','Mistakes and misconceptions',['Adding the extra items to both parts of the ratio.','Assuming the same "one part" value before and after the change.','Not checking: the new numbers should simplify to the new ratio.']]]};
+}},
+{id:'g_ra7',subj:'gcse',name:'Ratio and Algebra',sub:'Using ratios to form and solve equations',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let a,b,p,q,x;do{a=RI(1,5);b=NZ(-6,9);p=RI(1,5);q=NZ(-6,9);x=RI(2,12)}while(a*x+b<=0||p*x+q<=0||(a*x+b)/gcd(a*x+b,p*x+q)>12||(p*x+q)/gcd(a*x+b,p*x+q)>12||a*x+b===p*x+q||a*q===b*p);
+  const L=a*x+b,R=p*x+q,g0=gcd(L,R),r1=L/g0,r2=R/g0;
+  let m,n;do{m=RI(1,7);n=RI(1,7)}while(gcd(m,n)>1||m===n);
+  return{q:['Show your working.',
+   {t:`a) $(${Pl([a,'x'],[b,''])}) : (${Pl([p,'x'],[q,''])}) = ${r1} : ${r2}$. Find the value of $x$.`,m:3},
+   {t:`b) $a : b = ${m} : ${n}$. Write $a$ in terms of $b$, and find the value of $\\dfrac{a + b}{a}$.`,m:2}],
+  p:[['A','Solving',[`$${r2}(${Pl([a,'x'],[b,''])}) = ${r1}(${Pl([p,'x'],[q,''])})$ M1`,`$${Pl([r2*a,'x'],[r2*b,''])} = ${Pl([r1*p,'x'],[r1*q,''])}$ M1`,`$x = ${x}$ A1`]],
+     ['B','Ratio algebra',[`$a = ${Fr(m,n)}b$ B1`,`$\\dfrac{a + b}{a} = \\dfrac{${m} + ${n}}{${m}} = ${Fr(m+n,m)}$ B1`]],
+     ['X','Mistakes and misconceptions',['Cross-multiplying the wrong way: $\\tfrac{A}{B} = \\tfrac{3}{4}$ gives $4A = 3B$.','Forgetting brackets when multiplying an expression by a number.','Treating $a : b = 2 : 3$ as $a = 2$ and $b = 3$ exactly.']]]};
+}},
+{id:'g_ra8',subj:'gcse',name:'Harder Ratio Problems',sub:'Ratio problems combined with area, angles and probability',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  let a,b,c;do{a=RI(1,6);b=RI(1,6);c=RI(1,6)}while(gcd(gcd(a,b),c)>1||a+b+c<5||180%(a+b+c)!==0);const u=180/(a+b+c);
+  let p,q,A;do{p=RI(1,5);q=RI(2,7);A=RI(2,9)}while(gcd(p,q)>1||p===q);const W=p*A,L=q*A,area=W*L;
+  let r,g;do{r=RI(1,6);g=RI(1,6)}while(gcd(r,g)>1||r===g);const k=RI(2,6),bl=RI(2,12);const tot=(r+g)*k+bl;
+  return{q:['Show your working.',
+   {t:`a) The angles of a triangle are in the ratio $${a} : ${b} : ${c}$. Work out the size of the largest angle.`,m:2},
+   {t:`b) The width and length of a rectangle are in the ratio $${p} : ${q}$. Its area is ${area} cm². Work out its perimeter.`,m:4},
+   {t:`c) A bag has red, green and blue counters. Red : green = $${r} : ${g}$. There are ${bl} blue counters and ${tot} counters altogether. A counter is picked at random. Find the probability it is red.`,m:3}],
+  p:[['A','Angles',[`${a+b+c} parts = 180°, 1 part = ${u}° M1`,`Largest: ${Math.max(a,b,c)*u}° A1`]],
+     ['B','Rectangle',[`Width $${p}k$, length $${q}k$: $${p*q}k^2 = ${area}$ M1`,`$k^2 = ${A*A}$, $k = ${A}$ M1`,`Width ${W} cm, length ${L} cm M1`,`Perimeter ${2*(W+L)} cm A1`]],
+     ['C','Probability',[`Red + green = ${tot} − ${bl} = ${tot-bl} M1`,`Red = ${tot-bl} ÷ ${r+g} × ${r} = ${r*k} M1`,`$P(\\text{red}) = ${Fr(r*k,tot)}$ A1`]],
+     ['X','Mistakes and misconceptions',['Setting the ratio parts equal to the area directly instead of using $k^2$.','Forgetting that the angles of a triangle add to 180°.','Using the ratio as the probability without including the blue counters.']]]};
 }},
 {id:'g_rat1',subj:'gcse',name:'Rationalising Denominators',sub:'Removing a single surd from the denominator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3921,6 +4481,43 @@ const T=[
      ['B','Line and circle',[`$x^2 + (${Pl([gm,'x'],[gc,''])})^2 = 25$ M1`,`$${Pl([1+gm*gm,'x^2'],[2*gm*gc,'x'],[gc*gc-25,''])} = 0$ M1`,`$x = ${P1[0]}$ or $x = ${P2[0]}$ M1`,`$(${P1[0]}, ${P1[1]})$ and $(${P2[0]}, ${P2[1]})$ A2`]],
      ['X','Mistakes and misconceptions',['Squaring the bracket as $(mx + c)^2 = m^2x^2 + c^2$, missing the middle term.','Finding the $x$ values but not the matching $y$ values.','Pairing each $x$ with the wrong $y$. Substitute each $x$ into the LINEAR equation.']]]};
 }},
+{id:'g_spd',subj:'gcse',name:'Speed, Distance and Time',sub:'Using speed = distance ÷ time with mixed units',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const t=Pick(0.5,0.75,1.25,1.5,2,2.5,3),s=RI(30,70),d=s*t,sp=RI(12,30),tm=Pick(20,30,40,45,50,75,90),d2=sp*tm/60,d3=RI(8,30)*5,s3=Pick(40,50,60,80);
+  const hm=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return `${h?h+' hour'+(h>1?'s':''):''}${h&&m?' ':''}${m?m+' minutes':''}`};
+  return{q:['Show your working.',
+   {t:`a) A car travels ${d} km in ${hm(t)}. Work out its average speed in km/h.`,m:2},
+   {t:`b) A cyclist rides at ${sp} km/h for ${tm} minutes. How far do they travel?`,m:2},
+   {t:`c) A train travels ${d3} miles at an average speed of ${s3} mph. How long does the journey take? Give your answer in hours and minutes.`,m:2}],
+  p:[['A','Speed',[`${hm(t)} = ${t} hours M1`,`${d} ÷ ${t} = ${Fx(s,2)} km/h A1`]],
+     ['B','Distance',[`${tm} minutes = ${Fx(tm/60,4)} hours M1`,`$${sp}\\times ${Fx(tm/60,4)} = ${Fx(d2,2)}$ km A1`]],
+     ['C','Time',[`${d3} ÷ ${s3} = ${Fx(d3/s3,4)} hours M1`,`${hm(d3/s3)||'0 minutes'}${Number.isInteger(d3/s3*60)?'':' (to the nearest minute)'} A1`]],
+     ['X','Mistakes and misconceptions',['Writing 1 hour 30 minutes as 1.3 hours. It is 1.5 hours.','Using minutes with a speed in km/h. Change the time into hours first.','Writing 2.25 hours as 2 hours 25 minutes. 0.25 hours is 15 minutes.']]]};
+}},
 {id:'g_std1',subj:'gcse',name:'Standard Form 1',sub:'Converting and ordering numbers in standard form',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
@@ -4220,6 +4817,44 @@ const T=[
   p:[['A','Three brackets',[`First two: $${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ M1`,`Multiply by $(x ${Sg(c)})$: $x^3 ${Sg(a+b)}x^2 ${Sg(a*b)}x ${Sg(c)}x^2 ${Sg(c*(a+b))}x ${Sg(a*b*c)}$ M1`,`$${Pl([1,'x^3'],[a+b+c,'x^2'],[a*b+b*c+c*a,'x'],[a*b*c,''])}$ A1`]],
      ['B','With a coefficient',[`First two: $${Pl([1,'x^2'],[q+r,'x'],[q*r,''])}$ M1`,`Multiply each term by $${p}x$ and by $${s}$ M1`,`$${Pl([res[0],'x^3'],[res[1],'x^2'],[res[2],'x'],[res[3],''])}$ A1`]],
      ['X','Mistakes and misconceptions',['Trying to multiply all three brackets at once. Expand two first, then multiply by the third.','Losing terms: multiplying a three-term bracket by a two-term bracket gives SIX terms before simplifying.','Sign errors when collecting like terms.']]]};
+}},
+{id:'g_unit',subj:'gcse',name:'Converting Area and Volume Units',sub:'Area and volume unit conversions',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5+1e-9)/10**d;
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
+  const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+  const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
+  const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
+  const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
+  const Fn=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d)||1;return[n/k,d/k]};
+  const Fa=(a,b)=>Fn(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),Fs=(a,b)=>Fn(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),Fm=(a,b)=>Fn(a[0]*b[0],a[1]*b[1]),Fd=(a,b)=>Fn(a[0]*b[1],a[1]*b[0]);
+  const Fr=(n,d)=>{[n,d]=Fn(n,d);return d===1?`${n}`:(n<0?'-':'')+`\\dfrac{${Math.abs(n)}}{${d}}`},Fl=a=>Fr(a[0],a[1]);
+  const Mx=a=>{let [n,d]=Fn(a[0],a[1]);if(d===1)return`${n}`;const s=n<0?'-':'';n=Math.abs(n);const w=Math.floor(n/d);return s+(w?w:'')+`\\dfrac{${n%d}}{${d}}`};
+  const Sci=(m,e)=>`${m}\\times 10^{${e}}`;
+  const SciX=(x,sf)=>{let e=Math.floor(Math.log10(Math.abs(x))+1e-9),m=RDv(x/10**e,sf-1);if(Math.abs(m)>=10){m/=10;e++}return Sci(Fx(m,sf-1),e)};
+  const SigN=(x,sf)=>{if(x===0)return 0;const e=Math.floor(Math.log10(Math.abs(x))+1e-9),k=10**(e-sf+1);return RDv(Math.round(x/k)*k,Math.max(0,sf-1-e))};
+  const Sig=(x,sf)=>{const v=SigN(x,sf),e=Math.floor(Math.log10(Math.abs(v||1))+1e-9);return Nc(F(v,Math.max(0,sf-1-e)))};
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+(head?'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="${o}">${s}</text>`;
+  const Pl=(...ts)=>{let s='';for(const [c,v] of ts){if(c===0)continue;const a=Math.abs(c),co=(a===1&&v)?'':Fx(a);s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+co+v}return s||'0'};
+  const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
+  const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+
+  const a=RI(2,90)/Pick(1,10),b=RI(15,900)*100,c=RI(2,40)/10,d=RI(150,9000),L=RI(20,60),W=RI(10,40),H=RI(10,30);
+  return{q:['Answer each part.',
+   {t:`a) Change ${Fx(a)} m² into cm².`,m:1},
+   {t:`b) Change ${Nt(b)} cm² into m².`,m:1},
+   {t:`c) Change ${Fx(c)} m³ into cm³.`,m:1},
+   {t:`d) A tank is a cuboid ${L} cm by ${W} cm by ${H} cm. How many litres of water does it hold? (1 litre = 1000 cm³)`,m:2}],
+  p:[['A','m² to cm²',[`1 m² = 100 × 100 = 10 000 cm², so ${Nt(Fx(a*10000))} cm² B1`]],
+     ['B','cm² to m²',[`÷ 10 000: ${Fx(b/10000,4)} m² B1`]],
+     ['C','m³ to cm³',[`1 m³ = 100 × 100 × 100 = 1 000 000 cm³, so ${Nt(Fx(c*1e6))} cm³ B1`]],
+     ['D','Litres',[`Volume = ${L} × ${W} × ${H} = ${Nt(L*W*H)} cm³ M1`,`${Fx(L*W*H/1000,3)} litres A1`]],
+     ['X','Mistakes and misconceptions',['Multiplying by 100 for m² to cm². Both lengths change, so it is 100 × 100.','Multiplying by 100 or 1000 for m³ to cm³. It is 100 × 100 × 100.','Forgetting that 1 litre is 1000 cm³.']]]};
 }},
 {id:'hyp1',name:'Hypothesis Testing 1',sub:'One-tailed test for the mean of a normal distribution',gen(){
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
@@ -37428,7 +38063,24 @@ const GAREAS=[ // GCSE Revision mini topics: [strand, grade, name, [page ids], [
  ['alg','8/9','Simultaneous Equations with a Quadratic',['g_simq'],['U547','U269']],
  ['alg','8/9','Algebraic Proof',['g_proof'],['U582']],
  ['alg','8/9','Iteration',['g_iter'],['U168','U434']],
- ['alg','8/9','Circle Equations and Tangents',['g_circ'],['U567','U758']]];
+ ['alg','8/9','Circle Equations and Tangents',['g_circ'],['U567','U758']],
+ ['rat','4','Simplifying Ratios',['g_ra1'],['U687','U176']],
+ ['rat','4','Sharing in a Ratio',['g_ra2'],['U577']],
+ ['rat','4','Best Buys and Currency',['g_bbuy'],['U610','U721']],
+ ['rat','4','Direct Proportion',['g_dp1'],['U721']],
+ ['rat','4','Speed, Distance and Time',['g_spd'],['U151']],
+ ['rat','5','Ratio Problems',['g_ra3'],['U753']],
+ ['rat','5','Density and Pressure',['g_dens'],['U910','U527']],
+ ['rat','5','Converting Area and Volume Units',['g_unit'],['U248','U468']],
+ ['rat','5','Inverse Proportion',['g_inv1'],['U357']],
+ ['rat','5','Combining Ratios',['g_ra4'],['U921']],
+ ['rat','6','Compound Measures and Rates',['g_cm'],['U256','U842']],
+ ['rat','7','Direct Proportion Equations',['g_dpe'],['U407','U640']],
+ ['rat','7','Inverse Proportion Equations',['g_ipe'],['U138','U364']],
+ ['rat','7','Changing Ratios',['g_ra6'],['U865']],
+ ['rat','7','Ratio and Algebra',['g_ra7'],['U676']],
+ ['rat','8/9','Proportion and Percentage Change',['g_pch'],['U407']],
+ ['rat','8/9','Harder Ratio Problems',['g_ra8'],['U595']]];
 const PYEAR13=['Momentum in 2D','Impulse','Circular Motion','SHM','Capacitors','Electric Fields','Magnetic Fields and Induction','Gravitational Fields and Orbits','Thermal Physics','Gas Laws and Kinetic Theory','Radioactivity','Nuclear Energy','Particle Physics','Space']; // physics areas taught in Year 13; the rest are Year 12
 for(const t of T)t.subj=t.subj||'maths';
 const byName=Object.fromEntries(T.filter(t=>t.subj==='maths').map(t=>[t.name,t]));
