@@ -25,12 +25,12 @@ main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 [hidden]{display:none!important}
 /* menu */
 #menu{position:relative}
-.subj{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;border-bottom:2px solid var(--line)}
-.subj button{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:0 6px;margin-bottom:-2px;font-size:19px}
+.subj{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 18px;border-bottom:2px solid var(--line)}
+.subj button{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:0 4px;margin-bottom:-2px;font-size:17.5px}
 .subj button.on{border-bottom-color:var(--band)}
 .subj button:disabled{color:var(--soft);cursor:default;font-weight:400}
 .subj small{font-size:13px}
-.subj a.tl{display:inline-flex;align-items:center;gap:5px;padding:0 6px;margin-bottom:-2px;border-bottom:4px solid transparent;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;min-height:44px}
+.subj a.tl{display:inline-flex;align-items:center;gap:5px;padding:0 4px;margin-bottom:-2px;border-bottom:4px solid transparent;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;min-height:44px}
 .subj a.tl:hover{border-bottom-color:var(--edge)}
 .subj a.tl.first{margin-left:auto}
 .subj a.tl b{background:#b06a00;color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
@@ -731,10 +731,13 @@ function toolRoute(id){
   if(id.startsWith('ukmt=')){drawUK(id.slice(5));return true}
   if(id==='quiz'){drawQuizSetup();return true}
   if(id==='practice'){drawPractice();return true}
+  if(id==='feedback'){drawFeedback();return true}
   if(id==='quizdone'){drawQuizDone();return true}
   if(id==='setwork'){drawSetWork();return true}
   return false}
 const tlink=t=>`<a href="#${t.id}">${t.name}</a> <small>${t.paper?esc(t.paper):SUBJ[t.subj]+(t.subj==='y10'?'':' · '+label(t))}</small>`;
+const FEEDBACK_URL='https://forms.cloud.microsoft/e/S0yHZz5uJt';
+function drawFeedback(){toolShow(`<a class="back noprint" href="#menu">← All topics</a><h2>Feedback</h2><p class="lead">Please leave any feedback or suggestions for improvement.</p><p>Tell us what helps, what is wrong or confusing, or what you would like added. The form opens in a new tab.</p><div class="tbar"><a class="go" href="${FEEDBACK_URL}" target="_blank" rel="noopener">Open the feedback form →</a></div>`)}
 function drawPractice(){const need=Object.keys(PROG).filter(k=>PROG[k]==='p'&&usable(byId[k])),got=Object.keys(PROG).filter(k=>PROG[k]==='g'&&usable(byId[k]));
   const row=k=>`<li>${tlink(byId[k])}</li>`,ng=need.filter(k=>isGrid(byId[k]));
   toolShow(`<a class="back noprint" href="#menu">← All topics</a><h2>My practice list</h2><p class="lead">On any question page, press <b>Need practice</b> to add it here. Press it again on that page to take it off the list. Your list is saved on this device only.</p>
@@ -789,7 +792,7 @@ function openDD(list,anchor){const dd=$('dd');if(!list){dd.hidden=true;return}
   dd.style.top=(r.bottom-m.top+6)+'px';let left=r.left-m.left;const w=dd.offsetWidth;if(left+w>m.width)left=Math.max(0,m.width-w);dd.style.left=left+'px'}
 function drawMenu(){
   const np0=Object.keys(PROG).filter(k=>PROG[k]==='p'&&byId[k]).length;
-  $('subj').innerHTML=Object.entries(SUBJ).map(([k,v])=>{const n=T.filter(t=>t.subj===k).length+(k==='mka'||k==='gcse'||k==='fm'||k==='ukmt');return(k==='mka'?`<a class="tl first" href="#practice">★ My practice list${np0?` <b>${np0}</b>`:''}</a>`:'')+`<button type="button" data-s="${k}" class="${k===mSubj?'on':''}"${n?'':' disabled'}>${v}${k==='mka'&&!MKA.open?' 🔒':''}${n?'':' <small>coming soon</small>'}</button>`}).join('');
+  $('subj').innerHTML=Object.entries(SUBJ).map(([k,v])=>{const n=T.filter(t=>t.subj===k).length+(k==='mka'||k==='gcse'||k==='fm'||k==='ukmt');return(k==='mka'?`<a class="tl first" href="#practice">★ My practice list${np0?` <b>${np0}</b>`:''}</a><a class="tl" href="#feedback">✎ Feedback</a>`:'')+`<button type="button" data-s="${k}" class="${k===mSubj?'on':''}"${n?'':' disabled'}>${v}${k==='mka'&&!MKA.open?' 🔒':''}${n?'':' <small>coming soon</small>'}</button>`}).join('');
   $('yrs').innerHTML=GROUPS[mSubj].map(([g,l])=>`<button type="button" data-y="${g}" aria-pressed="${g===mGroup[mSubj]}">${l}</button>`).join('');
   const secOn=mSubj==='gcse'||(mSubj==='maths'&&MENU.some(a=>a.subj==='maths'&&a.group===mGroup.maths&&a.sect&&a.sect!=='Pure'));let lastSec=null;
   $('areas').innerHTML=MENU.map((a,i)=>{if(a.subj!==mSubj||a.subj==='ukmt')return'';const n=topicsOf(a).length;let h='';if(n&&secOn&&a.sect!==lastSec){lastSec=a.sect;h=`<h4>${a.sect}</h4>`}return n?h+`<button type="button" data-a="${i}" aria-expanded="${mArea===i}">${a.sparx&&a.sparx.length?`<span>${a.label}<em class="sx">${a.sparx.join(' ')}</em></span>`:a.label}<small>${n}</small></button>`:''}).join('');
