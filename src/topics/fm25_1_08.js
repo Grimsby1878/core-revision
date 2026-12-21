@@ -41,6 +41,6 @@
 
   let a,b,n;do{a=Pick(3,5,7,9,11,13);b=Pick(1,3,5,-1,-3);n=RI(2,4)}while(a===b);const e=(a-b)*n/2;
   const o=Shuf([...new Set([e,(a+b)*n/2,(a-b)/2+n,a*n,(a-b)*n])]).slice(0,4);if(!o.includes(e))o[0]=e;
-  return{q:[{t:`Work out $\\left(\\dfrac{x^{\\frac{${a}}{2}}}{x^{${b<0?'-':''}\\frac{${Math.abs(b)}}{2}}}\\right)^{${n}}$ as a power of x.`,m:1},'Choose from: $'+Shuf(o).map(v=>`x^{${v}}`).join('\\qquad ')+'$'],
+  return{q:[{t:`Work out $\\left(\\dfrac{x^{\\frac{${a}}{2}}}{x^{${b<0?'-':''}\\frac{${Math.abs(b)}}{2}}}\\right)^{${n}}$ as a power of x.`,m:1},'Choose from: '+Shuf(o).map(v=>`$x^{${v}}$`).join(' \u2003 ')],
   p:[['A','Answer',[`Divide: subtract the powers, $\\tfrac{${a}}{2} - ${b<0?'\\left(-\\tfrac{'+(-b)+'}{2}\\right)':'\\tfrac{'+b+'}{2}'} = ${Fr(a-b,2)}$`,`Then multiply by ${n}: $x^{${e}}$ B1`]],['X','Mistakes and misconceptions',['Adding the powers when dividing.','Adding the outside power instead of multiplying.','Losing the minus sign on a negative power.']]]};
 }}
