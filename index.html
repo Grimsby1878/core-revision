@@ -34,6 +34,7 @@ main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 .subj button:disabled{color:var(--soft);cursor:default;font-weight:400}
 .subj small{font-size:13px}
 .subj a.tl{display:inline-flex;align-items:center;gap:5px;padding:0 4px;margin-bottom:-2px;border-bottom:4px solid transparent;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;min-height:44px}
+.fbf{display:block;width:100%;max-width:760px;height:900px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:12px 0}
 .subj a.tl:hover{border-bottom-color:var(--edge)}
 .subj a.tl.first{margin-left:auto}
 .subj a.tl b{background:#b06a00;color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
@@ -69027,7 +69028,7 @@ function toolRoute(id){
   return false}
 const tlink=t=>`<a href="#${t.id}">${t.name}</a> <small>${t.paper?esc(t.paper):SUBJ[t.subj]+(t.subj==='y10'?'':' · '+label(t))}</small>`;
 const FEEDBACK_URL='https://forms.cloud.microsoft/e/S0yHZz5uJt';
-function drawFeedback(){toolShow(`<a class="back noprint" href="#menu">← All topics</a><h2>Feedback</h2><p class="lead">Please leave any feedback or suggestions for improvement.</p><p>Tell us what helps, what is wrong or confusing, or what you would like added. The form opens in a new tab.</p><div class="tbar"><a class="go" href="${FEEDBACK_URL}" target="_blank" rel="noopener">Open the feedback form →</a></div>`)}
+function drawFeedback(){toolShow(`<a class="back noprint" href="#menu">← All topics</a><h2>Feedback</h2><p class="lead">Please leave any feedback or suggestions for improvement.</p><p>Tell us what helps, what is wrong or confusing, or what you would like added.</p><iframe class="fbf" src="${FEEDBACK_URL}?embed=true" title="Feedback form" loading="lazy" allow="clipboard-write"></iframe><p class="mnote">If the form does not appear above, use this button instead:</p><div class="tbar"><a class="go" href="${FEEDBACK_URL}" target="_blank" rel="noopener">Open the feedback form in a new tab →</a></div>`)}
 function drawPractice(){const need=Object.keys(PROG).filter(k=>PROG[k]==='p'&&usable(byId[k])),got=Object.keys(PROG).filter(k=>PROG[k]==='g'&&usable(byId[k]));
   const row=k=>`<li>${tlink(byId[k])}</li>`,ng=need.filter(k=>isGrid(byId[k]));
   toolShow(`<a class="back noprint" href="#menu">← All topics</a><h2>My practice list</h2><p class="lead">On any question page, press <b>Need practice</b> to add it here. Press it again on that page to take it off the list. Your list is saved on this device only.</p>
