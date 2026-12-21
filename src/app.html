@@ -61,7 +61,7 @@ main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
 .gcard i{font-style:normal;font-size:13px;color:var(--red);font-weight:700}
 .gcard em{display:block;font-style:normal;font-weight:700;margin-top:10px;color:var(--band)}
 @media(max-width:600px){.dd{flex-direction:column}.dd ul{flex:none;width:100%;max-height:40vh}.gcard{width:100%}}
-.mnote{color:var(--soft);font-size:14px;margin-top:22px}
+.mnote{color:var(--soft);font-size:14px;margin-top:22px}a.ukgo{display:inline-block;margin:10px 0;padding:10px 18px;border-radius:10px;background:var(--band);color:#fff;font-weight:700;text-decoration:none;font-size:16px}
 #mka{margin-top:18px;max-width:520px}#mka form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#mka input[type=password]{flex:1;min-width:200px;font:inherit;padding:9px 12px;border:2px solid var(--soft);border-radius:8px}#mka .bad{color:#c8102e;font-weight:700}#mka label{font-size:14px;color:var(--soft)}
 .rl h3{margin:22px 0 10px;font-size:20px}.rl h3:first-child{margin-top:4px}
 .rlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
@@ -189,6 +189,14 @@ button.pg[aria-pressed=true]{background:#1e7b4f;border-color:#1e7b4f}button.pn[a
 .sheet .who{display:flex;gap:30px;margin:6px 0 12px}.sheet .work{height:110px}
 .sheet .pb{break-before:page;margin-top:30px}.sheet .wa{break-inside:auto}
 @media print{header,footer,.noprint,#menu,#view{display:none!important}main{padding:0;max-width:none}.sheet .wq{border-color:#999}body{background:#fff}}
+#uk .uq{background:#eef3f5;border-radius:10px;padding:16px 18px;margin:10px 0}
+#uk .uopts{display:grid;gap:8px;margin:12px 0}#uk .uopts button{display:flex;gap:12px;align-items:center;text-align:left;min-height:48px;padding:8px 14px;border:2px solid #c9d6dc;border-radius:10px;background:#fff;font:inherit;cursor:pointer}
+#uk .uopts button b{min-width:22px}#uk .uopts button.sel{border-color:var(--band);background:#e3f0f3;box-shadow:inset 0 0 0 1px var(--band)}
+#uk .ubar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}#uk .ubar button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--band);background:#fff;font:inherit;font-weight:700;cursor:pointer}#uk .ubar button.go{background:var(--band);color:#fff}
+#uk .ugrid{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#uk .ugrid button{width:38px;height:38px;border-radius:8px;border:2px solid #c9d6dc;background:#fff;font:inherit;cursor:pointer}#uk .ugrid button.a{background:var(--band);color:#fff;border-color:var(--band)}#uk .ugrid button.s{border-style:dashed;color:#8a5a00;border-color:#d39b2a}#uk .ugrid button.cur{outline:3px solid #d39b2a;outline-offset:1px}
+#uk .uhd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}#uk .utime{font-weight:700;font-variant-numeric:tabular-nums}#uk .utime.low{color:#b3261e}
+#uk table.ures{border-collapse:collapse;width:100%;margin:12px 0}#uk table.ures td,#uk table.ures th{border-bottom:1px solid #d6dee2;padding:8px 6px;text-align:left;vertical-align:top}#uk .ok{color:#1d7a3a;font-weight:700}#uk .no{color:#b3261e;font-weight:700}#uk .sk{color:#8a5a00}
+#uk .ubig{font-size:40px;font-weight:800;color:var(--band);margin:6px 0}#uk .usol{background:#fff6f6;border-left:4px solid #c8102e;padding:8px 12px;margin:6px 0;color:#9b0d22}#uk .uskip{color:#8a5a00;font-weight:700}
 </style>
 </head>
 <body>
@@ -490,6 +498,8 @@ const SUBJ={maths:'A level Maths',phys:'A level Physics',fm:'F.M.',gcse:'GCSE Re
 const MKA={open:false,note:''}; // private tab state (see MKA section below)
 const Y11AREAS=[['Grade 5 / 7 Split Retrieval',['y11s_intro','y11s_game',...Y11NAMES.map((_,i)=>'y11s_'+String(i+1).padStart(2,'0'))]],['Grade 6 / 7 Boost 1',['y11b_intro','y11b_game',...Y11B.names.map(n=>'y11b_'+n.toLowerCase())]],
   ['Nov 2022 1H',['n22h1_menu','n22h1_01','n22h1_02','n22h1_03','n22h1_04','n22h1_05','n22h1_06','n22h1_07','n22h1_08','n22h1_09','n22h1_10','n22h1_11','n22h1_12','n22h1_13','n22h1_15','n22h1_17','n22h1_18','n22h1_19','n22h1_20','n22h1_21'],'class']]; // third item 'class' puts an area under In Class
+const UKAREAS=[['Intermediate Challenge practice (2025 style)',['uk_imc25_01','uk_imc25_02','uk_imc25_03','uk_imc25_04','uk_imc25_05','uk_imc25_06','uk_imc25_07','uk_imc25_08','uk_imc25_09','uk_imc25_10','uk_imc25_11','uk_imc25_12','uk_imc25_13','uk_imc25_14','uk_imc25_15','uk_imc25_16','uk_imc25_17','uk_imc25_18','uk_imc25_19','uk_imc25_20','uk_imc25_21','uk_imc25_22','uk_imc25_23','uk_imc25_24','uk_imc25_25']]];
+const UKTESTS={imc25:{title:'Intermediate Challenge practice test (2025 style)',ids:['uk_imc25_01','uk_imc25_02','uk_imc25_03','uk_imc25_04','uk_imc25_05','uk_imc25_06','uk_imc25_07','uk_imc25_08','uk_imc25_09','uk_imc25_10','uk_imc25_11','uk_imc25_12','uk_imc25_13','uk_imc25_14','uk_imc25_15','uk_imc25_16','uk_imc25_17','uk_imc25_18','uk_imc25_19','uk_imc25_20','uk_imc25_21','uk_imc25_22','uk_imc25_23','uk_imc25_24','uk_imc25_25'],mins:60,rule:i=>i<15?[5,0]:i<20?[6,-1]:[6,-2]}};
 const Y10AREAS=[['Year 10 Christmas Test Revision',['y10_compound', 'y10_deprec', 'y10_cylinder', 'y10_cups', 'y10_sphere', 'y10_trig', 'y10_ladder', 'y10_trig3d', 'y10_scale', 'y10_office', 'y10_garden', 'y10_gradient', 'y10_parallel', 'y10_showpar', 'y10_rightangle']],['Year 10 Recap',['y10r_intro','y10r_game',...Y10R.pages.map(n=>'y10r_'+String(n-1).padStart(2,'0'))],true]]; // [area,[topic ids],exam-like]
 const GGRADES=[['4','Grade 4'],['5','Grade 5'],['6','Grade 6'],['7','Grade 7'],['8/9','Grade 8/9']];
 const GSTRANDS=[['num','Number'],['alg','Algebra'],['rat','Ratio and Proportion'],['geo','Geometry and Measures'],['prob','Probability'],['stat','Statistics']];
@@ -643,6 +653,7 @@ const MENU=[...AREAS.map(([y,label,p,ns,sect])=>({subj:'maths',label,group:y,sec
   ...GAREAS.map(([s,gr,label,ids,sx])=>({subj:'gcse',label,group:gr,sect:(GSTRANDS.find(x=>x[0]===s)||[,''])[1],sparx:sx||[],items:ids.map(id=>{const t=byId[id];if(t){t.grade=gr;t.sparx=sx||[];t.strand=s}return t}).filter(Boolean)})),
   ...Y10AREAS.map(([label,ids,ex])=>({subj:'y10',exam:!!ex,label,items:ids.map(id=>{const t=byId[id];if(t&&ex)t.paper=label;return t}).filter(Boolean)})),
   ...Y11AREAS.map(([label,ids,grp])=>({subj:'y11',exam:true,group:grp||'rev',label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
+  ...UKAREAS.map(([label,ids])=>({subj:'ukmt',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t)t.paper=label;return t}).filter(Boolean)})),
   ...EXAMS.map(([label,ids])=>({subj:'phys',exam:true,label,items:ids.map(id=>{const t=byId[id];if(t){t.paper=label;t.tag='P'}return t}).filter(Boolean)})),
   ...PAREAS.map(([label,its])=>({subj:'phys',label,group:PYEAR13.includes(label)?13:12,items:its.map(([id,tag])=>{const t=byId[id];if(t&&t.tag===undefined)t.tag=tag;return t}).filter(Boolean)}))];
 for(const a of MENU)for(const t of a.items)if(a.group&&!t.year)t.year=a.group;
@@ -678,10 +689,46 @@ function drawQbar(){const t=topic(),on=!!(t&&QZ&&QZ.ids.includes(t.id));$('qbar'
 const grpName=a=>a.subj==='fm'?'Further Maths':a.subj==='ukmt'?'UKMT':a.subj==='gcse'?'Grade '+a.group:a.subj==='y10'?'Year 10':a.subj==='y11'?(a.group==='class'?'Year 11 In Class':'Year 11 Revision'):a.subj==='phys'?(a.exam?'Exam papers':`Year ${a.group}`):((GROUPS.maths.find(g=>g[0]===a.group)||[,''])[1]);
 let qSubj=null;
 function toolShow(html){st.topic=null;$('menu').hidden=$('view').hidden=true;$('foot').hidden=true;$('tool').hidden=false;$('tool').innerHTML=html;document.title="Mr Allen's Revision Pages";scrollTo(0,0)}
+let UK=null,UKT=null;try{UK=JSON.parse(sessionStorage.getItem('cr-uk')||'null')}catch(e){}
+const ukSave=()=>{try{sessionStorage.setItem('cr-uk',JSON.stringify(UK))}catch(e){}};
+function ukLeft(){return UK.mins*60-Math.floor((Date.now()-UK.t0)/1000)}
+function ukTick(){clearInterval(UKT);UKT=setInterval(()=>{const el=document.getElementById('utime');if(!el||!UK||UK.done){clearInterval(UKT);return}const l=ukLeft();if(l<=0){UK.timeUp=true;ukFinish();return}el.textContent=`Time left ${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;el.classList.toggle('low',l<300)},1000)}
+function ukStart(key){const T0=UKTESTS[key];UK={key,mins:T0.mins,gs:T0.ids.map(id=>{try{return byId[id].gen()}catch(e){return null}}),ans:T0.ids.map(()=>null),i:0,t0:Date.now(),done:false,open:[]};ukSave();drawUK(key)}
+function ukFinish(){UK.done=true;UK.t1=Date.now();ukSave();clearInterval(UKT);drawUK(UK.key)}
+function ukMarks(i,a){const T0=UKTESTS[UK.key],[w,l]=T0.rule(i);return a===null||a==='skip'?0:a===UK.gs[i].a?w:l}
+function drawUK(key){const T0=UKTESTS[key];if(!T0){location.replace('#menu');return}
+  const head=`<a class="back noprint" href="#menu">← UKMT</a><h2>${T0.title}</h2>`;
+  if(!UK||UK.key!==key){const max=T0.ids.reduce((s,_,i)=>s+T0.rule(i)[0],0);
+    toolShow(`<div id="uk">${head}<p class="lead">${T0.ids.length} multiple-choice questions, ${T0.mins} minutes. No calculator. Each question has new numbers every time you start.</p>
+    <div class="uq"><b>Scoring</b><ul><li>Questions 1 to 15: 5 marks for a correct answer.</li><li>Questions 16 to 25: 6 marks for a correct answer.</li><li>A wrong answer loses 1 mark on Questions 16 to 20 and 2 marks on Questions 21 to 25.</li><li>A skipped question scores 0, so skip rather than guess on the harder questions.</li></ul>Maximum score: ${max}.</div>
+    <div class="ubar"><button type="button" class="go" id="ugo">Start the test</button></div><p class="mnote">Practice questions written for this site in the style of the Intermediate Mathematical Challenge. They are not official UKMT papers.</p></div>`);
+    $('ugo').onclick=()=>ukStart(key);return}
+  if(UK.done){const sc=UK.gs.map((g,i)=>ukMarks(i,UK.ans[i])),tot=sc.reduce((a,b)=>a+b,0),max=T0.ids.reduce((s,_,i)=>s+T0.rule(i)[0],0);
+    const nc=UK.ans.filter((a,i)=>a!==null&&a!=='skip'&&a===UK.gs[i].a).length,nw=UK.ans.filter((a,i)=>a!==null&&a!=='skip'&&a!==UK.gs[i].a).length,ns=UK.ans.length-nc-nw,mins=Math.round(((UK.t1||Date.now())-UK.t0)/60000);
+    toolShow(`<div id="uk">${head}${UK.timeUp?'<p class="uskip">Time is up.</p>':''}<p>Your score</p><div class="ubig">${tot} / ${max}</div><p>${nc} correct, ${nw} wrong, ${ns} skipped or not answered · about ${mins} minute${mins===1?'':'s'}</p>
+    <div class="ubar"><button type="button" class="go" id="unew">Try a new test (new numbers)</button><button type="button" id="uall">${UK.open.length?'Hide':'Show'} all solutions</button></div>
+    <table class="ures"><tr><th>Q</th><th>Your answer</th><th>Correct answer</th><th>Marks</th><th></th></tr>${UK.gs.map((g,i)=>{if(!g)return'';const a=UK.ans[i],L='ABCDE',m=sc[i],cls=a===null||a==='skip'?'sk':a===g.a?'ok':'no';
+      return`<tr><td>${i+1}</td><td class="${cls}">${a===null?'Not answered':a==='skip'?'Skipped':L[a]+') '+math(g.o[a])}</td><td>${L[g.a]}) ${math(g.o[g.a])}</td><td class="${cls}">${m>0?'+'+m:m}</td><td><button type="button" data-us="${i}">${UK.open.includes(i)?'Hide':'Solution'}</button></td></tr>${UK.open.includes(i)?`<tr><td></td><td colspan="4"><div class="uq">${g.q.slice(0,g.n).map(line).join('')}</div><div class="usol">${g.p[0][2].slice(1).map(line).join('')}</div></td></tr>`:''}`}).join('')}</table></div>`);
+    $('unew').onclick=()=>{UK=null;ukSave();ukStart(key)};$('uall').onclick=()=>{UK.open=UK.open.length?[]:UK.gs.map((_,i)=>i);ukSave();drawUK(key)};
+    $('tool').querySelectorAll('[data-us]').forEach(b=>b.onclick=()=>{const i=+b.dataset.us;UK.open=UK.open.includes(i)?UK.open.filter(x=>x!==i):[...UK.open,i];ukSave();drawUK(key)});return}
+  const i=UK.i,g=UK.gs[i],[w,l]=T0.rule(i),a=UK.ans[i],un=UK.ans.filter(x=>x===null).length,lf=Math.max(0,ukLeft());
+  toolShow(`<div id="uk">${head}<div class="uhd"><b>Question ${i+1} of ${UK.gs.length} · ${w} marks${l?`, wrong answer loses ${-l}`:''}</b><span class="utime${lf<300?' low':''}" id="utime">Time left ${Math.floor(lf/60)}:${String(lf%60).padStart(2,'0')}</span></div>
+  <div class="uq">${g?g.q.slice(0,g.n).map(line).join(''):'This question could not be made. Skip it.'}</div>
+  <div class="uopts">${g?g.o.map((o,k)=>`<button type="button" data-uo="${k}" class="${a===k?'sel':''}" aria-pressed="${a===k}"><b>${'ABCDE'[k]}</b><span>${math(o)}</span></button>`).join(''):''}</div>
+  <div class="ubar"><button type="button" id="upv"${i?'':' disabled'}>← Previous</button><button type="button" id="usk">${a==='skip'?'Skipped':'Skip this question'}</button><button type="button" id="unx"${i<UK.gs.length-1?'':' disabled'}>Next →</button><button type="button" class="go" id="ufin">Finish and see my score${un?` (${un} not answered)`:''}</button></div>
+  <div class="ugrid">${UK.gs.map((_,k)=>`<button type="button" data-ug="${k}" class="${UK.ans[k]==='skip'?'s':UK.ans[k]!==null?'a':''}${k===i?' cur':''}" aria-label="Question ${k+1}">${k+1}</button>`).join('')}</div>
+  <p class="mnote">Keys: A to E choose an answer, S skips, ← and → move between questions. Filled boxes are answered, dashed boxes are skipped.</p></div>`);
+  const go=k=>{UK.i=k;ukSave();drawUK(key)};
+  $('tool').querySelectorAll('[data-uo]').forEach(b=>b.onclick=()=>{UK.ans[i]=+b.dataset.uo;ukSave();i<UK.gs.length-1?go(i+1):drawUK(key)});
+  $('tool').querySelectorAll('[data-ug]').forEach(b=>b.onclick=()=>go(+b.dataset.ug));
+  $('upv').onclick=()=>i&&go(i-1);$('unx').onclick=()=>i<UK.gs.length-1&&go(i+1);$('usk').onclick=()=>{UK.ans[i]='skip';ukSave();i<UK.gs.length-1?go(i+1):drawUK(key)};$('ufin').onclick=ukFinish;ukTick()}
+addEventListener('keydown',e=>{if(!UK||UK.done||!document.getElementById('uopts')&&!document.querySelector('#uk .uopts')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase(),i=UK.i;
+  if('ABCDE'.includes(k)&&k.length===1){UK.ans[i]='ABCDE'.indexOf(k);ukSave();if(i<UK.gs.length-1)UK.i++;drawUK(UK.key)}else if(k==='S'){UK.ans[i]='skip';ukSave();if(i<UK.gs.length-1)UK.i++;drawUK(UK.key)}else if(e.key==='ArrowRight'&&i<UK.gs.length-1){UK.i++;drawUK(UK.key)}else if(e.key==='ArrowLeft'&&i>0){UK.i--;drawUK(UK.key)}});
 function toolRoute(id){
   if(id.startsWith('quiz=')){const [body,title]=id.slice(5).split(';t='),ids=body.split(',').filter(k=>usable(byId[k]));
     if(!ids.length){location.replace('#quiz');return true}QZ={ids,title:title||'Mixed quiz'};qzSave();st.topic=null;location.replace('#'+ids[0]);return true}
   if(id.startsWith('sheet=')){drawSheet(id.slice(6).split(','));return true}
+  if(id.startsWith('ukmt=')){drawUK(id.slice(5));return true}
   if(id==='quiz'){drawQuizSetup();return true}
   if(id==='practice'){drawPractice();return true}
   if(id==='quizdone'){drawQuizDone();return true}
@@ -752,7 +799,7 @@ function drawMenu(){
   const rlOn=mSubj==='maths'&&mGroup.maths==='rl';$('rl').hidden=!rlOn;$('areas').hidden=rlOn;
   if(rlOn){drawRL();$('count').textContent='Download the revision PowerPoints and student notes. The PowerPoints use macros: open one, click Enable Content if PowerPoint asks, then start the slide show to use the question buttons.';return}
   const n=T.filter(t=>t.subj===mSubj&&!t.paper).length;
-  if(mSubj==='ukmt'){const k=MENU.filter(a=>a.subj==='ukmt').length;$('count').textContent=k?`UKMT: ${n} randomised question types. Hover over a question to see what it covers; on a phone or tablet, tap once to see it and again to open it.`:'UKMT pages are coming soon.';return}
+  if(mSubj==='ukmt'){const k=MENU.filter(a=>a.subj==='ukmt').length;$('count').innerHTML=k?`<b>Practice test:</b> 25 questions in the style of the Intermediate Mathematical Challenge, with new numbers every time. Answer or skip each question, then get your score at the end. <a class="ukgo" href="#ukmt=imc25">Start the practice test →</a><br>Or choose the button above to practise the questions one at a time with worked answers. These are practice questions written for this site, not official UKMT papers.`:'UKMT pages are coming soon.';return}
   if(mSubj==='fm'){const k=MENU.filter(a=>a.subj==='fm').length;$('count').textContent=k?`Further Maths: ${n} randomised question types. Hover over a question to see what it covers; on a phone or tablet, tap once to see it and again to open it.`:'Further Maths pages are coming soon.';return}
   if(mSubj==='gcse'){const sn='Grade '+mGroup.gcse,as=MENU.filter(a=>a.subj==='gcse'&&a.group===mGroup.gcse),k=as.reduce((s,a)=>s+a.items.length,0);$('count').textContent=as.length?`${sn}: ${as.length} mini topics, ${k} randomised pages, grouped by topic area (the grades are a rough guide). The codes on each button are the matching homework task codes. Every page has new numbers each time, worked answers and a mistakes and misconceptions box.`:`${sn} pages are coming soon.`;return}
   if(mSubj==='maths'&&mGroup.maths==='dirt'){$('count').textContent='DIRT (Directed Improvement and Reflection Time): practise the questions from your test with new numbers each time. Choose your test, then use the arrows at the bottom of each page (or the ← and → keys) to move through the questions.';return}
