@@ -409,14 +409,18 @@ function s7_new() {
   a4 = 0;
   a5 = 0;
   a6 = 0;
-  D1: while (!((((((((((((((((a1!=a2)&&(a1!=a3))&&(a1!=a4))&&(a1!=a5))&&(a1!=a6))&&(a2!=a3))&&(a2!=a4))&&(a2!=a5))&&(a2!=a6))&&(a3!=a4))&&(a3!=a5))&&(a3!=a6))&&(a4!=a5))&&(a4!=a6))&&(a5!=a6)))) {
-    a1 = (int((rnd()*10))+6);
-    a2 = (int((rnd()*4))+4);
-    a3 = (int((rnd()*5))+4);
-    a4 = (int((rnd()*10))+6);
+  // Lengths that fit together: height a6, slanted sides a3 (left) and a4 (right) from Pythagorean triples
+  D1: do {
+    const sets = [[12,[5,13],[9,15]],[12,[5,13],[16,20]],[12,[9,15],[16,20]],[8,[6,10],[15,17]]];
+    const st = sets[int(rnd()*sets.length)], sw = rnd() < 0.5;
+    const L = sw ? st[2] : st[1], Rt = sw ? st[1] : st[2];
+    a6 = st[0];
+    a3 = L[1];
+    a4 = Rt[1];
     a5 = (int((rnd()*5))+3);
-    a6 = (int((rnd()*8))+5);
-  }
+    a1 = a5 + L[0] + Rt[0];
+    a2 = (int((rnd()*4))+4);
+  } while (!(((((a2!=a3)&&(a2!=a4))&&(a2!=a5))&&(a2!=a6))&&(a5!=a6)));
   sett("Label1",cat(a1," cm"));
   sett("Label5",cat(a5," cm"));
   sett("Label7",cat(a2," cm"));
