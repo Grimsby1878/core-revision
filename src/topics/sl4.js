@@ -44,15 +44,15 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ctx=pk([['A taxi company','distance travelled, $d$ km','cost, $C$ (£)','the fixed charge','the cost per kilometre'],['An electricity supplier','units used, $d$ kWh','bill, $C$ (£)','the standing charge','the cost per kWh'],['A plumber','hours worked, $d$','charge, $C$ (£)','the call-out fee','the hourly rate']]);
   const ci=['A taxi company','An electricity supplier','A plumber'].indexOf(ctx[0]),bb=pk([[1.2,1.5,1.8,2.4],[0.25,0.3,0.35],[35,40,45,50]][ci]),fix=[RI(2,6),RI(20,60)/2,RI(30,70)][ci],x1=[RI(3,8),RI(100,200),RI(1,3)][ci],x2=x1+[RI(4,12),RI(100,300),RI(2,5)][ci],xp=x2+[RI(3,10),RI(50,200),RI(1,3)][ci],y1=+(fix+bb*x1).toFixed(2),y2=+(fix+bb*x2).toFixed(2),yp=+(fix+bb*xp).toFixed(2);
-  return{q:[`${ctx[0]} charges according to a linear model. A ${ctx[1].split(',')[0]} of ${x1} gives a ${ctx[2].split(',')[0]} of £${y1.toFixed(2)}, and ${x2} gives £${y2.toFixed(2)}.`,
+  return{q:[`${ctx[0]} charges according to a linear model, where $C$ is the ${ctx[2].split(',')[0].replace(/, \$C\$ \(£\)/,'')} in pounds and $d$ is the ${ctx[1].replace(/, \$d\$ ?/,' in ').replace(/ in $/,'')}. When $d = ${x1}$, $C = ${y1.toFixed(2)}$, and when $d = ${x2}$, $C = ${y2.toFixed(2)}$.`,
    {t:`a) Find an equation for $C$ in terms of $d$.`,m:3},{t:`b) Interpret the gradient and the intercept of your equation in context.`,m:2},{t:`c) Find the ${ctx[2].split(',')[0]} when $d = ${xp}$.`,m:1},{t:`d) Give one reason why the model may not be suitable for very large values of $d$.`,m:1}],
   p:[['A','Equation',[`$\\displaystyle m = \\frac{${y2.toFixed(2)} - ${y1.toFixed(2)}}{${x2} - ${x1}} = ${nf(bb)}$ M1`,`$\\displaystyle C - ${y1.toFixed(2)} = ${nf(bb)}(d - ${x1})$ M1`,`$\\displaystyle C = ${nf(bb)}d + ${nf(fix)}$ A1`]],
-   ['B','Interpretation',[`Gradient ${nf(bb)}: ${ctx[4]} is £${nf(bb)} B1`,`Intercept ${nf(fix)}: ${ctx[3]} is £${nf(fix)} B1`]],
+   ['B','Interpretation',[`Gradient ${nf(bb)}: ${ctx[4]} is £${nf(bb)} B1`,`Intercept ${nf(fix)}: ${ctx[3]} is £${fix.toFixed(2)} B1`]],
    ['C','Prediction',[`$\\displaystyle C = ${nf(bb)}\\times${xp} + ${nf(fix)} = £${yp.toFixed(2)}$ B1`]],
    ['D','Limitation',['For example: discounts or price bands for large amounts, so the rate may not stay constant B1']],
    ['X','Mistakes and misconceptions',['Swapping the roles of the gradient and the intercept in the interpretation.','Interpreting the gradient without units or context.','Extrapolating far beyond the data without comment.']]]};

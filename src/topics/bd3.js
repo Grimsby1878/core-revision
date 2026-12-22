@@ -23,10 +23,10 @@
   const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
   const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
 
-  const n=RS(8,20,1),p=RS(0.05,0.2,0.01),k=RS(1,3,1),pa=binC(n,p,k),m=RS(4,10,1),pm=pa**m+m*pa**(m-1)*(1-pa),item=Pick(['box','eggs','cracked','egg'],['pack','screws','faulty','screw'],['bag','bulbs','broken','bulb']);
+  let n,p,k,pa;do{n=RS(8,20,1);p=RS(0.05,0.2,0.01);k=RS(1,3,1);pa=binC(n,p,k)}while(pa<0.6||pa>0.97);const m=RS(4,10,1),pm=pa**m+m*pa**(m-1)*(1-pa),item=Pick(['box','eggs','cracked','egg'],['pack','screws','faulty','screw'],['bag','bulbs','broken','bulb']);
   return{q:[`Each ${item[0]} contains ${n} ${item[1]}. Each ${item[3]} is ${item[2]} with probability ${p}, independently of the others. A ${item[0]} is accepted if it contains at most ${k} ${item[2]} ${k===1?item[3]:item[1]}.`,
    {t:`a) Find the probability that a ${item[0]} is accepted.`,m:2},
-   {t:`b) ${m} ${item[0]}s are checked. Find the probability that at least ${m-1} of them are accepted.`,m:3}],
+   {t:`b) ${m} ${item[0]==='box'?'boxes':item[0]+'s'} are checked. Find the probability that at least ${m-1} of them are accepted.`,m:3}],
   p:[['A','One accepted',[`$X \\sim B(${n},\\ ${p})$, $P(X \\le ${k})$ M1`,`$= ${D4(pa)}$ A1`]],
      ['B','Second stage',[`$Y \\sim B(${m},\\ ${D4(pa)})$ M1`,`$P(Y \\ge ${m-1}) = P(Y = ${m}) + P(Y = ${m-1}) = ${D4(pa)}^{${m}} + ${m}\\times ${D4(pa)}^{${m-1}}\\times ${D4(1-pa)}$ M1`,`$= ${D4(pm)}$ A1`]],
      ['X','Mistakes and misconceptions',['Using the probability for one ' + item[2] + ' item in the second stage instead of the probability of acceptance.','Forgetting the factor of ' + m + ' for "exactly one not accepted".','Rounding the first probability too much before the second stage.']]]};

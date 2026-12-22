@@ -44,7 +44,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,c,P;do{a=RI(1,3);b=nz(-3,3);c=RI(1,3);P=[nz(-3,3),nz(-3,3)]}while(b*P[0]+2*c*P[1]===0);
@@ -52,7 +52,7 @@ return TD((()=>{
   const K=a*P[0]**2+b*P[0]*P[1]+c*P[1]**2,nu=-(2*a*P[0]+b*P[1]),de=b*P[0]+2*c*P[1];
   const m=frc(nu,de);
   return{q:[`A curve has equation $${poly([[a,'x^2'],[b,'xy'],[c,'y^2']])} = ${K}$.`,{t:`a) Show that the point $P(${P[0]}, ${P[1]})$ lies on the curve.`,m:1},{t:'b) Find $\\dfrac{dy}{dx}$ in terms of $x$ and $y$.',m:4},{t:'c) Find the equation of the tangent at P.',m:2}],
-  p:[['A','On the curve',[`$${a}(${P[0]})^2 + ${neg(b)}(${P[0]})(${P[1]}) + ${c}(${P[1]})^2 = ${K}$ B1`]],
+  p:[['A','On the curve',[`$${a===1?'':a}(${P[0]})^2 + ${neg(b)}(${P[0]})(${P[1]}) + ${c}(${P[1]})^2 = ${K}$ B1`]],
    ['B','Implicit',[`$${poly([[2*a,'x']])} + ${b}\\left(y + x\\dfrac{dy}{dx}\\right) + ${2*c}y\\dfrac{dy}{dx} = 0$ M1 A1 A1`,`$\\displaystyle \\frac{dy}{dx} = -\\frac{${poly([[2*a,'x'],[b,'y']])}}{${poly([[b,'x'],[2*c,'y']])}}$ A1`]],
    ['C','Tangent',[`At P: $\\dfrac{dy}{dx} = ${fr(m[0],m[1])}$ M1`,(m[0]===0?`The tangent is horizontal: $y = ${P[1]}$ A1`:`$y - ${neg(P[1])} = ${fr(m[0],m[1])}(x - ${neg(P[0])})$ A1`)]],
    ['X','Mistakes and misconceptions',['Forgetting the product rule on the $xy$ term.','Differentiating $y^2$ as $2y$ without the $\\frac{dy}{dx}$.','Sign error when rearranging for $\\frac{dy}{dx}$.']]]};

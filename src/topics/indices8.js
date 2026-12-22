@@ -52,6 +52,6 @@ return TD((()=>{
   const neg=[R(2),R(2),1];
   const fx=[`\\left(\\frac{${it[2][0]}}{${pk([1,4,9].filter(x=>x>0))}}\\right)`];
   return{q:['Evaluate, without a calculator:',...it.map((t,i)=>({t:`${'abc'[i]}) $${t[0]}^{${neg[i]?'-':''}\\frac{${t[3]}}{${t[2]}}}$`,m:2}))],
-  p:[...it.map((t,i)=>['ABC'[i],`Part ${'abc'[i]}`,[`$\\sqrt[${t[2]}]{${t[0]}} = ${Math.round(Math.pow(t[0],1/t[2]))}$ M1`,`$${Math.round(Math.pow(t[0],1/t[2]))}^{${t[3]}} = ${Math.round(Math.pow(t[0],1/t[2]))**t[3]}$${neg[i]?`, and the negative power gives $${ev(t,1)}$`:''} A1`]]),
+  p:[...it.map((t,i)=>['ABC'[i],`Part ${'abc'[i]}`,[`$\\sqrt${t[2]===2?'':`[${t[2]}]`}{${t[0]}} = ${Math.round(Math.pow(t[0],1/t[2]))}$ M1`,`$${Math.round(Math.pow(t[0],1/t[2]))}^{${t[3]}} = ${Math.round(Math.pow(t[0],1/t[2]))**t[3]}$${neg[i]?`, and the negative power gives $${ev(t,1)}$`:''} A1`]]),
    ['X','Mistakes and misconceptions',['Treating a negative power as a negative number.','Raising to the power before taking the root and getting huge numbers.','Mixing up the root (denominator) and the power (numerator).']]]};
 })())}}

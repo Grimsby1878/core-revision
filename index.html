@@ -4014,10 +4014,10 @@ return TD((()=>{
   const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
   const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
 
-  const n=RS(8,20,1),p=RS(0.05,0.2,0.01),k=RS(1,3,1),pa=binC(n,p,k),m=RS(4,10,1),pm=pa**m+m*pa**(m-1)*(1-pa),item=Pick(['box','eggs','cracked','egg'],['pack','screws','faulty','screw'],['bag','bulbs','broken','bulb']);
+  let n,p,k,pa;do{n=RS(8,20,1);p=RS(0.05,0.2,0.01);k=RS(1,3,1);pa=binC(n,p,k)}while(pa<0.6||pa>0.97);const m=RS(4,10,1),pm=pa**m+m*pa**(m-1)*(1-pa),item=Pick(['box','eggs','cracked','egg'],['pack','screws','faulty','screw'],['bag','bulbs','broken','bulb']);
   return{q:[`Each ${item[0]} contains ${n} ${item[1]}. Each ${item[3]} is ${item[2]} with probability ${p}, independently of the others. A ${item[0]} is accepted if it contains at most ${k} ${item[2]} ${k===1?item[3]:item[1]}.`,
    {t:`a) Find the probability that a ${item[0]} is accepted.`,m:2},
-   {t:`b) ${m} ${item[0]}s are checked. Find the probability that at least ${m-1} of them are accepted.`,m:3}],
+   {t:`b) ${m} ${item[0]==='box'?'boxes':item[0]+'s'} are checked. Find the probability that at least ${m-1} of them are accepted.`,m:3}],
   p:[['A','One accepted',[`$X \\sim B(${n},\\ ${p})$, $P(X \\le ${k})$ M1`,`$= ${D4(pa)}$ A1`]],
      ['B','Second stage',[`$Y \\sim B(${m},\\ ${D4(pa)})$ M1`,`$P(Y \\ge ${m-1}) = P(Y = ${m}) + P(Y = ${m-1}) = ${D4(pa)}^{${m}} + ${m}\\times ${D4(pa)}^{${m-1}}\\times ${D4(1-pa)}$ M1`,`$= ${D4(pm)}$ A1`]],
      ['X','Mistakes and misconceptions',['Using the probability for one ' + item[2] + ' item in the second stage instead of the probability of acceptance.','Forgetting the factor of ' + m + ' for "exactly one not accepted".','Rounding the first probability too much before the second stage.']]]};
@@ -4233,7 +4233,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ty=pk([[-1,1],[-2,1],[1,2],[-1,2],[1,3]]),n=ty[0]/ty[1],a=pk([2,3,4]),b=pk([1,-1,2,-2,3]);
@@ -4997,7 +4997,7 @@ return TD((()=>{
   const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
   const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
 
-  const [xa,ya,sg]=Pick(['age of a car','its value',-1],['hours of sunshine','number of visitors to a beach',1],['arm span','height',1],['time spent on a phone','hours of sleep',-1]),r=sg*RS(0.15,0.97,0.01),str=Math.abs(r)>0.8?'strong':Math.abs(r)>0.5?'moderate':Math.abs(r)>0.3?'weak':'very weak (little or no)',dir=r>0?'positive':'negative';
+  const [xa,ya,sg]=Pick(['age of a car','value of the car',-1],['hours of sunshine','number of visitors to a beach',1],['arm span','height',1],['time spent on a phone','hours of sleep',-1]),r=sg*RS(0.15,0.97,0.01),str=Math.abs(r)>0.8?'strong':Math.abs(r)>0.5?'moderate':Math.abs(r)>0.3?'weak':'very weak (little or no)',dir=r>0?'positive':'negative';
   return{q:[`For a sample of data on ${xa} and ${ya}, the product moment correlation coefficient is $r = ${Lm(F(r,2))}$.`,
    {t:'a) Describe the correlation.',m:1},
    {t:'b) Interpret this in context.',m:1},
@@ -5630,7 +5630,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ty=pk(['prod','quot']),a=pk([2,3,-2]),b=nz(-4,4),k=pk([2,3,-1]);
@@ -5695,7 +5695,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,c,P;do{a=RI(1,3);b=nz(-3,3);c=RI(1,3);P=[nz(-3,3),nz(-3,3)]}while(b*P[0]+2*c*P[1]===0);
@@ -5703,7 +5703,7 @@ return TD((()=>{
   const K=a*P[0]**2+b*P[0]*P[1]+c*P[1]**2,nu=-(2*a*P[0]+b*P[1]),de=b*P[0]+2*c*P[1];
   const m=frc(nu,de);
   return{q:[`A curve has equation $${poly([[a,'x^2'],[b,'xy'],[c,'y^2']])} = ${K}$.`,{t:`a) Show that the point $P(${P[0]}, ${P[1]})$ lies on the curve.`,m:1},{t:'b) Find $\\dfrac{dy}{dx}$ in terms of $x$ and $y$.',m:4},{t:'c) Find the equation of the tangent at P.',m:2}],
-  p:[['A','On the curve',[`$${a}(${P[0]})^2 + ${neg(b)}(${P[0]})(${P[1]}) + ${c}(${P[1]})^2 = ${K}$ B1`]],
+  p:[['A','On the curve',[`$${a===1?'':a}(${P[0]})^2 + ${neg(b)}(${P[0]})(${P[1]}) + ${c}(${P[1]})^2 = ${K}$ B1`]],
    ['B','Implicit',[`$${poly([[2*a,'x']])} + ${b}\\left(y + x\\dfrac{dy}{dx}\\right) + ${2*c}y\\dfrac{dy}{dx} = 0$ M1 A1 A1`,`$\\displaystyle \\frac{dy}{dx} = -\\frac{${poly([[2*a,'x'],[b,'y']])}}{${poly([[b,'x'],[2*c,'y']])}}$ A1`]],
    ['C','Tangent',[`At P: $\\dfrac{dy}{dx} = ${fr(m[0],m[1])}$ M1`,(m[0]===0?`The tangent is horizontal: $y = ${P[1]}$ A1`:`$y - ${neg(P[1])} = ${fr(m[0],m[1])}(x - ${neg(P[0])})$ A1`)]],
    ['X','Mistakes and misconceptions',['Forgetting the product rule on the $xy$ term.','Differentiating $y^2$ as $2y$ without the $\\frac{dy}{dx}$.','Sign error when rearranging for $\\frac{dy}{dx}$.']]]};
@@ -5754,7 +5754,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ctx=pk(['sphere','cube','cone']),rate=pk([2,3,4,5,10]),val=RI(2,8);
@@ -5809,7 +5809,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=pk([2,3,4,5]),b=pk([2,3]),c=nz(-4,4),k=pk([2,3,5]);
@@ -8761,7 +8761,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let x1,x2,m,c;do{x1=nz(-5,5);x2=nz(-5,5);m=nz(-3,3)}while(x1===x2);
@@ -9155,7 +9155,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let r,s,R0,p,q,m;do{r=nz(-3,3);s=nz(-3,3);m=RI(1,2);p=nz(-8,8);q=nz(-12,12)}while(r===s);
@@ -9213,7 +9213,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let r;do{r=[nz(-5,5),nz(-5,5),nz(-5,5)]}while(new Set(r).size<3);const m=pk([1,1,2]);
@@ -19433,7 +19433,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,c,d;do{a=pk([2,3]);b=nz(-6,6);c=pk([1,-1])*RI(1,2);d=RI(-4,8)}while(a===ab(c));
@@ -19491,7 +19491,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=RI(2,5),b=nz(-6,6),c=RI(1,4),k=RI(1,3);
@@ -19550,7 +19550,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const p=nz(-4,4),q=RI(-6,6),f=x=>(x-p)**2+q,lo=p+RI(1,3);
@@ -24651,7 +24651,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let r;do{r=[RI(-5,5),RI(-5,5),RI(-5,5)].sort((x,y)=>x-y)}while(new Set(r).size<3||r.includes(0));
@@ -24712,7 +24712,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,c;do{a=pk([-6,-4,-3,-2,2,3,4,6]);b=nz(-4,4);c=nz(-4,4)}while(c===0||a+b*c===0);
@@ -24773,7 +24773,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const p=nz(-5,5),q=nz(-6,6),k=pk([2,3,4]),c=nz(-4,4),ts=shuf([
@@ -24832,7 +24832,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,k;do{a=RI(1,4);b=RI(1,5);k=pk([1,2,3,4,6,8])}while(a===b);
@@ -25011,7 +25011,7 @@ const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1'
 return TD((()=>{
   const ty=pk([[1,'y \\propto x^2','y = kx^2',x=>x*x,'x^2'],[2,'y \\propto \\dfrac{1}{x}','y = \\dfrac{k}{x}',x=>1/x,'\\frac{1}{x}'],[3,'y \\propto \\sqrt{x}','y = k\\sqrt{x}',x=>Math.sqrt(x),'\\sqrt{x}']]),X1=pk([4,9,16,25]),k=RI(2,12),Y1=+(k*ty[3](X1)).toFixed(4),X2=pk([1,36,49,64,100].filter(x=>x!==X1)),Y2=k*ty[3](X2);
   return{q:[`$y$ is proportional to $${ty[4]}$ (that is, $${ty[1]}$). When $x = ${X1}$, $y = ${nf(Y1)}$.`,{t:'a) Find an equation linking $y$ and $x$.',m:2},{t:`b) Find $y$ when $x = ${X2}$.`,m:1},{t:'c) Sketch the graph of $y$ against $x$ for $x > 0$.',m:1}],
-  p:[['A','Equation',[`$${ty[2]}$, so $${nf(Y1)} = k\\times${nf(+ty[3](X1).toFixed(4))}$ M1`,`$k = ${k}$, giving $y = ${k}${ty[4]}$ A1`]],
+  p:[['A','Equation',[`$${ty[2]}$, so $${nf(Y1)} = k\\times${nf(+ty[3](X1).toFixed(4))}$ M1`,`$k = ${k}$, giving $y = ${ty[0]===2?`\\dfrac{${k}}{x}`:k+ty[4]}$ A1`]],
    ['B','Value',[`$y = ${nf(+Y2.toFixed(4))}$ B1`]],
    ['C','Sketch',[{html:graph({x:[-1,X1*1.6],y:[-1,Math.max(Y1,k*ty[3](X1*1.6))*1.2],fns:[x=>x>0?k*ty[3](x):NaN]})},'Correct shape in the first quadrant B1']],
    ['X','Mistakes and misconceptions',['Using $y = x + k$ instead of $y = k\\times$ the expression.','For inverse proportion, multiplying instead of dividing by $x$.','Forgetting to square or square root $x$ before finding $k$.']]]};
@@ -25285,7 +25285,7 @@ return TD((()=>{
     `$$x = \\frac{${b1} \\pm \\sqrt{${b1}^2 + 12 \\times ${b2}}}{6}$$`,`$$x = ${b5},\\quad x = ${b6}$$`]]]};
 }},
 {id:'indices3',name:'Indices 3',sub:'Fractional powers and splitting a fraction',gen(){
-  const [pp,rt,dn]=[[8,2,3],[27,3,3],[64,4,3],[16,2,4],[81,3,4],[4,2,2],[9,3,2],[25,5,2],[32,2,5]][R(9)],nu=dn===2?[1,3][R(2)]:RI(1,dn-1),sg=R(2)?1:-1,e=dn*RI(1,3);
+  const [pp,rt,dn]=[[8,2,3],[27,3,3],[64,4,3],[16,2,4],[81,3,4],[4,2,2],[9,3,2],[25,5,2],[32,2,5]][R(9)],nu=dn===2?[1,3][R(2)]:dn===4?[1,3][R(2)]:RI(1,dn-1),sg=R(2)?1:-1,e=dn*RI(1,3);
   const pw=frc(sg*nu,dn),cN=rt**nu,co=sg>0?`${cN}`:`\\frac{1}{${cN}}`,xe=e*sg*nu/dn,ans=sg>0?`${cN}${xpow(xe)}`:`\\frac{1}{${cN}${xpow(-xe)}}`;
   const ms=[[2,1],[3,1],[5,2]],hs=[[1,2],[3,2]],rs=[[1,2],[1,1],[2,1]];let a,b,c,m,h,r;do{a=RI(1,9);b=RI(1,9)*(R(2)?1:-1);c=RI(2,5);m=ms[R(3)];h=hs[R(2)];r=rs[R(3)]}while(!(m[0]*h[1]!==h[0]*m[1]));
   const top=joinT([`${a}${xpow(...m)}`,`${b}${xpow(...h)}`]),bot=`${c}${xpow(...r)}`.replace('x^{\\frac{1}{2}}','\\sqrt{x}'),
@@ -25307,7 +25307,7 @@ return TD((()=>{
     `$$x^2 = ${poly([[s,'x'],[-p,'']])}$$`,`$$${poly([[1,'x^2'],[-s,'x'],[p,'']])} = 0$$`,`$$(${poly([[1,'x'],[-r1,'']])})(${poly([[1,'x'],[-r2,'']])}) = 0$$`,`$$x = ${r1}\\quad\\text{or}\\quad x = ${r2}$$`]]]};
 }},
 {id:'indices5',name:'Indices 5',sub:'Evaluate and solve with fractional indices',gen(){
-  const n=[2,3][R(2)];let a,b;do{a=RI(1,n===2?9:5);b=RI(1,n===2?9:5)}while(!(a!==b&&gcd(a,b)===1));const m=RI(1,3),P=a**n,Q=b**n,neg=R(2)===0;
+  const n=[2,3][R(2)];let a,b;do{a=RI(2,n===2?9:5);b=RI(2,n===2?9:5)}while(!(a!==b&&gcd(a,b)===1));const m=[1,2,3].filter(v=>v!==n)[R(2)],P=a**n,Q=b**n,neg=R(2)===0;
   const res=neg?fr(b**m,a**m):fr(a**m,b**m),pw=`${neg?'-':''}\\frac{${m}}{${n}}`.replace(`\\frac{${n}}{${n}}`,'1');
   const [k1,k2]=[[3,2],[5,2],[2,3],[4,3],[3,4]][R(5)],r=RI(2,k2===2?6:3),X=r**k2,K=r**k1;
   return{q:[{t:`a) Find the exact value of $\\left(\\dfrac{${P}}{${Q}}\\right)^{${pw}}$`,m:2},{t:`b) Solve $x^{\\frac{${k1}}{${k2}}} = ${K}$`,m:2}],
@@ -25362,7 +25362,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let B,p,q,A,Bc,C;do{B=pk([2,3,5]);p=pk([2,3]);q=pk([2,3,4].filter(x=>x!==p));A=nz(-3,3);Bc=nz(-4,4);C=nz(-3,3)}while(p-q*C===0);
@@ -25421,7 +25421,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=nz(-6,6),b=nz(-8,8),c=RI(2,5),p=pk([2,3]),r=pk([2,3]);
@@ -25487,7 +25487,7 @@ return TD((()=>{
   const neg=[R(2),R(2),1];
   const fx=[`\\left(\\frac{${it[2][0]}}{${pk([1,4,9].filter(x=>x>0))}}\\right)`];
   return{q:['Evaluate, without a calculator:',...it.map((t,i)=>({t:`${'abc'[i]}) $${t[0]}^{${neg[i]?'-':''}\\frac{${t[3]}}{${t[2]}}}$`,m:2}))],
-  p:[...it.map((t,i)=>['ABC'[i],`Part ${'abc'[i]}`,[`$\\sqrt[${t[2]}]{${t[0]}} = ${Math.round(Math.pow(t[0],1/t[2]))}$ M1`,`$${Math.round(Math.pow(t[0],1/t[2]))}^{${t[3]}} = ${Math.round(Math.pow(t[0],1/t[2]))**t[3]}$${neg[i]?`, and the negative power gives $${ev(t,1)}$`:''} A1`]]),
+  p:[...it.map((t,i)=>['ABC'[i],`Part ${'abc'[i]}`,[`$\\sqrt${t[2]===2?'':`[${t[2]}]`}{${t[0]}} = ${Math.round(Math.pow(t[0],1/t[2]))}$ M1`,`$${Math.round(Math.pow(t[0],1/t[2]))}^{${t[3]}} = ${Math.round(Math.pow(t[0],1/t[2]))**t[3]}$${neg[i]?`, and the negative power gives $${ev(t,1)}$`:''} A1`]]),
    ['X','Mistakes and misconceptions',['Treating a negative power as a negative number.','Raising to the power before taking the root and getting huge numbers.','Mixing up the root (denominator) and the power (numerator).']]]};
 })())}},
 {id:'indices9',name:'Indices 9',sub:'Equations with a hidden quadratic in powers',gen(){const R=n=>Math.floor(Math.random()*n);
@@ -25637,7 +25637,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let r1,r2,a,b;do{r1=RI(-6,3);r2=RI(r1+2,8);a=RI(2,5);b=RI(-10,12)}while(b%a===0&&false);
@@ -25695,7 +25695,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ty=pk([0,1]);let a,b,c;do{a=RI(1,3);b=nz(-6,6);c=nz(-5,5)}while(0);
@@ -26188,7 +26188,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let p,q,k;do{p=RI(1,4);q=RI(p+1,6);k=pk([1,-1])}while(0);
@@ -26246,7 +26246,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=nz(-4,4)*3,b=nz(-6,6),c=pk([2,4,6,-4]),X=pk([1,4,9]),Y=RI(-10,20);
@@ -26302,7 +26302,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ty=pk(['exp','sin','ln']),k=pk([2,3]),a=nz(-3,3);
@@ -26360,7 +26360,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=pk([1,2,3]),b=RI(1,6),n=pk([3,4,5]),U=a+b;
@@ -26416,7 +26416,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,A,B;do{a=RI(1,4);b=RI(a+1,6);A=nz(-4,4);B=nz(-4,4)}while(A+B===0);
@@ -26474,7 +26474,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const f=pk([[x=>Math.sqrt(1+x*x*x),'\\sqrt{1 + x^3}'],[x=>Math.log(1+x*x),'\\ln(1 + x^2)'],[x=>x*Math.exp(-x),'xe^{-x}'],[x=>1/(1+Math.sqrt(x)),'\\dfrac{1}{1 + \\sqrt{x}}']]),a=0,h=pk([0.5,0.25]),n=4,b=a+n*h,xs=[0,1,2,3,4].map(i=>a+i*h),ys=xs.map(f[0]);
@@ -26847,8 +26847,8 @@ return TD((()=>{
   const K=fr(a3,a1*a1),U=`${a1}x + ${a2}`;
   return{q:[`Use the substitution $u = ${U}$ to find`,{t:`$$\\int \\frac{${a3}x}{(${U})^3}\\,dx$$`,m:5}],
   p:[['A','Substitution',[`$$\\frac{du}{dx} = ${a1}\\qquad dx = \\frac{1}{${a1}}\\,du$$`,`$$u = ${U}\\qquad x = \\frac{1}{${a1}}(u - ${a2})$$`,`$$${a3}x = ${fr(a3,a1)}(u - ${a2})$$`,
-    `$$\\int ${fr(a3,a1)} \\times \\frac{u - ${a2}}{u^3} \\times \\frac{1}{${a1}}\\,du$$`,`$$= ${K}\\int (u^{-2} - ${a2}u^{-3})\\,du$$`,
-    `$$= ${K}\\left(-\\frac{1}{u} + \\frac{${a2}}{2u^2}\\right) + c$$`,`$$= ${K}\\left(-\\frac{1}{${U}} + \\frac{${a2}}{2(${U})^2}\\right) + c$$`]]]};
+    `$$\\int ${fr(a3,a1)} \\times \\frac{u - ${a2}}{u^3} \\times \\frac{1}{${a1}}\\,du$$`,`$$= ${K==="1"||K===1?"":K}\\int (u^{-2} - ${a2}u^{-3})\\,du$$`,
+    `$$= ${K==="1"||K===1?"":K}\\left(-\\frac{1}{u} + \\frac{${a2}}{2u^2}\\right) + c$$`,`$$= ${K==="1"||K===1?"":K}\\left(-\\frac{1}{${U}} + \\frac{${a2}}{2(${U})^2}\\right) + c$$`]]]};
 }},
 {id:'int7',name:'Integration 7',sub:'Substitution u = cos x',gen(){
   return{q:['Use the substitution $u = \\cos x$ to find',{t:'$$\\int \\cos^2 x\\sin^3 x\\,dx$$',m:5}],
@@ -36639,7 +36639,7 @@ return TD((()=>{
     `$$\\log_{10} V = ${c1}t + ${c2}$$`,`$$V = 10^{${c1}t + ${c2}}$$`,`$$V = 10^{${c1}t}\\times 10^{${c2}}$$`,
     `$$a = 10^{${c2}} \\text{ therefore } a = ${d2}$$`,`$$b = 10^{${c1}} \\text{ therefore } b = ${d3}$$`]],
    ['B','Interpret ab',['$V = ab^t$, so if $V = ab$, then $t = 1$.','$ab$ is the number of views of the advert 1 day after it went live.']],
-   ['C',`Views after ${d1} days`,[`$$V = ${d2}\\times ${d3}^t$$`,`$$t = ${d1}$$`,`$$V = ${d2}\\times ${d3}^{${d1}}$$`,`$$V = ${d4}$$`,`$$V = ${d5}$$`]]]};
+   ['C',`Views after ${d1} days`,[`$$V = 10^{${c1}t + ${c2}}$$`,`$$t = ${d1}$$`,`$$V = 10^{${c1}\\times ${d1} + ${c2}} = ${rd(10**(b1*d1+b2),2)}$$`,`$$V \\approx ${Math.round(10**(b1*d1+b2))}\\text{ views}$$`,`(Using the rounded values $V = ${d2}\\times ${d3}^{${d1}}$ gives ${d4}: keep full accuracy until the end.)`]]]};
 }},
 {id:'logs10',name:'Logs 10',sub:'Exact value of x/y from a^x = b^y',gen(){
   let a1=0,a2=0;while(!(a1!==a2&&gcd(a1,a2)===1)){a1=R(6)+2;a2=R(6)+2}
@@ -36710,7 +36710,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const b=pk([2,3,5]),k=RI(2,9),p=pk([2,3]),q=nz(-3,3),a=RI(2,6),X=RI(2,5);
@@ -36718,7 +36718,7 @@ return TD((()=>{
   const n=pk([3,4,5]),N=2**n;let d;let x2;for(d=1;d<12;d++){const r=(-d+Math.sqrt(d*d+4*N))/2;if(Number.isInteger(r)){x2=r;break}}if(!x2){d=2*N/4-2;x2=2}
   const x1=(Math.log(k)/Math.log(b)-q)/p;
   return{q:[{t:`a) Solve $${b}^{${poly([[p,'x'],[q,'']])}} = ${k}$, giving your answer to 3 significant figures.`,m:3},{t:`b) Solve $\\log_2 x + \\log_2(x + ${d}) = ${n}$.`,m:4}],
-  p:[['A','Exponential',[`$\\displaystyle (${poly([[p,'x'],[q,'']])})\\ln ${b} = \\ln ${k}$ M1`,`$\\displaystyle x = \\frac{1}{${p}}\\left(\\frac{\\ln ${k}}{\\ln ${b}} ${q<0?'+':'-'} ${ab(q)}\\right)$ M1`,`$\\displaystyle x = ${(+x1.toPrecision(3))}$ A1`]],
+  p:[['A','Exponential',[`$\\displaystyle (${poly([[p,'x'],[q,'']])})\\ln ${b} = \\ln ${k}$ M1`,`$\\displaystyle x = \\frac{1}{${p}}\\left(\\frac{\\ln ${k}}{\\ln ${b}} ${q<0?'+':'-'} ${ab(q)}\\right)$ M1`,`$\\displaystyle x = ${x1.toPrecision(3)}$ A1`]],
    ['B','Logarithmic',[`$\\displaystyle \\log_2 x(x + ${d}) = ${n}$ M1`,`$\\displaystyle x^2 + ${d}x - ${N} = 0$ M1 A1`,`$\\displaystyle x = ${x2}$ (the negative root is rejected, since $\\log_2$ of a negative number is not defined) A1`]],
    ['X','Mistakes and misconceptions',['Writing $\\log_2 x + \\log_2(x + '+d+')$ as $\\log_2(2x + '+d+')$.','Keeping a negative solution of a log equation.','Taking logs of only one term instead of both sides.']]]};
 })())}},
@@ -36768,7 +36768,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ctx=pk([['the temperature of a cup of tea, $\\theta$ °C, $t$ minutes after it is made','$\\theta = 20 + Ae^{-kt}$',20],['the value of a car, £$V$, $t$ years after it is bought','$V = Ae^{-kt}$',0]]);
@@ -66173,11 +66173,11 @@ return TD((()=>{
 }},
 {id:'part5',name:'Partial Fractions 5',sub:'Three distinct linear factors',gen(){
   let a,b,c,A,B,C;do{a=RI(-4,4);b=RI(-4,4);c=RI(-4,4);A=RI(-5,5);B=RI(-5,5);C=RI(-5,5)}while(!(new Set([a,b,c]).size===3&&A&&B&&C&&A+B+C!==0));
-  const n2=A+B+C,n1=-(A*(b+c)+B*(a+c)+C*(a+b)),n0=A*b*c+B*a*c+C*a*b,N=x=>n2*x*x+n1*x+n0,lx=v=>poly([[1,'x'],[-v,'']]),num=poly([[n2,'x^2'],[n1,'x'],[n0,'']]);
+  const n2=A+B+C,n1=-(A*(b+c)+B*(a+c)+C*(a+b)),n0=A*b*c+B*a*c+C*a*b,N=x=>n2*x*x+n1*x+n0,lx=v=>poly([[1,'x'],[-v,'']]),px=v=>v===0?'x':`(${lx(v)})`,num=poly([[n2,'x^2'],[n1,'x'],[n0,'']]);
   const cov=(v,o1,o2,K,L)=>`$x = ${v}$: $\\; ${N(v)} = ${L}(${v-o1})(${v-o2}) \\Rightarrow ${L} = ${K}$`;
-  return{q:[{t:`Express $\\dfrac{${num}}{(${lx(a)})(${lx(b)})(${lx(c)})}$ in partial fractions.`,m:4}],
-  p:[['A','Partial fractions',[`$$\\frac{${num}}{(${lx(a)})(${lx(b)})(${lx(c)})} \\equiv \\frac{A}{${lx(a)}} + \\frac{B}{${lx(b)}} + \\frac{C}{${lx(c)}}$$`,
-    `$$${num} \\equiv A(${lx(b)})(${lx(c)}) + B(${lx(a)})(${lx(c)}) + C(${lx(a)})(${lx(b)})$$`,cov(a,b,c,A,'A'),cov(b,a,c,B,'B'),cov(c,a,b,C,'C'),
+  return{q:[{t:`Express $\\dfrac{${num}}{${px(a)}${px(b)}${px(c)}}$ in partial fractions.`,m:4}],
+  p:[['A','Partial fractions',[`$$\\frac{${num}}{${px(a)}${px(b)}${px(c)}} \\equiv \\frac{A}{${lx(a)}} + \\frac{B}{${lx(b)}} + \\frac{C}{${lx(c)}}$$`,
+    `$$${num} \\equiv A${px(b)}${px(c)} + B${px(a)}${px(c)} + C${px(a)}${px(b)}$$`,cov(a,b,c,A,'A'),cov(b,a,c,B,'B'),cov(c,a,b,C,'C'),
     `$$= ${joinT([`\\frac{${A}}{${lx(a)}}`,`\\frac{${B}}{${lx(b)}}`,`\\frac{${C}}{${lx(c)}}`]).replace(/\\frac\{-/g,'-\\frac{').replace(/\+ -\\frac/g,'- \\frac').replace(/- -\\frac/g,'+ \\frac')}$$`]]]};
 }},
 {id:'part6',name:'Partial Fractions 6',sub:'Non-unit coefficient: partial fractions and integrate',gen(){
@@ -66234,14 +66234,14 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,A,B,C;do{a=nz(-4,4);b=nz(-4,4);A=nz(-4,4);B=nz(-4,4);C=nz(-4,4)}while(a===b);
   // A/(x-a) + B/(x-b) + C/(x-b)^2 ; numerator N = A(x-b)^2 + B(x-a)(x-b) + C(x-a)
   const n2=A+B,n1=-2*A*b-B*(a+b)+C,n0=A*b*b+B*a*b-C*a,fac=c=>c<0?`(x + ${-c})`:`(x - ${c})`;
   return{q:[{t:`Express $\\dfrac{${poly([[n2,'x^2'],[n1,'x'],[n0,'']])}}{${fac(a)}${fac(b)}^2}$ in partial fractions.`,m:4}],
-  p:[['A','Partial fractions',[`$\\dfrac{A}{${fac(a)}} + \\dfrac{B}{${fac(b)}} + \\dfrac{C}{${fac(b)}^2}$ B1`,`$${poly([[n2,'x^2'],[n1,'x'],[n0,'']])} \\equiv A${fac(b)}^2 + B${fac(a)}${fac(b)} + C${fac(a)}$ M1`,`$x = ${a}$: $A = ${A}$; $x = ${b}$: $C = ${C}$ A1`,`Compare $x^2$: $A + B = ${n2}$, so $B = ${B}$ A1`,`$\\dfrac{${A}}{${fac(a)}} + \\dfrac{${B}}{${fac(b)}} + \\dfrac{${C}}{${fac(b)}^2}$`]],
+  p:[['A','Partial fractions',[`$\\dfrac{A}{${fac(a)}} + \\dfrac{B}{${fac(b)}} + \\dfrac{C}{${fac(b)}^2}$ B1`,`$${poly([[n2,'x^2'],[n1,'x'],[n0,'']])} \\equiv A${fac(b)}^2 + B${fac(a)}${fac(b)} + C${fac(a)}$ M1`,`$x = ${a}$: $A = ${A}$; $x = ${b}$: $C = ${C}$ A1`,`Compare $x^2$: $A + B = ${n2}$, so $B = ${B}$ A1`,`$${[[A,fac(a)],[B,fac(b)],[C,fac(b)+'^2']].map(([k,d],i)=>(k<0?'- ':i?'+ ':'')+`\\dfrac{${Math.abs(k)}}{${d}}`).join(' ')}$`]],
    ['X','Mistakes and misconceptions',['Missing the $\\dfrac{B}{(x - b)}$ term for a repeated factor.','Substituting values that do not make a bracket zero and getting long algebra.','Comparing the wrong coefficients at the end.']]]};
 })())}},
 {id:'part8',name:'Partial Fractions 8',sub:'Improper fractions: divide first',gen(){const R=n=>Math.floor(Math.random()*n);
@@ -66290,7 +66290,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,A,B,k,m;do{a=nz(-4,4);b=nz(-4,4);A=nz(-5,5);B=nz(-5,5);k=RI(1,3);m=nz(-5,5)}while(a===b);
@@ -66728,7 +66728,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ty=pk([0,1,2]),m=pk([3,4,5]);
@@ -66787,7 +66787,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ty=pk([0,1,2,3]),a=pk([2,3,4,5]);
@@ -67233,11 +67233,11 @@ return TD((()=>{
   let a1,a2,a3,c1,c3,c4;
   do{a1=R(7)+3;a2=R(7)+2;a3=R(4)+2;c1=a2**2+4*a1*a3;const c2=Math.sqrt(c1);c3=rd((a2-c2)/(2*a1),2);c4=rd((a2+c2)/(2*a1),2)}
   while(!(a1!==a2&&a1!==a3&&a2!==a3&&c3<0&&c4>0));
-  const c5=rd(c4**2,2);
+  const c5=rd(((a2+Math.sqrt(c1))/(2*a1))**2,2);
   return{q:['Using the substitution $u = \\sqrt{x}$, or otherwise, solve',{t:`$$${a1}x - ${a2}\\sqrt{x} - ${a3} = 0$$`,m:4}],
   p:[['A','Solution',['Let $u = \\sqrt{x}$',`$$${a1}u^2 - ${a2}u - ${a3} = 0$$`,`$$a = ${a1},\\ b = -${a2},\\ c = -${a3}$$`,
     `$$u = \\frac{${a2} \\pm \\sqrt{(-${a2})^2 - 4\\times ${a1}\\times (-${a3})}}{2\\times ${a1}}$$`,`$$u = ${c3},\\quad u = ${c4}$$`,
-    `$$\\sqrt{x} \\ne ${c3}$$`,`$$\\sqrt{x} = ${c4} \\text{ therefore } x = ${c5}$$`]]]};
+    `$$\\sqrt{x} \\ne ${c3}$$`,`$$\\sqrt{x} = ${c4}\\ldots \\text{ therefore } x = ${c5}$$`]]]};
 }},
 {id:'quad6',name:'Quadratics 6',sub:'Inequalities for a shaded region',gen(){
   const a1=R(3)+2,a2=R(4)+4,a3=R(4)+10,a4=R(5)+2,b1=a1*a3*(a3-a2),b2=b1-a4*a3;
@@ -67977,7 +67977,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let A,B;do{A=[RI(-6,5),RI(-6,6)];B=[RI(-5,7),RI(-6,8)]}while(A[0]===B[0]||A[1]===B[1]||(B[0]-A[0])%2||(B[1]-A[1])%2);
@@ -68042,7 +68042,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,c,P,k;do{a=nz(-4,4);b=nz(-4,4);c=RI(-12,12);P=[RI(-4,4),RI(-4,4)];k=b*P[0]-a*P[1]}while(gcd(gcd(a,b),c)!==1||a<0||c===0||k===0||a*P[0]+b*P[1]+c===0);
@@ -68103,7 +68103,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let A,u,s,t;do{A=[RI(-5,3),RI(-5,3)];u=[nz(-3,3),nz(-3,3)];s=RI(1,3);t=RI(1,3)}while(gcd(ab(u[0]),ab(u[1]))!==1);
@@ -68162,15 +68162,15 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ctx=pk([['A taxi company','distance travelled, $d$ km','cost, $C$ (£)','the fixed charge','the cost per kilometre'],['An electricity supplier','units used, $d$ kWh','bill, $C$ (£)','the standing charge','the cost per kWh'],['A plumber','hours worked, $d$','charge, $C$ (£)','the call-out fee','the hourly rate']]);
   const ci=['A taxi company','An electricity supplier','A plumber'].indexOf(ctx[0]),bb=pk([[1.2,1.5,1.8,2.4],[0.25,0.3,0.35],[35,40,45,50]][ci]),fix=[RI(2,6),RI(20,60)/2,RI(30,70)][ci],x1=[RI(3,8),RI(100,200),RI(1,3)][ci],x2=x1+[RI(4,12),RI(100,300),RI(2,5)][ci],xp=x2+[RI(3,10),RI(50,200),RI(1,3)][ci],y1=+(fix+bb*x1).toFixed(2),y2=+(fix+bb*x2).toFixed(2),yp=+(fix+bb*xp).toFixed(2);
-  return{q:[`${ctx[0]} charges according to a linear model. A ${ctx[1].split(',')[0]} of ${x1} gives a ${ctx[2].split(',')[0]} of £${y1.toFixed(2)}, and ${x2} gives £${y2.toFixed(2)}.`,
+  return{q:[`${ctx[0]} charges according to a linear model, where $C$ is the ${ctx[2].split(',')[0].replace(/, \$C\$ \(£\)/,'')} in pounds and $d$ is the ${ctx[1].replace(/, \$d\$ ?/,' in ').replace(/ in $/,'')}. When $d = ${x1}$, $C = ${y1.toFixed(2)}$, and when $d = ${x2}$, $C = ${y2.toFixed(2)}$.`,
    {t:`a) Find an equation for $C$ in terms of $d$.`,m:3},{t:`b) Interpret the gradient and the intercept of your equation in context.`,m:2},{t:`c) Find the ${ctx[2].split(',')[0]} when $d = ${xp}$.`,m:1},{t:`d) Give one reason why the model may not be suitable for very large values of $d$.`,m:1}],
   p:[['A','Equation',[`$\\displaystyle m = \\frac{${y2.toFixed(2)} - ${y1.toFixed(2)}}{${x2} - ${x1}} = ${nf(bb)}$ M1`,`$\\displaystyle C - ${y1.toFixed(2)} = ${nf(bb)}(d - ${x1})$ M1`,`$\\displaystyle C = ${nf(bb)}d + ${nf(fix)}$ A1`]],
-   ['B','Interpretation',[`Gradient ${nf(bb)}: ${ctx[4]} is £${nf(bb)} B1`,`Intercept ${nf(fix)}: ${ctx[3]} is £${nf(fix)} B1`]],
+   ['B','Interpretation',[`Gradient ${nf(bb)}: ${ctx[4]} is £${nf(bb)} B1`,`Intercept ${nf(fix)}: ${ctx[3]} is £${fix.toFixed(2)} B1`]],
    ['C','Prediction',[`$\\displaystyle C = ${nf(bb)}\\times${xp} + ${nf(fix)} = £${yp.toFixed(2)}$ B1`]],
    ['D','Limitation',['For example: discounts or price bands for large amounts, so the rate may not stay constant B1']],
    ['X','Mistakes and misconceptions',['Swapping the roles of the gradient and the intercept in the interpretation.','Interpreting the gradient without units or context.','Extrapolating far beyond the data without comment.']]]};
@@ -68343,7 +68343,7 @@ return TD((()=>{
   return{q:[`The line $l$ has equation $${poly([[a,'x'],[b,'y'],[c,'']])} = 0$ and the point P is $(${P[0]}, ${P[1]})$.`,{t:'a) Find an equation of the line through P perpendicular to $l$.',m:2},{t:'b) Find the coordinates of the point N where this line meets $l$.',m:3},{t:'c) Hence find the shortest distance from P to $l$, as an exact value.',m:2}],
   p:[['A','Perpendicular',[`Gradient of $l = ${fr(-a,b)}$, so perpendicular gradient $= ${fr(b,a)}$ M1`,`$y - ${neg(P[1])} = ${fr(b,a)}(x - ${neg(P[0])})$ A1`]],
    ['B','Point N',['Solve simultaneously with $l$ M1',`$N\\left(${fr(N[0][0],N[0][1])}, ${fr(N[1][0],N[1][1])}\\right)$ A1 A1`]],
-   ['C','Distance',[`$PN^2 = ${fr(d2[0],d2[1])}$ M1`,`$PN = \\dfrac{${ab(k)}}{\\sqrt{${S}}} = ${fmtD(ab(k)/Math.sqrt(S),3)}$ A1`]],
+   ['C','Distance',[`$PN^2 = ${fr(d2[0],d2[1])}$ M1`,`$PN = \\dfrac{${ab(k)}}{\\sqrt{${S}}} = ${(()=>{const [q,r]=sqS(S),f=frc(ab(k)*q,S),top=r===1?`${f[0]}`:`${f[0]===1?'':f[0]}\\sqrt{${r}}`;return f[1]===1?top:`\\dfrac{${top}}{${f[1]}}`})()} \\approx ${fmtD(ab(k)/Math.sqrt(S),3)}$ A1`]],
    ['X','Mistakes and misconceptions',['Measuring the distance to a random point on the line instead of the foot of the perpendicular.','Using the gradient of $l$ for the perpendicular line.','Arithmetic slips with fractions when solving simultaneously.']]]};
 })())}},
 {id:'surds1',name:'Surds 1',sub:'Rationalise the denominator: p√3 + q',gen(){
@@ -68354,7 +68354,7 @@ return TD((()=>{
   p:[['A','Simplify',[`$$\\frac{${a1}\\sqrt{3} - ${a2}}{${a3} - \\sqrt{3}} \\times \\frac{${a3} + \\sqrt{3}}{${a3} + \\sqrt{3}}$$`,
     `Numerator: $(${a1}\\sqrt{3} - ${a2})(${a3} + \\sqrt{3}) = ${b1}\\sqrt{3} + ${b2} - ${b3} - ${a2}\\sqrt{3} = ${poly([[c1,'\\sqrt{3}'],[c2,'']])}$`,
     `Denominator: $(${a3} - \\sqrt{3})(${a3} + \\sqrt{3}) = ${d1} + ${a3}\\sqrt{3} - ${a3}\\sqrt{3} - 3 = ${d2}$`,
-    e3===1?`$$= ${num}$$`:`$$= \\frac{${poly([[c1,'\\sqrt{3}'],[c2,'']])}}{${d2}} = \\frac{${num}}{${e3}}$$`,
+    e3===1?`$$= ${num}$$`:`$$= \\frac{${poly([[c1,'\\sqrt{3}'],[c2,'']])}}{${d2}}${e0===1?'':` = \\frac{${num}}{${e3}}`}$$`,
     `$$= ${poly([[[c1,d2],'\\sqrt{3}'],[[c2,d2],'']])}$$`]]]};
 }},
 {id:'surds2',name:'Surds 2',sub:'Simplify and expand surds',gen(){
@@ -68390,7 +68390,7 @@ return TD((()=>{
   const s=`\\sqrt{${n}}`,P=poly([[a,''],[b,s]]),Q=poly([[c,''],[d,s]]),A0=frc(a*c+b*d*n,2),A1=frc(a*d+b*c,2),H0=a*a+b*b*n+c*c+d*d*n,H1=2*(a*b+c*d);
   return{q:['A right-angled triangle has the two shorter sides of length',`$$(${P})\\text{ cm}\\quad\\text{and}\\quad(${Q})\\text{ cm}$$`,
     {t:`a) Find the area of the triangle, in the form $p + q\\sqrt{${n}}$.`,m:3},{t:`b) Find the square of the length of the hypotenuse, in the form $r + t\\sqrt{${n}}$ where $r$ and $t$ are integers.`,m:3}],
-  p:[['A','Area',[`$$\\text{Area} = \\tfrac{1}{2}(${P})(${Q})$$`,`$$(${P})(${Q}) = ${poly([[a*c,''],[a*d,s],[b*c,s]])} ${b*d<0?'-':'+'} ${ab(b*d)}(${n}) = ${poly([[a*c+b*d*n,''],[a*d+b*c,s]])}$$`,
+  p:[['A','Area',[`$$\\text{Area} = \\tfrac{1}{2}(${P})(${Q})$$`,`$$(${P})(${Q}) = ${poly([[a*c,''],[a*d,s],[b*c,s]])} ${b*d<0?'-':'+'} ${ab(b*d)===1?n:`${ab(b*d)}(${n})`} = ${poly([[a*c+b*d*n,''],[a*d+b*c,s]])}$$`,
     `$$\\text{Area} = ${poly([[A0,''],[A1,s]])}\\text{ cm}^2$$`]],
    ['B','Hypotenuse',['Pythagoras:',`$$h^2 = (${P})^2 + (${Q})^2$$`,`$$(${P})^2 = ${poly([[a*a+b*b*n,''],[2*a*b,s]])}$$`,`$$(${Q})^2 = ${poly([[c*c+d*d*n,''],[2*c*d,s]])}$$`,`$$h^2 = ${poly([[H0,''],[H1,s]])}$$`]]]};
 }},
@@ -68440,7 +68440,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let n,a,b,c,d;do{n=pk([2,3,5,6,7]);a=nz(-6,6);b=nz(-4,4);c=RI(1,6);d=nz(-3,3)}while(c*c-d*d*n===0||a*d===b*c);
@@ -68496,7 +68496,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let n,a,b,c;do{n=pk([2,3,5,7]);a=RI(2,5);b=nz(-6,6);c=nz(-6,6)}while(a*a===n);
@@ -68668,7 +68668,7 @@ return TD((()=>{
   do{do{a1=R(10)+3;a2=R(8)+5;if(a1===a2)a1++;b1=a2**2+4*a1*a1}while(!(b1>0));
     b1=Math.sqrt(b1);b2=rd((-a2+b1)/(2*a1),3);b3=rd((-a2-b1)/(2*a1),3);
   }while(!(ab(b2)<1&&ab(b3)>1));
-  const b4=rd(Math.asin(b2)*180/Math.PI,1),b5=rd(180-b4,1);
+  const b4=rd(Math.asin((-a2+b1)/(2*a1))*180/Math.PI,1),b5=rd(180-Math.asin((-a2+b1)/(2*a1))*180/Math.PI,1);
   return{q:['Solve, for $0^\\circ \\le \\theta < 360^\\circ$,',`$$${a1}\\cos\\theta = ${a2}\\tan\\theta$$`,{t:'Give your answers to 1 decimal place.',m:5}],
   p:[['A','Worked solution',[
     'Convert $\\tan\\theta$ to $\\dfrac{\\sin\\theta}{\\cos\\theta}$',
@@ -68684,7 +68684,7 @@ return TD((()=>{
     `$$u = \\frac{-${a2} \\pm \\sqrt{${a2}^2 - 4\\times ${a1}\\times (-${a1})}}{2\\times ${a1}}$$`,
     `$$u = ${b2}\\ \\text{ or }\\ u = ${b3}$$`,
     `$$\\sin\\theta = ${b2},\\quad \\sin\\theta \\ne ${b3}$$`,
-    `$$\\theta = ${b4}^\\circ,\\ \\ \\theta = ${b5}^\\circ$$`]]]};
+    `$$\\theta = ${b4.toFixed(1)}^\\circ,\\ \\ \\theta = ${b5.toFixed(1)}^\\circ$$`]]]};
 }},
 {id:'trig10',name:'Trigonometry 10',sub:'Quadratics in sec, cosec and tan',gen(){
   const r1=R(3)+1,dg=x=>x*180/Math.PI;let a1,a2,a3,a4,b5,b6,L;
@@ -68808,7 +68808,7 @@ return TD((()=>{
     const c1=b11*b11-4*b10*b12;if(!b10||!b11||!b12||c1<=0)continue;
     const r1=(-b11+Math.sqrt(c1))/(2*b10),r2=(-b11-Math.sqrt(c1))/(2*b10);c2=rd(Math.max(r1,r2),1);c3=rd(Math.min(r1,r2),1);
     ok=c2>0&&Math.min(r1,r2)<0&&c2+a1<a2*c2+a3}
-  const d1=rd(c2+a1,1),d2=rd(a2*c2+a3,1),d4=rd(d1*Math.sin(60*D)/d2,2),d6=rd(Math.asin(d4)/D,1),eq=poly([[b10,'x^2'],[b11,'x'],[b12,'']]);
+  const d1=rd(c2+a1,1),d2=rd(a2*c2+a3,1),d4=rd(d1*Math.sin(60*D)/d2,4),d6=rd(Math.asin(d1*Math.sin(60*D)/d2)/D,1),eq=poly([[b10,'x^2'],[b11,'x'],[b12,'']]);
   const AC=a4*c2,Bx=d1*Math.cos(60*D),By=d1*Math.sin(60*D),m=AC*0.05;
   const fig=geo({axes:false,x:[-m*3,AC+m*3],y:[-m*3,By+m*2],segs:[[0,0,AC,0],[0,0,Bx,By],[Bx,By,AC,0]],pts:[[0,0,'A',-6,6,'end'],[AC,0,'C',6,6],[Bx,By,'B',0,-10,'middle']],
     txt:[[AC/2,-m*1.8,`${a4}x cm`],[Bx/2-m,By/2+m,`(x + ${a1}) cm`,'end'],[(Bx+AC)/2+m,By/2+m,`(${a2}x + ${a3}) cm`,'start'],[m*3.2,m*1,'60°','start'],[AC-m*3,m*1,'θ°','end']]});
@@ -68816,9 +68816,9 @@ return TD((()=>{
     {t:`a) Show that $${eq} = 0$`,m:3},{t:'b) Hence find the value of $x$ to 1 d.p.',m:1},{t:'c) Hence find the value of $\\theta$, giving your answer to 1 d.p.',m:2}],
   p:[['A','Show that',['Using the cosine rule:',`$$(${a2}x + ${a3})^2 = (x + ${a1})^2 + (${a4}x)^2 - 2(x + ${a1})(${a4}x)\\cos 60^\\circ$$`,
     `$$${b1}x^2 + ${b2}x + ${b3} = x^2 + ${b4}x + ${b5} + ${b6}x^2 - (${a4}x^2 + ${b7}x)$$`,`$$${eq} = 0$$`]],
-   ['B','Value of x',['Solving using the quadratic formula (or a calculator):',`$$x = ${c2},\\quad x \\ne ${c3}\\text{ (a length cannot be negative)}$$`]],
+   ['B','Value of x',['Solving using the quadratic formula (or a calculator):',`$$x = ${c2.toFixed(1)},\\quad x \\ne ${c3.toFixed(1)}\\text{ (a length cannot be negative)}$$`]],
    ['C','Value of θ',[`Length of AB $= ${c2} + ${a1} = ${d1}$`,`Length of BC $= ${a2} \\times ${c2} + ${a3} = ${d2}$`,'Using the sine rule:',
-    `$$\\frac{\\sin\\theta}{${d1}} = \\frac{\\sin 60^\\circ}{${d2}}$$`,`$$\\sin\\theta = \\frac{${d1}\\sin 60^\\circ}{${d2}} = ${d4}$$`,`$$\\theta = ${d6}^\\circ$$`]]]};
+    `$$\\frac{\\sin\\theta}{${d1}} = \\frac{\\sin 60^\\circ}{${d2}}$$`,`$$\\sin\\theta = \\frac{${d1}\\sin 60^\\circ}{${d2}} = ${d4}$$`,`$$\\theta = ${d6.toFixed(1)}^\\circ$$`]]]};
 }},
 {id:'trig2',name:'Trigonometry 2',sub:'Quadratic in cos x',gen(){
   let a1,a2,a3,a4,b1,b2,b4,b5,b4r;
@@ -69011,7 +69011,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ty=pk(['sin','cos']),opp=ty==='sin'?'cos':'sin',sols=[[[1,2],[30,150]],[[-1,2],[210,330]],[[1,1],[90]],[[-1,1],[270]]],solc=[[[1,2],[60,300]],[[-1,2],[120,240]],[[1,1],[0,360]],[[-1,1],[180]]];
@@ -69070,7 +69070,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=RI(40,90),b=RI(50,110),C=RI(35,140),r=Math.PI/180,c=Math.sqrt(a*a+b*b-2*a*b*Math.cos(C*r)),Aa=Math.asin(a*Math.sin(C*r)/c)/r,area=0.5*a*b*Math.sin(C*r);
@@ -76557,7 +76557,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b;do{a=[nz(-6,6),nz(-6,6),nz(-6,6)];b=[nz(-6,6),nz(-6,6),nz(-6,6)]}while(a.every((v,i)=>v===b[i]));
@@ -76614,7 +76614,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const P=()=>[RI(-5,5),RI(-5,5),RI(-5,5)],A=P(),B=P(),C=P(),D=A.map((v,i)=>v+C[i]-B[i]),v3=u=>poly([[u[0],'\\mathbf{i}'],[u[1],'\\mathbf{j}'],[u[2],'\\mathbf{k}']]),m2=u=>u.reduce((s,v)=>s+v*v,0),AB=B.map((v,i)=>v-A[i]),BC=C.map((v,i)=>v-B[i]);
@@ -76671,7 +76671,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let A,u,m,n;do{A=[RI(-4,4),RI(-4,4),RI(-4,4)];u=[nz(-3,3),nz(-3,3),RI(-3,3)];m=RI(1,3);n=RI(1,3)}while(gcd(m,n)!==1);
@@ -76727,7 +76727,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const F1=[nz(-6,6),nz(-6,6),nz(-6,6)],F2=[nz(-6,6),nz(-6,6),nz(-6,6)],m=pk([2,4,5]),R=F1.map((v,i)=>v+F2[i]),v3=w=>poly([[w[0],'\\mathbf{i}'],[w[1],'\\mathbf{j}'],[w[2],'\\mathbf{k}']]),mag=Math.hypot(...R),T=RI(2,5);
@@ -76909,9 +76909,9 @@ return TD((()=>{
 {id:'vect1',name:'Vectors 1',sub:'Bearing and speed of a boat',gen(){
   const a1=R(5)+3,a2=R(3)+2,a3=R(5)+3,a4=R(4)+5,r1=R(6);
   const b2=a1+a3,b1=a4-a2,c1r=Math.sqrt(b2**2+b1**2);
-  const c3=rd(Math.asin(b2/c1r)*180/Math.PI,1),c4=rd(180+c3,1),c1=rd(c1r,1);
+  const c3=rd(Math.asin(b2/c1r)*180/Math.PI,1),c4=rd(180+c3,1),c1=rd(c1r,2);
   const [w1,a5]=[['12:15',2.25],['12:30',2.5],['12:45',2.75],['13:15',3.25],['13:30',3.5],['13:45',3.75]][r1];
-  const d1=rd(c1/a5,2);
+  const d1=rd(c1r/a5,2);
   return{q:['[In this question, the unit vectors $\\mathbf{i}$ and $\\mathbf{j}$ are due east and due north respectively.]',
     'A coastguard station $O$ monitors the movements of a small boat.',
     `At 10:00 the boat is at the point $(${a1}\\mathbf{i} - ${a2}\\mathbf{j})$ km relative to $O$.`,
@@ -77081,7 +77081,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,p,q;do{a=nz(-8,8);b=nz(-8,8);p=nz(-5,5);q=nz(-5,5)}while(a*q===b*p||gcd(ab(p),ab(q))!==1);
@@ -77096,7 +77096,7 @@ return TD((()=>{
   p:[['A','Magnitude',[`$$|\\mathbf{a}| = \\sqrt{${neg(a)}^2 + ${neg(b)}^2} = \\sqrt{${m2}}${surdTx(m2)!==`\\sqrt{${m2}}`&&surdTx(m2)!==String(m2)?' = '+surdTx(m2):''}$$ M1 A1`]],
    ['B','Direction',[`$\\displaystyle \\tan\\theta = \\frac{${b}}{${a}}$ M1`,`Angle measured anticlockwise from $\\mathbf{i}$: $\\displaystyle ${fmtD(ang<0?ang+360:ang,1)}^\\circ$ A1`,'(Sketch the vector to see which quadrant it is in.)']],
    ['C','Unit vector',[`$\\displaystyle \\frac{1}{${surdTx(m2)}}(${vec(a,b)})$ B1`]],
-   ['D','Parallel',[`$\\displaystyle \\mathbf{a} + t\\mathbf{b} = (${a} ${p<0?'-':'+'} ${ab(p)===1?'':ab(p)}t)\\mathbf{i} + (${b} ${q<0?'-':'+'} ${ab(q)===1?'':ab(q)}t)\\mathbf{j}$ M1`,`Parallel to $\\mathbf{i} ${k<0?'-':'+'} ${ab(k)}\\mathbf{j}$ means $\\mathbf{j}$ component $= ${k}\\times$ $\\mathbf{i}$ component: $${b} + ${neg(q)}t = ${k}(${a} + ${neg(p)}t)$ M1`,`$\\displaystyle t = ${fr(tt[0],tt[1])}$ A1`]],
+   ['D','Parallel',[`$\\displaystyle \\mathbf{a} + t\\mathbf{b} = (${a} ${p<0?'-':'+'} ${ab(p)===1?'':ab(p)}t)\\mathbf{i} + (${b} ${q<0?'-':'+'} ${ab(q)===1?'':ab(q)}t)\\mathbf{j}$ M1`,`Parallel to $\\mathbf{i} ${k<0?'-':'+'} ${ab(k)}\\mathbf{j}$ means $\\mathbf{j}$ component $= ${k}\\times$ $\\mathbf{i}$ component: $${b} ${q<0?'-':'+'} ${ab(q)===1?'':ab(q)}t = ${k}(${a} ${p<0?'-':'+'} ${ab(p)===1?'':ab(p)}t)$ M1`,`$\\displaystyle t = ${fr(tt[0],tt[1])}$ A1`]],
    ['X','Mistakes and misconceptions',['Taking $\\tan^{-1}$ of the components without checking which quadrant the vector is in.','Squaring a negative component and getting a negative number.','Thinking parallel vectors must be equal, rather than multiples of each other.']]]};
 })())}},
 {id:'vect7',name:'Vectors 7',sub:'Dividing a line in a ratio and collinear points',gen(){const R=n=>Math.floor(Math.random()*n);
@@ -77145,7 +77145,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let A,B,m,n;do{A=[RI(-6,6),RI(-6,6)];m=RI(1,4);n=RI(1,4);B=[A[0]+(m+n)*nz(-3,3),A[1]+(m+n)*nz(-3,3)]}while(gcd(m,n)!==1);
@@ -77204,7 +77204,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let r0,v,T;do{r0=[RI(-20,20),RI(-20,20)];v=[nz(-6,6),nz(-6,6)];T=RI(2,6)}while(r0[0]+v[0]*T===0);
@@ -77215,7 +77215,7 @@ return TD((()=>{
   p:[['A','Speed',[`$\\displaystyle |\\mathbf{v}| = \\sqrt{${neg(v[0])}^2 + ${neg(v[1])}^2} = \\sqrt{${sp2}} = ${fmtD(Math.sqrt(sp2),2)}\\text{ km h}^{-1}$ M1 A1`]],
    ['B','Position',[`$\\displaystyle \\mathbf{r} = (${vec(...r0)}) + t(${vec(...v)})$ M1`,`$\\displaystyle \\mathbf{r} = (${r0[0]} ${v[0]<0?'-':'+'} ${ab(v[0])===1?'':ab(v[0])}t)\\mathbf{i} + (${r0[1]} ${v[1]<0?'-':'+'} ${ab(v[1])===1?'':ab(v[1])}t)\\mathbf{j}$ A1`,`At $t = ${T}$: $${vec(...P)}$ A1`]],
    ['C','Distance',[`$\\displaystyle \\sqrt{${neg(P[0])}^2 + ${neg(P[1])}^2} = ${fmtD(Math.hypot(...P),2)}\\text{ km}$ M1 A1`]],
-   ['D','Due north or south',['The $\\mathbf{i}$ component is zero M1',ok?`$\\displaystyle ${r0[0]} + ${neg(v[0])}t = 0 \\Rightarrow t = ${fr(tN[0],tN[1])}\\text{ hours after noon}$ A1`:`$\\displaystyle t = ${fr(tN[0],tN[1])}$, which is negative, so this happened before noon; after noon it is never due north or south A1`]],
+   ['D','Due north or south',['The $\\mathbf{i}$ component is zero M1',ok?`$\\displaystyle ${r0[0]} ${v[0]<0?'-':'+'} ${ab(v[0])===1?'':ab(v[0])}t = 0 \\Rightarrow t = ${fr(tN[0],tN[1])}\\text{ hours after noon}$ A1`:`$\\displaystyle t = ${fr(tN[0],tN[1])}$, which is negative, so this happened before noon; after noon it is never due north or south A1`]],
    ['X','Mistakes and misconceptions',['Using the position vector instead of the velocity vector to find the speed.','Setting the $\\mathbf{j}$ component to zero for "due north".','Forgetting that $t$ counts hours after noon, not the clock time.']]]};
 })())}},
 {id:'vect9',name:'Vectors 9',sub:'Vectors in a triangle: midpoints and proof',gen(){const R=n=>Math.floor(Math.random()*n);

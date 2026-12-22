@@ -44,13 +44,13 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,A,B,C;do{a=nz(-4,4);b=nz(-4,4);A=nz(-4,4);B=nz(-4,4);C=nz(-4,4)}while(a===b);
   // A/(x-a) + B/(x-b) + C/(x-b)^2 ; numerator N = A(x-b)^2 + B(x-a)(x-b) + C(x-a)
   const n2=A+B,n1=-2*A*b-B*(a+b)+C,n0=A*b*b+B*a*b-C*a,fac=c=>c<0?`(x + ${-c})`:`(x - ${c})`;
   return{q:[{t:`Express $\\dfrac{${poly([[n2,'x^2'],[n1,'x'],[n0,'']])}}{${fac(a)}${fac(b)}^2}$ in partial fractions.`,m:4}],
-  p:[['A','Partial fractions',[`$\\dfrac{A}{${fac(a)}} + \\dfrac{B}{${fac(b)}} + \\dfrac{C}{${fac(b)}^2}$ B1`,`$${poly([[n2,'x^2'],[n1,'x'],[n0,'']])} \\equiv A${fac(b)}^2 + B${fac(a)}${fac(b)} + C${fac(a)}$ M1`,`$x = ${a}$: $A = ${A}$; $x = ${b}$: $C = ${C}$ A1`,`Compare $x^2$: $A + B = ${n2}$, so $B = ${B}$ A1`,`$\\dfrac{${A}}{${fac(a)}} + \\dfrac{${B}}{${fac(b)}} + \\dfrac{${C}}{${fac(b)}^2}$`]],
+  p:[['A','Partial fractions',[`$\\dfrac{A}{${fac(a)}} + \\dfrac{B}{${fac(b)}} + \\dfrac{C}{${fac(b)}^2}$ B1`,`$${poly([[n2,'x^2'],[n1,'x'],[n0,'']])} \\equiv A${fac(b)}^2 + B${fac(a)}${fac(b)} + C${fac(a)}$ M1`,`$x = ${a}$: $A = ${A}$; $x = ${b}$: $C = ${C}$ A1`,`Compare $x^2$: $A + B = ${n2}$, so $B = ${B}$ A1`,`$${[[A,fac(a)],[B,fac(b)],[C,fac(b)+'^2']].map(([k,d],i)=>(k<0?'- ':i?'+ ':'')+`\\dfrac{${Math.abs(k)}}{${d}}`).join(' ')}$`]],
    ['X','Mistakes and misconceptions',['Missing the $\\dfrac{B}{(x - b)}$ term for a repeated factor.','Substituting values that do not make a bracket zero and getting long algebra.','Comparing the wrong coefficients at the end.']]]};
 })())}}

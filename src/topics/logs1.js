@@ -16,5 +16,5 @@
     `$$\\log_{10} V = ${c1}t + ${c2}$$`,`$$V = 10^{${c1}t + ${c2}}$$`,`$$V = 10^{${c1}t}\\times 10^{${c2}}$$`,
     `$$a = 10^{${c2}} \\text{ therefore } a = ${d2}$$`,`$$b = 10^{${c1}} \\text{ therefore } b = ${d3}$$`]],
    ['B','Interpret ab',['$V = ab^t$, so if $V = ab$, then $t = 1$.','$ab$ is the number of views of the advert 1 day after it went live.']],
-   ['C',`Views after ${d1} days`,[`$$V = ${d2}\\times ${d3}^t$$`,`$$t = ${d1}$$`,`$$V = ${d2}\\times ${d3}^{${d1}}$$`,`$$V = ${d4}$$`,`$$V = ${d5}$$`]]]};
+   ['C',`Views after ${d1} days`,[`$$V = 10^{${c1}t + ${c2}}$$`,`$$t = ${d1}$$`,`$$V = 10^{${c1}\\times ${d1} + ${c2}} = ${rd(10**(b1*d1+b2),2)}$$`,`$$V \\approx ${Math.round(10**(b1*d1+b2))}\\text{ views}$$`,`(Using the rounded values $V = ${d2}\\times ${d3}^{${d1}}$ gives ${d4}: keep full accuracy until the end.)`]]]};
 }}

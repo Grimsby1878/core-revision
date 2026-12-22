@@ -49,7 +49,7 @@ const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1'
 return TD((()=>{
   const ty=pk([[1,'y \\propto x^2','y = kx^2',x=>x*x,'x^2'],[2,'y \\propto \\dfrac{1}{x}','y = \\dfrac{k}{x}',x=>1/x,'\\frac{1}{x}'],[3,'y \\propto \\sqrt{x}','y = k\\sqrt{x}',x=>Math.sqrt(x),'\\sqrt{x}']]),X1=pk([4,9,16,25]),k=RI(2,12),Y1=+(k*ty[3](X1)).toFixed(4),X2=pk([1,36,49,64,100].filter(x=>x!==X1)),Y2=k*ty[3](X2);
   return{q:[`$y$ is proportional to $${ty[4]}$ (that is, $${ty[1]}$). When $x = ${X1}$, $y = ${nf(Y1)}$.`,{t:'a) Find an equation linking $y$ and $x$.',m:2},{t:`b) Find $y$ when $x = ${X2}$.`,m:1},{t:'c) Sketch the graph of $y$ against $x$ for $x > 0$.',m:1}],
-  p:[['A','Equation',[`$${ty[2]}$, so $${nf(Y1)} = k\\times${nf(+ty[3](X1).toFixed(4))}$ M1`,`$k = ${k}$, giving $y = ${k}${ty[4]}$ A1`]],
+  p:[['A','Equation',[`$${ty[2]}$, so $${nf(Y1)} = k\\times${nf(+ty[3](X1).toFixed(4))}$ M1`,`$k = ${k}$, giving $y = ${ty[0]===2?`\\dfrac{${k}}{x}`:k+ty[4]}$ A1`]],
    ['B','Value',[`$y = ${nf(+Y2.toFixed(4))}$ B1`]],
    ['C','Sketch',[{html:graph({x:[-1,X1*1.6],y:[-1,Math.max(Y1,k*ty[3](X1*1.6))*1.2],fns:[x=>x>0?k*ty[3](x):NaN]})},'Correct shape in the first quadrant B1']],
    ['X','Mistakes and misconceptions',['Using $y = x + k$ instead of $y = k\\times$ the expression.','For inverse proportion, multiplying instead of dividing by $x$.','Forgetting to square or square root $x$ before finding $k$.']]]};

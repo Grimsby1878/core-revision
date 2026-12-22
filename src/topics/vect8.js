@@ -44,7 +44,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let r0,v,T;do{r0=[RI(-20,20),RI(-20,20)];v=[nz(-6,6),nz(-6,6)];T=RI(2,6)}while(r0[0]+v[0]*T===0);
@@ -55,6 +55,6 @@ return TD((()=>{
   p:[['A','Speed',[`$\\displaystyle |\\mathbf{v}| = \\sqrt{${neg(v[0])}^2 + ${neg(v[1])}^2} = \\sqrt{${sp2}} = ${fmtD(Math.sqrt(sp2),2)}\\text{ km h}^{-1}$ M1 A1`]],
    ['B','Position',[`$\\displaystyle \\mathbf{r} = (${vec(...r0)}) + t(${vec(...v)})$ M1`,`$\\displaystyle \\mathbf{r} = (${r0[0]} ${v[0]<0?'-':'+'} ${ab(v[0])===1?'':ab(v[0])}t)\\mathbf{i} + (${r0[1]} ${v[1]<0?'-':'+'} ${ab(v[1])===1?'':ab(v[1])}t)\\mathbf{j}$ A1`,`At $t = ${T}$: $${vec(...P)}$ A1`]],
    ['C','Distance',[`$\\displaystyle \\sqrt{${neg(P[0])}^2 + ${neg(P[1])}^2} = ${fmtD(Math.hypot(...P),2)}\\text{ km}$ M1 A1`]],
-   ['D','Due north or south',['The $\\mathbf{i}$ component is zero M1',ok?`$\\displaystyle ${r0[0]} + ${neg(v[0])}t = 0 \\Rightarrow t = ${fr(tN[0],tN[1])}\\text{ hours after noon}$ A1`:`$\\displaystyle t = ${fr(tN[0],tN[1])}$, which is negative, so this happened before noon; after noon it is never due north or south A1`]],
+   ['D','Due north or south',['The $\\mathbf{i}$ component is zero M1',ok?`$\\displaystyle ${r0[0]} ${v[0]<0?'-':'+'} ${ab(v[0])===1?'':ab(v[0])}t = 0 \\Rightarrow t = ${fr(tN[0],tN[1])}\\text{ hours after noon}$ A1`:`$\\displaystyle t = ${fr(tN[0],tN[1])}$, which is negative, so this happened before noon; after noon it is never due north or south A1`]],
    ['X','Mistakes and misconceptions',['Using the position vector instead of the velocity vector to find the speed.','Setting the $\\mathbf{j}$ component to zero for "due north".','Forgetting that $t$ counts hours after noon, not the clock time.']]]};
 })())}}

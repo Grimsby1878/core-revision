@@ -23,7 +23,7 @@
   const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
   const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
 
-  const [xa,ya,sg]=Pick(['age of a car','its value',-1],['hours of sunshine','number of visitors to a beach',1],['arm span','height',1],['time spent on a phone','hours of sleep',-1]),r=sg*RS(0.15,0.97,0.01),str=Math.abs(r)>0.8?'strong':Math.abs(r)>0.5?'moderate':Math.abs(r)>0.3?'weak':'very weak (little or no)',dir=r>0?'positive':'negative';
+  const [xa,ya,sg]=Pick(['age of a car','value of the car',-1],['hours of sunshine','number of visitors to a beach',1],['arm span','height',1],['time spent on a phone','hours of sleep',-1]),r=sg*RS(0.15,0.97,0.01),str=Math.abs(r)>0.8?'strong':Math.abs(r)>0.5?'moderate':Math.abs(r)>0.3?'weak':'very weak (little or no)',dir=r>0?'positive':'negative';
   return{q:[`For a sample of data on ${xa} and ${ya}, the product moment correlation coefficient is $r = ${Lm(F(r,2))}$.`,
    {t:'a) Describe the correlation.',m:1},
    {t:'b) Interpret this in context.',m:1},

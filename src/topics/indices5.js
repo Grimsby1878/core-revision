@@ -1,5 +1,5 @@
 {id:'indices5',name:'Indices 5',sub:'Evaluate and solve with fractional indices',gen(){
-  const n=[2,3][R(2)];let a,b;do{a=RI(1,n===2?9:5);b=RI(1,n===2?9:5)}while(!(a!==b&&gcd(a,b)===1));const m=RI(1,3),P=a**n,Q=b**n,neg=R(2)===0;
+  const n=[2,3][R(2)];let a,b;do{a=RI(2,n===2?9:5);b=RI(2,n===2?9:5)}while(!(a!==b&&gcd(a,b)===1));const m=[1,2,3].filter(v=>v!==n)[R(2)],P=a**n,Q=b**n,neg=R(2)===0;
   const res=neg?fr(b**m,a**m):fr(a**m,b**m),pw=`${neg?'-':''}\\frac{${m}}{${n}}`.replace(`\\frac{${n}}{${n}}`,'1');
   const [k1,k2]=[[3,2],[5,2],[2,3],[4,3],[3,4]][R(5)],r=RI(2,k2===2?6:3),X=r**k2,K=r**k1;
   return{q:[{t:`a) Find the exact value of $\\left(\\dfrac{${P}}{${Q}}\\right)^{${pw}}$`,m:2},{t:`b) Solve $x^{\\frac{${k1}}{${k2}}} = ${K}$`,m:2}],

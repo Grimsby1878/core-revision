@@ -44,7 +44,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const b=pk([2,3,5]),k=RI(2,9),p=pk([2,3]),q=nz(-3,3),a=RI(2,6),X=RI(2,5);
@@ -52,7 +52,7 @@ return TD((()=>{
   const n=pk([3,4,5]),N=2**n;let d;let x2;for(d=1;d<12;d++){const r=(-d+Math.sqrt(d*d+4*N))/2;if(Number.isInteger(r)){x2=r;break}}if(!x2){d=2*N/4-2;x2=2}
   const x1=(Math.log(k)/Math.log(b)-q)/p;
   return{q:[{t:`a) Solve $${b}^{${poly([[p,'x'],[q,'']])}} = ${k}$, giving your answer to 3 significant figures.`,m:3},{t:`b) Solve $\\log_2 x + \\log_2(x + ${d}) = ${n}$.`,m:4}],
-  p:[['A','Exponential',[`$\\displaystyle (${poly([[p,'x'],[q,'']])})\\ln ${b} = \\ln ${k}$ M1`,`$\\displaystyle x = \\frac{1}{${p}}\\left(\\frac{\\ln ${k}}{\\ln ${b}} ${q<0?'+':'-'} ${ab(q)}\\right)$ M1`,`$\\displaystyle x = ${(+x1.toPrecision(3))}$ A1`]],
+  p:[['A','Exponential',[`$\\displaystyle (${poly([[p,'x'],[q,'']])})\\ln ${b} = \\ln ${k}$ M1`,`$\\displaystyle x = \\frac{1}{${p}}\\left(\\frac{\\ln ${k}}{\\ln ${b}} ${q<0?'+':'-'} ${ab(q)}\\right)$ M1`,`$\\displaystyle x = ${x1.toPrecision(3)}$ A1`]],
    ['B','Logarithmic',[`$\\displaystyle \\log_2 x(x + ${d}) = ${n}$ M1`,`$\\displaystyle x^2 + ${d}x - ${N} = 0$ M1 A1`,`$\\displaystyle x = ${x2}$ (the negative root is rejected, since $\\log_2$ of a negative number is not defined) A1`]],
    ['X','Mistakes and misconceptions',['Writing $\\log_2 x + \\log_2(x + '+d+')$ as $\\log_2(2x + '+d+')$.','Keeping a negative solution of a log equation.','Taking logs of only one term instead of both sides.']]]};
 })())}}

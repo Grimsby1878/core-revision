@@ -44,7 +44,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,p,q;do{a=nz(-8,8);b=nz(-8,8);p=nz(-5,5);q=nz(-5,5)}while(a*q===b*p||gcd(ab(p),ab(q))!==1);
@@ -59,6 +59,6 @@ return TD((()=>{
   p:[['A','Magnitude',[`$$|\\mathbf{a}| = \\sqrt{${neg(a)}^2 + ${neg(b)}^2} = \\sqrt{${m2}}${surdTx(m2)!==`\\sqrt{${m2}}`&&surdTx(m2)!==String(m2)?' = '+surdTx(m2):''}$$ M1 A1`]],
    ['B','Direction',[`$\\displaystyle \\tan\\theta = \\frac{${b}}{${a}}$ M1`,`Angle measured anticlockwise from $\\mathbf{i}$: $\\displaystyle ${fmtD(ang<0?ang+360:ang,1)}^\\circ$ A1`,'(Sketch the vector to see which quadrant it is in.)']],
    ['C','Unit vector',[`$\\displaystyle \\frac{1}{${surdTx(m2)}}(${vec(a,b)})$ B1`]],
-   ['D','Parallel',[`$\\displaystyle \\mathbf{a} + t\\mathbf{b} = (${a} ${p<0?'-':'+'} ${ab(p)===1?'':ab(p)}t)\\mathbf{i} + (${b} ${q<0?'-':'+'} ${ab(q)===1?'':ab(q)}t)\\mathbf{j}$ M1`,`Parallel to $\\mathbf{i} ${k<0?'-':'+'} ${ab(k)}\\mathbf{j}$ means $\\mathbf{j}$ component $= ${k}\\times$ $\\mathbf{i}$ component: $${b} + ${neg(q)}t = ${k}(${a} + ${neg(p)}t)$ M1`,`$\\displaystyle t = ${fr(tt[0],tt[1])}$ A1`]],
+   ['D','Parallel',[`$\\displaystyle \\mathbf{a} + t\\mathbf{b} = (${a} ${p<0?'-':'+'} ${ab(p)===1?'':ab(p)}t)\\mathbf{i} + (${b} ${q<0?'-':'+'} ${ab(q)===1?'':ab(q)}t)\\mathbf{j}$ M1`,`Parallel to $\\mathbf{i} ${k<0?'-':'+'} ${ab(k)}\\mathbf{j}$ means $\\mathbf{j}$ component $= ${k}\\times$ $\\mathbf{i}$ component: $${b} ${q<0?'-':'+'} ${ab(q)===1?'':ab(q)}t = ${k}(${a} ${p<0?'-':'+'} ${ab(p)===1?'':ab(p)}t)$ M1`,`$\\displaystyle t = ${fr(tt[0],tt[1])}$ A1`]],
    ['X','Mistakes and misconceptions',['Taking $\\tan^{-1}$ of the components without checking which quadrant the vector is in.','Squaring a negative component and getting a negative number.','Thinking parallel vectors must be equal, rather than multiples of each other.']]]};
 })())}}

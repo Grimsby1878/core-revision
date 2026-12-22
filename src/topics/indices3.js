@@ -1,5 +1,5 @@
 {id:'indices3',name:'Indices 3',sub:'Fractional powers and splitting a fraction',gen(){
-  const [pp,rt,dn]=[[8,2,3],[27,3,3],[64,4,3],[16,2,4],[81,3,4],[4,2,2],[9,3,2],[25,5,2],[32,2,5]][R(9)],nu=dn===2?[1,3][R(2)]:RI(1,dn-1),sg=R(2)?1:-1,e=dn*RI(1,3);
+  const [pp,rt,dn]=[[8,2,3],[27,3,3],[64,4,3],[16,2,4],[81,3,4],[4,2,2],[9,3,2],[25,5,2],[32,2,5]][R(9)],nu=dn===2?[1,3][R(2)]:dn===4?[1,3][R(2)]:RI(1,dn-1),sg=R(2)?1:-1,e=dn*RI(1,3);
   const pw=frc(sg*nu,dn),cN=rt**nu,co=sg>0?`${cN}`:`\\frac{1}{${cN}}`,xe=e*sg*nu/dn,ans=sg>0?`${cN}${xpow(xe)}`:`\\frac{1}{${cN}${xpow(-xe)}}`;
   const ms=[[2,1],[3,1],[5,2]],hs=[[1,2],[3,2]],rs=[[1,2],[1,1],[2,1]];let a,b,c,m,h,r;do{a=RI(1,9);b=RI(1,9)*(R(2)?1:-1);c=RI(2,5);m=ms[R(3)];h=hs[R(2)];r=rs[R(3)]}while(!(m[0]*h[1]!==h[0]*m[1]));
   const top=joinT([`${a}${xpow(...m)}`,`${b}${xpow(...h)}`]),bot=`${c}${xpow(...r)}`.replace('x^{\\frac{1}{2}}','\\sqrt{x}'),

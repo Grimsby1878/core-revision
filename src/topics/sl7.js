@@ -53,6 +53,6 @@ return TD((()=>{
   return{q:[`The line $l$ has equation $${poly([[a,'x'],[b,'y'],[c,'']])} = 0$ and the point P is $(${P[0]}, ${P[1]})$.`,{t:'a) Find an equation of the line through P perpendicular to $l$.',m:2},{t:'b) Find the coordinates of the point N where this line meets $l$.',m:3},{t:'c) Hence find the shortest distance from P to $l$, as an exact value.',m:2}],
   p:[['A','Perpendicular',[`Gradient of $l = ${fr(-a,b)}$, so perpendicular gradient $= ${fr(b,a)}$ M1`,`$y - ${neg(P[1])} = ${fr(b,a)}(x - ${neg(P[0])})$ A1`]],
    ['B','Point N',['Solve simultaneously with $l$ M1',`$N\\left(${fr(N[0][0],N[0][1])}, ${fr(N[1][0],N[1][1])}\\right)$ A1 A1`]],
-   ['C','Distance',[`$PN^2 = ${fr(d2[0],d2[1])}$ M1`,`$PN = \\dfrac{${ab(k)}}{\\sqrt{${S}}} = ${fmtD(ab(k)/Math.sqrt(S),3)}$ A1`]],
+   ['C','Distance',[`$PN^2 = ${fr(d2[0],d2[1])}$ M1`,`$PN = \\dfrac{${ab(k)}}{\\sqrt{${S}}} = ${(()=>{const [q,r]=sqS(S),f=frc(ab(k)*q,S),top=r===1?`${f[0]}`:`${f[0]===1?'':f[0]}\\sqrt{${r}}`;return f[1]===1?top:`\\dfrac{${top}}{${f[1]}}`})()} \\approx ${fmtD(ab(k)/Math.sqrt(S),3)}$ A1`]],
    ['X','Mistakes and misconceptions',['Measuring the distance to a random point on the line instead of the foot of the perpendicular.','Using the gradient of $l$ for the perpendicular line.','Arithmetic slips with fractions when solving simultaneously.']]]};
 })())}}
