@@ -1044,21 +1044,25 @@ $('game').addEventListener('click',e=>{const h=e.target.closest('[data-h]'),tm=e
 function toggle(k){if(!st.q||!st.q.p.some(p=>p[0]===k))return;st.open=st.open.includes(k)?st.open.filter(x=>x!==k):[...st.open,k];render()}
 // Set work (MKA only): Mike ticks pages and gets a link that opens them as a quiz (or a worksheet) for his class.
 let SW={subj:null,ids:[],title:''};
+const SWSUBJ={core:'A level Maths Core',applied:'A level Maths Applied',phys:'A level Physics',fm:'F.M.',gcse:'GCSE'},
+  swAreas=k=>MENU.filter(a=>(k==='core'||k==='applied'?a.subj==='maths'&&typeof a.group==='number'&&((a.sect||'Pure')==='Pure')===(k==='core'):a.subj===k)&&a.items.some(usable));
 function drawSetWork(){if(!MKA.open){toolShow('<a class="back" href="#menu">← All topics</a><h2>Set work</h2><p class="lead">Open the MKA tab with your password first, then come back here.</p>');return}
-  const subs=['maths','phys','fm','gcse','y11','y10','ukmt'].filter(k=>MENU.some(a=>a.subj===k));SW.subj=subs.includes(SW.subj)?SW.subj:subs[0];
-  const areas=MENU.filter(a=>a.subj===SW.subj&&a.items.some(usable)),base=location.origin.startsWith('http')?location.origin+location.pathname:'https://grimsby1878.github.io/core-revision/';
+  const box=$('swbox'),inM=!!box&&!$('mka').hidden,show=h=>{if(inM)box.innerHTML=h;else toolShow(h)};
+  const subs=Object.keys(SWSUBJ).filter(k=>swAreas(k).length);SW.subj=subs.includes(SW.subj)?SW.subj:subs[0];
+  const areas=swAreas(SW.subj),base=location.origin.startsWith('http')?location.origin+location.pathname:'https://grimsby1878.github.io/core-revision/';
   const t=SW.title.trim()||'Set work',q=SW.ids.length?`${base}#quiz=${SW.ids.join(',')};t=${encodeURIComponent(t)}`:'',w=SW.ids.filter(k=>isGrid(byId[k])),ws=w.length?`${base}#sheet=${w.join(',')}`:'';
-  toolShow(`<a class="back" href="#menu">← All topics</a><h2>Set work for a class</h2><p class="lead">Tick the pages you want, in the order you want them. Students who open the quiz link go through those pages with fresh numbers, then can add any they found hard to their practice list. The worksheet link gives a printable sheet (question pages only).</p>
+  show(`${inM?'':'<a class="back" href="#menu">← All topics</a>'}<h2>Set work for a class</h2><p class="lead">Tick the pages you want, in the order you want them. Students who open the quiz link go through those pages with fresh numbers, then can add any they found hard to their practice list. The worksheet link gives a printable sheet (question pages only).</p>
   <div class="tbar"><label>Title: <input id="swt" value="${esc(SW.title)}" placeholder="e.g. Homework: Circles" style="font:inherit;padding:8px;min-width:260px"></label></div>
-  <div class="qsub">${subs.map(k=>`<button type="button" data-ss="${k}" aria-pressed="${k===SW.subj}">${SUBJ[k]}</button>`).join('')}</div>
+  <div class="qsub">${subs.map(k=>`<button type="button" data-ss="${k}" aria-pressed="${k===SW.subj}">${SWSUBJ[k]}</button>`).join('')}</div>
   ${areas.map(a=>{const its=a.items.filter(usable),n=its.filter(x=>SW.ids.includes(x.id)).length;return`<details${n?' open':''}><summary><b>${esc(a.label)}</b> <small>${esc(grpName(a))} · ${its.length} pages${n?` · ${n} ticked`:''}</small></summary><div class="qareas">${its.map(x=>`<label><input type="checkbox" data-sw="${x.id}"${SW.ids.includes(x.id)?' checked':''}> ${esc(x.name.replace(/^Year 1\d June \d+ P\d: /,''))}</label>`).join('')}</div></details>`}).join('')}
   <h3>Chosen (${SW.ids.length})</h3>${SW.ids.length?`<ol>${SW.ids.map(k=>`<li>${byId[k].name}</li>`).join('')}</ol>
   <p><b>Quiz link</b></p><div class="tbar"><input readonly id="swq" value="${esc(q)}" style="font:inherit;padding:8px;flex:1;min-width:260px"><button type="button" data-cp="swq">Copy</button><a class="go" href="${esc(q.slice(base.length))}">Try it</a></div>
   ${ws?`<p><b>Worksheet link</b></p><div class="tbar"><input readonly id="sww" value="${esc(ws)}" style="font:inherit;padding:8px;flex:1;min-width:260px"><button type="button" data-cp="sww">Copy</button><a class="go" href="${esc(ws.slice(base.length))}">Open</a></div>`:''}
   <p class="tbar"><button type="button" id="swclr">Clear the list</button></p>`:'<p class="lead">Nothing ticked yet.</p>'}`);
+  const host=inM?box:$('tool');
   $('swt').oninput=e=>{SW.title=e.target.value};$('swt').onchange=()=>drawSetWork();
-  $('tool').onchange=e=>{const c=e.target.closest('[data-sw]');if(!c)return;const k=c.dataset.sw;SW.ids=c.checked?[...SW.ids.filter(x=>x!==k),k]:SW.ids.filter(x=>x!==k);const y=scrollY;drawSetWork();scrollTo(0,y)};
-  $('tool').onclick=e=>{const s=e.target.closest('[data-ss]');if(s){SW.subj=s.dataset.ss;drawSetWork();return}
+  host.onchange=e=>{const c=e.target.closest('[data-sw]');if(!c)return;const k=c.dataset.sw;SW.ids=c.checked?[...SW.ids.filter(x=>x!==k),k]:SW.ids.filter(x=>x!==k);const y=scrollY;drawSetWork();scrollTo(0,y)};
+  host.onclick=e=>{const s=e.target.closest('[data-ss]');if(s){SW.subj=s.dataset.ss;drawSetWork();return}
     const c=e.target.closest('[data-cp]');if(c){const i=$(c.dataset.cp);i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(()=>document.execCommand('copy'));c.textContent='Copied';return}
     if(e.target.id==='swclr'){SW.ids=[];drawSetWork()}}}
 function route(){const id=decodeURIComponent(location.hash.slice(1)),t=T.find(x=>x.id===id);
@@ -1097,7 +1101,7 @@ async function mkaOpen(key){
 async function mkaTry(pw,remember){try{const key=await mkaKey(pw);await mkaOpen(key);
     if(remember)localStorage.setItem('mka-key',JSON.stringify(await crypto.subtle.exportKey('jwk',key)));return true}catch(e){return false}}
 function drawMKA(){const el=$('mka');
-  if(MKA.open){el.innerHTML='<div class="tools"><a href="#setwork">📝 Set work for a class</a></div><button type="button" id="mkalock">Lock MKA</button>';$('mkalock').onclick=()=>{localStorage.removeItem('mka-key');location.reload()};return}
+  if(MKA.open){el.innerHTML='<div id="swbox"></div><p><button type="button" id="mkalock">Lock MKA</button></p>';$('mkalock').onclick=()=>{localStorage.removeItem('mka-key');location.reload()};drawSetWork();return}
   if(el.querySelector('form'))return;
   el.innerHTML='<p>This tab is private. Enter the password to open it.</p><form id="mkaf"><input type="password" id="mkapw" autocomplete="current-password" aria-label="Password" placeholder="Password"><button class="go" type="submit">Unlock</button><label><input type="checkbox" id="mkarem" checked> Remember on this device</label></form><p class="bad" id="mkabad" hidden>That password is not right.</p>';
   $('mkaf').onsubmit=async e=>{e.preventDefault();$('mkabad').hidden=true;if(!await mkaTry($('mkapw').value,$('mkarem').checked)){$('mkabad').hidden=false;$('mkapw').select()}}}
