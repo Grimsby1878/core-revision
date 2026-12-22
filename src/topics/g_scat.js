@@ -33,7 +33,7 @@
   const R2D=Math.PI/180,sinD=x=>Math.sin(x*R2D),cosD=x=>Math.cos(x*R2D),tanD=x=>Math.tan(x*R2D),asinD=x=>Math.asin(x)/R2D,acosD=x=>Math.acos(x)/R2D,atanD=x=>Math.atan(x)/R2D;
   const ORI=(pts,pad=45)=>{const k=RI(0,7),m=pts.map(([x,y])=>{let a=x,b=y;if(k&1)a=-a;if(k&2)b=-b;if(k&4)[a,b]=[b,a];return[a,b]}),mx=Math.min(...m.map(p=>p[0])),my=Math.min(...m.map(p=>p[1])),r=m.map(([a,b])=>[a-mx+pad+30,b-my+pad]);r.w=Math.max(...r.map(p=>p[0]))+pad+50;r.h=Math.max(...r.map(p=>p[1]))+pad;return r};
 
-  const pos=Math.random()<0.6,m=pos?RI(2,5):-RI(2,5),c=pos?RI(5,20):RI(60,90),xs=Shuf([2,4,5,6,8,9,10,12,13,15]).slice(0,8).sort((a,b)=>a-b),ys=xs.map(x=>Math.round(m*x+c+RI(-4,4))),ox=Pick(3,7,11),oy=Math.round(m*ox+c+(pos?-25:25));
+  const pos=Math.random()<0.6,m=pos?RI(2,5):-RI(2,5),c=pos?RI(5,20):RI(Math.max(60,-m*15+12),Math.max(90,-m*15+30)),xs=Shuf([2,4,5,6,8,9,10,12,13,15]).slice(0,8).sort((a,b)=>a-b),ys=xs.map(x=>Math.round(m*x+c+RI(-4,4))),ox=Pick(3,7,11),oy=Math.round(m*ox+c+(pos&&m*ox+c>=30?-25:25));
   const [xl,yl]=pos?Pick(['Hours revised','Test score'],['Temperature (°C)','Ice creams sold']):Pick(['Age of car (years)','Value (£100s)'],['Hours on phone','Hours of sleep ×10']);
   const W=300,H=180,X=x=>30+x*16,Y=y=>H-20-(y-Math.min(...ys,oy)+5)*(H-40)/(Math.max(...ys,oy)-Math.min(...ys,oy)+10);
   const svg=SV(W,H,`<line x1="30" y1="${H-20}" x2="${W-10}" y2="${H-20}"/><line x1="30" y1="${H-20}" x2="30" y2="10"/>${xs.map((x,i)=>`<text x="${X(x)}" y="${Y(ys[i])+5}" fill="currentColor" stroke="none" text-anchor="middle">×</text>`).join('')}<text x="${X(ox)}" y="${Y(oy)+5}" fill="currentColor" stroke="none" text-anchor="middle">×</text>${TX(W/2,H-3,xl)}`);

@@ -40,6 +40,6 @@
    {t:'c) Prove that MD is parallel to OB.',m:3}],
   p:[['A','AB',['$\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}$ B1']],
      ['B','OM',['$\\overrightarrow{OM} = \\mathbf{a} + \\tfrac{1}{2}(\\mathbf{b} - \\mathbf{a})$ M1','$= \\tfrac{1}{2}\\mathbf{a} + \\tfrac{1}{2}\\mathbf{b}$ A1']],
-     ['C','Parallel',[`$\\overrightarrow{OD} = \\mathbf{a} + \\tfrac{1}{2}(${k}\\mathbf{b} - \\mathbf{a}) = \\tfrac{1}{2}\\mathbf{a} + ${Fr(k,2)}\\mathbf{b}$ M1`,`$\\overrightarrow{MD} = \\overrightarrow{OD} - \\overrightarrow{OM} = ${Fr(half,2)}\\mathbf{b}$ M1`,'$\\overrightarrow{MD}$ is a multiple of $\\mathbf{b}$, so MD is parallel to OB C1']],
+     ['C','Parallel',[`$\\overrightarrow{OD} = \\mathbf{a} + \\tfrac{1}{2}(${k}\\mathbf{b} - \\mathbf{a}) = \\tfrac{1}{2}\\mathbf{a} + ${Fr(k,2)}\\mathbf{b}$ M1`,`$\\overrightarrow{MD} = \\overrightarrow{OD} - \\overrightarrow{OM} = ${Fr(half,2)==='1'?'':Fr(half,2)}\\mathbf{b}$ M1`,'$\\overrightarrow{MD}$ is a multiple of $\\mathbf{b}$, so MD is parallel to OB C1']],
      ['X','Mistakes and misconceptions',['Writing $\\overrightarrow{AB} = \\mathbf{a} - \\mathbf{b}$. Go from A back to O, then to B: $-\\mathbf{a} + \\mathbf{b}$.','Saying "parallel" without showing one vector is a multiple of the other.','Forgetting that a midpoint means HALF of the vector along the line.']]]};
 }}

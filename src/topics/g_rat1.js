@@ -31,7 +31,7 @@
    {t:`b) $\\dfrac{${a2}}{${c}\\sqrt{${b2}}}$`,m:2},
    {t:`c) $\\dfrac{\\sqrt{${x}}}{\\sqrt{${y}}}$`,m:2}],
   p:[['A','Single surd',[`$\\dfrac{${a}}{\\sqrt{${b}}}\\times\\dfrac{\\sqrt{${b}}}{\\sqrt{${b}}} = \\dfrac{${a}\\sqrt{${b}}}{${b}}$ M1`,`$= ${SRf(a,b,b)}$ A1`]],
-     ['B','Surd with a number in front',[`$\\times\\dfrac{\\sqrt{${b2}}}{\\sqrt{${b2}}}$: $\\dfrac{${a2}\\sqrt{${b2}}}{${c*b2}}$ M1`,`$= ${SRf(a2,c*b2,b2)}$ A1`]],
+     ['B','Surd with a number in front',[`$\\times\\dfrac{\\sqrt{${b2}}}{\\sqrt{${b2}}}$: $\\dfrac{${a2===1?'':a2}\\sqrt{${b2}}}{${c*b2}}$ M1`,`$= ${SRf(a2,c*b2,b2)}$ A1`]],
      ['C','Surd over surd',[`$\\dfrac{\\sqrt{${x}}\\sqrt{${y}}}{${y}} = \\dfrac{\\sqrt{${x*y}}}{${y}}$ M1`,`$= ${SRf(ks,y,ms)}$ A1`]],
      ['X','Mistakes and misconceptions',['Multiplying only the bottom by $\\sqrt{b}$. Top and bottom must both be multiplied.','Thinking $\\sqrt{5}\\times\\sqrt{5} = 25$. It is 5.','Not simplifying at the end, e.g. leaving $\\tfrac{6\\sqrt{3}}{3}$ instead of $2\\sqrt{3}$.']]]};
 }}

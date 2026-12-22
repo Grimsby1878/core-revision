@@ -39,7 +39,7 @@
   const [ev,ot]=Pick(['it is raining','the bus is on time'],['it is foggy','the ferry leaves on time'],['it is snowing','the train is on time']);
   const sv=SV(360,170,`<line x1="20" y1="85" x2="130" y2="40"/><line x1="20" y1="85" x2="130" y2="130"/><line x1="160" y1="40" x2="300" y2="18"/><line x1="160" y1="40" x2="300" y2="62"/><line x1="160" y1="130" x2="300" y2="108"/><line x1="160" y1="130" x2="300" y2="152"/>${TX(145,45,'Yes')}${TX(145,135,'No')}${TX(320,22,'Yes')}${TX(320,66,'No')}${TX(320,112,'Yes')}${TX(320,156,'No')}${TX(60,52,'1/'+rn)}${TX(232,110,k+'/'+m)}`);
   return{q:[`The probability that ${ot.replace('the ','the ')} is halved when ${ev}.`,`The first branches show whether ${ev}; the second branches show whether ${ot}.`,sv,{t:'a) Complete the tree diagram.',m:2},{t:`b) Work out the probability that ${ev} and ${ot.replace(' is on time',' is not on time').replace(' leaves on time',' does not leave on time')}.`,m:2}],
-  p:[['A','Tree',[`Not ${ev}: $${Fr(rn-1,rn)}$ B1`,`When it is not: ${ot} $${Fr(k,m)}$, not $${Fr(m-k,m)}$. When ${ev}: ${ot} $${Fl(ph)}$ (half of $${Fr(k,m)}$), not $${Fl(Fs([1,1],ph))}$ B1`]],
+  p:[['A','Tree',[`${ev.replace('it is','It is not')}: $${Fr(rn-1,rn)}$ B1`,`When it is not: ${ot} $${Fr(k,m)}$, not $${Fr(m-k,m)}$. When ${ev}: ${ot} $${Fl(ph)}$ (half of $${Fr(k,m)}$), not $${Fl(Fs([1,1],ph))}$ B1`]],
      ['B','Probability',[`$${Fr(1,rn)}\\times ${Fl(Fs([1,1],ph))}$ M1`,`$${Fl(Fm([1,rn],Fs([1,1],ph)))}$ A1`]],
      ['X','Mistakes and misconceptions',['Halving the wrong branch: it is the "on time" probability that halves, so "not on time" goes UP.','Adding along the branches instead of multiplying.','Each pair of branches must add up to 1.']]]};
 }}

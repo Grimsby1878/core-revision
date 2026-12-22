@@ -25,7 +25,7 @@
   const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
 
   const [pw,lab,f]=Pick([2,'the square of $x$',x=>x*x],[3,'the cube of $x$',x=>x**3],[0.5,'the square root of $x$',x=>Math.sqrt(x)],[1,'$x$',x=>x]);
-  const x1=pw===0.5?Pick(4,9,16,25):RI(2,5),k=RI(2,9)*Pick(1,1,0.5),y1=k*f(x1),x2=pw===0.5?Pick(36,49,64,81,100):RI(6,10),y3=k*f(pw===0.5?Pick(4,9,16,25,36):RI(2,6));
+  const x1=pw===0.5?Pick(4,9,16,25):RI(2,5),k=RI(2,9)*Pick(1,1,0.5),y1=k*f(x1),x2=pw===0.5?Pick(36,49,64,81,100):RI(6,10),y3=k*f(pw===0.5?Pick(...[4,9,16,25,36].filter(v=>v!==x1)):Pick(...[2,3,4,5,6].filter(v=>v!==x1)));
   const ex=pw===1?'x':pw===0.5?'\\sqrt{x}':`x^{${pw}}`,inv=v=>pw===1?v/k:pw===2?Math.sqrt(v/k):pw===3?Math.cbrt(v/k):(v/k)**2;
   return{q:[`$y$ is directly proportional to ${lab}. When $x = ${x1}$, $y = ${Fx(y1)}$.`,
    {t:'a) Find a formula for $y$ in terms of $x$.',m:3},

@@ -29,8 +29,8 @@
    {t:`a) $(x ${Sg(a)})(x ${Sg(b)})$`,m:2},
    {t:`b) $(x - ${c})^2$`,m:2},
    {t:`c) $${Bk(p,q)}${Bk(r,s)}$`,m:2}],
-  p:[['A','Two brackets',[`$x^2 ${Sg(b)}x ${Sg(a)}x ${Sg(a*b)}$ M1`,`$${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ A1`]],
+  p:[['A','Two brackets',[`$x^2 ${b===1?'+ ':b===-1?'- ':Sg(b)}x ${a===1?'+ ':a===-1?'- ':Sg(a)}x ${Sg(a*b)}$ M1`,`$${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ A1`]],
      ['B','Squaring a bracket',[`$(x - ${c})(x - ${c}) = x^2 - ${c}x - ${c}x + ${c*c}$ M1`,`$${Pl([1,'x^2'],[-2*c,'x'],[c*c,''])}$ A1`]],
-     ['C','Coefficients of x',[`$${p*r}x^2 ${Sg(p*s)}x ${Sg(q*r)}x ${Sg(q*s)}$ M1`,`$${Pl([p*r,'x^2'],[p*s+q*r,'x'],[q*s,''])}$ A1`]],
+     ['C','Coefficients of x',[`$${p*r===1?'':p*r}x^2 ${p*s===1?'+ ':p*s===-1?'- ':Sg(p*s)}x ${q*r===1?'+ ':q*r===-1?'- ':Sg(q*r)}x ${Sg(q*s)}$ M1`,`$${Pl([p*r,'x^2'],[p*s+q*r,'x'],[q*s,''])}$ A1`]],
      ['X','Mistakes and misconceptions',['Writing $(x - 3)^2 = x^2 + 9$ or $x^2 - 9$. Write the bracket out twice and expand.','Missing one of the four products. Use a grid or FOIL so every term meets every other term.','Sign errors when multiplying two negatives.']]]};
 }}

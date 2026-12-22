@@ -39,5 +39,5 @@
   const a=Pick(1.9,2.1,1.8),p=Pick(5,6,7),b=Pick(6.9,7.1,5.9),c=RI(3,8),cu=Pick(1000350,999800,8000200,27000500),cr=Math.round(Math.cbrt(cu));
   const A=Math.round(a)**p+Math.round(b)**2,B=c*cr;
   return{q:[{t:`a) Between which two consecutive integers does $\\sqrt{${n}}$ lie?`,m:1},{t:`b) Use approximations to show that $${a}^{${p}} + ${b}^2 < ${c}\\times\\sqrt[3]{${Nc(cu)}}$`,m:3}],
-  p:[['A','Part a',[`${lo} and ${lo+1} (since ${lo*lo} < ${n} < ${(lo+1)**2}) B1`]],['B','Part b',[`$${a}^{${p}} + ${b}^2 \\approx ${Math.round(a)}^{${p}} + ${Math.round(b)}^2 = ${A}$ M1`,`$\\sqrt[3]{${Nc(cu)}} \\approx ${cr}$, so B $\\approx ${B}$ M1`,`${A} < ${B} A1`]],['X','Mistakes and misconceptions',['Giving the square root instead of the integers.','Rounding powers badly: 2⁷ = 128.','Cube root of 1 000 000 is 100.']]]};
+  p:[['A','Part a',[`${lo} and ${lo+1} (since ${lo*lo} < ${n} < ${(lo+1)**2}) B1`]],['B','Part b',[`$${a}^{${p}} + ${b}^2 \\approx ${Math.round(a)}^{${p}} + ${Math.round(b)}^2 = ${A}$ M1`,`$\\sqrt[3]{${Nc(cu)}} \\approx ${cr}$, so the right-hand side $\\approx ${B}$ M1`,`${A} < ${B} A1`]],['X','Mistakes and misconceptions',['Giving the square root instead of the integers.','Rounding powers badly: 2⁷ = 128.','Cube root of 1 000 000 is 100.']]]};
 }}

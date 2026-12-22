@@ -5,7 +5,7 @@
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
   const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
   const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
-  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2)),Mz=x=>Math.abs(x-Math.round(x))<1e-9?Nt(String(Math.round(x))):Nt(F(x,2));
   const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
   const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
   const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
@@ -42,5 +42,5 @@
   let C,a,b,n,m;do{a=RI(1,4);b=RI(2,7);n=Pick(4,5,6,8,10,12);C=100*RI(12,48);m=C*b/(a+b)/n}while(gcd(a,b)!==1||a>=b+2||m!==Math.round(m));
   const nm=Pick('Rana','Tom','Asha','Leo'),it=Pick('holiday','sofa','laptop','bike');
   return{q:[`The cost of a ${it} is £${Nt(C)}.`,`${nm} pays a deposit and then monthly payments, in the ratio deposit : total of the monthly payments = ${a} : ${b}.`,{t:`${nm} makes ${n} equal monthly payments. Work out the monthly payment.`,m:4}],
-  p:[['A','Answer',[`One share = £${Nt(C)} ÷ ${a+b} = £${Fx(C/(a+b),2)} M1`,`Monthly payments total = ${b} × £${Fx(C/(a+b),2)} = £${Nt(C*b/(a+b))} M1`,`Each payment = £${Nt(C*b/(a+b))} ÷ ${n} M1`,`= £${Fx(m,2)} A1`]],['X','Mistakes and misconceptions',[`Dividing by ${b} instead of by ${a+b} (the total number of shares).`,'Giving the deposit instead of the monthly payment.','Forgetting to divide by the number of months.']]]};
+  p:[['A','Answer',[`One share = £${Nt(C)} ÷ ${a+b} = £${Fx(C/(a+b),2)} M1`,`Monthly payments total = ${b} × £${Fx(C/(a+b),2)} = £${Nt(C*b/(a+b))} M1`,`Each payment = £${Nt(C*b/(a+b))} ÷ ${n} M1`,`= £${Mz(m)} A1`]],['X','Mistakes and misconceptions',[`Dividing by ${b} instead of by ${a+b} (the total number of shares).`,'Giving the deposit instead of the monthly payment.','Forgetting to divide by the number of months.']]]};
 }}

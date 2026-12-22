@@ -37,5 +37,5 @@
 
   const [s,t,n]=Pick([3,2,4],[5,2,2],[3,2,2],[4,3,2],[5,3,2],[3,2,3],[5,4,2],[7,2,2]),N=s**n,D=t**n,w=Math.floor(N/D),neg=Pick(0,1),[bs,b2]=Pick([7,49],[3,9],[5,25],[2,4]),e=Pick(1.5,2.5,0.5,3.5);
   return{q:[{t:`a) Work out the value of $\\left(${w}\\dfrac{${N-w*D}}{${D}}\\right)^{${neg?'-':''}\\frac{1}{${n}}}$`,m:2},{t:`b) Write $(${b2}^m)^{${e}}$ as a power of ${bs} in terms of m.`,m:2}],
-  p:[['A','Part a',[`$${w}\\dfrac{${N-w*D}}{${D}} = \\dfrac{${N}}{${D}}$ M1`,`$${neg?Fr(t,s):Fr(s,t)}$ A1`]],['B','Part b',[`$${b2}^m = ${bs}^{2m}$ M1`,`$${bs}^{${Fx(2*e)}m}$ A1`]],['X','Mistakes and misconceptions',['Rooting the whole number and the fraction separately.','A negative power flips the fraction.',`Adding the powers instead of multiplying: $(a^p)^q = a^{pq}$.`]]]};
+  p:[['A','Part a',[`$${w}\\dfrac{${N-w*D}}{${D}} = \\dfrac{${N}}{${D}}$ M1`,`$${neg?Fr(t,s):Fr(s,t)}$ A1`]],['B','Part b',[`$${b2}^m = ${bs}^{2m}$ M1`,`$${bs}^{${2*e===1?'':Fx(2*e)}m}$ A1`]],['X','Mistakes and misconceptions',['Rooting the whole number and the fraction separately.','A negative power flips the fraction.',`Adding the powers instead of multiplying: $(a^p)^q = a^{pq}$.`]]]};
 }}

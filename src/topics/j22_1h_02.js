@@ -38,5 +38,5 @@
   let a,b;do{a=RI(11,79);b=RI(2,9)*10}while(a>=b||a%10===0);
   const f=Fn(a,b),o=Shuf([Fr(a,b),Fr(b,a),Fr(a,10*b),Fr(10*a,b)]).filter((x,i,s)=>s.indexOf(x)===i);
   return{q:[{t:`What is ${a/100} as a fraction of ${b/100}?`,m:1},`Choose from: $${o.join('\\quad ')}$`],
-  p:[['A','Answer',[`$\\dfrac{${a/100}}{${b/100}} = \\dfrac{${a}}{${b}} = ${Fl(f)}$ B1`]],['X','Mistakes and misconceptions',[`Writing it upside down: ${b/100} as a fraction of ${a/100}.`,'Multiplying top and bottom by different powers of 10.','Not simplifying the fraction.']]]};
+  p:[['A','Answer',[`$\\dfrac{${a/100}}{${b/100}} = \\dfrac{${a}}{${b}}${Fl(f)===Fr(a,b)&&f[0]===a?'':' = '+Fl(f)}$ B1`]],['X','Mistakes and misconceptions',[`Writing it upside down: ${b/100} as a fraction of ${a/100}.`,'Multiplying top and bottom by different powers of 10.','Not simplifying the fraction.']]]};
 }}

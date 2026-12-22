@@ -30,7 +30,7 @@
   return{q:['Expand and simplify.',
    {t:`a) $(x ${Sg(a)})(x ${Sg(b)})(x ${Sg(c)})$`,m:3},
    {t:`b) $(x ${Sg(q)})(x ${Sg(r)})${Bk(p,s)}$`,m:3}],
-  p:[['A','Three brackets',[`First two: $${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ M1`,`Multiply by $(x ${Sg(c)})$: $x^3 ${Sg(a+b)}x^2 ${Sg(a*b)}x ${Sg(c)}x^2 ${Sg(c*(a+b))}x ${Sg(a*b*c)}$ M1`,`$${Pl([1,'x^3'],[a+b+c,'x^2'],[a*b+b*c+c*a,'x'],[a*b*c,''])}$ A1`]],
+  p:[['A','Three brackets',[`First two: $${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ M1`,`Multiply by $(x ${Sg(c)})$: $${Pl([1,'x^3'],[a+b,'x^2'],[a*b,'x'],[c,'x^2'],[c*(a+b),'x'],[a*b*c,''])}$ M1`,`$${Pl([1,'x^3'],[a+b+c,'x^2'],[a*b+b*c+c*a,'x'],[a*b*c,''])}$ A1`]],
      ['B','With a coefficient',[`First two: $${Pl([1,'x^2'],[q+r,'x'],[q*r,''])}$ M1`,`Multiply each term by $${p}x$ and by $${s}$ M1`,`$${Pl([res[0],'x^3'],[res[1],'x^2'],[res[2],'x'],[res[3],''])}$ A1`]],
      ['X','Mistakes and misconceptions',['Trying to multiply all three brackets at once. Expand two first, then multiply by the third.','Losing terms: multiplying a three-term bracket by a two-term bracket gives SIX terms before simplifying.','Sign errors when collecting like terms.']]]};
 }}

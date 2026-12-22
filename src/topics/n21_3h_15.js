@@ -37,5 +37,5 @@
 
   let a,b,c,d,k,pB;do{a=RI(1,4)/2;b=RI(3,9);d=RI(1,6)/2;c=RI(1,30)/100;k=(1+c)/(a+b+d);pB=b*k-c}while(!Number.isInteger(Math.round(k*1e4)/1e4*1e4)||Math.abs(k*1000-Math.round(k*1000))>1e-9||pB<=0||pB>=1);
   return{q:['A biased spinner can land on A, B or C.',TB(['','A','B','C'],[['Probability',`${Fx(a)}k`,`${b}k − ${Fx(c)}`,`${Fx(d)}k`]]),{t:'Work out the probability of B.',m:3}],
-  p:[['A','Answer',[`${Fx(a)}k + ${b}k − ${Fx(c)} + ${Fx(d)}k = 1 M1`,`${Fx(a+b+d)}k = ${Fx(1+c)}, so k = ${Fx(k,4)} M1`,`P(B) = ${b} × ${Fx(k,4)} − ${Fx(c)} = ${Fx(pB,4)} A1`]],['X','Mistakes and misconceptions',['Forgetting that the probabilities add up to 1.',`Adding ${Fx(c)} on the wrong side, or forgetting it.`,'Giving the value of k as the answer.']]]};
+  p:[['A','Answer',[`${a===1?'':Fx(a)}k + ${b===1?'':b}k − ${Fx(c)} + ${d===1?'':Fx(d)}k = 1 M1`,`${Fx(a+b+d)}k = ${Fx(1+c)}, so k = ${Fx(k,4)} M1`,`P(B) = ${b} × ${Fx(k,4)} − ${Fx(c)} = ${Fx(pB,4)} A1`]],['X','Mistakes and misconceptions',['Forgetting that the probabilities add up to 1.',`Adding ${Fx(c)} on the wrong side, or forgetting it.`,'Giving the value of k as the answer.']]]};
 }}

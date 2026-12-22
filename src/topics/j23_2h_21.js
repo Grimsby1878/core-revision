@@ -37,5 +37,5 @@
 
   const P0=RI(4,20)*100,y=RI(2,5),tg=RDv(P0*(1+RI(5,25)/100),-1),r=((tg/P0)**(1/y)-1)*100,ru=Math.ceil(r*10-1e-9)/10,[who]=Pick(['Magana'],['Femi'],['Lucy']);
   return{q:[`${who} puts ${Mo(P0)} into an account that pays compound interest. ${who} wants at least ${Mo(tg)} after ${y} years.`,{t:'Work out, to 1 decimal place, the minimum annual interest rate needed.',m:3}],
-  p:[['A','Solution',[`$${P0} \\times m^${y} = ${tg}$, $m = \\sqrt[${y}]{${Fx(tg/P0,6)}} = ${F(1+r/100,5)}$ M1`,`Rate $= ${F(r,3)}\\%$ M1`,`${F(ru,1)}% (${F(ru-0.1,1)}% would not be enough) A1`]],['X','Mistakes and misconceptions',['Using simple interest.',`Rounding ${F(r,3)} down to ${F(Math.floor(r*10)/10,1)}%, which is not enough.`,`Dividing the total increase by ${y}.`]]]};
+  p:[['A','Solution',[`$${P0} \\times m^${y} = ${tg}$, $m = \\sqrt${y===2?'':`[${y}]`}{${Fx(tg/P0,6)}} = ${F(1+r/100,5)}$ M1`,`Rate $= ${F(r,3)}\\%$ M1`,`${F(ru,1)}% (${F(ru-0.1,1)}% would not be enough) A1`]],['X','Mistakes and misconceptions',['Using simple interest.',`Rounding ${F(r,3)} down to ${F(Math.floor(r*10)/10,1)}%, which is not enough.`,`Dividing the total increase by ${y}.`]]]};
 }}

@@ -1081,7 +1081,7 @@ const T=[
   const [ev,ot]=Pick(['it is raining','the bus is on time'],['it is foggy','the ferry leaves on time'],['it is snowing','the train is on time']);
   const sv=SV(360,170,`<line x1="20" y1="85" x2="130" y2="40"/><line x1="20" y1="85" x2="130" y2="130"/><line x1="160" y1="40" x2="300" y2="18"/><line x1="160" y1="40" x2="300" y2="62"/><line x1="160" y1="130" x2="300" y2="108"/><line x1="160" y1="130" x2="300" y2="152"/>${TX(145,45,'Yes')}${TX(145,135,'No')}${TX(320,22,'Yes')}${TX(320,66,'No')}${TX(320,112,'Yes')}${TX(320,156,'No')}${TX(60,52,'1/'+rn)}${TX(232,110,k+'/'+m)}`);
   return{q:[`The probability that ${ot.replace('the ','the ')} is halved when ${ev}.`,`The first branches show whether ${ev}; the second branches show whether ${ot}.`,sv,{t:'a) Complete the tree diagram.',m:2},{t:`b) Work out the probability that ${ev} and ${ot.replace(' is on time',' is not on time').replace(' leaves on time',' does not leave on time')}.`,m:2}],
-  p:[['A','Tree',[`Not ${ev}: $${Fr(rn-1,rn)}$ B1`,`When it is not: ${ot} $${Fr(k,m)}$, not $${Fr(m-k,m)}$. When ${ev}: ${ot} $${Fl(ph)}$ (half of $${Fr(k,m)}$), not $${Fl(Fs([1,1],ph))}$ B1`]],
+  p:[['A','Tree',[`${ev.replace('it is','It is not')}: $${Fr(rn-1,rn)}$ B1`,`When it is not: ${ot} $${Fr(k,m)}$, not $${Fr(m-k,m)}$. When ${ev}: ${ot} $${Fl(ph)}$ (half of $${Fr(k,m)}$), not $${Fl(Fs([1,1],ph))}$ B1`]],
      ['B','Probability',[`$${Fr(1,rn)}\\times ${Fl(Fs([1,1],ph))}$ M1`,`$${Fl(Fm([1,rn],Fs([1,1],ph)))}$ A1`]],
      ['X','Mistakes and misconceptions',['Halving the wrong branch: it is the "on time" probability that halves, so "not on time" goes UP.','Adding along the branches instead of multiplying.','Each pair of branches must add up to 1.']]]};
 }},
@@ -2430,7 +2430,7 @@ const T=[
   const ab=`${p}\\mathbf{b} - ${q===1?'':q}\\mathbf{a}`;
   const sv=SV(300,180,`<polygon points="70,160 250,110 220,20 40,90"/><line x1="70" y1="160" x2="220" y2="20"/><line x1="40" y1="90" x2="250" y2="110"/>${TX(66,176,'A')}${TX(262,114,'B')}${TX(226,16,'C')}${TX(28,92,'D')}${TX(150,92,'P')}${TX(175,150,'')}`);
   return{q:['ABCD is a quadrilateral. AC and BD meet at P.',`$\\overrightarrow{AB} = ${ab}$, $\\overrightarrow{BC} = ${r}\\mathbf{a}$, $\\overrightarrow{DC} = ${s}\\mathbf{b}$`,sv,NDA,`BP : PD = ${m} : ${n} and AP : PC = 1 : k.`,{t:'Work out the value of $k$. You must show your working.',m:5}],
-  p:[['A','Solution',[`$\\overrightarrow{BD} = \\overrightarrow{BC} + \\overrightarrow{CD} = ${r}\\mathbf{a} - ${s}\\mathbf{b}$ M1`,`$\\overrightarrow{AP} = \\overrightarrow{AB} + ${Fr(m,m+n)}\\overrightarrow{BD}$ M1`,`$\\overrightarrow{AP} = ${Fr(1,T)}\\left(${Pl([ca,'\\mathbf{a}'],[cb,'\\mathbf{b}'])}\\right)$ A1`,`$\\overrightarrow{AC} = ${Pl([r-q,'\\mathbf{a}'],[p,'\\mathbf{b}'])}$, and $\\overrightarrow{AP} = ${Fl(lm)}\\overrightarrow{AC}$ M1`,`AP : AC $= ${Fl(lm)} : 1$, so AP : PC $= ${cb} : ${m*s} = 1 : ${Fl(kk)}$, so $k = ${Fl(kk)}$ A1`]],
+  p:[['A','Solution',[`$\\overrightarrow{BD} = \\overrightarrow{BC} + \\overrightarrow{CD} = ${r}\\mathbf{a} - ${s}\\mathbf{b}$ M1`,`$\\overrightarrow{AP} = \\overrightarrow{AB} + ${Fr(m,m+n)}\\overrightarrow{BD}$ M1`,`$\\overrightarrow{AP} = ${Fr(1,T)}\\left(${Pl([ca,'\\mathbf{a}'],[cb,'\\mathbf{b}'])}\\right)$ A1`,`$\\overrightarrow{AC} = ${Pl([r-q,'\\mathbf{a}'],[p,'\\mathbf{b}'])}$, and $\\overrightarrow{AP} = ${Fl(lm)}\\overrightarrow{AC}$ M1`,`AP : AC $= ${Fl(lm)} : 1$, so AP : PC $= 1 : ${Fl(kk)}$, so $k = ${Fl(kk)}$ A1`]],
      ['X','Mistakes and misconceptions',['Using DC instead of CD: going against the arrow changes the sign.',`Using ${m}/${n} instead of ${m}/${m+n} for the fraction of BD.`,'Not writing AP as a multiple of AC to compare.']]]};
 }},
 {id:'a25_2h_24',subj:'gcse',name:'Proportion with Roots (AQA 2025 2H Q24)',sub:'Based on AQA June 2025 Paper 2H Q24',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -20141,10 +20141,10 @@ return TD((()=>{
 
   const [acc,h,dp]=Pick(['the nearest cm',0.5,1],['the nearest mm',0.05,2]),Lr=dp===1?RI(8,40):RI(50,200)/10,Wr=dp===1?RI(3,Math.floor(Lr)-1):RI(20,Math.floor(Lr*10)-5)/10;
   const LU=Lr+h,LL=Lr-h,WU=Wr+h,WL=Wr-h,x=RI(150,400)/10,y=RI(20,140)/10;
-  return{q:[`A rectangle has length ${Fx(Lr)} cm and width ${Fx(Wr)} cm, both measured to ${acc}.`,
+  return{q:[`A rectangle has length ${F(Lr,dp-1)} cm and width ${F(Wr,dp-1)} cm, both measured to ${acc}.`,
    {t:'a) Work out the upper bound for the perimeter of the rectangle.',m:2},
    {t:'b) Work out the lower bound for the area of the rectangle.',m:2},
-   {t:`c) $a = ${Fx(x)}$ and $b = ${Fx(y)}$, both correct to 1 decimal place. Work out the upper bound for $a - b$.`,m:2}],
+   {t:`c) $a = ${F(x,1)}$ and $b = ${F(y,1)}$, both correct to 1 decimal place. Work out the upper bound for $a - b$.`,m:2}],
   p:[['A','Upper bound of perimeter',[`Upper bounds: length ${Fx(LU)} cm, width ${Fx(WU)} cm B1`,`$2\\times(${Fx(LU)} + ${Fx(WU)}) = ${Fx(2*(LU+WU),3)}$ cm B1`]],
      ['B','Lower bound of area',[`Lower bounds: length ${Fx(LL)} cm, width ${Fx(WL)} cm M1`,`$${Fx(LL)}\\times ${Fx(WL)} = ${Fx(LL*WL,4)}$ cm² A1`]],
      ['C','Upper bound of a difference',[`Upper bound of $a$ minus LOWER bound of $b$: $${Fx(x+0.05)} - ${Fx(y-0.05)}$ M1`,`$= ${Fx(x-y+0.1,2)}$ A1`]],
@@ -21012,9 +21012,9 @@ return TD((()=>{
    {t:`a) $(x ${Sg(a)})(x ${Sg(b)})$`,m:2},
    {t:`b) $(x - ${c})^2$`,m:2},
    {t:`c) $${Bk(p,q)}${Bk(r,s)}$`,m:2}],
-  p:[['A','Two brackets',[`$x^2 ${Sg(b)}x ${Sg(a)}x ${Sg(a*b)}$ M1`,`$${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ A1`]],
+  p:[['A','Two brackets',[`$x^2 ${b===1?'+ ':b===-1?'- ':Sg(b)}x ${a===1?'+ ':a===-1?'- ':Sg(a)}x ${Sg(a*b)}$ M1`,`$${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ A1`]],
      ['B','Squaring a bracket',[`$(x - ${c})(x - ${c}) = x^2 - ${c}x - ${c}x + ${c*c}$ M1`,`$${Pl([1,'x^2'],[-2*c,'x'],[c*c,''])}$ A1`]],
-     ['C','Coefficients of x',[`$${p*r}x^2 ${Sg(p*s)}x ${Sg(q*r)}x ${Sg(q*s)}$ M1`,`$${Pl([p*r,'x^2'],[p*s+q*r,'x'],[q*s,''])}$ A1`]],
+     ['C','Coefficients of x',[`$${p*r===1?'':p*r}x^2 ${p*s===1?'+ ':p*s===-1?'- ':Sg(p*s)}x ${q*r===1?'+ ':q*r===-1?'- ':Sg(q*r)}x ${Sg(q*s)}$ M1`,`$${Pl([p*r,'x^2'],[p*s+q*r,'x'],[q*s,''])}$ A1`]],
      ['X','Mistakes and misconceptions',['Writing $(x - 3)^2 = x^2 + 9$ or $x^2 - 9$. Write the bracket out twice and expand.','Missing one of the four products. Use a grid or FOIL so every term meets every other term.','Sign errors when multiplying two negatives.']]]};
 }},
 {id:'g_dens',subj:'gcse',name:'Density and Pressure',sub:'Density = mass ÷ volume and pressure = force ÷ area',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -21119,7 +21119,7 @@ return TD((()=>{
   const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
 
   const [pw,lab,f]=Pick([2,'the square of $x$',x=>x*x],[3,'the cube of $x$',x=>x**3],[0.5,'the square root of $x$',x=>Math.sqrt(x)],[1,'$x$',x=>x]);
-  const x1=pw===0.5?Pick(4,9,16,25):RI(2,5),k=RI(2,9)*Pick(1,1,0.5),y1=k*f(x1),x2=pw===0.5?Pick(36,49,64,81,100):RI(6,10),y3=k*f(pw===0.5?Pick(4,9,16,25,36):RI(2,6));
+  const x1=pw===0.5?Pick(4,9,16,25):RI(2,5),k=RI(2,9)*Pick(1,1,0.5),y1=k*f(x1),x2=pw===0.5?Pick(36,49,64,81,100):RI(6,10),y3=k*f(pw===0.5?Pick(...[4,9,16,25,36].filter(v=>v!==x1)):Pick(...[2,3,4,5,6].filter(v=>v!==x1)));
   const ex=pw===1?'x':pw===0.5?'\\sqrt{x}':`x^{${pw}}`,inv=v=>pw===1?v/k:pw===2?Math.sqrt(v/k):pw===3?Math.cbrt(v/k):(v/k)**2;
   return{q:[`$y$ is directly proportional to ${lab}. When $x = ${x1}$, $y = ${Fx(y1)}$.`,
    {t:'a) Find a formula for $y$ in terms of $x$.',m:3},
@@ -22803,7 +22803,7 @@ return TD((()=>{
    {t:`c) A ladder ${lh} m long leans against a wall. The foot is ${lx} m from the wall. How high up the wall does it reach?`,m:3}],
   p:[['A','Hypotenuse',[`$x^2 = ${a}^2 + ${b}^2 = ${a*a+b*b}$ M1`,`$x = \\sqrt{${a*a+b*b}}$ M1`,`$x = ${F(c,1)}$ cm A1`]],
      ['B','Shorter side',[`$${h}^2 - ${s}^2 = ${h*h-s*s}$ M1`,`$\\sqrt{${h*h-s*s}}$ M1`,`$${F(o,1)}$ cm A1`]],
-     ['C','Ladder',[`$${lh}^2 - ${lx}^2 = ${Fx(lh*lh-lx*lx,4)}$ M1`,`$\\sqrt{${Fx(lh*lh-lx*lx,4)}}$ M1`,`$${F(Math.sqrt(lh*lh-lx*lx),2)}$ m A1`]],
+     ['C','Ladder',[`$${lh}^2 - ${lx}^2 = ${Fx(lh*lh-lx*lx,4)}$ M1`,`$\\sqrt{${Fx(lh*lh-lx*lx,4)}}$ M1`,`$${F(Math.sqrt(lh*lh-lx*lx),1)}$ m A1`]],
      ['X','Mistakes and misconceptions',['Adding the squares when finding a SHORTER side. Subtract from the hypotenuse squared.','Forgetting to square root at the end.','Squaring by doubling: $7^2$ is 49, not 14.']]]};
 }},
 {id:'g_q1',subj:'gcse',name:'Quartiles and Interquartile Range',sub:'Median, quartiles and IQR from a list, comparing data',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -23069,7 +23069,7 @@ return TD((()=>{
    {t:`a) The ratio of ${x} to ${y} is $${a} : ${b}$. There are ${diff} more ${a>b?x:y} than ${a>b?y:x}. How many ${x} and ${y} are there altogether?`,m:3},
    {t:`b) Paint is mixed from red and white in the ratio $${p} : ${q}$. ${p*v} ml of red is used. How much white is needed, and what is the total amount of paint?`,m:2},
    {t:`c) Write the ratio $${a} : ${b}$ in the form $1 : n$.`,m:1}],
-  p:[['A','Using the difference',[`Difference of ${Math.abs(a-b)} parts = ${diff}, so 1 part = ${u} M1`,`${x}: ${a*u}, ${y}: ${b*u} M1`,`Total ${(a+b)*u} A1`]],
+  p:[['A','Using the difference',[`Difference of ${Math.abs(a-b)} part${Math.abs(a-b)===1?"":"s"} = ${diff}, so 1 part = ${u} M1`,`${x}: ${a*u}, ${y}: ${b*u} M1`,`Total ${(a+b)*u} A1`]],
      ['B','Using one part',[`1 part = ${p*v} ÷ ${p} = ${v} ml; white = ${q*v} ml M1`,`Total ${(p+q)*v} ml A1`]],
      ['C','Form 1 : n',[`Divide both by ${a}: $1 : ${Fx(b/a,3)}${Number.isInteger(b/a*1000)?'':'\\ldots'}$ B1`]],
      ['X','Mistakes and misconceptions',['Treating the difference as the total and sharing it in the ratio.','Finding one part and forgetting to multiply by the number of parts.','In $1 : n$ form, dividing by the second number instead of the first.']]]};
@@ -23253,7 +23253,7 @@ return TD((()=>{
    {t:`b) $\\dfrac{${a2}}{${c}\\sqrt{${b2}}}$`,m:2},
    {t:`c) $\\dfrac{\\sqrt{${x}}}{\\sqrt{${y}}}$`,m:2}],
   p:[['A','Single surd',[`$\\dfrac{${a}}{\\sqrt{${b}}}\\times\\dfrac{\\sqrt{${b}}}{\\sqrt{${b}}} = \\dfrac{${a}\\sqrt{${b}}}{${b}}$ M1`,`$= ${SRf(a,b,b)}$ A1`]],
-     ['B','Surd with a number in front',[`$\\times\\dfrac{\\sqrt{${b2}}}{\\sqrt{${b2}}}$: $\\dfrac{${a2}\\sqrt{${b2}}}{${c*b2}}$ M1`,`$= ${SRf(a2,c*b2,b2)}$ A1`]],
+     ['B','Surd with a number in front',[`$\\times\\dfrac{\\sqrt{${b2}}}{\\sqrt{${b2}}}$: $\\dfrac{${a2===1?'':a2}\\sqrt{${b2}}}{${c*b2}}$ M1`,`$= ${SRf(a2,c*b2,b2)}$ A1`]],
      ['C','Surd over surd',[`$\\dfrac{\\sqrt{${x}}\\sqrt{${y}}}{${y}} = \\dfrac{\\sqrt{${x*y}}}{${y}}$ M1`,`$= ${SRf(ks,y,ms)}$ A1`]],
      ['X','Mistakes and misconceptions',['Multiplying only the bottom by $\\sqrt{b}$. Top and bottom must both be multiplied.','Thinking $\\sqrt{5}\\times\\sqrt{5} = 25$. It is 5.','Not simplifying at the end, e.g. leaving $\\tfrac{6\\sqrt{3}}{3}$ instead of $2\\sqrt{3}$.']]]};
 }},
@@ -23331,7 +23331,7 @@ return TD((()=>{
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
   const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
   const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
-  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2)),Mz=x=>Math.abs(x-Math.round(x))<1e-9?Nt(String(Math.round(x))):Nt(F(x,2));
   const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
   const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
   const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
@@ -23352,12 +23352,12 @@ return TD((()=>{
   const o3=RI(10,90)*5,n3=o3*1.2;
   const [it1,it2,it3]=[Pick('A house rent','A gym membership','A season ticket'),Pick('a coat','a bike','a television'),Pick('a washing machine','a laptop','a sofa')];
   return{q:['Show your working for each part.',
-   {t:`a) ${it1} went up by ${p}%. It now costs £${Nt(Fx(n1,2))}. What did it cost before the increase?`,m:3},
-   {t:`b) In a sale, prices are reduced by ${q}%. The sale price of ${it2} is £${Nt(Fx(n2,2))}. Work out the price before the sale.`,m:3},
-   {t:`c) The price of ${it3} is £${Nt(Fx(n3,2))}, including VAT at 20%. Work out the price without VAT.`,m:2}],
-  p:[['A','After an increase',[`£${Nt(Fx(n1,2))} is ${100+p}% of the original M1`,`$${Fx(n1,2)} \\div ${Fx(1+p/100)}$ M1`,`£${Nt(Fx(o1,2))} A1`]],
-     ['B','After a decrease',[`£${Nt(Fx(n2,2))} is ${100-q}% of the original M1`,`$${Fx(n2,2)} \\div ${Fx(1-q/100)}$ M1`,`£${Nt(Fx(o2,2))} A1`]],
-     ['C','Removing VAT',[`$${Fx(n3,2)} \\div 1.2$ M1`,`£${Nt(Fx(o3,2))} A1`]],
+   {t:`a) ${it1} went up by ${p}%. It now costs £${Mz(n1)}. What did it cost before the increase?`,m:3},
+   {t:`b) In a sale, prices are reduced by ${q}%. The sale price of ${it2} is £${Mz(n2)}. Work out the price before the sale.`,m:3},
+   {t:`c) The price of ${it3} is £${Mz(n3)}, including VAT at 20%. Work out the price without VAT.`,m:2}],
+  p:[['A','After an increase',[`£${Mz(n1)} is ${100+p}% of the original M1`,`$${Fx(n1,2)} \\div ${Fx(1+p/100)}$ M1`,`£${Mz(o1)} A1`]],
+     ['B','After a decrease',[`£${Mz(n2)} is ${100-q}% of the original M1`,`$${Fx(n2,2)} \\div ${Fx(1-q/100)}$ M1`,`£${Mz(o2)} A1`]],
+     ['C','Removing VAT',[`$${Fx(n3,2)} \\div 1.2$ M1`,`£${Mz(o3)} A1`]],
      ['X','Mistakes and misconceptions',['Taking the percentage off the new price. The percentage is of the ORIGINAL amount, so you must divide by the multiplier.','Dividing by 0.2 or 1.02 for a 20% increase. The multiplier is 1.2.','Not checking: increase your answer by the percentage and you should get back to the price given.']]]};
 }},
 {id:'g_rnd1',subj:'gcse',name:'Rounding 1',sub:'Significant figures and decimal places',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -23465,7 +23465,7 @@ return TD((()=>{
    {t:`c) An investment of £${Nt(A)} grows to £${Nt(Bv)} after ${nn} years of compound interest. Work out the annual interest rate.`,m:3}],
   p:[['A','Growth',[`Multiplier $${Fx(1+r/100)}$ M1`,`$${P0}\\times ${Fx(1+r/100)}^{${n}} = ${F(Pn,1)}$ M1`,`${Nt(Math.floor(Pn))} ${u} (round down: you cannot have part of one) A1`]],
      ['B','Overall change',[`$${Fx(1+a/100)}\\times ${Fx(1-b/100)} = ${Fx(ov)}$ M1`,`${ov>=1?'An increase':'A decrease'} of ${Fx(Math.abs(ov-1)*100)}%${ov===1?' (no change)':''} A1`]],
-     ['C','Finding the rate',[`$${A}\\times m^{${nn}} = ${Bv}$, so $m^{${nn}} = ${F(Bv/A,4)}$ M1`,`$m = \\sqrt[${nn}]{${F(Bv/A,4)}} = ${F((Bv/A)**(1/nn),4)}$ M1`,`Rate $= ${rr}\\%$ A1`]],
+     ['C','Finding the rate',[`$${A}\\times m^{${nn}} = ${Bv}$, so $m^{${nn}} = ${F(Bv/A,4)}$ M1`,`$m = \\sqrt${nn===2?'':`[${nn}]`}{${F(Bv/A,4)}} = ${F((Bv/A)**(1/nn),4)}$ M1`,`Rate $= ${rr}\\%$ A1`]],
      ['X','Mistakes and misconceptions',['Adding the percentages: +20% then −20% is not 0%. It is a 4% decrease ($1.2\\times 0.8 = 0.96$).','Multiplying by $r\\times n$ (simple interest) instead of raising the multiplier to the power $n$.','In part c, dividing the total growth by the number of years instead of taking the $n$th root.']]]};
 }},
 {id:'g_samp',subj:'gcse',name:'Sampling and Data',sub:'Types of data, bias, stratified samples and questionnaires',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -23552,7 +23552,7 @@ return TD((()=>{
   const R2D=Math.PI/180,sinD=x=>Math.sin(x*R2D),cosD=x=>Math.cos(x*R2D),tanD=x=>Math.tan(x*R2D),asinD=x=>Math.asin(x)/R2D,acosD=x=>Math.acos(x)/R2D,atanD=x=>Math.atan(x)/R2D;
   const ORI=(pts,pad=45)=>{const k=RI(0,7),m=pts.map(([x,y])=>{let a=x,b=y;if(k&1)a=-a;if(k&2)b=-b;if(k&4)[a,b]=[b,a];return[a,b]}),mx=Math.min(...m.map(p=>p[0])),my=Math.min(...m.map(p=>p[1])),r=m.map(([a,b])=>[a-mx+pad+30,b-my+pad]);r.w=Math.max(...r.map(p=>p[0]))+pad+50;r.h=Math.max(...r.map(p=>p[1]))+pad;return r};
 
-  const pos=Math.random()<0.6,m=pos?RI(2,5):-RI(2,5),c=pos?RI(5,20):RI(60,90),xs=Shuf([2,4,5,6,8,9,10,12,13,15]).slice(0,8).sort((a,b)=>a-b),ys=xs.map(x=>Math.round(m*x+c+RI(-4,4))),ox=Pick(3,7,11),oy=Math.round(m*ox+c+(pos?-25:25));
+  const pos=Math.random()<0.6,m=pos?RI(2,5):-RI(2,5),c=pos?RI(5,20):RI(Math.max(60,-m*15+12),Math.max(90,-m*15+30)),xs=Shuf([2,4,5,6,8,9,10,12,13,15]).slice(0,8).sort((a,b)=>a-b),ys=xs.map(x=>Math.round(m*x+c+RI(-4,4))),ox=Pick(3,7,11),oy=Math.round(m*ox+c+(pos&&m*ox+c>=30?-25:25));
   const [xl,yl]=pos?Pick(['Hours revised','Test score'],['Temperature (°C)','Ice creams sold']):Pick(['Age of car (years)','Value (£100s)'],['Hours on phone','Hours of sleep ×10']);
   const W=300,H=180,X=x=>30+x*16,Y=y=>H-20-(y-Math.min(...ys,oy)+5)*(H-40)/(Math.max(...ys,oy)-Math.min(...ys,oy)+10);
   const svg=SV(W,H,`<line x1="30" y1="${H-20}" x2="${W-10}" y2="${H-20}"/><line x1="30" y1="${H-20}" x2="30" y2="10"/>${xs.map((x,i)=>`<text x="${X(x)}" y="${Y(ys[i])+5}" fill="currentColor" stroke="none" text-anchor="middle">×</text>`).join('')}<text x="${X(ox)}" y="${Y(oy)+5}" fill="currentColor" stroke="none" text-anchor="middle">×</text>${TX(W/2,H-3,xl)}`);
@@ -24377,7 +24377,7 @@ return TD((()=>{
   return{q:['Expand and simplify.',
    {t:`a) $(x ${Sg(a)})(x ${Sg(b)})(x ${Sg(c)})$`,m:3},
    {t:`b) $(x ${Sg(q)})(x ${Sg(r)})${Bk(p,s)}$`,m:3}],
-  p:[['A','Three brackets',[`First two: $${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ M1`,`Multiply by $(x ${Sg(c)})$: $x^3 ${Sg(a+b)}x^2 ${Sg(a*b)}x ${Sg(c)}x^2 ${Sg(c*(a+b))}x ${Sg(a*b*c)}$ M1`,`$${Pl([1,'x^3'],[a+b+c,'x^2'],[a*b+b*c+c*a,'x'],[a*b*c,''])}$ A1`]],
+  p:[['A','Three brackets',[`First two: $${Pl([1,'x^2'],[a+b,'x'],[a*b,''])}$ M1`,`Multiply by $(x ${Sg(c)})$: $${Pl([1,'x^3'],[a+b,'x^2'],[a*b,'x'],[c,'x^2'],[c*(a+b),'x'],[a*b*c,''])}$ M1`,`$${Pl([1,'x^3'],[a+b+c,'x^2'],[a*b+b*c+c*a,'x'],[a*b*c,''])}$ A1`]],
      ['B','With a coefficient',[`First two: $${Pl([1,'x^2'],[q+r,'x'],[q*r,''])}$ M1`,`Multiply each term by $${p}x$ and by $${s}$ M1`,`$${Pl([res[0],'x^3'],[res[1],'x^2'],[res[2],'x'],[res[3],''])}$ A1`]],
      ['X','Mistakes and misconceptions',['Trying to multiply all three brackets at once. Expand two first, then multiply by the third.','Losing terms: multiplying a three-term bracket by a two-term bracket gives SIX terms before simplifying.','Sign errors when collecting like terms.']]]};
 }},
@@ -24507,7 +24507,7 @@ return TD((()=>{
    {t:'c) Prove that MD is parallel to OB.',m:3}],
   p:[['A','AB',['$\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}$ B1']],
      ['B','OM',['$\\overrightarrow{OM} = \\mathbf{a} + \\tfrac{1}{2}(\\mathbf{b} - \\mathbf{a})$ M1','$= \\tfrac{1}{2}\\mathbf{a} + \\tfrac{1}{2}\\mathbf{b}$ A1']],
-     ['C','Parallel',[`$\\overrightarrow{OD} = \\mathbf{a} + \\tfrac{1}{2}(${k}\\mathbf{b} - \\mathbf{a}) = \\tfrac{1}{2}\\mathbf{a} + ${Fr(k,2)}\\mathbf{b}$ M1`,`$\\overrightarrow{MD} = \\overrightarrow{OD} - \\overrightarrow{OM} = ${Fr(half,2)}\\mathbf{b}$ M1`,'$\\overrightarrow{MD}$ is a multiple of $\\mathbf{b}$, so MD is parallel to OB C1']],
+     ['C','Parallel',[`$\\overrightarrow{OD} = \\mathbf{a} + \\tfrac{1}{2}(${k}\\mathbf{b} - \\mathbf{a}) = \\tfrac{1}{2}\\mathbf{a} + ${Fr(k,2)}\\mathbf{b}$ M1`,`$\\overrightarrow{MD} = \\overrightarrow{OD} - \\overrightarrow{OM} = ${Fr(half,2)==='1'?'':Fr(half,2)}\\mathbf{b}$ M1`,'$\\overrightarrow{MD}$ is a multiple of $\\mathbf{b}$, so MD is parallel to OB C1']],
      ['X','Mistakes and misconceptions',['Writing $\\overrightarrow{AB} = \\mathbf{a} - \\mathbf{b}$. Go from A back to O, then to B: $-\\mathbf{a} + \\mathbf{b}$.','Saying "parallel" without showing one vector is a multiple of the other.','Forgetting that a midpoint means HALF of the vector along the line.']]]};
 }},
 {id:'g_venn',subj:'gcse',name:'Venn Diagrams',sub:'Venn diagrams, set notation and probabilities',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -26949,7 +26949,7 @@ return TD((()=>{
   let a,b;do{a=RI(11,79);b=RI(2,9)*10}while(a>=b||a%10===0);
   const f=Fn(a,b),o=Shuf([Fr(a,b),Fr(b,a),Fr(a,10*b),Fr(10*a,b)]).filter((x,i,s)=>s.indexOf(x)===i);
   return{q:[{t:`What is ${a/100} as a fraction of ${b/100}?`,m:1},`Choose from: $${o.join('\\quad ')}$`],
-  p:[['A','Answer',[`$\\dfrac{${a/100}}{${b/100}} = \\dfrac{${a}}{${b}} = ${Fl(f)}$ B1`]],['X','Mistakes and misconceptions',[`Writing it upside down: ${b/100} as a fraction of ${a/100}.`,'Multiplying top and bottom by different powers of 10.','Not simplifying the fraction.']]]};
+  p:[['A','Answer',[`$\\dfrac{${a/100}}{${b/100}} = \\dfrac{${a}}{${b}}${Fl(f)===Fr(a,b)&&f[0]===a?'':' = '+Fl(f)}$ B1`]],['X','Mistakes and misconceptions',[`Writing it upside down: ${b/100} as a fraction of ${a/100}.`,'Multiplying top and bottom by different powers of 10.','Not simplifying the fraction.']]]};
 }},
 {id:'j22_1h_03',subj:'gcse',name:'Percentage Multipliers (AQA Jun 2022 1H Q3)',sub:'Based on AQA June 2022 Paper 1H Q3',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -27799,7 +27799,7 @@ return TD((()=>{
   let a,b,c,d;do{a=RI(2,9);b=RI(1,8);c=RI(1,a);d=RI(0,b-1)}while(a===c&&b===d||a-c<0||b-d<=0);
   const p=a-c,q=b-d,n=10*p+q-p;
   return{q:[{t:`Work out $0.${a}\\dot{${b}} - 0.${c}\\dot{${d}}$. Give your answer as a fraction in its simplest form.`,m:5}],
-  p:[['A','Answer',[`$0.${a}${b}${b}${b}\\ldots - 0.${c}${d}${d}${d}\\ldots = 0.${p}${q}${q}${q}\\ldots = 0.${p}\\dot{${q}}$ M1`,`Let $x = 0.${p}\\dot{${q}}$: $100x = ${p}${q}.${q}${q}\\ldots$, $10x = ${p}.${q}${q}\\ldots$ M1`,`$90x = ${10*p+q} - ${p} = ${n}$ M1`,`$x = \\dfrac{${n}}{90}$ A1`,...(Fr(n,90)===`\\dfrac{${n}}{90}`?['Already in its simplest form A1']:[`$= ${Fr(n,90)}$ A1`])]],['X','Mistakes and misconceptions',['Subtracting without lining up the recurring digits.','Using 99x when only one digit recurs.','Not simplifying the final fraction.']]]};
+  p:[['A','Answer',[`$0.${a}${b}${b}${b}\\ldots - 0.${c}${d}${d}${d}\\ldots = 0.${p}${q}${q}${q}\\ldots = 0.${p}\\dot{${q}}$ M1`,`Let $x = 0.${p}\\dot{${q}}$: $100x = ${p||''}${q}.${q}${q}\\ldots$, $10x = ${p}.${q}${q}\\ldots$ M1`,`$90x = ${10*p+q} - ${p} = ${n}$ M1`,`$x = \\dfrac{${n}}{90}$ A1`,...(Fr(n,90)===`\\dfrac{${n}}{90}`?['Already in its simplest form A1']:[`$= ${Fr(n,90)}$ A1`])]],['X','Mistakes and misconceptions',['Subtracting without lining up the recurring digits.','Using 99x when only one digit recurs.','Not simplifying the final fraction.']]]};
 }},
 {id:'j22_1h_23',subj:'gcse',name:'Regions from Inequalities (AQA Jun 2022 1H Q23)',sub:'Based on AQA June 2022 Paper 1H Q23',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -29521,7 +29521,7 @@ return TD((()=>{
   const b=-(r1+r2),c=r1*r2,tx=(r1+r2)/2,ty=tx*tx+b*tx+c,lin=Pl([b,'x'],[c,'']),eq='x^2'+(lin[0]==='-'?' - '+lin.slice(1):' + '+lin);
   const X=x=>150+(x-tx)*20,Y=y=>30-(y-0)*120/Math.abs(ty)*0.8;const p=[];for(let x=tx-6;x<=tx+6;x+=0.1){const y=x*x+b*x+c;if(y<=12)p.push(X(x).toFixed(1)+','+(40-y*130/Math.abs(ty)).toFixed(1))}
   return{q:[`Here is a sketch of the curve $y = ${eq}$, with turning point T.`,SV(300,190,`<line x1="20" y1="40" x2="280" y2="40"/><line x1="${X(0)}" y1="5" x2="${X(0)}" y2="185"/><polyline points="${p.join(' ')}" stroke-width="2"/>`+TX(X(tx),40+130+18,'T')),{t:`a) Write down the two roots of $${eq} = 0$`,m:1},{t:'b) Work out the coordinates of T.',m:2}],
-  p:[['A','Part a',[`$(x ${Sg(-r1)})(x ${Sg(-r2)}) = 0$, so x = ${r1} and x = ${r2} B1`]],['B','Part b',[`x-coordinate halfway between the roots: (${r1} + ${r2}) ÷ 2 = ${tx} M1`,`y = ${tx}² ${Sg(b)} × ${tx} ${Sg(c)} = ${ty}, so T = (${tx}, ${ty}) A1`]],['X','Mistakes and misconceptions',['Giving the roots with the wrong signs.','Using the y-intercept as the turning point.','Forgetting the turning point is halfway between the roots.']]]};
+  p:[['A','Part a',[`$(x ${Sg(-r1)})(x ${Sg(-r2)}) = 0$, so x = ${r1} and x = ${r2} B1`]],['B','Part b',[`x-coordinate halfway between the roots: (${r1} + ${r2}) ÷ 2 = ${tx} M1`,`y = ${tx<0?`(${tx})`:tx}² ${Sg(b)} × ${tx<0?`(${tx})`:tx} ${Sg(c)} = ${ty}, so T = (${tx}, ${ty}) A1`]],['X','Mistakes and misconceptions',['Giving the roots with the wrong signs.','Using the y-intercept as the turning point.','Forgetting the turning point is halfway between the roots.']]]};
 }},
 {id:'j22_3h_07',subj:'gcse',name:'Arithmetic and Geometric Sequences (AQA Jun 2022 3H Q7)',sub:'Based on AQA June 2022 Paper 3H Q7',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -31428,7 +31428,7 @@ return TD((()=>{
   const GRID=(x0,x1,y0,y1,s=24,pad=24)=>{const W=(x1-x0)*s+2*pad,H=(y1-y0)*s+2*pad,X=x=>pad+(x-x0)*s,Y=y=>pad+(y1-y)*s;let b='';for(let x=x0;x<=x1;x++)b+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke-width="0.5" opacity=".35"/>`;for(let y=y0;y<=y1;y++)b+=`<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke-width="0.5" opacity=".35"/>`;if(x0<=0&&x1>=0)b+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}"/>`;if(y0<=0&&y1>=0)b+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}"/>`;for(let x=x0;x<=x1;x++)if(x)b+=`<text x="${X(x)}" y="${Y(0)+14}" fill="currentColor" stroke="none" text-anchor="middle" font-size="11">${x<0?'−'+(-x):x}</text>`;for(let y=y0;y<=y1;y++)if(y)b+=`<text x="${X(0)-5}" y="${Y(y)+4}" fill="currentColor" stroke="none" text-anchor="end" font-size="11">${y<0?'−'+(-y):y}</text>`;b+=`<text x="${X(x1)+10}" y="${Y(0)+4}" fill="currentColor" stroke="none" font-style="italic">x</text><text x="${X(0)}" y="${Y(y1)-8}" fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">y</text>`;return{W,H,X,Y,b}};
   const VENN=(reg,lab='')=>{const u='v'+Math.random().toString(36).slice(2,8);const A='<circle cx="62" cy="55" r="32"/>',B='<circle cx="98" cy="55" r="32"/>';let d=`<defs><clipPath id="${u}a">${A}</clipPath><clipPath id="${u}b">${B}</clipPath><mask id="${u}na"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="62" cy="55" r="32" fill="black"/></mask><mask id="${u}nb"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="98" cy="55" r="32" fill="black"/></mask></defs>`,sh='',f='fill="currentColor" fill-opacity=".28" stroke="none"';if(reg.includes('ab'))sh+=`<g clip-path="url(#${u}a)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('a_'))sh+=`<g mask="url(#${u}nb)"><circle cx="62" cy="55" r="32" ${f}/></g>`;if(reg.includes('_b'))sh+=`<g mask="url(#${u}na)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('__'))sh+=`<g mask="url(#${u}na)"><g mask="url(#${u}nb)"><rect x="8" y="10" width="144" height="92" ${f}/></g></g>`;return`<svg viewBox="0 0 160 125" style="width:150px;display:inline-block;margin:4px 10px 4px 0;vertical-align:top" fill="none" stroke="currentColor" stroke-width="1.4">${d}${sh}<rect x="8" y="10" width="144" height="92"/>${A}${B}<text x="40" y="30" fill="currentColor" stroke="none" font-size="13">A</text><text x="114" y="30" fill="currentColor" stroke="none" font-size="13">B</text><text x="12" y="8" fill="currentColor" stroke="none" font-size="12">ξ</text><text x="80" y="120" fill="currentColor" stroke="none" font-size="14" text-anchor="middle">${lab}</text></svg>`};
 
-  const x=Pick(30,60),b=RI(1,3),a=2+b*(x===30?1:3);
+  const x=Pick(30,60),b=RI(1,3),a=2+2*b*(x===30?1:3);
   return{q:[{t:`Show that $\\dfrac{${a}\\sin 30° - \\tan 45°}{${2*b}\\cos 30°}$ can be written as tan x, where x is an acute angle.`,m:4}],
   p:[['A','Solution',[`$${a} \\times \\dfrac{1}{2} - 1 = ${a/2-1}$ M1`,`$${2*b} \\times \\dfrac{\\sqrt{3}}{2} = ${b>1?b:''}\\sqrt{3}$ M1`,`$\\dfrac{${a/2-1}}{${b>1?b:''}\\sqrt{3}} = ${x===30?'\\dfrac{1}{\\sqrt{3}}':'\\sqrt{3}'}$ M1`,`$= \\tan ${x}°$ A1`]],['X','Mistakes and misconceptions',['Mixing up sin 30° and cos 30°.','tan 45° = 1, not 0.','Not rationalising or simplifying to recognise the exact value.']]]};
 }},
@@ -32377,7 +32377,7 @@ return TD((()=>{
 
   const P0=RI(4,20)*100,y=RI(2,5),tg=RDv(P0*(1+RI(5,25)/100),-1),r=((tg/P0)**(1/y)-1)*100,ru=Math.ceil(r*10-1e-9)/10,[who]=Pick(['Magana'],['Femi'],['Lucy']);
   return{q:[`${who} puts ${Mo(P0)} into an account that pays compound interest. ${who} wants at least ${Mo(tg)} after ${y} years.`,{t:'Work out, to 1 decimal place, the minimum annual interest rate needed.',m:3}],
-  p:[['A','Solution',[`$${P0} \\times m^${y} = ${tg}$, $m = \\sqrt[${y}]{${Fx(tg/P0,6)}} = ${F(1+r/100,5)}$ M1`,`Rate $= ${F(r,3)}\\%$ M1`,`${F(ru,1)}% (${F(ru-0.1,1)}% would not be enough) A1`]],['X','Mistakes and misconceptions',['Using simple interest.',`Rounding ${F(r,3)} down to ${F(Math.floor(r*10)/10,1)}%, which is not enough.`,`Dividing the total increase by ${y}.`]]]};
+  p:[['A','Solution',[`$${P0} \\times m^${y} = ${tg}$, $m = \\sqrt${y===2?'':`[${y}]`}{${Fx(tg/P0,6)}} = ${F(1+r/100,5)}$ M1`,`Rate $= ${F(r,3)}\\%$ M1`,`${F(ru,1)}% (${F(ru-0.1,1)}% would not be enough) A1`]],['X','Mistakes and misconceptions',['Using simple interest.',`Rounding ${F(r,3)} down to ${F(Math.floor(r*10)/10,1)}%, which is not enough.`,`Dividing the total increase by ${y}.`]]]};
 }},
 {id:'j23_2h_22',subj:'gcse',name:'Iterative Formulae (AQA Jun 2023 2H Q22)',sub:'Based on AQA June 2023 Paper 2H Q22',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -32881,7 +32881,7 @@ return TD((()=>{
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
   const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
   const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
-  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2)),Mz=x=>Math.abs(x-Math.round(x))<1e-9?Nt(String(Math.round(x))):Nt(F(x,2));
   const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
   const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
   const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
@@ -32913,7 +32913,7 @@ return TD((()=>{
 
   let p,q,k,T,each,th;do{p=RI(1,4);q=RI(3,7);k=RI(3,5);T=(p+q)*k*RI(10,40)*5;each=T*q/(p+q)/k;th=Math.round(each/10)*10+Pick(-10,10)}while(gcd(p,q)>1||th===each);const [who]=Pick(['Jing'],['Sam'],['Ayo']);
   return{q:[`${who} has £${Nt(T)}. ${who} saves some and gives the rest to ${k} brothers, sharing equally.`,`money saved : money given to brothers = ${p} : ${q}`,{t:`Does each brother receive more than £${th}? You must show your working.`,m:4}],
-  p:[['A','Solution',[`1 part = ${Nt(T)} ÷ ${p+q} = £${T/(p+q)} M1`,`Given to brothers = ${q} × ${T/(p+q)} = £${T*q/(p+q)} M1`,`Each brother: ${T*q/(p+q)} ÷ ${k} = £${Fx(each,2)} M1`,`${each>th?'Yes':'No'} A1`]],['X','Mistakes and misconceptions',[`Dividing £${Nt(T)} by ${k} straight away.`,`Using ${p} parts instead of ${q} for the brothers.`,`Dividing by ${p+q} brothers instead of ${k}.`]]]};
+  p:[['A','Solution',[`1 part = ${Nt(T)} ÷ ${p+q} = £${T/(p+q)} M1`,`Given to brothers = ${q} × ${T/(p+q)} = £${T*q/(p+q)} M1`,`Each brother: ${T*q/(p+q)} ÷ ${k} = £${Mz(each)} M1`,`${each>th?'Yes':'No'} A1`]],['X','Mistakes and misconceptions',[`Dividing £${Nt(T)} by ${k} straight away.`,`Using ${p} parts instead of ${q} for the brothers.`,`Dividing by ${p+q} brothers instead of ${k}.`]]]};
 }},
 {id:'j23_3h_09',subj:'gcse',name:'Pie Chart Differences (AQA Jun 2023 3H Q9)',sub:'Based on AQA June 2023 Paper 3H Q9',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -33541,7 +33541,7 @@ return TD((()=>{
 
   const ab=RI(20,45),bc=RI(40,80),th=RI(55,100),B=180-th,ca=Math.sqrt(ab*ab+bc*bc-2*ab*bc*cosD(B)),Cang=asinD(ab*sinD(B)/ca),br=180+th-Cang;
   return{q:[`A boat sails ${ab} km due North from A to B. It then sails ${bc} km from B to C on a bearing of ${String(th).padStart(3,'0')}°, and then back to A.`,{t:`a) Show that the distance from C to A is ${Math.round(ca)} km to the nearest km. You must show your working.`,m:2},{t:'b) Work out the bearing of A from C.',m:4}],
-  p:[['A','Part a',[`Angle ABC = 180° − ${th}° = ${B}° B1`,`$CA^2 = ${ab}^2 + ${bc}^2 - 2 \\times ${ab} \\times ${bc} \\times \\cos ${B}° = ${F(ca*ca,1)}$, $CA = ${F(ca,2)}$ km M1`]],['B','Part b',[`$\\sin C = \\dfrac{${ab} \\sin ${B}°}{${F(ca,2)}}$ M1`,`Angle BCA = ${F(Cang,1)}° A1`,`Bearing of B from C = ${180+th}° M1`,`Bearing of A from C = ${180+th} − ${F(Cang,1)} = ${F(br,0).padStart(3,'0')}° A1`]],['X','Mistakes and misconceptions',[`Using ${th}° as the angle inside the triangle.`,'Measuring bearings anticlockwise.','Rounding CA to 79 before using it again.']]]};
+  p:[['A','Part a',[`Angle ABC = 180° − ${th}° = ${B}° B1`,`$CA^2 = ${ab}^2 + ${bc}^2 - 2 \\times ${ab} \\times ${bc} \\times \\cos ${B}° = ${F(ca*ca,1)}$, $CA = ${F(ca,2)}$ km M1`,`$= ${Math.round(ca)}$ km to the nearest km A1`]],['B','Part b',[`$\\sin C = \\dfrac{${ab} \\sin ${B}°}{${F(ca,2)}}$ M1`,`Angle BCA = ${F(Cang,1)}° A1`,`Bearing of B from C = ${180+th}° M1`,`Bearing of A from C = ${180+th} − ${F(Cang,1)} = ${F(br,0).padStart(3,'0')}° A1`]],['X','Mistakes and misconceptions',[`Using ${th}° as the angle inside the triangle.`,'Measuring bearings anticlockwise.','Rounding CA to 79 before using it again.']]]};
 }},
 {id:'j24_1h_01',subj:'gcse',name:'Order of Operations (AQA Jun 2024 1H Q1)',sub:'Based on AQA June 2024 Paper 1H Q1 · non-calculator',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -33786,9 +33786,9 @@ return TD((()=>{
   const GRID=(x0,x1,y0,y1,s=24,pad=24)=>{const W=(x1-x0)*s+2*pad,H=(y1-y0)*s+2*pad,X=x=>pad+(x-x0)*s,Y=y=>pad+(y1-y)*s;let b='';for(let x=x0;x<=x1;x++)b+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke-width="0.5" opacity=".35"/>`;for(let y=y0;y<=y1;y++)b+=`<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke-width="0.5" opacity=".35"/>`;if(x0<=0&&x1>=0)b+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}"/>`;if(y0<=0&&y1>=0)b+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}"/>`;for(let x=x0;x<=x1;x++)if(x)b+=`<text x="${X(x)}" y="${Y(0)+14}" fill="currentColor" stroke="none" text-anchor="middle" font-size="11">${x<0?'−'+(-x):x}</text>`;for(let y=y0;y<=y1;y++)if(y)b+=`<text x="${X(0)-5}" y="${Y(y)+4}" fill="currentColor" stroke="none" text-anchor="end" font-size="11">${y<0?'−'+(-y):y}</text>`;b+=`<text x="${X(x1)+10}" y="${Y(0)+4}" fill="currentColor" stroke="none" font-style="italic">x</text><text x="${X(0)}" y="${Y(y1)-8}" fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">y</text>`;return{W,H,X,Y,b}};
   const VENN=(reg,lab='')=>{const u='v'+Math.random().toString(36).slice(2,8);const A='<circle cx="62" cy="55" r="32"/>',B='<circle cx="98" cy="55" r="32"/>';let d=`<defs><clipPath id="${u}a">${A}</clipPath><clipPath id="${u}b">${B}</clipPath><mask id="${u}na"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="62" cy="55" r="32" fill="black"/></mask><mask id="${u}nb"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="98" cy="55" r="32" fill="black"/></mask></defs>`,sh='',f='fill="currentColor" fill-opacity=".28" stroke="none"';if(reg.includes('ab'))sh+=`<g clip-path="url(#${u}a)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('a_'))sh+=`<g mask="url(#${u}nb)"><circle cx="62" cy="55" r="32" ${f}/></g>`;if(reg.includes('_b'))sh+=`<g mask="url(#${u}na)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('__'))sh+=`<g mask="url(#${u}na)"><g mask="url(#${u}nb)"><rect x="8" y="10" width="144" height="92" ${f}/></g></g>`;return`<svg viewBox="0 0 160 125" style="width:150px;display:inline-block;margin:4px 10px 4px 0;vertical-align:top" fill="none" stroke="currentColor" stroke-width="1.4">${d}${sh}<rect x="8" y="10" width="144" height="92"/>${A}${B}<text x="40" y="30" fill="currentColor" stroke="none" font-size="13">A</text><text x="114" y="30" fill="currentColor" stroke="none" font-size="13">B</text><text x="12" y="8" fill="currentColor" stroke="none" font-size="12">ξ</text><text x="80" y="120" fill="currentColor" stroke="none" font-size="14" text-anchor="middle">${lab}</text></svg>`};
 
-  const y0=RI(2014,2016),v=[RI(20,40)];const d=[5,8,10,10,8,6,4];for(let i=0;i<7;i++)v.push(v[i]+d[i]+RI(-1,1));const est=v[7]+RI(1,4);
+  const y0=RI(2014,2016),v=[RI(20,40)];const d=[5,8,10,10,8,6,4];for(let i=0;i<7;i++)v.push(v[i]+d[i]+RI(-1,1));const dl=v[7]-v[6],est=v[7]+Math.max(1,dl-1);
   return{q:['The table shows the number of workers at a company.',TB(['Year',...v.map((_,i)=>String(y0+i))],[['Workers',...v]]),{t:'a) Describe how to complete a time-series graph.',m:2},{t:`b) Estimate the number of workers in ${y0+8}.`,m:1}],
-  p:[['A','Graph',['Plot each point and join with straight lines B2']],['B','Estimate',[`About ${est} (growth is slowing, so a little more than ${v[7]}) B1`]],['X','Mistakes and misconceptions',['Assuming the growth stays the same as the early years.','Drawing a curve of best fit instead of joining points.','Misreading the years.']]]};
+  p:[['A','Graph',['Plot each point and join with straight lines B2']],['B','Estimate',[`About ${est}: growth is slowing and the last rise was ${dl}, so add a little less than that (accept ${v[7]+1} to ${v[7]+Math.max(dl,2)}) B1`]],['X','Mistakes and misconceptions',['Assuming the growth stays the same as the early years.','Drawing a curve of best fit instead of joining points.','Misreading the years.']]]};
 }},
 {id:'j24_1h_07',subj:'gcse',name:'Cones and Estimating with Pi (AQA Jun 2024 1H Q7)',sub:'Based on AQA June 2024 Paper 1H Q7',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -34164,7 +34164,7 @@ return TD((()=>{
   const a=Pick(1.9,2.1,1.8),p=Pick(5,6,7),b=Pick(6.9,7.1,5.9),c=RI(3,8),cu=Pick(1000350,999800,8000200,27000500),cr=Math.round(Math.cbrt(cu));
   const A=Math.round(a)**p+Math.round(b)**2,B=c*cr;
   return{q:[{t:`a) Between which two consecutive integers does $\\sqrt{${n}}$ lie?`,m:1},{t:`b) Use approximations to show that $${a}^{${p}} + ${b}^2 < ${c}\\times\\sqrt[3]{${Nc(cu)}}$`,m:3}],
-  p:[['A','Part a',[`${lo} and ${lo+1} (since ${lo*lo} < ${n} < ${(lo+1)**2}) B1`]],['B','Part b',[`$${a}^{${p}} + ${b}^2 \\approx ${Math.round(a)}^{${p}} + ${Math.round(b)}^2 = ${A}$ M1`,`$\\sqrt[3]{${Nc(cu)}} \\approx ${cr}$, so B $\\approx ${B}$ M1`,`${A} < ${B} A1`]],['X','Mistakes and misconceptions',['Giving the square root instead of the integers.','Rounding powers badly: 2⁷ = 128.','Cube root of 1 000 000 is 100.']]]};
+  p:[['A','Part a',[`${lo} and ${lo+1} (since ${lo*lo} < ${n} < ${(lo+1)**2}) B1`]],['B','Part b',[`$${a}^{${p}} + ${b}^2 \\approx ${Math.round(a)}^{${p}} + ${Math.round(b)}^2 = ${A}$ M1`,`$\\sqrt[3]{${Nc(cu)}} \\approx ${cr}$, so the right-hand side $\\approx ${B}$ M1`,`${A} < ${B} A1`]],['X','Mistakes and misconceptions',['Giving the square root instead of the integers.','Rounding powers badly: 2⁷ = 128.','Cube root of 1 000 000 is 100.']]]};
 }},
 {id:'j24_1h_16',subj:'gcse',name:'Comparing with Median and IQR (AQA Jun 2024 1H Q16)',sub:'Based on AQA June 2024 Paper 1H Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -35571,7 +35571,7 @@ return TD((()=>{
   const T=RI(18,24),h=Pick(4,5,6),x2=2*h,r=Pick(2,3);
   const k=T*h,y1=k/x2,A=T*r,y2=A/(r*r);
   return{q:[`A room is kept at ${T}°C for ${h} hours, then the heating is turned off. The temperature is y°C after x hours.`,{t:`a) Assume the curved part has equation $y = \\dfrac{k}{x}$. Work out y when $x = ${x2}$.`,m:2},{t:`b) In fact the curved part is $y = A\\times\\left(\\dfrac{1}{${r}}\\right)^{\\frac{x}{${h}}}$. How does this change the value of y when $x = ${x2}$? Show working.`,m:2}],
-  p:[['A','Part a',[`$k = ${T}\\times ${h} = ${k}$ M1`,`$y = ${k}\\div ${x2} = ${Fx(y1)}$ A1`]],['B','Part b',[`At $x = ${h}$: $${T} = A\\times\\tfrac{1}{${r}}$, so $A = ${A}$ M1`,`At $x = ${x2}$: $y = ${A}\\times\\tfrac{1}{${r*r}} = ${Fx(y2,3)}$, which is ${y2<y1?'less than':'greater than'} ${Fx(y1)} A1`]],['X','Mistakes and misconceptions',[`Using x = 0 instead of x = ${h} to find the constant.`,'Forgetting the power is x divided by '+h+'.','Comparing without working.']]]};
+  p:[['A','Part a',[`$k = ${T}\\times ${h} = ${k}$ M1`,`$y = ${k}\\div ${x2} = ${Fx(y1)}$ A1`]],['B','Part b',[`At $x = ${h}$: $${T} = A\\times\\tfrac{1}{${r}}$, so $A = ${A}$ M1`,`At $x = ${x2}$: $y = ${A}\\times\\tfrac{1}{${r*r}} = ${Fx(y2,3)}$, ${Math.abs(y2-y1)<1e-9?`the same as before, so it makes no difference`:`which is ${y2<y1?'less than':'greater than'} ${Fx(y1)}`} A1`]],['X','Mistakes and misconceptions',[`Using x = 0 instead of x = ${h} to find the constant.`,'Forgetting the power is x divided by '+h+'.','Comparing without working.']]]};
 }},
 {id:'j24_2h_25',subj:'gcse',name:'Prism Edges from Ratios (AQA Jun 2024 2H Q25)',sub:'Based on AQA June 2024 Paper 2H Q25',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -38431,7 +38431,7 @@ return TD((()=>{
 
   const r=Pick(2,3,4,5),a=RI(1,4)*(r===2?2:1),t2=a*r,t4=a*r**3,k=RI(2,6),p=RI(2,10),S=3*k*p,v=Pick('p','n','w');
   return{q:[{t:`a) All the terms of a geometric progression are positive. The second term is ${t2} and the fourth term is ${t4}. Work out the first and third terms.`,m:2},`b) The first two terms of an arithmetic progression are $${v}$ and $${k}${v}$.`,{t:`The sum of the first three terms is ${S}. Work out the value of ${v}.`,m:3}],
-  p:[['A','Part a',[`Two multiplications by r take ${t2} to ${t4}: r² = ${t4} ÷ ${t2} = ${r*r}, so r = ${r} M1`,`First term ${Fx(t2/r)}, third term ${t2*r} A1`]],['B','Part b',[`Common difference = $${k}${v} - ${v} = ${k-1}${v}$, so the third term is $${2*k-1}${v}$ M1`,`$${v} + ${k}${v} + ${2*k-1}${v} = ${3*k}${v} = ${S}$ M1`,`$${v} = ${p}$ A1`]],['X','Mistakes and misconceptions',[`Thinking the ratio is ${t4} ÷ ${t2} = ${r*r} (that is two steps, so square root it).`,'Using an arithmetic rule for a geometric progression.',`Thinking the third term is $${k+1}${v}$ instead of adding the difference again.`]]]};
+  p:[['A','Part a',[`Two multiplications by r take ${t2} to ${t4}: r² = ${t4} ÷ ${t2} = ${r*r}, so r = ${r} M1`,`First term ${Fx(t2/r)}, third term ${t2*r} A1`]],['B','Part b',[`Common difference = $${k}${v} - ${v} = ${k-1===1?'':k-1}${v}$, so the third term is $${2*k-1}${v}$ M1`,`$${v} + ${k}${v} + ${2*k-1}${v} = ${3*k}${v} = ${S}$ M1`,`$${v} = ${p}$ A1`]],['X','Mistakes and misconceptions',[`Thinking the ratio is ${t4} ÷ ${t2} = ${r*r} (that is two steps, so square root it).`,'Using an arithmetic rule for a geometric progression.',`Thinking the third term is $${k+1}${v}$ instead of adding the difference again.`]]]};
 }},
 {id:'n20_1h_10',subj:'gcse',name:'Ratio and Monthly Payments (AQA Nov 2020 1H Q10)',sub:'Based on AQA November 2020 Paper 1H Q10',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -38440,7 +38440,7 @@ return TD((()=>{
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
   const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
   const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
-  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2)),Mz=x=>Math.abs(x-Math.round(x))<1e-9?Nt(String(Math.round(x))):Nt(F(x,2));
   const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
   const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
   const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
@@ -38477,7 +38477,7 @@ return TD((()=>{
   let C,a,b,n,m;do{a=RI(1,4);b=RI(2,7);n=Pick(4,5,6,8,10,12);C=100*RI(12,48);m=C*b/(a+b)/n}while(gcd(a,b)!==1||a>=b+2||m!==Math.round(m));
   const nm=Pick('Rana','Tom','Asha','Leo'),it=Pick('holiday','sofa','laptop','bike');
   return{q:[`The cost of a ${it} is £${Nt(C)}.`,`${nm} pays a deposit and then monthly payments, in the ratio deposit : total of the monthly payments = ${a} : ${b}.`,{t:`${nm} makes ${n} equal monthly payments. Work out the monthly payment.`,m:4}],
-  p:[['A','Answer',[`One share = £${Nt(C)} ÷ ${a+b} = £${Fx(C/(a+b),2)} M1`,`Monthly payments total = ${b} × £${Fx(C/(a+b),2)} = £${Nt(C*b/(a+b))} M1`,`Each payment = £${Nt(C*b/(a+b))} ÷ ${n} M1`,`= £${Fx(m,2)} A1`]],['X','Mistakes and misconceptions',[`Dividing by ${b} instead of by ${a+b} (the total number of shares).`,'Giving the deposit instead of the monthly payment.','Forgetting to divide by the number of months.']]]};
+  p:[['A','Answer',[`One share = £${Nt(C)} ÷ ${a+b} = £${Fx(C/(a+b),2)} M1`,`Monthly payments total = ${b} × £${Fx(C/(a+b),2)} = £${Nt(C*b/(a+b))} M1`,`Each payment = £${Nt(C*b/(a+b))} ÷ ${n} M1`,`= £${Mz(m)} A1`]],['X','Mistakes and misconceptions',[`Dividing by ${b} instead of by ${a+b} (the total number of shares).`,'Giving the deposit instead of the monthly payment.','Forgetting to divide by the number of months.']]]};
 }},
 {id:'n20_1h_11',subj:'gcse',name:'Using a Known Decimal (AQA Nov 2020 1H Q11)',sub:'Based on AQA November 2020 Paper 1H Q11',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -38568,7 +38568,7 @@ return TD((()=>{
   let a,b,R,r;do{a=RI(3,9);b=RI(1,a-1);r=2*RI(1,6);R=r*a/b}while(gcd(a,b)!==1||R!==Math.round(R)||R>60);
   const A=2*R+r/2,B=2*r,cx=110,cy=135,q=34,a1=55*Math.PI/180,a2=145*Math.PI/180,p1=[cx+q*Math.cos(a1),cy+q*Math.sin(a1)],p2=[cx+q*Math.cos(a2),cy+q*Math.sin(a2)],d=`<circle cx="110" cy="75" r="60"/><path d="M${cx} ${cy} L${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${q} ${q} 0 0 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} Z"/>`;
   return{q:['Two wire shapes make an earring: a circle and a quarter circle (a sector with a right angle).',SV(230,180,d),`The circle has radius ${R} mm. Radius of circle : radius of quarter circle = ${a} : ${b}.`,{t:`a) Show that the radius of the quarter circle is ${r} mm.`,m:1},{t:'b) Work out the total length of the wire in the earring. Give your answer in the form aπ + b where a and b are integers.',m:4}],
-  p:[['A','Part a',[`${R} ÷ ${a} × ${b} = ${r} mm B1`]],['B','Part b',[`Circle: 2 × π × ${R} = ${2*R}π M1`,`Quarter circle arc: ¼ × 2 × π × ${r} = ${Fx(r/2)}π M1`,`Straight edges: 2 × ${r} = ${B} M1`,`Total = ${Fx(A)}π + ${B} mm A1`]],['X','Mistakes and misconceptions',['Forgetting the two straight radii of the quarter circle.','Using the area formula πr² instead of the circumference 2πr.','Using the circle\'s radius for the quarter circle.']]]};
+  p:[['A','Part a',[`${R} ÷ ${a} × ${b} = ${r} mm B1`]],['B','Part b',[`Circle: 2 × π × ${R} = ${2*R}π M1`,`Quarter circle arc: ¼ × 2 × π × ${r} = ${r===2?'':Fx(r/2)}π M1`,`Straight edges: 2 × ${r} = ${B} M1`,`Total = ${Fx(A)}π + ${B} mm A1`]],['X','Mistakes and misconceptions',['Forgetting the two straight radii of the quarter circle.','Using the area formula πr² instead of the circumference 2πr.','Using the circle\'s radius for the quarter circle.']]]};
 }},
 {id:'n20_1h_13',subj:'gcse',name:'Expanding Brackets and Solving (AQA Nov 2020 1H Q13)',sub:'Based on AQA November 2020 Paper 1H Q13',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -42431,7 +42431,7 @@ return TD((()=>{
   let nl=`<line x1="20" y1="70" x2="${X(8)}" y2="70"/>`;for(let v=0;v<=7;v++)nl+=`<line x1="${X(v)}" y1="64" x2="${X(v)}" y2="76"/>`+TX(X(v),94,v);
   nl+=`<line x1="${X(p)}" y1="40" x2="${X(q)}" y2="40" stroke-width="2"/><circle cx="${X(p)}" cy="40" r="6" fill="${L?'currentColor':'white'}"/><circle cx="${X(q)}" cy="40" r="6" fill="${Rc?'currentColor':'white'}"/>`+TX(X(8)+10,75,'x','start');
   return{q:[{t:`a) Solve $${a}x + ${b} ${s} ${c}x + ${d}$`,m:3},'b) Here is a number line.',SV(330,105,nl),{t:'Write down the inequality represented by the number line.',m:2}],
-  p:[['A','Part a',[`$${a-c}x ${s} ${d-b}$ M1`,`$x ${s} ${k}$ M1 A1`]],['B','Part b',[`$${p} ${pl} x ${pr} ${q}$ B2`,'Filled circle: the number is included. Open circle: it is not. B1 for one end correct']],['X','Mistakes and misconceptions',['Writing the answer as x = instead of an inequality.','Mixing up open and filled circles.',`Collecting terms with the wrong sign: ${a}x − ${c}x, not ${a}x + ${c}x.`]]]};
+  p:[['A','Part a',[`$${a-c}x ${s} ${d-b}$ M1`,`$x ${s} ${k}$ M1 A1`]],['B','Part b',[`$${p} ${pl} x ${pr} ${q}$ B2`,'Filled circle: the number is included. Open circle: it is not. B1 for one end correct']],['X','Mistakes and misconceptions',['Writing the answer as x = instead of an inequality.','Mixing up open and filled circles.',`Collecting terms with the wrong sign: ${a}x − ${c===1?'':c}x, not ${a}x + ${c===1?'':c}x.`]]]};
 }},
 {id:'n21_1h_09',subj:'gcse',name:'Coordinates and Lines of Symmetry (AQA Nov 2021 1H Q9)',sub:'Based on AQA November 2021 Paper 1H Q9',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -43459,7 +43459,7 @@ return TD((()=>{
   const VENN=(reg,lab='')=>{const u='v'+Math.random().toString(36).slice(2,8);const A='<circle cx="62" cy="55" r="32"/>',B='<circle cx="98" cy="55" r="32"/>';let d=`<defs><clipPath id="${u}a">${A}</clipPath><clipPath id="${u}b">${B}</clipPath><mask id="${u}na"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="62" cy="55" r="32" fill="black"/></mask><mask id="${u}nb"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="98" cy="55" r="32" fill="black"/></mask></defs>`,sh='',f='fill="currentColor" fill-opacity=".28" stroke="none"';if(reg.includes('ab'))sh+=`<g clip-path="url(#${u}a)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('a_'))sh+=`<g mask="url(#${u}nb)"><circle cx="62" cy="55" r="32" ${f}/></g>`;if(reg.includes('_b'))sh+=`<g mask="url(#${u}na)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('__'))sh+=`<g mask="url(#${u}na)"><g mask="url(#${u}nb)"><rect x="8" y="10" width="144" height="92" ${f}/></g></g>`;return`<svg viewBox="0 0 160 125" style="width:150px;display:inline-block;margin:4px 10px 4px 0;vertical-align:top" fill="none" stroke="currentColor" stroke-width="1.4">${d}${sh}<rect x="8" y="10" width="144" height="92"/>${A}${B}<text x="40" y="30" fill="currentColor" stroke="none" font-size="13">A</text><text x="114" y="30" fill="currentColor" stroke="none" font-size="13">B</text><text x="12" y="8" fill="currentColor" stroke="none" font-size="12">ξ</text><text x="80" y="120" fill="currentColor" stroke="none" font-size="14" text-anchor="middle">${lab}</text></svg>`};
 
   const [p,q]=Pick(...[[2,3],[3,4],[2,5],[3,5],[4,5],[3,7],[2,7]]),N=p**4,D=q**4,ok=`\\dfrac{${N}}{${D}}`;
-  const o=Shuf([ok,`\\dfrac{${N-p}}{${D}}`,`\\dfrac{${N-2}}{${D}}`,`\\dfrac{${2*N}}{${D}}`]);
+  const o=Shuf([ok,`\\dfrac{${N-p}}{${D}}`,`\\dfrac{${N+p}}{${D}}`,`\\dfrac{${2*N}}{${D}}`].filter((x,i,s)=>s.indexOf(x)===i));
   return{q:[`The first three terms of a geometric progression are $\\dfrac{${p}}{${q}}, \\dfrac{${p*p}}{${q*q}}, \\dfrac{${p**3}}{${q**3}}$`,{t:'Which is the fourth term?',m:1},`Choose from: $${o.join('\\qquad ')}$`],
   p:[['A','Answer',[`$${ok}$ B1`,`Each term is multiplied by $\\dfrac{${p}}{${q}}$, so the fourth term is $\\left(\\dfrac{${p}}{${q}}\\right)^4$.`]],['X','Mistakes and misconceptions',['Treating the numerators as an arithmetic sequence (adding the same amount).','Multiplying the numerator by the ratio but not the denominator.','Doubling the numerator instead of multiplying by the common ratio.']]]};
 }},
@@ -45026,7 +45026,7 @@ return TD((()=>{
 
   let a,b,c,d,k,pB;do{a=RI(1,4)/2;b=RI(3,9);d=RI(1,6)/2;c=RI(1,30)/100;k=(1+c)/(a+b+d);pB=b*k-c}while(!Number.isInteger(Math.round(k*1e4)/1e4*1e4)||Math.abs(k*1000-Math.round(k*1000))>1e-9||pB<=0||pB>=1);
   return{q:['A biased spinner can land on A, B or C.',TB(['','A','B','C'],[['Probability',`${Fx(a)}k`,`${b}k − ${Fx(c)}`,`${Fx(d)}k`]]),{t:'Work out the probability of B.',m:3}],
-  p:[['A','Answer',[`${Fx(a)}k + ${b}k − ${Fx(c)} + ${Fx(d)}k = 1 M1`,`${Fx(a+b+d)}k = ${Fx(1+c)}, so k = ${Fx(k,4)} M1`,`P(B) = ${b} × ${Fx(k,4)} − ${Fx(c)} = ${Fx(pB,4)} A1`]],['X','Mistakes and misconceptions',['Forgetting that the probabilities add up to 1.',`Adding ${Fx(c)} on the wrong side, or forgetting it.`,'Giving the value of k as the answer.']]]};
+  p:[['A','Answer',[`${a===1?'':Fx(a)}k + ${b===1?'':b}k − ${Fx(c)} + ${d===1?'':Fx(d)}k = 1 M1`,`${Fx(a+b+d)}k = ${Fx(1+c)}, so k = ${Fx(k,4)} M1`,`P(B) = ${b} × ${Fx(k,4)} − ${Fx(c)} = ${Fx(pB,4)} A1`]],['X','Mistakes and misconceptions',['Forgetting that the probabilities add up to 1.',`Adding ${Fx(c)} on the wrong side, or forgetting it.`,'Giving the value of k as the answer.']]]};
 }},
 {id:'n21_3h_16',subj:'gcse',name:'Using Gradients to Test a Right Angle (AQA Nov 2021 3H Q16)',sub:'Based on AQA November 2021 Paper 3H Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -45315,7 +45315,7 @@ return TD((()=>{
   const GRID=(x0,x1,y0,y1,s=24,pad=24)=>{const W=(x1-x0)*s+2*pad,H=(y1-y0)*s+2*pad,X=x=>pad+(x-x0)*s,Y=y=>pad+(y1-y)*s;let b='';for(let x=x0;x<=x1;x++)b+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke-width="0.5" opacity=".35"/>`;for(let y=y0;y<=y1;y++)b+=`<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke-width="0.5" opacity=".35"/>`;if(x0<=0&&x1>=0)b+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}"/>`;if(y0<=0&&y1>=0)b+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}"/>`;for(let x=x0;x<=x1;x++)if(x)b+=`<text x="${X(x)}" y="${Y(0)+14}" fill="currentColor" stroke="none" text-anchor="middle" font-size="11">${x<0?'−'+(-x):x}</text>`;for(let y=y0;y<=y1;y++)if(y)b+=`<text x="${X(0)-5}" y="${Y(y)+4}" fill="currentColor" stroke="none" text-anchor="end" font-size="11">${y<0?'−'+(-y):y}</text>`;b+=`<text x="${X(x1)+10}" y="${Y(0)+4}" fill="currentColor" stroke="none" font-style="italic">x</text><text x="${X(0)}" y="${Y(y1)-8}" fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">y</text>`;return{W,H,X,Y,b}};
   const VENN=(reg,lab='')=>{const u='v'+Math.random().toString(36).slice(2,8);const A='<circle cx="62" cy="55" r="32"/>',B='<circle cx="98" cy="55" r="32"/>';let d=`<defs><clipPath id="${u}a">${A}</clipPath><clipPath id="${u}b">${B}</clipPath><mask id="${u}na"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="62" cy="55" r="32" fill="black"/></mask><mask id="${u}nb"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="98" cy="55" r="32" fill="black"/></mask></defs>`,sh='',f='fill="currentColor" fill-opacity=".28" stroke="none"';if(reg.includes('ab'))sh+=`<g clip-path="url(#${u}a)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('a_'))sh+=`<g mask="url(#${u}nb)"><circle cx="62" cy="55" r="32" ${f}/></g>`;if(reg.includes('_b'))sh+=`<g mask="url(#${u}na)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('__'))sh+=`<g mask="url(#${u}na)"><g mask="url(#${u}nb)"><rect x="8" y="10" width="144" height="92" ${f}/></g></g>`;return`<svg viewBox="0 0 160 125" style="width:150px;display:inline-block;margin:4px 10px 4px 0;vertical-align:top" fill="none" stroke="currentColor" stroke-width="1.4">${d}${sh}<rect x="8" y="10" width="144" height="92"/>${A}${B}<text x="40" y="30" fill="currentColor" stroke="none" font-size="13">A</text><text x="114" y="30" fill="currentColor" stroke="none" font-size="13">B</text><text x="12" y="8" fill="currentColor" stroke="none" font-size="12">ξ</text><text x="80" y="120" fill="currentColor" stroke="none" font-size="14" text-anchor="middle">${lab}</text></svg>`};
 
-  let a,b,c;do{a=RI(2,4);b=RI(1,3);c=RI(0,3)}while(c===0&&b===a);
+  let a,b,c;do{a=RI(2,4);b=RI(1,3);c=RI(1,3)}while(0);
   const H=n=>a*n,V=n=>b*n+c;
   return{q:['A sequence of patterns is made using horizontal sticks and vertical sticks.',TB(['Pattern','Horizontal sticks','Vertical sticks'],[1,2,3].map(n=>[n,H(n),V(n)])),{t:'What fraction of the total number of sticks in Pattern n are horizontal? Give your answer in terms of n.',m:3}],
   p:[['A','Answer',[`Horizontal: $${a}n$ B1`,`Vertical: $${Pl([b,'n'],[c,''])}$; total $${Pl([a+b,'n'],[c,''])}$ M1`,`Fraction = $\\dfrac{${a}n}{${Pl([a+b,'n'],[c,''])}}$ A1`]],['X','Mistakes and misconceptions',['Giving horizontal : vertical instead of horizontal ÷ total.','Finding the nth term of only one type of stick.',`Writing $${a}n$ over $${Pl([b,'n'],[c,''])}$ (the vertical sticks only).`]]]};
@@ -46918,7 +46918,7 @@ return TD((()=>{
 
   const [s,t,n]=Pick([3,2,4],[5,2,2],[3,2,2],[4,3,2],[5,3,2],[3,2,3],[5,4,2],[7,2,2]),N=s**n,D=t**n,w=Math.floor(N/D),neg=Pick(0,1),[bs,b2]=Pick([7,49],[3,9],[5,25],[2,4]),e=Pick(1.5,2.5,0.5,3.5);
   return{q:[{t:`a) Work out the value of $\\left(${w}\\dfrac{${N-w*D}}{${D}}\\right)^{${neg?'-':''}\\frac{1}{${n}}}$`,m:2},{t:`b) Write $(${b2}^m)^{${e}}$ as a power of ${bs} in terms of m.`,m:2}],
-  p:[['A','Part a',[`$${w}\\dfrac{${N-w*D}}{${D}} = \\dfrac{${N}}{${D}}$ M1`,`$${neg?Fr(t,s):Fr(s,t)}$ A1`]],['B','Part b',[`$${b2}^m = ${bs}^{2m}$ M1`,`$${bs}^{${Fx(2*e)}m}$ A1`]],['X','Mistakes and misconceptions',['Rooting the whole number and the fraction separately.','A negative power flips the fraction.',`Adding the powers instead of multiplying: $(a^p)^q = a^{pq}$.`]]]};
+  p:[['A','Part a',[`$${w}\\dfrac{${N-w*D}}{${D}} = \\dfrac{${N}}{${D}}$ M1`,`$${neg?Fr(t,s):Fr(s,t)}$ A1`]],['B','Part b',[`$${b2}^m = ${bs}^{2m}$ M1`,`$${bs}^{${2*e===1?'':Fx(2*e)}m}$ A1`]],['X','Mistakes and misconceptions',['Rooting the whole number and the fraction separately.','A negative power flips the fraction.',`Adding the powers instead of multiplying: $(a^p)^q = a^{pq}$.`]]]};
 }},
 {id:'n23_1h_27',subj:'gcse',name:'Simple Quadratic Inequalities (AQA Nov 2023 1H Q27)',sub:'Based on AQA November 2023 Paper 1H Q27',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -47250,8 +47250,8 @@ return TD((()=>{
   const GRID=(x0,x1,y0,y1,s=24,pad=24)=>{const W=(x1-x0)*s+2*pad,H=(y1-y0)*s+2*pad,X=x=>pad+(x-x0)*s,Y=y=>pad+(y1-y)*s;let b='';for(let x=x0;x<=x1;x++)b+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke-width="0.5" opacity=".35"/>`;for(let y=y0;y<=y1;y++)b+=`<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke-width="0.5" opacity=".35"/>`;if(x0<=0&&x1>=0)b+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}"/>`;if(y0<=0&&y1>=0)b+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}"/>`;for(let x=x0;x<=x1;x++)if(x)b+=`<text x="${X(x)}" y="${Y(0)+14}" fill="currentColor" stroke="none" text-anchor="middle" font-size="11">${x<0?'−'+(-x):x}</text>`;for(let y=y0;y<=y1;y++)if(y)b+=`<text x="${X(0)-5}" y="${Y(y)+4}" fill="currentColor" stroke="none" text-anchor="end" font-size="11">${y<0?'−'+(-y):y}</text>`;b+=`<text x="${X(x1)+10}" y="${Y(0)+4}" fill="currentColor" stroke="none" font-style="italic">x</text><text x="${X(0)}" y="${Y(y1)-8}" fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">y</text>`;return{W,H,X,Y,b}};
   const VENN=(reg,lab='')=>{const u='v'+Math.random().toString(36).slice(2,8);const A='<circle cx="62" cy="55" r="32"/>',B='<circle cx="98" cy="55" r="32"/>';let d=`<defs><clipPath id="${u}a">${A}</clipPath><clipPath id="${u}b">${B}</clipPath><mask id="${u}na"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="62" cy="55" r="32" fill="black"/></mask><mask id="${u}nb"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="98" cy="55" r="32" fill="black"/></mask></defs>`,sh='',f='fill="currentColor" fill-opacity=".28" stroke="none"';if(reg.includes('ab'))sh+=`<g clip-path="url(#${u}a)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('a_'))sh+=`<g mask="url(#${u}nb)"><circle cx="62" cy="55" r="32" ${f}/></g>`;if(reg.includes('_b'))sh+=`<g mask="url(#${u}na)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('__'))sh+=`<g mask="url(#${u}na)"><g mask="url(#${u}nb)"><rect x="8" y="10" width="144" height="92" ${f}/></g></g>`;return`<svg viewBox="0 0 160 125" style="width:150px;display:inline-block;margin:4px 10px 4px 0;vertical-align:top" fill="none" stroke="currentColor" stroke-width="1.4">${d}${sh}<rect x="8" y="10" width="144" height="92"/>${A}${B}<text x="40" y="30" fill="currentColor" stroke="none" font-size="13">A</text><text x="114" y="30" fill="currentColor" stroke="none" font-size="13">B</text><text x="12" y="8" fill="currentColor" stroke="none" font-size="12">ξ</text><text x="80" y="120" fill="currentColor" stroke="none" font-size="14" text-anchor="middle">${lab}</text></svg>`};
 
-  const n=Pick(8,12),pA=RI(200,280)/100,pB=RI(170,230)/100,W=RI(900,1200)/100,[fn,fd]=Pick([1,6],[1,5],[1,4],[1,3]),[it]=Pick(['lip balm sticks'],['pens'],['candles']);
-  const cA=n/2*pA*1.5,cB=n*pB,pk=W*(1-fn/fd),cC=n/4*pk,arr=[['A',cA],['B',cB],['C',cC]].sort((a,b)=>a[1]-b[1]);
+  const n=Pick(8,12),pA=2*RI(100,140)/100,pB=RI(170,230)/100,W=RI(900,1200)/100,[fn,fd]=Pick([1,6],[1,5],[1,4],[1,3]),[it]=Pick(['lip balm sticks'],['pens'],['candles']);
+  const cA=n/2*pA*1.5,cB=n*pB,pk=Math.round(W*(fd-fn)/fd*100)/100,cC=n/4*pk,arr=[['A',cA],['B',cB],['C',cC]].sort((a,b)=>a[1]-b[1]);
   return{q:[`Three shops sell the same ${it}.`,TB(['Shop A','Shop B','Shop C'],[[`${Mo(pA)} each`,`${Mo(pB)} each`,`Pack of 4`],['Buy one, get one half price','',`Was ${Mo(W)}, now ${fn}/${fd} off`]]),{t:`Which shop is the best value for ${n} ${it}, and what is the total cost in that shop?`,m:5}],
   p:[['A','Solution',[`A: ${n/2} pairs at ${Mo(pA*1.5)} = ${Mo(cA)} M1`,`B: ${n} × ${Mo(pB)} = ${Mo(cB)} M1`,`C: pack costs ${Mo(W)} × ${fd-fn}/${fd} = ${Mo(pk)}; ${n/4} packs = ${Mo(cC)} M1 A1`,`Shop ${arr[0][0]}, ${Mo(arr[0][1])} A1`]],['X','Mistakes and misconceptions',['Halving the price of every item in Shop A.',`Finding ${fn}/${fd} of the price and not subtracting it.`,`Comparing one pack with one stick instead of ${n} sticks each.`]]]};
 }},
@@ -48327,7 +48327,7 @@ return TD((()=>{
 
   let A,B;do{A=RI(6,20);B=RI(3,A-1)}while(gcd(A,B)===B);
   return{q:[`Square A (side ${A} cm) is enlarged to square B (side ${B} cm).`,{t:'Write down the scale factor of the enlargement as a fraction.',m:1}],
-  p:[['A','Answer',[`$\\dfrac{${B}}{${A}} = ${Fr(B,A)}$ B1`]],['X','Mistakes and misconceptions',[`Giving $${Fr(A,B)}$: the scale factor is new ÷ original.`,'A scale factor less than 1 makes the shape smaller.','Subtracting the lengths.']]]};
+  p:[['A','Answer',[`$\\dfrac{${B}}{${A}}${gcd(A,B)===1?'':' = '+Fr(B,A)}$ B1`]],['X','Mistakes and misconceptions',[`Giving $${Fr(A,B)}$: the scale factor is new ÷ original.`,'A scale factor less than 1 makes the shape smaller.','Subtracting the lengths.']]]};
 }},
 {id:'n23_3h_03',subj:'gcse',name:'Error Intervals (AQA Nov 2023 3H Q3)',sub:'Based on AQA November 2023 Paper 3H Q3',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -51217,9 +51217,9 @@ return TD((()=>{
   const GRID=(x0,x1,y0,y1,s=24,pad=24)=>{const W=(x1-x0)*s+2*pad,H=(y1-y0)*s+2*pad,X=x=>pad+(x-x0)*s,Y=y=>pad+(y1-y)*s;let b='';for(let x=x0;x<=x1;x++)b+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke-width="0.5" opacity=".35"/>`;for(let y=y0;y<=y1;y++)b+=`<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke-width="0.5" opacity=".35"/>`;if(x0<=0&&x1>=0)b+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}"/>`;if(y0<=0&&y1>=0)b+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}"/>`;for(let x=x0;x<=x1;x++)if(x)b+=`<text x="${X(x)}" y="${Y(0)+14}" fill="currentColor" stroke="none" text-anchor="middle" font-size="11">${x<0?'−'+(-x):x}</text>`;for(let y=y0;y<=y1;y++)if(y)b+=`<text x="${X(0)-5}" y="${Y(y)+4}" fill="currentColor" stroke="none" text-anchor="end" font-size="11">${y<0?'−'+(-y):y}</text>`;b+=`<text x="${X(x1)+10}" y="${Y(0)+4}" fill="currentColor" stroke="none" font-style="italic">x</text><text x="${X(0)}" y="${Y(y1)-8}" fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">y</text>`;return{W,H,X,Y,b}};
   const VENN=(reg,lab='')=>{const u='v'+Math.random().toString(36).slice(2,8);const A='<circle cx="62" cy="55" r="32"/>',B='<circle cx="98" cy="55" r="32"/>';let d=`<defs><clipPath id="${u}a">${A}</clipPath><clipPath id="${u}b">${B}</clipPath><mask id="${u}na"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="62" cy="55" r="32" fill="black"/></mask><mask id="${u}nb"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="98" cy="55" r="32" fill="black"/></mask></defs>`,sh='',f='fill="currentColor" fill-opacity=".28" stroke="none"';if(reg.includes('ab'))sh+=`<g clip-path="url(#${u}a)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('a_'))sh+=`<g mask="url(#${u}nb)"><circle cx="62" cy="55" r="32" ${f}/></g>`;if(reg.includes('_b'))sh+=`<g mask="url(#${u}na)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('__'))sh+=`<g mask="url(#${u}na)"><g mask="url(#${u}nb)"><rect x="8" y="10" width="144" height="92" ${f}/></g></g>`;return`<svg viewBox="0 0 160 125" style="width:150px;display:inline-block;margin:4px 10px 4px 0;vertical-align:top" fill="none" stroke="currentColor" stroke-width="1.4">${d}${sh}<rect x="8" y="10" width="144" height="92"/>${A}${B}<text x="40" y="30" fill="currentColor" stroke="none" font-size="13">A</text><text x="114" y="30" fill="currentColor" stroke="none" font-size="13">B</text><text x="12" y="8" fill="currentColor" stroke="none" font-size="12">ξ</text><text x="80" y="120" fill="currentColor" stroke="none" font-size="14" text-anchor="middle">${lab}</text></svg>`};
 
-  const t1=RI(2,5),v=RI(4,10),t2=t1+RI(3,8),t3=t2+RI(3,8),t=RI(1,t1);
+  const t1=RI(2,5),v=RI(4,10),t2=t1+RI(3,8),t3=t2+RI(3,8),t=RI(1,t1-1);
   const X=s=>40+s*(260/t3),Y=u=>170-u*(150/v/1.15);let b=`<line x1="40" y1="170" x2="310" y2="170"/><line x1="40" y1="170" x2="40" y2="10"/><polyline points="${X(0)},${Y(0)} ${X(t1)},${Y(v)} ${X(t2)},${Y(v)} ${X(t3)},${Y(0)}" stroke-width="2"/>`;for(let s=0;s<=t3;s++)b+=TX(X(s),186,s);b+=TX(34,Y(v)+5,v,'end')+TX(175,200,'Time (s)')+TX(40,8,'v (m/s)','start');
-  return{q:['The graph shows the velocity of a ball.',SV(320,205,b),{t:`a) Work out the acceleration after ${t} seconds.`,m:2},{t:'b) Work out the total distance travelled.',m:3},{t:'c) Work out the deceleration at the end.',m:1}],
+  return{q:['The graph shows the velocity of a ball.',SV(320,205,b),{t:`a) Work out the acceleration after ${t} second${t===1?'':'s'}.`,m:2},{t:'b) Work out the total distance travelled.',m:3},{t:'c) Work out the deceleration at the end.',m:1}],
   p:[['A','Acceleration',[`Gradient $= ${v}\\div ${t1}$ M1`,`${Fx(v/t1,3)} m/s² A1`]],['B','Distance',['Area under the graph (trapezium) M1',`$\\tfrac12(${t2-t1} + ${t3})\\times ${v}$ M1`,`${Fx((t2-t1+t3)*v/2)} m A1`]],['C','Deceleration',[`${v} ÷ ${t3-t2} = ${Fx(v/(t3-t2),3)} m/s² B1`]],
      ['X','Mistakes and misconceptions',['Reading the velocity as the acceleration.','Distance is the AREA, acceleration is the GRADIENT.','Using the wrong parallel sides in the trapezium.']]]};
 }},
@@ -51303,7 +51303,7 @@ return TD((()=>{
 
   const t=RI(35,75),[p,q]=Pick([2,3],[3,4],[4,5],[3,5]),k=RI(50,80);let g,f,h;g=180-k;f=g*p/q;h=180-f;
   return{q:[{t:`a) DAE is a tangent at A to a circle with centre O. B is on the circle and angle BAE = ${t}°. Work out angle AOB.`,m:2},{t:`b) In a cyclic quadrilateral the angles in order are $f$, $g$, $h$ and ${k}°, so $g$ is opposite the ${k}° angle. $f : g = ${p} : ${q}$. Work out $f : h$ in its simplest form.`,m:4}],
-  p:[['A','Part a',[`Angle in the alternate segment $= ${t}$°, so angle at the centre $= 2\\times ${t}$ M1`,`$${2*t}$° A1`]],['B','Part b',[`$g = 180 - ${k} = ${g}$ (opposite angles) M1`,`$f = ${g}\\times\\tfrac{${p}}{${q}} = ${Fx(f,2)}$ M1`,`$h = 180 - f = ${Fx(h,2)}$ M1`,`$f : h = ${Fx(f,2)} : ${Fx(h,2)}$ ${Number.isInteger(f)?`$= ${f/gcd(f,h)} : ${h/gcd(f,h)}$`:''} A1`]],
+  p:[['A','Part a',[`Angle in the alternate segment $= ${t}$°, so angle at the centre $= 2\\times ${t}$ M1`,`$${2*t}$° A1`]],['B','Part b',[`$g = 180 - ${k} = ${g}$ (opposite angles) M1`,`$f = ${g}\\times\\tfrac{${p}}{${q}} = ${Fx(f,2)}$ M1`,`$h = 180 - f = ${Fx(h,2)}$ M1`,`$f : h = ${Fx(f,2)} : ${Fx(h,2)}$ ${(()=>{const fi=Math.round(f*100),hi=Math.round(h*100),gg=gcd(fi,hi);return `$= ${fi/gg} : ${hi/gg}$`})()} A1`]],
      ['X','Mistakes and misconceptions',['Opposite angles in a cyclic quadrilateral add to 180°, not adjacent ones.','The angle at the centre is double the angle at the circumference.','Not simplifying the ratio.']]]};
 }},
 {id:'n24_2h_24',subj:'gcse',name:'Geometric Proof with Rectangles (AQA Nov 2024 2H Q24)',sub:'Based on AQA November 2024 Paper 2H Q24',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -54028,7 +54028,7 @@ return TD((()=>{
   let e,k,m,d,num;do{e=Pick(2,3,5,7);k=RI(1,5);m=Pick(2,3,4);d=RI(1,6);num=k*e-d*m}while(num<=0||(k*k*e)%(m*m)===0||k*k*e<m*m||gcd(d,e)===e);
   const [a,b]=Fn(num,m*e);
   return{q:[{t:`Work out $\\sqrt{${Mx([k*k*e,m*m])}} - \\dfrac{${d}}{\\sqrt{${e}}}$`,m:4},'Give your answer in the form $\\dfrac{a\\sqrt{'+e+'}}{b}$ where a and b are integers.'],
-  p:[['A','Answer',[`$\\sqrt{\\dfrac{${k*k*e}}{${m*m}}} = \\dfrac{\\sqrt{${k*k*e}}}{${m}} = \\dfrac{${k===1?'':k}\\sqrt{${e}}}{${m}}$ M1`,`$\\dfrac{${d}}{\\sqrt{${e}}} = \\dfrac{${d}\\sqrt{${e}}}{${e}}$ M1`,`$\\dfrac{${k*e}\\sqrt{${e}}}{${m*e}} - \\dfrac{${d*m}\\sqrt{${e}}}{${m*e}}$ M1`,`$= \\dfrac{${a===1?'':a}\\sqrt{${e}}}{${b}}$ A1`]],['X','Mistakes and misconceptions',['Square rooting the whole number and the fraction of the mixed number separately.','Not rationalising the denominator before subtracting.','Forgetting to use a common denominator.']]]};
+  p:[['A','Answer',[`$\\sqrt{\\dfrac{${k*k*e}}{${m*m}}} = \\dfrac{\\sqrt{${k*k*e}}}{${m}} = \\dfrac{${k===1?'':k}\\sqrt{${e}}}{${m}}$ M1`,`$\\dfrac{${d}}{\\sqrt{${e}}} = \\dfrac{${d===1?'':d}\\sqrt{${e}}}{${e}}$ M1`,`$\\dfrac{${k*e}\\sqrt{${e}}}{${m*e}} - \\dfrac{${d*m}\\sqrt{${e}}}{${m*e}}$ M1`,`$= \\dfrac{${a===1?'':a}\\sqrt{${e}}}{${b}}$ A1`]],['X','Mistakes and misconceptions',['Square rooting the whole number and the fraction of the mixed number separately.','Not rationalising the denominator before subtracting.','Forgetting to use a common denominator.']]]};
 }},
 {id:'nv22_2h_01',subj:'gcse',name:'Calculator Order of Operations (AQA Nov 2022 2H Q1)',sub:'Based on AQA November 2022 Paper 2H Q1',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -55380,7 +55380,7 @@ return TD((()=>{
   const VENN=(reg,lab='')=>{const u='v'+Math.random().toString(36).slice(2,8);const A='<circle cx="62" cy="55" r="32"/>',B='<circle cx="98" cy="55" r="32"/>';let d=`<defs><clipPath id="${u}a">${A}</clipPath><clipPath id="${u}b">${B}</clipPath><mask id="${u}na"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="62" cy="55" r="32" fill="black"/></mask><mask id="${u}nb"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="98" cy="55" r="32" fill="black"/></mask></defs>`,sh='',f='fill="currentColor" fill-opacity=".28" stroke="none"';if(reg.includes('ab'))sh+=`<g clip-path="url(#${u}a)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('a_'))sh+=`<g mask="url(#${u}nb)"><circle cx="62" cy="55" r="32" ${f}/></g>`;if(reg.includes('_b'))sh+=`<g mask="url(#${u}na)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('__'))sh+=`<g mask="url(#${u}na)"><g mask="url(#${u}nb)"><rect x="8" y="10" width="144" height="92" ${f}/></g></g>`;return`<svg viewBox="0 0 160 125" style="width:150px;display:inline-block;margin:4px 10px 4px 0;vertical-align:top" fill="none" stroke="currentColor" stroke-width="1.4">${d}${sh}<rect x="8" y="10" width="144" height="92"/>${A}${B}<text x="40" y="30" fill="currentColor" stroke="none" font-size="13">A</text><text x="114" y="30" fill="currentColor" stroke="none" font-size="13">B</text><text x="12" y="8" fill="currentColor" stroke="none" font-size="12">ξ</text><text x="80" y="120" fill="currentColor" stroke="none" font-size="14" text-anchor="middle">${lab}</text></svg>`};
 
   const P=Pick(200,150,250,400,50,300),f=P/100,b=Pick(30,60,120,90,240),a=b*Pick(2,5,10),[lo,hi]=[b,a];
-  const r=v=>Fx(v/f),opts=Shuf([`${r(lo)} < y < ${r(hi)}`,`${Fx(lo*f)} < y < ${Fx(hi*f)}`,`${lo} < y < ${hi}`,`${Fx(lo/(f+1))} < y < ${Fx(hi/(f+1))}`]);
+  const r=v=>Fx(v/f,2),opts=Shuf([`${r(lo)} < y < ${r(hi)}`,`${Fx(lo*f)} < y < ${Fx(hi*f)}`,`${lo} < y < ${hi}`,`${Fx(lo/(f+1),2)} < y < ${Fx(hi/(f+1),2)}`]);
   return{q:[`$${lo} < x < ${hi}$`,`x is ${P}% of y`,{t:'Which inequality is correct for y?',m:1},`Choose from: ${opts.join('     ')}`],
   p:[['A','Answer',[`x = ${Fx(f)}y, so y = x ÷ ${Fx(f)}`,`${r(lo)} < y < ${r(hi)} B1`]],['X','Mistakes and misconceptions',[`Multiplying by ${Fx(f)} instead of dividing.`,`Thinking ${P}% of y means "${P}% more than y".`,'Changing only one end of the inequality.']]]};
 }},

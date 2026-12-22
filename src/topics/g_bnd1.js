@@ -23,10 +23,10 @@
 
   const [acc,h,dp]=Pick(['the nearest cm',0.5,1],['the nearest mm',0.05,2]),Lr=dp===1?RI(8,40):RI(50,200)/10,Wr=dp===1?RI(3,Math.floor(Lr)-1):RI(20,Math.floor(Lr*10)-5)/10;
   const LU=Lr+h,LL=Lr-h,WU=Wr+h,WL=Wr-h,x=RI(150,400)/10,y=RI(20,140)/10;
-  return{q:[`A rectangle has length ${Fx(Lr)} cm and width ${Fx(Wr)} cm, both measured to ${acc}.`,
+  return{q:[`A rectangle has length ${F(Lr,dp-1)} cm and width ${F(Wr,dp-1)} cm, both measured to ${acc}.`,
    {t:'a) Work out the upper bound for the perimeter of the rectangle.',m:2},
    {t:'b) Work out the lower bound for the area of the rectangle.',m:2},
-   {t:`c) $a = ${Fx(x)}$ and $b = ${Fx(y)}$, both correct to 1 decimal place. Work out the upper bound for $a - b$.`,m:2}],
+   {t:`c) $a = ${F(x,1)}$ and $b = ${F(y,1)}$, both correct to 1 decimal place. Work out the upper bound for $a - b$.`,m:2}],
   p:[['A','Upper bound of perimeter',[`Upper bounds: length ${Fx(LU)} cm, width ${Fx(WU)} cm B1`,`$2\\times(${Fx(LU)} + ${Fx(WU)}) = ${Fx(2*(LU+WU),3)}$ cm B1`]],
      ['B','Lower bound of area',[`Lower bounds: length ${Fx(LL)} cm, width ${Fx(WL)} cm M1`,`$${Fx(LL)}\\times ${Fx(WL)} = ${Fx(LL*WL,4)}$ cm² A1`]],
      ['C','Upper bound of a difference',[`Upper bound of $a$ minus LOWER bound of $b$: $${Fx(x+0.05)} - ${Fx(y-0.05)}$ M1`,`$= ${Fx(x-y+0.1,2)}$ A1`]],

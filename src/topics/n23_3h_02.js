@@ -37,5 +37,5 @@
 
   let A,B;do{A=RI(6,20);B=RI(3,A-1)}while(gcd(A,B)===B);
   return{q:[`Square A (side ${A} cm) is enlarged to square B (side ${B} cm).`,{t:'Write down the scale factor of the enlargement as a fraction.',m:1}],
-  p:[['A','Answer',[`$\\dfrac{${B}}{${A}} = ${Fr(B,A)}$ B1`]],['X','Mistakes and misconceptions',[`Giving $${Fr(A,B)}$: the scale factor is new ÷ original.`,'A scale factor less than 1 makes the shape smaller.','Subtracting the lengths.']]]};
+  p:[['A','Answer',[`$\\dfrac{${B}}{${A}}${gcd(A,B)===1?'':' = '+Fr(B,A)}$ B1`]],['X','Mistakes and misconceptions',[`Giving $${Fr(A,B)}$: the scale factor is new ÷ original.`,'A scale factor less than 1 makes the shape smaller.','Subtracting the lengths.']]]};
 }}

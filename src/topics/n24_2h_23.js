@@ -37,6 +37,6 @@
 
   const t=RI(35,75),[p,q]=Pick([2,3],[3,4],[4,5],[3,5]),k=RI(50,80);let g,f,h;g=180-k;f=g*p/q;h=180-f;
   return{q:[{t:`a) DAE is a tangent at A to a circle with centre O. B is on the circle and angle BAE = ${t}°. Work out angle AOB.`,m:2},{t:`b) In a cyclic quadrilateral the angles in order are $f$, $g$, $h$ and ${k}°, so $g$ is opposite the ${k}° angle. $f : g = ${p} : ${q}$. Work out $f : h$ in its simplest form.`,m:4}],
-  p:[['A','Part a',[`Angle in the alternate segment $= ${t}$°, so angle at the centre $= 2\\times ${t}$ M1`,`$${2*t}$° A1`]],['B','Part b',[`$g = 180 - ${k} = ${g}$ (opposite angles) M1`,`$f = ${g}\\times\\tfrac{${p}}{${q}} = ${Fx(f,2)}$ M1`,`$h = 180 - f = ${Fx(h,2)}$ M1`,`$f : h = ${Fx(f,2)} : ${Fx(h,2)}$ ${Number.isInteger(f)?`$= ${f/gcd(f,h)} : ${h/gcd(f,h)}$`:''} A1`]],
+  p:[['A','Part a',[`Angle in the alternate segment $= ${t}$°, so angle at the centre $= 2\\times ${t}$ M1`,`$${2*t}$° A1`]],['B','Part b',[`$g = 180 - ${k} = ${g}$ (opposite angles) M1`,`$f = ${g}\\times\\tfrac{${p}}{${q}} = ${Fx(f,2)}$ M1`,`$h = 180 - f = ${Fx(h,2)}$ M1`,`$f : h = ${Fx(f,2)} : ${Fx(h,2)}$ ${(()=>{const fi=Math.round(f*100),hi=Math.round(h*100),gg=gcd(fi,hi);return `$= ${fi/gg} : ${hi/gg}$`})()} A1`]],
      ['X','Mistakes and misconceptions',['Opposite angles in a cyclic quadrilateral add to 180°, not adjacent ones.','The angle at the centre is double the angle at the circumference.','Not simplifying the ratio.']]]};
 }}

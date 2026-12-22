@@ -42,6 +42,6 @@
    {t:`c) A ladder ${lh} m long leans against a wall. The foot is ${lx} m from the wall. How high up the wall does it reach?`,m:3}],
   p:[['A','Hypotenuse',[`$x^2 = ${a}^2 + ${b}^2 = ${a*a+b*b}$ M1`,`$x = \\sqrt{${a*a+b*b}}$ M1`,`$x = ${F(c,1)}$ cm A1`]],
      ['B','Shorter side',[`$${h}^2 - ${s}^2 = ${h*h-s*s}$ M1`,`$\\sqrt{${h*h-s*s}}$ M1`,`$${F(o,1)}$ cm A1`]],
-     ['C','Ladder',[`$${lh}^2 - ${lx}^2 = ${Fx(lh*lh-lx*lx,4)}$ M1`,`$\\sqrt{${Fx(lh*lh-lx*lx,4)}}$ M1`,`$${F(Math.sqrt(lh*lh-lx*lx),2)}$ m A1`]],
+     ['C','Ladder',[`$${lh}^2 - ${lx}^2 = ${Fx(lh*lh-lx*lx,4)}$ M1`,`$\\sqrt{${Fx(lh*lh-lx*lx,4)}}$ M1`,`$${F(Math.sqrt(lh*lh-lx*lx),1)}$ m A1`]],
      ['X','Mistakes and misconceptions',['Adding the squares when finding a SHORTER side. Subtract from the hypotenuse squared.','Forgetting to square root at the end.','Squaring by doubling: $7^2$ is 49, not 14.']]]};
 }}

@@ -30,6 +30,6 @@
    {t:`c) An investment of £${Nt(A)} grows to £${Nt(Bv)} after ${nn} years of compound interest. Work out the annual interest rate.`,m:3}],
   p:[['A','Growth',[`Multiplier $${Fx(1+r/100)}$ M1`,`$${P0}\\times ${Fx(1+r/100)}^{${n}} = ${F(Pn,1)}$ M1`,`${Nt(Math.floor(Pn))} ${u} (round down: you cannot have part of one) A1`]],
      ['B','Overall change',[`$${Fx(1+a/100)}\\times ${Fx(1-b/100)} = ${Fx(ov)}$ M1`,`${ov>=1?'An increase':'A decrease'} of ${Fx(Math.abs(ov-1)*100)}%${ov===1?' (no change)':''} A1`]],
-     ['C','Finding the rate',[`$${A}\\times m^{${nn}} = ${Bv}$, so $m^{${nn}} = ${F(Bv/A,4)}$ M1`,`$m = \\sqrt[${nn}]{${F(Bv/A,4)}} = ${F((Bv/A)**(1/nn),4)}$ M1`,`Rate $= ${rr}\\%$ A1`]],
+     ['C','Finding the rate',[`$${A}\\times m^{${nn}} = ${Bv}$, so $m^{${nn}} = ${F(Bv/A,4)}$ M1`,`$m = \\sqrt${nn===2?'':`[${nn}]`}{${F(Bv/A,4)}} = ${F((Bv/A)**(1/nn),4)}$ M1`,`Rate $= ${rr}\\%$ A1`]],
      ['X','Mistakes and misconceptions',['Adding the percentages: +20% then −20% is not 0%. It is a 4% decrease ($1.2\\times 0.8 = 0.96$).','Multiplying by $r\\times n$ (simple interest) instead of raising the multiplier to the power $n$.','In part c, dividing the total growth by the number of years instead of taking the $n$th root.']]]};
 }}

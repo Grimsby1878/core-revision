@@ -30,7 +30,7 @@
    {t:`a) The ratio of ${x} to ${y} is $${a} : ${b}$. There are ${diff} more ${a>b?x:y} than ${a>b?y:x}. How many ${x} and ${y} are there altogether?`,m:3},
    {t:`b) Paint is mixed from red and white in the ratio $${p} : ${q}$. ${p*v} ml of red is used. How much white is needed, and what is the total amount of paint?`,m:2},
    {t:`c) Write the ratio $${a} : ${b}$ in the form $1 : n$.`,m:1}],
-  p:[['A','Using the difference',[`Difference of ${Math.abs(a-b)} parts = ${diff}, so 1 part = ${u} M1`,`${x}: ${a*u}, ${y}: ${b*u} M1`,`Total ${(a+b)*u} A1`]],
+  p:[['A','Using the difference',[`Difference of ${Math.abs(a-b)} part${Math.abs(a-b)===1?"":"s"} = ${diff}, so 1 part = ${u} M1`,`${x}: ${a*u}, ${y}: ${b*u} M1`,`Total ${(a+b)*u} A1`]],
      ['B','Using one part',[`1 part = ${p*v} ÷ ${p} = ${v} ml; white = ${q*v} ml M1`,`Total ${(p+q)*v} ml A1`]],
      ['C','Form 1 : n',[`Divide both by ${a}: $1 : ${Fx(b/a,3)}${Number.isInteger(b/a*1000)?'':'\\ldots'}$ B1`]],
      ['X','Mistakes and misconceptions',['Treating the difference as the total and sharing it in the ratio.','Finding one part and forgetting to multiply by the number of parts.','In $1 : n$ form, dividing by the second number instead of the first.']]]};

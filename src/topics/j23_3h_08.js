@@ -5,7 +5,7 @@
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?'-':'')+Math.abs(v).toFixed(d)};
   const Fx=(x,d=6)=>{let s=F(x,d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
   const Nc=x=>{const s=String(x),[i,f]=s.split('.');return (i.replace(/^-/,'').length<5?i:i.replace(/\B(?=(\d{3})+(?!\d))/g,'{,}'))+(f!==undefined?'.'+f:'')};
-  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2));
+  const Nt=x=>Nc(x).replace(/\{,\}/g,','),Mo=x=>'£'+Nt(F(x,2)),Mz=x=>Math.abs(x-Math.round(x))<1e-9?Nt(String(Math.round(x))):Nt(F(x,2));
   const PF=n=>{const f={};for(let p=2;p*p<=n;p++)while(n%p===0){f[p]=(f[p]||0)+1;n/=p}if(n>1)f[n]=(f[n]||0)+1;return f};
   const PFs=f=>Object.keys(f).map(Number).sort((a,b)=>a-b).filter(p=>f[p]>0).map(p=>f[p]>1?`${p}^{${f[p]}}`:`${p}`).join(' \\times ');
   const PFv=f=>Object.keys(f).reduce((s,p)=>s*Number(p)**f[p],1);
@@ -37,5 +37,5 @@
 
   let p,q,k,T,each,th;do{p=RI(1,4);q=RI(3,7);k=RI(3,5);T=(p+q)*k*RI(10,40)*5;each=T*q/(p+q)/k;th=Math.round(each/10)*10+Pick(-10,10)}while(gcd(p,q)>1||th===each);const [who]=Pick(['Jing'],['Sam'],['Ayo']);
   return{q:[`${who} has £${Nt(T)}. ${who} saves some and gives the rest to ${k} brothers, sharing equally.`,`money saved : money given to brothers = ${p} : ${q}`,{t:`Does each brother receive more than £${th}? You must show your working.`,m:4}],
-  p:[['A','Solution',[`1 part = ${Nt(T)} ÷ ${p+q} = £${T/(p+q)} M1`,`Given to brothers = ${q} × ${T/(p+q)} = £${T*q/(p+q)} M1`,`Each brother: ${T*q/(p+q)} ÷ ${k} = £${Fx(each,2)} M1`,`${each>th?'Yes':'No'} A1`]],['X','Mistakes and misconceptions',[`Dividing £${Nt(T)} by ${k} straight away.`,`Using ${p} parts instead of ${q} for the brothers.`,`Dividing by ${p+q} brothers instead of ${k}.`]]]};
+  p:[['A','Solution',[`1 part = ${Nt(T)} ÷ ${p+q} = £${T/(p+q)} M1`,`Given to brothers = ${q} × ${T/(p+q)} = £${T*q/(p+q)} M1`,`Each brother: ${T*q/(p+q)} ÷ ${k} = £${Mz(each)} M1`,`${each>th?'Yes':'No'} A1`]],['X','Mistakes and misconceptions',[`Dividing £${Nt(T)} by ${k} straight away.`,`Using ${p} parts instead of ${q} for the brothers.`,`Dividing by ${p+q} brothers instead of ${k}.`]]]};
 }}
