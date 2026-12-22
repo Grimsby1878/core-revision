@@ -24,7 +24,7 @@
   const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
   const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
 
-  const kmh=Pick(36,54,72,90,108),ms=Pick(5,10,15,20,25),V=RI(12,40)*50,r=Pick(5,8,10,12,15,20,25),mins=Math.round(V/r),hmS=`${Math.floor(mins/60)} hour${Math.floor(mins/60)===1?'':'s'}${mins%60?' '+(mins%60)+' minutes':''}`;
+  const kmh=Pick(36,54,72,90,108),ms=Pick(5,10,15,20,25),V=RI(12,40)*50,r=Pick(5,8,10,12,15,20,25),mins=Math.round(V/r),hmS=mins<60?`${mins} minutes`:`${Math.floor(mins/60)} hour${Math.floor(mins/60)===1?'':'s'}${mins%60?' '+(mins%60)+' minutes':''}`;
   const sA=RI(40,70),tA=Pick(1,1.5,2),sB=RI(30,60),tB=Pick(0.5,1,1.5),av=(sA*tA+sB*tB)/(tA+tB);
   return{q:['Show your working.',
    {t:`a) Change ${kmh} km/h into m/s.`,m:2},

@@ -53,6 +53,6 @@ return TD((()=>{
   p:[['A','Part a',[`$${a}${s} + ${b}${s} = ${a+b}${s}$ M1 A1`]],
    ['B','Part b',[`$${c*c} ${2*c*d<0?'-':'+'} ${ab(2*c*d)}${s} + ${d*d*n}$ M1`,`$= ${poly([[c*c+d*d*n,''],[2*c*d,s]])}$ A1`]],
    ['C','Part c',[`$\\dfrac{${a*n}${s}}{${n}} = ${a}${s}$ M1 A1`]],
-   ['D','Part d',[`Multiply by $\\dfrac{${s} + 1}{${s} + 1}$ M1`,`$= \\dfrac{${c}(${s} + 1)}{${n-1}}${n-1===1?'':' = '+poly([[[c,n-1],s],[[c,n-1],'']])}$ A1`]],
+   ['D','Part d',[`Multiply by $\\dfrac{${s} + 1}{${s} + 1}$ M1`,(n-1===1?`$= ${c}(${s} + 1) = ${c}${s} + ${c}$ A1`:`$= \\dfrac{${c}(${s} + 1)}{${n-1}} = ${poly([[[c,n-1],s],[[c,n-1],'']])}$ A1`)]],
    ['X','Mistakes and misconceptions',['Writing $\\sqrt{a} + \\sqrt{b} = \\sqrt{a + b}$.','Forgetting the middle term when squaring a bracket.','Multiplying by $\\sqrt{n} - 1$ (the same denominator) instead of its conjugate.']]]};
 })())}}

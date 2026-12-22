@@ -20577,7 +20577,7 @@ return TD((()=>{
   const Sg=v=>v<0?`- ${-v}`:`+ ${v}`,Bk=(a,b,v='x')=>`(${Pl([a,v],[b,''])})`,NZ=(a,b)=>{let v;do{v=RI(a,b)}while(v===0);return v};
   const Od=n=>n+((n%100>=11&&n%100<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
 
-  const kmh=Pick(36,54,72,90,108),ms=Pick(5,10,15,20,25),V=RI(12,40)*50,r=Pick(5,8,10,12,15,20,25),mins=Math.round(V/r),hmS=`${Math.floor(mins/60)} hour${Math.floor(mins/60)===1?'':'s'}${mins%60?' '+(mins%60)+' minutes':''}`;
+  const kmh=Pick(36,54,72,90,108),ms=Pick(5,10,15,20,25),V=RI(12,40)*50,r=Pick(5,8,10,12,15,20,25),mins=Math.round(V/r),hmS=mins<60?`${mins} minutes`:`${Math.floor(mins/60)} hour${Math.floor(mins/60)===1?'':'s'}${mins%60?' '+(mins%60)+' minutes':''}`;
   const sA=RI(40,70),tA=Pick(1,1.5,2),sB=RI(30,60),tB=Pick(0.5,1,1.5),av=(sA*tA+sB*tB)/(tA+tB);
   return{q:['Show your working.',
    {t:`a) Change ${kmh} km/h into m/s.`,m:2},
@@ -25040,9 +25040,9 @@ return TD((()=>{
   const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
   const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
 
-  const [what,q,u,mu0,sr,change,sgn]=Pick(['bags of flour filled by a machine','mass','g',1000,[5,15,1],'The machine is serviced.',Pick(1,-1)],['the time for a pain relief tablet to start working','time','minutes',30,[4,8,0.5],'A new formula of the tablet is introduced.',-1],['cables cut by a machine','length','cm',250,[2,6,0.5],'A new blade is fitted.',Pick(1,-1)],['the daily screen time of teenagers in a town','screen time','minutes',240,[30,60,5],'A school runs a campaign about screen time.',-1]);
+  const [what,q,u,mu0,sr,change,sgn]=Pick(['bags of flour filled by a machine','mass','g',1000,[5,15,1],'The machine is serviced.',Pick(1,-1)],['for a pain relief tablet to start working','time','minutes',30,[4,8,0.5],'A new formula of the tablet is introduced.',-1],['cables cut by a machine','length','cm',250,[2,6,0.5],'A new blade is fitted.',Pick(1,-1)],['for teenagers in a town','daily screen time','minutes',240,[30,60,5],'A school runs a campaign about screen time.',-1]);
   const sd=RS(...sr),n=RS(10,50,5),se=sd/Math.sqrt(n),al=Pick(0.01,0.05,0.10),xb=RDv(mu0+sgn*RS(0.8,2.8,0.05)*se,2),z=(xb-mu0)/se,pv=sgn>0?1-Phi(z):Phi(z),rej=pv<al,dw=sgn>0?'increased':'decreased',zc=invN(1-al);
-  return{q:[`The ${q} of ${what} is normally distributed with mean ${mu0} ${u} and standard deviation ${sd} ${u}. ${change} A random sample of ${n} has a mean ${q} of ${F(xb,2)} ${u}.`,
+  return{q:[`The ${q} ${what.startsWith("for ")?"":"of "}${what} is normally distributed with mean ${mu0} ${u} and standard deviation ${sd} ${u}. ${change} A random sample of ${n} has a mean ${q} of ${F(xb,2)} ${u}.`,
    {t:`a) Test, at the ${al*100}% level of significance, whether there is evidence that the mean ${q} has ${dw}. State your hypotheses clearly.`,m:5},
    {t:'b) State one assumption you have made.',m:1}],
   p:[['A','Test',[`$H_0: \\mu = ${mu0},\\quad H_1: \\mu ${sgn>0?'>':'<'} ${mu0}$ B1`,`Under $H_0$, $\\bar{X} \\sim N\\left(${mu0},\\ \\dfrac{${sd}^2}{${n}}\\right)$ M1`,`$P(\\bar{X} ${sgn>0?'\\ge':'\\le'} ${F(xb,2)}) = ${D4(pv)}$ (or $z = ${Lm(F(z,2))}$ against critical value $${sgn>0?'':'-'}${F(zc,4)}$) A1`,
@@ -48366,7 +48366,7 @@ return TD((()=>{
   const VENN=(reg,lab='')=>{const u='v'+Math.random().toString(36).slice(2,8);const A='<circle cx="62" cy="55" r="32"/>',B='<circle cx="98" cy="55" r="32"/>';let d=`<defs><clipPath id="${u}a">${A}</clipPath><clipPath id="${u}b">${B}</clipPath><mask id="${u}na"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="62" cy="55" r="32" fill="black"/></mask><mask id="${u}nb"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="98" cy="55" r="32" fill="black"/></mask></defs>`,sh='',f='fill="currentColor" fill-opacity=".28" stroke="none"';if(reg.includes('ab'))sh+=`<g clip-path="url(#${u}a)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('a_'))sh+=`<g mask="url(#${u}nb)"><circle cx="62" cy="55" r="32" ${f}/></g>`;if(reg.includes('_b'))sh+=`<g mask="url(#${u}na)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('__'))sh+=`<g mask="url(#${u}na)"><g mask="url(#${u}nb)"><rect x="8" y="10" width="144" height="92" ${f}/></g></g>`;return`<svg viewBox="0 0 160 125" style="width:150px;display:inline-block;margin:4px 10px 4px 0;vertical-align:top" fill="none" stroke="currentColor" stroke-width="1.4">${d}${sh}<rect x="8" y="10" width="144" height="92"/>${A}${B}<text x="40" y="30" fill="currentColor" stroke="none" font-size="13">A</text><text x="114" y="30" fill="currentColor" stroke="none" font-size="13">B</text><text x="12" y="8" fill="currentColor" stroke="none" font-size="12">ξ</text><text x="80" y="120" fill="currentColor" stroke="none" font-size="14" text-anchor="middle">${lab}</text></svg>`};
 
   const [u,nm]=Pick([1,'centimetre'],[10,'10 cm'],[0.1,'tenth of a centimetre'],[5,'5 cm']),v=u*RI(3,30);
-  return{q:[{t:`The length of a line is ${Fx(v)} cm to the nearest ${nm}. Complete the error interval: ... cm ≤ length < ... cm`,m:2}],
+  return{q:[{t:`The length of a line is ${u===0.1?F(v,1):Fx(v)} cm to the nearest ${nm}. Complete the error interval: ... cm ≤ length < ... cm`,m:2}],
   p:[['A','Answer',[`${Fx(v-u/2)} B1`,`${Fx(v+u/2)} B1`]],['X','Mistakes and misconceptions',[`Using ${Fx(v-u)} and ${Fx(v+u)}: only go half a unit either way.`,`Writing ${Fx(v+u/2-(u<1?0.01:0.1))} as the upper bound.`,'Upper bound uses <, lower bound uses ≤.']]]};
 }},
 {id:'n23_3h_04',subj:'gcse',name:'y-intercepts (AQA Nov 2023 3H Q4)',sub:'Based on AQA November 2023 Paper 3H Q4',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -68560,7 +68560,7 @@ return TD((()=>{
   p:[['A','Part a',[`$${a}${s} + ${b}${s} = ${a+b}${s}$ M1 A1`]],
    ['B','Part b',[`$${c*c} ${2*c*d<0?'-':'+'} ${ab(2*c*d)}${s} + ${d*d*n}$ M1`,`$= ${poly([[c*c+d*d*n,''],[2*c*d,s]])}$ A1`]],
    ['C','Part c',[`$\\dfrac{${a*n}${s}}{${n}} = ${a}${s}$ M1 A1`]],
-   ['D','Part d',[`Multiply by $\\dfrac{${s} + 1}{${s} + 1}$ M1`,`$= \\dfrac{${c}(${s} + 1)}{${n-1}}${n-1===1?'':' = '+poly([[[c,n-1],s],[[c,n-1],'']])}$ A1`]],
+   ['D','Part d',[`Multiply by $\\dfrac{${s} + 1}{${s} + 1}$ M1`,(n-1===1?`$= ${c}(${s} + 1) = ${c}${s} + ${c}$ A1`:`$= \\dfrac{${c}(${s} + 1)}{${n-1}} = ${poly([[[c,n-1],s],[[c,n-1],'']])}$ A1`)]],
    ['X','Mistakes and misconceptions',['Writing $\\sqrt{a} + \\sqrt{b} = \\sqrt{a + b}$.','Forgetting the middle term when squaring a bracket.','Multiplying by $\\sqrt{n} - 1$ (the same denominator) instead of its conjugate.']]]};
 })())}},
 {id:'surds9',name:'Surds 9',sub:'Surds in geometry: rectangles and Pythagoras',gen(){const R=n=>Math.floor(Math.random()*n);
