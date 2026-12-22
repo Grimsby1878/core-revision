@@ -59959,6 +59959,110 @@ const T=[
      ['C','Maglev',['There is no contact between train and rail, so no friction from the wheels on the track (1)','So less energy is wasted / less wear, allowing higher speeds (1)']],
      ['X','Mistakes and misconceptions',['Using the total distance over the total time for the second part.','Forgetting to convert km to m.','Assuming the acceleration lasts the whole journey.']]]};
 }},
+{id:'p_x19_1_11',subj:'phys',name:'Circular Motion (Edexcel 2019 P1 Q11)',sub:'Based on Edexcel June 2019 Paper 1 Q11',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const r=RS(0.12,0.2,0.01),vt=Math.sqrt(g*r),vb=Math.sqrt(5*g*r),vx=RS(2.5,3.5,0.1),h=RS(0.6,0.9,0.05),t=Math.sqrt(2*h/g),x=vx*t;
+  return{q:['A toy car runs on a track that includes a vertical circular loop of radius $r$, on top of a table. After the loop the car leaves the track horizontally at the edge of the table, point X.',
+   {t:'a) Explain why the minimum speed at the top of the loop for the car to stay in contact with the track is $v = \\sqrt{gr}$.',m:2},
+   {t:`b) The car just completes the loop. Show that its speed at the bottom of the loop is about ${F(vb,0)} m s⁻¹. $r$ = ${F(r,2)} m. Ignore friction.`,m:3},
+   {t:`c) The car leaves X horizontally at ${F(vx,1)} m s⁻¹. X is ${F(h,2)} m above the floor. Calculate how far from X horizontally the car lands.`,m:4}],
+  p:[['A','Top of loop',['At the top, weight plus the normal contact force provide the centripetal force (1)','At the minimum speed the contact force is zero, so $mg = \\dfrac{mv^2}{r}$, giving $v = \\sqrt{gr}$ (1)']],
+     ['B','Bottom of loop',[`$v_{top} = \\sqrt{9.81\\times${F(r,2)}} = ${F(vt,2)}$ m s⁻¹ (1)`,'$\\tfrac12mv_b^2 = \\tfrac12mv_t^2 + mg(2r)$ (1)',`$v_b = \\sqrt{${F(vt,2)}^2 + 4\\times9.81\\times${F(r,2)}} = ${F(vb,2)}$ m s⁻¹ (1)`]],
+     ['C','Landing distance',['Vertical: $s = \\tfrac12gt^2$ (1)',`$t = \\sqrt{\\dfrac{2\\times${F(h,2)}}{9.81}} = ${F(t,3)}$ s (1)`,`Horizontal: $x = ${F(vx,1)}\\times${F(t,3)}$ (1)`,`$x = ${F(x,2)}$ m (1)`]],
+     ['X','Mistakes and misconceptions',['Using a height gain of $r$ instead of $2r$ between the bottom and top of the loop.','Saying there is a "centrifugal force" pushing the car outwards.','Giving the horizontal velocity a vertical component at launch.']]]};
+}},
+{id:'p_x19_1_14',subj:'phys',name:'Momentum in 2D (Edexcel 2019 P1 Q14)',sub:'Based on Edexcel June 2019 Paper 1 Q14',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  let mA,mB,vB,a,b,vA,u,ke1,ke2,n=0;
+  do{mA=RS(6.5,7.5,0.1);mB=RS(3.2,3.9,0.1);vB=RS(1.2,1.6,0.1);a=RS(50,65,1);b=RS(20,35,1);
+   const r=Math.PI/180;vA=mB*vB*Math.sin(a*r)/(mA*Math.sin(b*r));vA=+vA.toFixed(2);u=(mB*vB*Math.cos(a*r)+mA*vA*Math.cos(b*r))/mA;
+   ke1=0.5*mA*u*u/1000;ke2=(0.5*mA*vA*vA+0.5*mB*vB*vB)/1000;n++}while((ke2/ke1>0.92||vA<0.5)&&n<200);
+  return{q:['A student slides a coin across a horizontal table. It slows to rest after a distance $s$.',
+   {t:'a) She reads that the friction force on an object is proportional to its mass. She suggests the initial speed $u$ is proportional to $\\sqrt{s}$ and does not depend on the mass of the coin. Discuss whether this is valid.',m:4},
+   `A coin A (mass ${F(mA,1)} g) hits a stationary coin B (mass ${F(mB,1)} g). After the collision B moves at ${F(vB,1)} m s⁻¹ at ${a}° to A's original direction, and A moves at ${F(vA,2)} m s⁻¹ at ${b}° on the other side of that direction.`,
+   {t:'b) Show that the speed of A just before the collision was about '+F(u,1)+' m s⁻¹.',m:4},
+   {t:'c) Show that the collision was inelastic.',m:2}],
+  p:[['A','Validity',['Friction is proportional to mass, so the deceleration $a = F/m$ is the same for any coin (1)','$v^2 = u^2 + 2as$ with $v = 0$ gives $u^2 = 2|a|s$ (1)','So $u \\propto \\sqrt{s}$ and is independent of mass (1)','Valid only if both coins and the surface give the same constant friction per unit mass (same surface, no air resistance) (1)']],
+     ['B','Initial speed',['Momentum is conserved along the original direction (1)',`$${F(mA,1)}u = ${F(mB,1)}\\times${F(vB,1)}\\cos${a}° + ${F(mA,1)}\\times${F(vA,2)}\\cos${b}°$ (1)(1)`,`$u = ${F(u,2)}$ m s⁻¹ (1)`]],
+     ['C','Inelastic',[`KE before $= \\tfrac12\\times${L(mA/1000,2)}\\times${F(u,2)}^2 = ${L(ke1,2)}$ J (1)`,`KE after $= ${L(ke2,2)}$ J, which is less, so kinetic energy is not conserved and the collision is inelastic (1)`]],
+     ['X','Mistakes and misconceptions',['Adding the speeds after the collision without resolving them.','Forgetting to convert grams to kilograms for kinetic energy.','Thinking momentum is lost in an inelastic collision (it is kinetic energy that is lost).']]]};
+}},
+{id:'p_x19_1_mc',subj:'phys',name:'Mechanics Multiple Choice (Edexcel 2019 P1, P2)',sub:'Based on Edexcel June 2019 Paper 1 Q2 and Q3 and Paper 2 Q2 and Q8',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const shf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},AB='ABCD',mc=o0=>{const o=shf(o0);return{lines:o.map((x,i)=>`${AB[i]}  ${x[0]}`),ans:AB[o.findIndex(x=>x[1])]}};
+  const q1=mc([['$Wd$',0],['$Wd\\cos\\theta$',1],['$Wd\\sin\\theta$',0],['$Wd\\tan\\theta$',0]]);
+  const veh=Pick('rocket lifts off vertically','jet-powered model car accelerates along a track','squid shoots forward by pushing water out behind it');
+  const q2=mc([['the exhaust (or ejected material) pushes on the ground',0],['the exhaust (or ejected material) pushes on the vehicle',1],['the ground pushes on the vehicle',0],['the vehicle pushes on the ground',0]]);
+  const n=Pick(2,3),q3=mc([[`$\\dfrac{E}{${n*n}}$`,0],[`$\\dfrac{E}{${n}}$`,1],['$E$',0],[`$${n}E$`,0]]);
+  const q4=mc([['$\\rho_1Vg$',0],['$\\rho_2Vg$',1],['$(\\rho_2-\\rho_1)Vg$',0],['$\\dfrac{(\\rho_1+\\rho_2)}{2}Vg$',0]]);
+  return{q:[{t:'1) A lever pivoted at P lifts a boulder of weight $W$. The boulder\'s centre of gravity is a distance $d$ along the lever from the pivot, and the lever makes an angle $\\theta$ with the horizontal. Which expression gives the moment of $W$ about the pivot?',m:1},...q1.lines,
+   {t:`2) A ${veh} by pushing material out of the back. Why does it move forward?`,m:1},...q2.lines,
+   {t:`3) A mass hangs from a single spring, which stores strain energy $E$. The same mass is then hung from ${n} identical springs side by side. What is the total strain energy stored now?`,m:1},...q3.lines,
+   {t:'4) An object of volume $V$ made from a material of density $\\rho_1$ is fully submerged in a fluid of density $\\rho_2$. Which expression gives the upthrust on the object?',m:1},...q4.lines],
+  p:[['A','Question 1',[`${q1.ans} (1)`,'The perpendicular distance from the pivot to the vertical line of action of $W$ is $d\\cos\\theta$']],
+     ['B','Question 2',[`${q2.ans} (1)`,'Newton\'s third law: the vehicle pushes the material backwards, so the material pushes the vehicle forwards']],
+     ['C','Question 3',[`${q3.ans} (1)`,`Each spring takes $\\tfrac{1}{${n}}$ of the force and extends $\\tfrac{1}{${n}}$ as much, so each stores $\\tfrac{E}{${n*n}}$; ${n} springs store $\\tfrac{E}{${n}}$`]],
+     ['D','Question 4',[`${q4.ans} (1)`,'Upthrust = weight of fluid displaced, so it uses the density of the fluid']],
+     ['X','Mistakes and misconceptions',['Using $d$ as the moment arm when the force is not perpendicular to the lever.','Thinking a rocket needs the ground or the air to push against.','Forgetting that the extension of each spring also changes when springs share a load.','Using the density of the object to find the upthrust.']]]};
+}},
+{id:'p_x19_2_16',subj:'phys',name:'Materials (Edexcel 2019 P2 Q16)',sub:'Based on Edexcel June 2019 Paper 2 Q16',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const m=RS(24,32,0.5),D=RS(50,70,5),nn=Pick(6,8,10),Lt=RS(9.5,11.5,0.1),Tp=2*Math.PI*Math.sqrt((Lt+D/200)/g),tt=+(nn*Tp).toFixed(1),T=tt/nn,Lp=g*T*T/(4*Math.PI*Math.PI),Lw=Lp-D/200,
+   ds=[0.71,0.91,1.22,1.63,2.03],sb=3.10e8,W=m*g,Amin=W/sb,dmin=Math.sqrt(4*Amin/Math.PI)*1000,dc=ds.find(x=>x>dmin),A=Math.PI*Math.pow(dc/2000,2),L0=RS(10.5,12,0.1),ext=W*L0/(2e11*A);
+  return{q:[`A Foucault pendulum is a massive sphere of mass ${F(m,1)} kg hanging from a long steel wire attached to a high ceiling.`,
+   {t:`a) The pendulum makes ${nn} complete oscillations in ${F(tt,1)} s. The sphere's diameter is ${F(D,0)} cm. Show that the length of the wire is about ${F(Lw,0)} m.`,m:4},
+   `The wire is replaced. Steel wires of these diameters are available: ${ds.map(x=>F(x,2)+' mm').join(', ')}. Breaking stress of steel = $3.10\\times10^8$ N m⁻².`,
+   {t:'b) Explain which is the thinnest wire that could safely support the sphere.',m:3},
+   {t:`c) The chosen wire has an unstretched length of ${F(L0,1)} m. Calculate its extension when the sphere is attached. Young modulus of steel = 200 GPa.`,m:3}],
+  p:[['A','Length',[`$T = \\dfrac{${F(tt,1)}}{${nn}} = ${F(T,3)}$ s (1)`,'$T = 2\\pi\\sqrt{\\dfrac{l}{g}}$, so $l = \\dfrac{gT^2}{4\\pi^2}$ (1)',`$l = ${F(Lp,2)}$ m, measured to the centre of the sphere (1)`,`Wire length $= ${F(Lp,2)} - ${F(D/200,2)} = ${F(Lw,1)}$ m (1)`]],
+     ['B','Wire choice',[`Weight $= ${F(m,1)}\\times9.81 = ${F(W,0)}$ N (1)`,`Minimum area $= \\dfrac{${F(W,0)}}{3.10\\times10^8} = ${L(Amin,3)}$ m², diameter $${F(dmin,2)}$ mm (1)`,`So the ${F(dc,2)} mm wire is the thinnest that will not break (1)`]],
+     ['C','Extension',[`$A = \\pi\\left(\\dfrac{${F(dc,2)}\\times10^{-3}}{2}\\right)^2 = ${L(A,3)}$ m² (1)`,'$\\Delta x = \\dfrac{FL}{EA}$ (1)',`$\\Delta x = \\dfrac{${F(W,0)}\\times${F(L0,1)}}{2.0\\times10^{11}\\times${L(A,3)}} = ${L(ext,2)}$ m (1)`]],
+     ['X','Mistakes and misconceptions',['Using the wire length as the pendulum length instead of measuring to the centre of the sphere.','Using the diameter instead of the radius in $A = \\pi r^2$.','Choosing a wire just below the minimum diameter by rounding.']]]};
+}},
 {id:'p_x19_3_03',subj:'phys',name:'Circular Motion (Edexcel 2019 P3 Q3)',sub:'Based on Edexcel June 2019 Paper 3 Q3',gen(){
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
@@ -91219,7 +91323,7 @@ const PAREAS=[
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
  ["Forces",[['p_forces1','P'],['p_forces2',''],['p_forces3',''],['p_forces4','P'],['p_forces5','P'],['p_forces6','P'],['p_forces7',''],['p_forces8',''],['p_forces9',''],['p_forces10','P'],['p_forces11','P'],['p_forces12','P'],['p_pp14q2forces','M'],['p_forces14',''],['p_forces15','P'],['p_x22_1_12','P']]],
  ["Momentum",[['p_momentum1',''],['p_momentum2',''],['p_momentum3',''],['p_momentum4',''],['p_momentum5',''],['p_x24_1_17','P'],['p_x24_3_08','P'],['p_x22_3_07','P'],['p_x18_1_18','P']]],
- ["Momentum in 2D",[['p_momentum6','P'],['p_momentum7','P'],['p_momentum8','P'],['p_momentum9','P'],['p_momentum10','P'],['p_momentum11','P'],['p_x23_1_17b','P']]],
+ ["Momentum in 2D",[['p_momentum6','P'],['p_momentum7','P'],['p_momentum8','P'],['p_momentum9','P'],['p_momentum10','P'],['p_momentum11','P'],['p_x23_1_17b','P'],['p_x19_1_14','P']]],
  ["Impulse",[['p_impulse1','P'],['p_impulse2','P'],['p_impulse3','P'],['p_impulse4','P'],['p_impulse5','P'],['p_impulse6','P'],['p_impulse7','P'],['p_x21_1_12','P']]],
  ["Moments",[['p_moments1',''],['p_moments2',''],['p_moments3','P'],['p_moments4',''],['p_moments5',''],['p_moments6',''],['p_moments7',''],['p_moments8',''],['p_moments9','P'],['p_moments10','P'],['p_moments11',''],['p_pp12q1moments',''],['p_pp14q1moments',''],['p_moments14',''],['p_moments15',''],['p_x24_1_11','P'],['p_x23_1_14','P'],['p_x18_1_13','P']]],
  ["Energy",[['p_energy1',''],['p_energy2',''],['p_energy3',''],['p_energy4',''],['p_energy5',''],['p_energy6','P'],['p_energy7','P'],['p_energy8','P'],['p_energy9','P'],['p_energy10','P'],['p_energy11','P'],['p_x22_3_03','P']]],
@@ -91227,9 +91331,9 @@ const PAREAS=[
  ["Projectiles",[['p_project0',''],['p_project1','P'],['p_project2',''],['p_project3','P'],['p_project4',''],['p_project5',''],['p_project6',''],['p_project7',''],['p_project8',''],['p_project9','P'],['p_project10',''],['p_project12','P'],['p_project13',''],['p_project14',''],['p_x23_1_17a','P'],['p_x17_1_12','P']]],
  ["Work and Power",[['p_work1',''],['p_work2',''],['p_work3',''],['p_work4',''],['p_work5',''],['p_work6',''],['p_work7',''],['p_power8',''],['p_work9',''],['p_work10','P'],['p_x22_1_11','P'],['p_x19_3_08','P'],['p_x17_1_18','P']]],
  ["Youngs",[['p_youngs0','P'],['p_young1','P'],['p_young2','P'],['p_youngs3','P'],['p_youngs4','P'],['p_youngs5','P'],['p_youngs6','P'],['p_youngs7','P'],['p_youngs8','P'],['p_youngs9','P'],['p_youngs10','P']]],
- ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P'],['p_mat6','P'],['p_mat7','P'],['p_mat8','P'],['p_mat9','P'],['p_x24_2_mc','P'],['p_x24_3_01','P'],['p_x23_2_mc','P'],['p_x23_2_16','P'],['p_x23_3_05','P'],['p_x22_3_01','P'],['p_x21_2_mc','P'],['p_x21_3_10','P'],['p_x19_3_10','P'],['p_x18_3_06','P']]],
+ ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P'],['p_mat6','P'],['p_mat7','P'],['p_mat8','P'],['p_mat9','P'],['p_x24_2_mc','P'],['p_x24_3_01','P'],['p_x23_2_mc','P'],['p_x23_2_16','P'],['p_x23_3_05','P'],['p_x22_3_01','P'],['p_x21_2_mc','P'],['p_x21_3_10','P'],['p_x19_3_10','P'],['p_x18_3_06','P'],['p_x19_2_16','P']]],
  ["Fluids",[['p_fluid1','P'],['p_fluid2','P'],['p_fluid3','P'],['p_fluid4','P'],['p_fluid5','P'],['p_fluid6','P'],['p_x24_2_17','P'],['p_x24_3_02','P'],['p_x24_3_12','P'],['p_x23_3_11','P'],['p_x22_3_10','P'],['p_x21_2_14','P'],['p_x21_3_03','P'],['p_x18_2_13','P'],['p_x18_3_03','P'],['p_x17_2_16','P']]],
- ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P'],['p_circular6','P'],['p_circular7','P'],['p_circular8','P'],['p_circular9','P'],['p_x24_1_18b','P'],['p_x22_1_13','P'],['p_x21_1_11','P'],['p_x21_3_06','P'],['p_x19_3_03','P'],['p_x18_1_17','P']]],
+ ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P'],['p_circular6','P'],['p_circular7','P'],['p_circular8','P'],['p_circular9','P'],['p_x24_1_18b','P'],['p_x22_1_13','P'],['p_x21_1_11','P'],['p_x21_3_06','P'],['p_x19_3_03','P'],['p_x18_1_17','P'],['p_x19_1_11','P']]],
  ["SHM",[['p_shm1','P'],['p_shm2','P'],['p_shm3','P'],['p_shm4','P'],['p_shm5','P'],['p_shm6','P'],['p_shm7','P'],['p_shm8','P'],['p_shm9','P']]],
  ["Friction",[['p_friction1',''],['p_friction2',''],['p_friction3',''],['p_friction4',''],['p_friction5',''],['p_pp12q3friction',''],['p_friction7',''],['p_friction8',''],['p_friction9','']]],
  ["Circuits",[['p_elec1','P'],['p_elec2','P'],['p_elec3','P'],['p_elec4','P'],['p_elec5','P'],['p_elec6','P'],['p_elec7','P'],['p_elec8','P']]],
@@ -91252,7 +91356,7 @@ const PAREAS=[
  ["Nuclear Energy",[['p_nuc1','P'],['p_nuc2','P'],['p_nuc3','P'],['p_nuc4','P'],['p_nuc5','P']]],
  ["Particle Physics",[['p_part1','P'],['p_part2','P'],['p_part3','P'],['p_part4','P'],['p_part5','P'],['p_part6','P'],['p_part7','P'],['p_part8','P']]],
  ["Space",[['p_space1','P'],['p_space2','P'],['p_space3','P'],['p_space4','P'],['p_space5','P'],['p_space6','P'],['p_space7','P'],['p_space8','P']]],
- ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b',''],['p_x24_1_mc','P'],['p_x23_1_mc','P'],['p_x22_1_mc','P'],['p_x17_1_mc','P']]]];
+ ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b',''],['p_x24_1_mc','P'],['p_x23_1_mc','P'],['p_x22_1_mc','P'],['p_x17_1_mc','P'],['p_x19_1_mc','P']]]];
 const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
  ['Year 13 June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
  ['Year 13 June 2017 P3',['p_ep17p3_donow','p_ep17p3_pend','p_ep17p3_unc','p_ep17p3_h5','p_ep17p3_sound','p_ep17p3_led','p_ep17p3_h8','p_ep17p3_log','p_ep17p3_gamma','p_ep17p3_sprs','p_ep17p3_h12','p_ep17p3_dopgr','p_ep17p3_kt','p_ep17p3_mass','p_ep17p3_mix','p_ep17p3_x17','p_ep17p3_x18','p_ep17p3_x19','p_ep17p3_x20','p_ep17p3_exit']],
