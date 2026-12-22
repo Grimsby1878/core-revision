@@ -44,14 +44,14 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=pk([2,3,4]),b=pk([1,2,3]),c=pk([2,4,6]);
   // (a cos bθ - a ... ) approximate:  (1 - cos bθ)/(θ sin cθ) -> (b^2 θ^2/2)/(θ * cθ) = b^2/(2c)
   const L=frc(b*b,2*c),th=0.05,ex=(1-Math.cos(b*th))/(th*Math.sin(c*th));
   return{q:[`$\\theta$ is small and measured in radians.`,{t:`a) Show that $\\dfrac{1 - \\cos ${b===1?'':b}\\theta}{\\theta\\sin ${c}\\theta} \\approx k$, stating the value of $k$.`,m:3},{t:'b) Find the percentage error in this approximation when $\\theta = 0.05$.',m:2}],
-  p:[['A','Approximation',[`$\\cos ${b===1?'':b}\\theta \\approx 1 - \\tfrac{${b*b}\\theta^2}{2}$, $\\sin ${c}\\theta \\approx ${c}\\theta$ B1`,`$\\displaystyle \\frac{\\tfrac{${b*b}}{2}\\theta^2}{${c}\\theta^2}$ M1`,`$k = ${fr(L[0],L[1])}$ A1`]],
+  p:[['A','Approximation',[`$\\cos ${b===1?'':b}\\theta \\approx 1 - \\tfrac{${b*b===1?'':b*b}\\theta^2}{2}$, $\\sin ${c}\\theta \\approx ${c}\\theta$ B1`,`$\\displaystyle \\frac{\\tfrac{${b*b}}{2}\\theta^2}{${c}\\theta^2}$ M1`,`$k = ${fr(L[0],L[1])}$ A1`]],
    ['B','Error',[`Exact value $= ${fmtD(ex,5)}$ M1`,`Error $= \\dfrac{|${fmtD(L[0]/L[1],5)} - ${fmtD(ex,5)}|}{${fmtD(ex,5)}}\\times100 = ${fmtD(Math.abs(L[0]/L[1]-ex)/ex*100,2)}\\%$ A1`]],
    ['X','Mistakes and misconceptions',['Using $\\cos\\theta \\approx 1 - \\theta^2$ (missing the $\\frac12$).','Using degrees instead of radians.','Forgetting to square the coefficient: $\\cos b\\theta \\approx 1 - \\frac{(b\\theta)^2}{2}$.']]]};
 })())}}

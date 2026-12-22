@@ -3559,7 +3559,7 @@ const T=[
 }},
 {id:'arc1',name:'Arcs and Sectors 1',sub:'Triangle containing a sector: cosine rule and area',gen(){
   let a1,a2,a3;do{a1=(R(10)+60)/10;a2=(R(30)+115)/10;a3=(R(20)+70)/10}while(!(a1+a3>a2+0.5));
-  const b3=(a2*a2+a3*a3-a1*a1)/(2*a2*a3),b4=rd(Math.acos(b3),3),b5=rd(0.5*a2*a3*Math.sin(b4),3),b6=rd(0.5*a3*a3*b4,3),b7=rd(b5-b6,3);
+  const b3=(a2*a2+a3*a3-a1*a1)/(2*a2*a3),b4=rd(Math.acos(b3),3),bA=Math.acos(b3),b5=rd(0.5*a2*a3*Math.sin(bA),3),b6=rd(0.5*a3*a3*bA,3),b7=rd(0.5*a2*a3*Math.sin(bA)-0.5*a3*a3*bA,3);
   const Ax=a3*Math.cos(b4),Ay=a3*Math.sin(b4),arc=[];for(let i=0;i<24;i++){const t1=b4*i/24,t2=b4*(i+1)/24;arc.push([a3*Math.cos(t1),a3*Math.sin(t1),a3*Math.cos(t2),a3*Math.sin(t2)])}
   const m=a2*0.05,fig=geo({axes:false,x:[-m*2,a2+m*2],y:[-m*3,Ay+m*3],segs:[[0,0,a2,0],[0,0,Ax,Ay],[Ax,Ay,a2,0],...arc],
     pts:[[0,0,'B',-6,6,'end'],[a3,0,'C',0,18,'middle'],[a2,0,'D',6,6],[Ax,Ay,'A',0,-10,'middle']],txt:[[(Ax+a2)/2+m*0.6,(Ay)/2+m*0.6,`${a1} cm`,'start'],[(a3+a2)/2,-m*1.8,`${a2} cm`],[Ax/2-m*0.6,Ay/2+m*0.4,`${a3} cm`,'end'],[(a3+a2)/2-m*1.5,Ay*0.22,'R']]});
@@ -3629,7 +3629,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const r=RI(4,15),th=pk([[1,3],[1,2],[2,3],[5,6],[3,4]]),t=Math.PI*th[0]/th[1],seg=0.5*r*r*(t-Math.sin(t)),chord=2*r*Math.sin(t/2),arc=r*t;
@@ -3685,7 +3685,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const r=RI(5,12),th=RI(6,25)/10,A=0.5*r*r*th,P=2*r+r*th,ty=pk([0,1]);
@@ -3897,7 +3897,7 @@ return TD((()=>{
   const fig=geo({axes:false,x:[-m*2,r+m*3],y:[-m*1.5,AT+m*1.2],segs:[[0,0,r,0],[r,0,...T],[0,0,...T],...arcSeg(r,0,th)],
     pts:[[0,0,'O',-8,6,'end'],[r,0,'A',8,14],[...T,'T',8,4],[...B,'B',-6,-8,'end']],txt:[[r/2,-m*0.9,`${r} cm`],[r*0.22,r*0.07,'θ','start'],[r*0.9,AT*0.35,'R','end']]});
   return{q:[`The points A and B lie on a circle with centre O and radius ${r} cm. The line AT is a tangent to the circle at A, and OBT is a straight line.`,{html:fig},
-    `The angle AOB is ${th} radians.`,{t:'a) Find the length of AT.',m:2},{t:'b) Find the area of the region R, bounded by AT, TB and the arc AB.',m:3},{t:'c) Find the perimeter of R.',m:3},'Give answers correct to 2 decimal places.'],
+    `The angle AOB is ${th} radian${th===1?"":"s"}.`,{t:'a) Find the length of AT.',m:2},{t:'b) Find the area of the region R, bounded by AT, TB and the arc AB.',m:3},{t:'c) Find the perimeter of R.',m:3},'Give answers correct to 2 decimal places.'],
   p:[['A','Length AT',['A tangent meets the radius at a right angle, so angle OAT $= \\frac{\\pi}{2}$',`$$\\tan ${th} = \\frac{AT}{${r}}$$`,`$$AT = ${r}\\tan ${th} = ${fmtD(AT,4)} = ${fmtD(AT)}\\text{ cm}$$`]],
    ['B','Area of R',['R = triangle OAT − sector OAB',`$$\\text{Triangle} = \\tfrac{1}{2} \\times ${r} \\times ${fmtD(AT,4)} = ${fmtD(tri,4)}$$`,`$$\\text{Sector} = \\tfrac{1}{2} \\times ${r}^2 \\times ${th} = ${fmtD(sec,3).replace(/\.?0+$/,'')}$$`,
     `$$\\text{Area of R} = ${fmtD(tri,4)} - ${fmtD(sec,3).replace(/\.?0+$/,'')} = ${fmtD(area)}\\text{ cm}^2$$`]],
@@ -6478,7 +6478,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ctx=pk([['population of bacteria','$P$','hours'],['number of fish in a lake','$P$','years']]),k=pk([0.1,0.2,0.25,0.3]),P0=RI(2,9)*100,T=RI(3,8),tar=P0*pk([3,4,5]);
@@ -6535,7 +6535,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const k=pk([2,3,4]),h0=pk([16,25,36,49,64]),r0=Math.sqrt(h0),T=r0/(k/2)*1;
@@ -6543,7 +6543,7 @@ return TD((()=>{
   const te=2*r0/k;
   return{q:[`Water leaks from a tank. The depth $h$ cm at time $t$ minutes satisfies $\\dfrac{dh}{dt} = -${k}\\sqrt{h}$. Initially the depth is ${h0} cm.`,{t:'a) Solve the differential equation to find $h$ in terms of $t$.',m:4},{t:'b) Find the time taken for the tank to empty.',m:2}],
   p:[['A','Solve',[`$\\displaystyle \\int h^{-\\frac12}\\,dh = \\int -${k}\\,dt$ M1`,`$2h^{\\frac12} = -${k}t + c$ A1`,`$t = 0$, $h = ${h0}$: $c = ${2*r0}$ M1`,`$h = \\left(${r0} - ${fr(k,2)}t\\right)^2$ A1`]],
-   ['B','Empty',[`$h = 0$ when $${r0} - ${fr(k,2)}t = 0$ M1`,`$t = ${nf(te)}$ minutes A1`]],
+   ['B','Empty',[`$h = 0$ when $${r0} - ${fr(k,2)}t = 0$ M1`,`$t = ${fr(2*r0,k)}${(2*r0)%k?` \\approx ${(Math.round(te*100)/100).toFixed(2)}`:''}$ minutes A1`]],
    ['X','Mistakes and misconceptions',['Integrating $h^{-\\frac12}$ as $-\\tfrac12h^{-\\frac32}$.','Finding $c$ before rearranging and then squaring incorrectly.','Treating the rate as constant.']]]};
 })())}},
 {id:'diffeq9',name:'Differential Equations 9',sub:'Separating variables: dy/dx = f(x)g(y)',gen(){const R=n=>Math.floor(Math.random()*n);
@@ -7324,7 +7324,7 @@ return TD((()=>{
   const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
   const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
 
-  const G=9.8,[s,c,h]=Pick([3,4,5],[5,12,13],[7,24,25]),m=RS(2,8,1),X=RDv(m*G*RS(0.4,1.2,0.05),1),R=m*G*c/h+X*s/h,fr=X*c/h-m*G*s/h,mu=RDv(s/c*RS(0.3,0.8,0.05),2),acc=G*(s-mu*c)/h;
+  const G=9.8,[s,c,h]=Pick([3,4,5],[5,12,13],[7,24,25]),m=RS(2,8,1),X0=RDv(m*G*RS(0.4,1.2,0.05),1),R=+Sig(m*G*c/h+X0*s/h,3).replace('−','-'),X=(R-m*G*c/h)*h/s,fr=X*c/h-m*G*s/h,mu=RDv(s/c*RS(0.3,0.8,0.05),2),acc=G*(s-mu*c)/h;
   const d=`<line x1="20" y1="150" x2="290" y2="150"/><line x1="20" y1="150" x2="${20+260}" y2="${(150-260*s/c).toFixed(1)}"/><rect x="0" y="-12" width="24" height="12" transform="translate(${(20+170).toFixed(1)},${(150-170*s/c).toFixed(1)}) rotate(${(-Math.atan(s/c)*180/Math.PI).toFixed(1)})"/><line x1="${(20+170-70).toFixed(1)}" y1="${(150-170*s/c-8).toFixed(1)}" x2="${(20+170).toFixed(1)}" y2="${(150-170*s/c-8).toFixed(1)}"/>`+TX(60,142,'α',1)+TX((20+170-80).toFixed(1),(150-170*s/c-8).toFixed(1),'X N');
   return{q:[`A rough plane is inclined at angle $\\alpha$ to the horizontal, where $\\tan\\alpha = \\tfrac{${s}}{${c}}$. A small block $B$ of mass ${m} kg is held in equilibrium on the plane by a horizontal force of magnitude $X$ newtons, acting in the vertical plane containing a line of greatest slope. The block is modelled as a particle. The normal reaction on $B$ has magnitude ${Sig(R,3)} N.`,SV(300,Math.max(170,Math.round(260*s/c)+20),d),
    {t:'a) (i) Find the magnitude of the friction on $B$. (ii) State the direction of the friction.',m:6},
@@ -19752,11 +19752,11 @@ return TD((()=>{
   const chk=(s,v,o)=>`When $x = ${fTx(s)}$: $${Rt} = ${fTx(v)}$${o?' ✓ valid':', which is negative, so reject'}`;
   const t1=frc(g-b,a-e),t2=frc(-(b+g),a+e);
   return{q:[{t:`a) Solve $|${L}| = ${Rt}$`,m:4},{t:`b) Solve $|${L}| = |${E}|$`,m:3}],
-  p:[['A','|ax + b| = cx + d',['Case 1: the inside is positive',`$$${L} = ${Rt} \\;\\Rightarrow\\; ${poly([[a-c,'x']])} = ${d-b} \\;\\Rightarrow\\; x = ${fTx(s1)}$$`,
-    'Case 2: the inside is negative',`$$-(${L}) = ${Rt} \\;\\Rightarrow\\; ${poly([[-(a+c),'x']])} = ${b+d} \\;\\Rightarrow\\; x = ${fTx(s2)}$$`,'Check: a modulus is never negative, so the right-hand side must be $\\ge 0$',
+  p:[['A','|ax + b| = cx + d',['Case 1: the inside is positive',`$$${L} = ${Rt} ${(a-c)===1?'':`\\;\\Rightarrow\\; ${poly([[a-c,'x']])} = ${d-b}`} \\;\\Rightarrow\\; x = ${fTx(s1)}$$`,
+    'Case 2: the inside is negative',`$$-(${L}) = ${Rt} ${(-(a+c))===1?'':`\\;\\Rightarrow\\; ${poly([[-(a+c),'x']])} = ${b+d}`} \\;\\Rightarrow\\; x = ${fTx(s2)}$$`,'Check: a modulus is never negative, so the right-hand side must be $\\ge 0$',
     chk(s1,v1,ok[0]),chk(s2,v2,ok[1]),sol.length===2?`$$x = ${sol[0]}\\quad\\text{or}\\quad x = ${sol[1]}$$`:`$$x = ${sol[0]}$$`]],
-   ['B','|ax + b| = |ex + g|',['Either the insides are equal, or one is the negative of the other.',`$$${L} = ${E} \\;\\Rightarrow\\; ${poly([[a-e,'x']])} = ${g-b} \\;\\Rightarrow\\; x = ${fTx(t1)}$$`,
-    `$$${L} = -(${E}) \\;\\Rightarrow\\; ${poly([[a+e,'x']])} = ${-(b+g)} \\;\\Rightarrow\\; x = ${fTx(t2)}$$`,'Both sides are moduli, so both solutions are valid.',`$$x = ${fTx(t1)}\\quad\\text{or}\\quad x = ${fTx(t2)}$$`]]]};
+   ['B','|ax + b| = |ex + g|',['Either the insides are equal, or one is the negative of the other.',`$$${L} = ${E} ${(a-e)===1?'':`\\;\\Rightarrow\\; ${poly([[a-e,'x']])} = ${g-b}`} \\;\\Rightarrow\\; x = ${fTx(t1)}$$`,
+    `$$${L} = -(${E}) ${(a+e)===1?'':`\\;\\Rightarrow\\; ${poly([[a+e,'x']])} = ${-(b+g)}`} \\;\\Rightarrow\\; x = ${fTx(t2)}$$`,'Both sides are moduli, so both solutions are valid.',`$$x = ${fTx(t1)}\\quad\\text{or}\\quad x = ${fTx(t2)}$$`]]]};
 }},
 {id:'func9',name:'Functions 9',sub:'Graph of y = a|x − b| − c: vertex, intercepts, inequality',gen(){
   const a=RI(2,5),b=RI(-5,5)||3,c=RI(1,12),k=RI(-c+1,c+8),yi=a*ab(b)-c,f=x=>a*ab(x-b)-c;
@@ -25041,9 +25041,9 @@ return TD((()=>{
   const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
   const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
 
-  const [what,q,u,mu0,sr,change,sgn]=Pick(['bags of flour filled by a machine','mass','g',1000,[5,15,1],'The machine is serviced.',Pick(1,-1)],['for a pain relief tablet to start working','time','minutes',30,[4,8,0.5],'A new formula of the tablet is introduced.',-1],['cables cut by a machine','length','cm',250,[2,6,0.5],'A new blade is fitted.',Pick(1,-1)],['for teenagers in a town','daily screen time','minutes',240,[30,60,5],'A school runs a campaign about screen time.',-1]);
+  const [what,q,u,mu0,sr,change,sgn]=Pick(['bags of flour filled by a machine','mass','g',1000,[5,15,1],'The machine is serviced.',Pick(1,-1)],['the time for a pain relief tablet to start working','time','minutes',30,[4,8,0.5],'A new formula of the tablet is introduced.',-1],['cables cut by a machine','length','cm',250,[2,6,0.5],'A new blade is fitted.',Pick(1,-1)],['the daily screen time of teenagers in a town','screen time','minutes',240,[30,60,5],'A school runs a campaign about screen time.',-1]);
   const sd=RS(...sr),n=RS(10,50,5),se=sd/Math.sqrt(n),al=Pick(0.01,0.05,0.10),xb=RDv(mu0+sgn*RS(0.8,2.8,0.05)*se,2),z=(xb-mu0)/se,pv=sgn>0?1-Phi(z):Phi(z),rej=pv<al,dw=sgn>0?'increased':'decreased',zc=invN(1-al);
-  return{q:[`The ${q} ${what.startsWith("for ")?"":"of "}${what} is normally distributed with mean ${mu0} ${u} and standard deviation ${sd} ${u}. ${change} A random sample of ${n} has a mean ${q} of ${F(xb,2)} ${u}.`,
+  return{q:[`The ${q} of ${what} is normally distributed with mean ${mu0} ${u} and standard deviation ${sd} ${u}. ${change} A random sample of ${n} has a mean ${q} of ${F(xb,2)} ${u}.`,
    {t:`a) Test, at the ${al*100}% level of significance, whether there is evidence that the mean ${q} has ${dw}. State your hypotheses clearly.`,m:5},
    {t:'b) State one assumption you have made.',m:1}],
   p:[['A','Test',[`$H_0: \\mu = ${mu0},\\quad H_1: \\mu ${sgn>0?'>':'<'} ${mu0}$ B1`,`Under $H_0$, $\\bar{X} \\sim N\\left(${mu0},\\ \\dfrac{${sd}^2}{${n}}\\right)$ M1`,`$P(\\bar{X} ${sgn>0?'\\ge':'\\le'} ${F(xb,2)}) = ${D4(pv)}$ (or $z = ${Lm(F(z,2))}$ against critical value $${sgn>0?'':'-'}${F(zc,4)}$) A1`,
@@ -25153,7 +25153,7 @@ return TD((()=>{
   const [what,q,u,mu0,sd,dp,claim,sgn]=Pick(['eggs from a farm','mass','g',60,3.5,1,'a new feed has increased the mean mass',1],['commuters on a train line','journey time','minutes',42,4,0,'new timetables have reduced the mean journey time',-1],['tomato plants in a greenhouse','height','cm',85,6,0,'a new fertiliser has increased the mean height',1],['batteries in a toy','lifetime','hours',12,1.2,1,'a cheaper battery has a lower mean lifetime',-1]);
   const n=RS(8,10,1),gz=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()),shift=sgn*RS(0,1.4,0.1)*sd/Math.sqrt(n),xs=[...Array(n)].map(()=>RDv(mu0+shift+gz()*sd,dp)),
    xb=xs.reduce((s,x)=>s+x,0)/n,se=sd/Math.sqrt(n),z=(xb-mu0)/se,al=Pick(0.05,0.10,0.025),zc=invN(1-al),rej=sgn*z>zc,f=x=>F(x,dp);
-  return{q:[`The ${q} of ${what} is normally distributed with mean ${mu0} ${u} and standard deviation ${sd} ${u}. A farmer believes that ${claim}. The standard deviation is unchanged. A random sample gives these values (${u}):`,xs.map(f).join(',   '),
+  return{q:[`The ${q} of ${what} is normally distributed with mean ${mu0} ${u} and standard deviation ${sd} ${u}. A researcher believes that ${claim}. The standard deviation is unchanged. A random sample gives these values (${u}):`,xs.map(f).join(',   '),
    {t:'a) Calculate the sample mean.',m:1},
    {t:`b) Test, at the ${al*100}% level of significance, whether there is evidence to support the belief.`,m:5}],
   p:[['A','Mean',[`$\\bar{x} = \\dfrac{${F(xs.reduce((s,x)=>s+x,0),dp)}}{${n}} = ${F(xb,3)}$ B1`]],
@@ -25288,7 +25288,7 @@ return TD((()=>{
   const [pp,rt,dn]=[[8,2,3],[27,3,3],[64,4,3],[16,2,4],[81,3,4],[4,2,2],[9,3,2],[25,5,2],[32,2,5]][R(9)],nu=dn===2?[1,3][R(2)]:dn===4?[1,3][R(2)]:RI(1,dn-1),sg=R(2)?1:-1,e=dn*RI(1,3);
   const pw=frc(sg*nu,dn),cN=rt**nu,co=sg>0?`${cN}`:`\\frac{1}{${cN}}`,xe=e*sg*nu/dn,ans=sg>0?`${cN}${xpow(xe)}`:`\\frac{1}{${cN}${xpow(-xe)}}`;
   const ms=[[2,1],[3,1],[5,2]],hs=[[1,2],[3,2]],rs=[[1,2],[1,1],[2,1]];let a,b,c,m,h,r;do{a=RI(1,9);b=RI(1,9)*(R(2)?1:-1);c=RI(2,5);m=ms[R(3)];h=hs[R(2)];r=rs[R(3)]}while(!(m[0]*h[1]!==h[0]*m[1]));
-  const top=joinT([`${a}${xpow(...m)}`,`${b}${xpow(...h)}`]),bot=`${c}${xpow(...r)}`.replace('x^{\\frac{1}{2}}','\\sqrt{x}'),
+  const top=joinT([`${a===1?'':a}${xpow(...m)}`,`${b===1?'':b===-1?'-':b}${xpow(...h)}`]),bot=`${c}${xpow(...r)}`.replace('x^{\\frac{1}{2}}','\\sqrt{x}'),
     e1=fAdd(frc(...m),frc(-r[0],r[1])),e2=fAdd(frc(...h),frc(-r[0],r[1])),res=poly([[frc(a,c),xpow(...e1)||''],[frc(b,c),xpow(...e2)||'']]);
   return{q:[{t:`a) Simplify $\\left(${pp}x^{${e}}\\right)^{${fTx(pw)}}$`,m:2},{t:`b) Write $\\dfrac{${top}}{${bot}}$ in the form $Ax^p + Bx^q$, where $A$, $B$, $p$ and $q$ are constants.`,m:3}],
   p:[['A','Power of a product',['Apply the power to both parts:',`$$${pp}^{${fTx(pw)}} = ${sg<0?`\\frac{1}{${pp}^{${fr(nu,dn)}}}`:''}${sg<0?' = ':''}${sg<0?`\\frac{1}{(\\sqrt[${dn===2?'':dn}]{${pp}})^{${nu}}}`:`(\\sqrt[${dn===2?'':dn}]{${pp}})^{${nu}}`} = ${co}$$`.replace('\\sqrt[]','\\sqrt'),
@@ -26717,7 +26717,7 @@ const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\
 const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
-  const k=pk([2,3,4,5]),a=pk([2,3,6]),it=shuf([[`\\cos ${k}x`,`\\tfrac{1}{${k}}\\sin ${k}x`],[`\\sin ${k}x`,`-\\tfrac{1}{${k}}\\cos ${k}x`],[`e^{${k}x}`,`\\tfrac{1}{${k}}e^{${k}x}`],[`\\dfrac{${a}}{${k}x + 1}`,`\\tfrac{${a}}{${k}}\\ln|${k}x + 1|`],[`\\sec^2 ${k}x`,`\\tfrac{1}{${k}}\\tan ${k}x`],[`\\dfrac{1}{(${k}x - 1)^2}`,`-\\dfrac{1}{${k}(${k}x - 1)}`]]).slice(0,4);
+  const k=pk([2,3,4,5]),a=pk([2,3,6]),it=shuf([[`\\cos ${k}x`,`\\tfrac{1}{${k}}\\sin ${k}x`],[`\\sin ${k}x`,`-\\tfrac{1}{${k}}\\cos ${k}x`],[`e^{${k}x}`,`\\tfrac{1}{${k}}e^{${k}x}`],[`\\dfrac{${a}}{${k}x + 1}`,`${a%k===0?(a/k===1?'':a/k):`\\tfrac{${a}}{${k}}`}\\ln|${k}x + 1|`],[`\\sec^2 ${k}x`,`\\tfrac{1}{${k}}\\tan ${k}x`],[`\\dfrac{1}{(${k}x - 1)^2}`,`-\\dfrac{1}{${k}(${k}x - 1)}`]]).slice(0,4);
   return{q:['Find:',...it.map((t,i)=>({t:`${'abcd'[i]}) $\\displaystyle\\int ${t[0]}\\,dx$`,m:2}))],
   p:[...it.map((t,i)=>['ABCD'[i],`Part ${'abcd'[i]}`,[`$${t[1]} + c$ M1 A1`]]),
    ['X','Mistakes and misconceptions',['Multiplying by '+k+' instead of dividing.','Sign error integrating $\\sin$.','Forgetting the modulus in $\\ln|f(x)|$ or the $+ c$.']]]};
@@ -52740,7 +52740,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   let a,b,c,x0,f,fd,r;do{a=nz(-4,4);b=nz(-6,6);c=nz(-5,5);f=x=>x**3+a*x+b+c*0;fd=x=>3*x*x+a;x0=pk([1,1.5,2,-1,-2,0.5])}while(Math.abs(fd(x0))<0.5||Math.abs(fd(x0-f(x0)/fd(x0)))<0.5);
@@ -52796,12 +52796,12 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
-  const a=pk([2,3,5]),b=pk([1,2,3]);
+  let a,b,r,f,g;do{a=pk([2,3,4,5,6]);b=pk([1,2,3,4,5]);
   // x^3 - a x - b = 0 ; iterate x = cbrt(a x + b)
-  const f=x=>x**3-a*x-b,g=x=>Math.cbrt(a*x+b);let r=2;for(let i=0;i<200;i++)r=g(r);
+  f=x=>x**3-a*x-b;g=x=>Math.cbrt(a*x+b);r=2;for(let i=0;i<200;i++)r=g(r)}while(Math.abs(r*10-Math.round(r*10))<0.05||Math.abs((r*1000)%1-0.5)<0.1);
   const lo=Math.floor(r*10)/10,hi=lo+0.1,x0=Math.round(r),xs=[x0];for(let i=0;i<3;i++)xs.push(g(xs[i]));
   return{q:[`$f(x) = x^3 - ${a}x - ${b}$`,{t:`a) Show that $f(x) = 0$ has a root between $x = ${fmtD(lo,1)}$ and $x = ${fmtD(hi,1)}$.`,m:2},{t:`b) Use the iteration $x_{n+1} = \\sqrt[3]{${a}x_n + ${b}}$ with $x_0 = ${x0}$ to find $x_1$, $x_2$ and $x_3$ to 4 decimal places.`,m:3},{t:'c) Choose a suitable interval to show that the root is '+fmtD(r,3)+' to 3 decimal places.',m:2}],
   p:[['A','Sign change',[`$f(${fmtD(lo,1)}) = ${fmtD(f(lo),3)}$, $f(${fmtD(hi,1)}) = ${fmtD(f(hi),3)}$ M1`,'There is a change of sign and $f$ is continuous, so there is a root A1']],
@@ -65941,7 +65941,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=pk([2,3,4]),b=nz(-3,3),c=pk([1,2,3]),T=nz(-2,2);
@@ -65998,7 +65998,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=RI(2,6),b=RI(2,6),h=RI(-4,4),k=RI(-4,4),th=pk([[30,'\\tfrac{\\pi}{6}',0.5,Math.sqrt(3)/2],[60,'\\tfrac{\\pi}{3}',Math.sqrt(3)/2,0.5],[45,'\\tfrac{\\pi}{4}',Math.SQRT1_2,Math.SQRT1_2]]);
@@ -66435,7 +66435,7 @@ return TD((()=>{
    {t:`d) Given that the person did not choose ${cols[2]}, find the probability that they are ${rows[1]}.`,m:2},
    {t:`e) Determine whether the events "${rows[0]}" and "${cols[0]}" are independent. Show your working.`,m:2}],
   p:[['A','Single event',[`$\\dfrac{${C[2]}}{${N}} = ${Fq(C[2],N)}$ B1`]],
-     ['B','Intersection',[`$\\dfrac{${t[1][1]}}{${N}} = ${Fq(t[1][1],N)}$ B1`]],
+     ['B','Intersection',[`$\\dfrac{${t[1][1]}}{${N}}${gcd(t[1][1],N)===1?'':` = ${Fq(t[1][1],N)}`}$ B1`]],
      ['C','Conditional',[`$\\dfrac{${t[0][0]}}{${R[0]}}$ M1`,`$= ${Fq(t[0][0],R[0])}$ A1`]],
      ['D','Conditional',[`Not ${cols[2]}: $${C[0]+C[1]}$ people, of whom $${t[1][0]+t[1][1]}$ are ${rows[1]} M1`,`$${Fq(t[1][0]+t[1][1],C[0]+C[1])}$ A1`]],
      ['E','Independence',[`$P(\\text{${rows[0]}})\\times P(\\text{${cols[0]}}) = \\dfrac{${R[0]}}{${N}}\\times\\dfrac{${C[0]}}{${N}} = ${F(R[0]*C[0]/N/N,4)}$; $P(\\text{both}) = \\dfrac{${t[0][0]}}{${N}} = ${F(t[0][0]/N,4)}$ M1`,ind?'Equal, so the events are independent A1':'Not equal, so the events are not independent A1']],
@@ -66844,7 +66844,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ty=pk([0,1,2]);
@@ -67319,7 +67319,7 @@ return TD((()=>{
    {t:`d) Comment on the reliability of using the model to estimate $${yv}$ when $${tv} = ${T*4}$.`,m:1}],
   p:[['A','Find a and b',[`$\\log_{10}${yv} = ${F(c,2)} + ${F(m,3)}${tv}$ M1`,`$${yv} = 10^{${F(c,2)}}\\times\\left(10^{${F(m,3)}}\\right)^{${tv}}$ M1`,`$a = 10^{${F(c,2)}} = ${L(a,3)}$ A1`,`$b = 10^{${F(m,3)}} = ${Sig(b,3)}$ A1`]],
      ['B','Interpret b',[`Each ${tu} the number of ${yu} is multiplied by ${Sig(b,3)}, an increase of about ${F((b-1)*100,1)}% per ${tu} B1`]],
-     ['C','Estimate',[`$${yv} = ${Sig(a,3)}\\times ${Sig(b,3)}^{${t1}}$ M1`,`$${yv} \\approx ${L(y1,3)}$ A1`]],
+     ['C','Estimate',[`$${yv} = 10^{${F(c,2)} + ${F(m,3)}\\times ${t1}}$ (use the unrounded values of $a$ and $b$) M1`,`$${yv} \\approx ${L(y1,3)}$ A1`]],
      ['D','Reliability',[`Unreliable: $${tv} = ${T*4}$ is far outside the range of the data, so this is extrapolation B1`]],
      ['X','Mistakes and misconceptions',['Writing $a = ' + F(c,2) + '$ instead of $10^{' + F(c,2) + '}$.','Using $e$ instead of 10 when the coding uses $\\log_{10}$.','Saying $b$ is "the rate of growth". It is the multiplier per unit of time.']]]};
 }},
@@ -67619,7 +67619,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=RI(5,20)*100,d=RI(1,5)*50,n=RI(10,20),S=n/2*(2*a+(n-1)*d),tg=a*RI(25,40);
@@ -67676,7 +67676,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const r=pk([[1,2],[2,3],[3,4],[-1,2],[3,5]]),a=pk([24,36,48,64,80]),rv=r[0]/r[1],Sinf=a/(1-rv),n=pk([6,8,10]),Sn=a*(1-Math.pow(rv,n))/(1-rv);
@@ -67732,7 +67732,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const k=nz(-3,3),c=nz(-5,5),u1=RI(1,5),u=[u1];for(let i=1;i<4;i++)u.push(k*u[i-1]+c);
@@ -68687,17 +68687,17 @@ return TD((()=>{
     `$$\\theta = ${b4.toFixed(1)}^\\circ,\\ \\ \\theta = ${b5.toFixed(1)}^\\circ$$`]]]};
 }},
 {id:'trig10',name:'Trigonometry 10',sub:'Quadratics in sec, cosec and tan',gen(){
-  const r1=R(3)+1,dg=x=>x*180/Math.PI;let a1,a2,a3,a4,b5,b6,L;
-  const roots=()=>{const b2=Math.sqrt(a2*a2+4*a3*a4);b5=rd((a2+b2)/(2*a3),2);b6=rd((a2-b2)/(2*a3),2)},qf=()=>`$$u = \\frac{${a2} \\pm \\sqrt{(-${a2})^2 - 4 \\times ${a3} \\times (-${a4})}}{2 \\times ${a3}}$$`;
-  if(r1===1){a1=R(8)+5;a2=R(3)+2;a3=R(3)+2;a4=a1-a3;roots();const c1=rd(dg(Math.atan(b5)),1),c3=rd(dg(Math.atan(b6))+180,1);
+  const r1=R(3)+1,dg=x=>x*180/Math.PI;let a1,a2,a3,a4,b5,b6,B5,B6,L;
+  const roots=()=>{const b2=Math.sqrt(a2*a2+4*a3*a4);B5=(a2+b2)/(2*a3);B6=(a2-b2)/(2*a3);b5=rd(B5,2);b6=rd(B6,2)},qf=()=>`$$u = \\frac{${a2} \\pm \\sqrt{(-${a2})^2 - 4 \\times ${a3} \\times (-${a4})}}{2 \\times ${a3}}$$`;
+  if(r1===1){a1=R(8)+5;a2=R(3)+2;a3=R(3)+2;a4=a1-a3;roots();const c1=rd(dg(Math.atan(B5)),1),c3=rd(dg(Math.atan(B6))+180,1);
     L={E:`${a3}\\sec^2 x = ${a1} + ${a2}\\tan x`,w:[`${a3}(\\tan^2 x + 1) = ${a1} + ${a2}\\tan x`,`${a3}\\tan^2 x - ${a2}\\tan x - ${a4} = 0`],f:'\\tan',
       s:[`\\tan x = ${b5},\\quad \\tan x = ${b6}`,`x = ${c1}^\\circ,\\ ${rd(c1+180,1)}^\\circ`,`x = ${c3}^\\circ,\\ ${rd(c3+180,1)}^\\circ`]}}
   if(r1===2){do{a1=R(12)+5;a2=R(5)+2;a3=R(3)+2;a4=a3+a1;roots()}while(!(ab(b5)>1&&ab(b6)>1));
-    const c3=rd(dg(Math.asin(1/b5)),1),c2=dg(Math.asin(1/b6));
+    const c3=rd(dg(Math.asin(1/B5)),1),c2=dg(Math.asin(1/B6));
     L={E:`${a3}\\cot^2 x - ${a2}\\operatorname{cosec} x = ${a1}`,w:[`${a3}(\\operatorname{cosec}^2 x - 1) - ${a2}\\operatorname{cosec} x = ${a1}`,`${a3}\\operatorname{cosec}^2 x - ${a2}\\operatorname{cosec} x - ${a4} = 0`],f:'\\operatorname{cosec}',
       s:[`\\operatorname{cosec} x = ${b5},\\quad \\operatorname{cosec} x = ${b6}`,`\\sin x = \\frac{1}{${b5}},\\quad \\sin x = \\frac{1}{${b6}}`,`x = ${c3}^\\circ,\\ ${rd(180-c3,1)}^\\circ`,`x = ${rd(180-c2,1)}^\\circ,\\ ${rd(360+c2,1)}^\\circ`]}}
   if(r1===3){do{a1=R(8)+3;a2=R(8)+3;a3=R(8)+3;a4=a1+a3;roots()}while(!(a1<a3&&ab(b5)>1&&ab(b6)>1));
-    const c3=rd(dg(Math.acos(1/b5)),1),c5=rd(dg(Math.acos(1/b6)),1);
+    const c3=rd(dg(Math.acos(1/B5)),1),c5=rd(dg(Math.acos(1/B6)),1);
     L={E:`${a3}\\tan^2 x - ${a2}\\sec x = ${a1}`,w:[`${a3}(\\sec^2 x - 1) - ${a2}\\sec x = ${a1}`,`${a3}\\sec^2 x - ${a2}\\sec x - ${a4} = 0`],f:'\\sec',
       s:[`\\sec x = ${b5},\\quad \\sec x = ${b6}`,`\\cos x = \\frac{1}{${b5}},\\quad \\cos x = \\frac{1}{${b6}}`,`x = ${c3}^\\circ,\\ ${rd(360-c3,1)}^\\circ`,`x = ${c5}^\\circ,\\ ${rd(360-c5,1)}^\\circ`]}}
   return{q:['Solve, for $0^\\circ \\le x \\le 360^\\circ$,',{t:`$$${L.E}$$`,m:4}],
@@ -68715,7 +68715,7 @@ return TD((()=>{
    ['B','Solve',[`$$2\\sec x = \\tan^2 x - ${a1}$$`,`$$2\\sec x = (\\sec^2 x - 1) - ${a1}$$`,`$$\\sec^2 x - 2\\sec x - ${a3} = 0$$`,'Let $u = \\sec x$',`$$u^2 - 2u - ${a3} = 0$$`,
     `$$u = \\frac{2 \\pm \\sqrt{(-2)^2 - 4 \\times 1 \\times (-${a3})}}{2} = 1 \\pm ${surd(a3+1)}$$`,`$$\\sec x = ${rd(b3,3)},\\quad \\sec x = ${rd(b4,3)}$$`,`$$\\cos x = ${rd(1/b3,4)},\\quad \\cos x = ${rd(1/b4,4)}$$`,`$$x = ${xs.map(v=>v+'^\\circ').join(',\\ ')}$$`]],
    ['C','Solve',[`$2\\theta - ${a2}$ takes the same values as $x$, in the range $-${a2}^\\circ \\le 2\\theta - ${a2} \\le ${360-a2}^\\circ$:`,`$$2\\theta - ${a2} = ${Xs.map(v=>rd(v,1)).join(',\\ ')}$$`,
-    `$$2\\theta = ${Xs.map(v=>rd(v+a2,1)).join(',\\ ')}$$`,`$$\\theta = ${ths.map(v=>v+'^\\circ').join(',\\ ')}$$`]]]};
+    `$$2\\theta = ${Xs.map(v=>rd(v+a2,1)).join(',\\ ')}$$`,`$$\\theta = ${ths.map(v=>v.toFixed(1)+'^\\circ').join(',\\ ')}$$`]]]};
 }},
 {id:'trig12',name:'Trigonometry 12',sub:'Identity in k, then solve a transformed equation',gen(){
   const a1=R(6)+4,a2=a1-1,a3=a1+1,a4=(R(6)+2)*5,dg=x=>x*180/Math.PI,F=(n,d)=>`\\frac{${n}}{${d}}`;
@@ -68729,7 +68729,7 @@ return TD((()=>{
     `With $x = 2\\theta + ${a4}$ and $${a4}^\\circ \\le x \\le ${360+a4}^\\circ$:`,`$$2\\theta + ${a4} = ${X.map(v=>rd(v,1)).join(',\\ ')}$$`,`$$\\theta = ${th.map(v=>v+'^\\circ').join(',\\ ')}$$`]]]};
 }},
 {id:'trig13',name:'Trigonometry 13',sub:'Compound angle: cos(θ − a) = sin θ',gen(){
-  const a1=R(30)+30,b4=rd(Math.sin(a1*Math.PI/180),2),b5=rd(Math.cos(a1*Math.PI/180),2),b6=rd(1-b4,2),b7=rd(b5/b6,2),b9=rd(Math.atan(b7)*180/Math.PI,1),t='\\theta';
+  const a1=R(30)+30,b4=rd(Math.sin(a1*Math.PI/180),4),b5=rd(Math.cos(a1*Math.PI/180),4),b6=rd(1-Math.sin(a1*Math.PI/180),4),b7=rd(Math.cos(a1*Math.PI/180)/(1-Math.sin(a1*Math.PI/180)),4),b9=rd((90+a1)/2,1),t='\\theta';
   return{q:['Solve, for $0 \\le \\theta \\le 360^\\circ$,',{t:`$$\\cos(${t} - ${a1}^\\circ) = \\sin${t}$$`,m:4}],
   p:[['A','Solutions',[`$$\\cos${t}\\cos ${a1}^\\circ + \\sin${t}\\sin ${a1}^\\circ = \\sin${t}$$`,`$$${b5}\\cos${t} + ${b4}\\sin${t} = \\sin${t}$$`,`$$${b5}\\cos${t} = ${b6}\\sin${t}$$`,
     `$$${b5} = ${b6}\\tan${t}$$`,`$$\\tan${t} = ${b7}$$`,`$$${t} = \\tan^{-1}(${b7})$$`,`$$${t} = ${b9}^\\circ,\\quad ${t} = ${rd(b9+180,1)}^\\circ$$`]]]};
@@ -68785,7 +68785,7 @@ return TD((()=>{
 {id:'trig18',name:'Trigonometry 18',sub:'Quadratic in tan, then a transformed equation',gen(){
   let a1=0,a2=0,a3=0;while(!(a1!==a2&&a1>a3+3)){a1=R(5)+7;a2=R(4)+2;a3=R(3)+2}
   const a4=R(3)+3,a5=a1-a3,b2=Math.sqrt(a2*a2+4*a5*a3),b3=rd((a2+b2)/(2*a5),2),b4=rd((a2-b2)/(2*a5),2);
-  const b6=rd(Math.atan(b3)*180/Math.PI,1),b7=rd(b6+180,1),b9=rd(Math.atan(b4)*180/Math.PI,1),b10=rd(b9+180,1),b11=rd(b9+360,1),b12=rd(b6/a4,1);
+  const e6=Math.atan((a2+b2)/(2*a5))*180/Math.PI,e9=Math.atan((a2-b2)/(2*a5))*180/Math.PI,b6=rd(e6,1),b7=rd(e6+180,1),b9=rd(e9,1),b10=rd(e9+180,1),b11=rd(e9+360,1),b12=rd(e6/a4,1);
   const th='\\theta',fq=(n,d)=>`\\frac{${n}}{${d}}`;
   return{q:['a) Show that the equation',`$$\\sin${th}(${a1}\\sin${th} - ${a2}\\cos${th}) = ${a3}$$`,'can be written as',{t:`$$${a5}\\tan^2${th} - ${a2}\\tan${th} - ${a3} = 0$$`,m:4},
     'b) Hence solve, for $0 < x < 360^\\circ$,',`$$\\sin x(${a1}\\sin x - ${a2}\\cos x) = ${a3}$$`,{t:'giving your answers to one decimal place.',m:4},
@@ -69128,7 +69128,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const pr=pk([[3,4,5],[5,12,13],[8,15,17],[1,1,0],[1,3,0],[2,3,0]]),a=pr[0],b=pr[1],R2=a*a+b*b,Rt=surdTx(R2),al=Math.atan2(b,a)*180/Math.PI,c=RI(1,Math.floor(Math.sqrt(R2))*10)/10*(pk([1,-1]));
@@ -69205,7 +69205,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const ty=pk([0,1,2]);
@@ -69262,7 +69262,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=pk([1,2,3]),b=pk([-1,1,2]);
@@ -69322,14 +69322,14 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const a=pk([2,3,4]),b=pk([1,2,3]),c=pk([2,4,6]);
   // (a cos bθ - a ... ) approximate:  (1 - cos bθ)/(θ sin cθ) -> (b^2 θ^2/2)/(θ * cθ) = b^2/(2c)
   const L=frc(b*b,2*c),th=0.05,ex=(1-Math.cos(b*th))/(th*Math.sin(c*th));
   return{q:[`$\\theta$ is small and measured in radians.`,{t:`a) Show that $\\dfrac{1 - \\cos ${b===1?'':b}\\theta}{\\theta\\sin ${c}\\theta} \\approx k$, stating the value of $k$.`,m:3},{t:'b) Find the percentage error in this approximation when $\\theta = 0.05$.',m:2}],
-  p:[['A','Approximation',[`$\\cos ${b===1?'':b}\\theta \\approx 1 - \\tfrac{${b*b}\\theta^2}{2}$, $\\sin ${c}\\theta \\approx ${c}\\theta$ B1`,`$\\displaystyle \\frac{\\tfrac{${b*b}}{2}\\theta^2}{${c}\\theta^2}$ M1`,`$k = ${fr(L[0],L[1])}$ A1`]],
+  p:[['A','Approximation',[`$\\cos ${b===1?'':b}\\theta \\approx 1 - \\tfrac{${b*b===1?'':b*b}\\theta^2}{2}$, $\\sin ${c}\\theta \\approx ${c}\\theta$ B1`,`$\\displaystyle \\frac{\\tfrac{${b*b}}{2}\\theta^2}{${c}\\theta^2}$ M1`,`$k = ${fr(L[0],L[1])}$ A1`]],
    ['B','Error',[`Exact value $= ${fmtD(ex,5)}$ M1`,`Error $= \\dfrac{|${fmtD(L[0]/L[1],5)} - ${fmtD(ex,5)}|}{${fmtD(ex,5)}}\\times100 = ${fmtD(Math.abs(L[0]/L[1]-ex)/ex*100,2)}\\%$ A1`]],
    ['X','Mistakes and misconceptions',['Using $\\cos\\theta \\approx 1 - \\theta^2$ (missing the $\\frac12$).','Using degrees instead of radians.','Forgetting to square the coefficient: $\\cos b\\theta \\approx 1 - \\frac{(b\\theta)^2}{2}$.']]]};
 })())}},
@@ -69667,7 +69667,7 @@ return TD((()=>{
 {id:'trig4',name:'Trigonometry 4',sub:'Quadratic in sin x, radians',gen(){
   let a1,a2,a3,a4,b1,b2=-1,b5,b6=2;
   while(!(b2>0&&ab(b6)<1)){a1=R(4)+6;a2=R(3)+4;a3=R(3)+4;a4=R(3)+1;b1=a4-a1-a3;b2=a2*a2-4*a1*b1;if(b2<0)continue;b5=rd((a2+Math.sqrt(b2))/(2*a1),2);b6=rd((a2-Math.sqrt(b2))/(2*a1),2)}
-  const c2=Math.asin(b6),c3=rd(Math.PI-c2,1),c4=rd(2*Math.PI+c2,1);
+  const c2=Math.asin((a2-Math.sqrt(b2))/(2*a1)),c3=rd(Math.PI-c2,1),c4=rd(2*Math.PI+c2,1);
   return{q:['Find all the solutions in the interval $0 \\le x \\le 2\\pi$ to the equation',`$$${a1}\\cos^2 x + ${a2}\\sin x + ${a3} = ${a4}$$`,{t:'Give each solution to one decimal place.',m:6}],
   p:[['A','Solutions',[`$$${a1}(1 - \\sin^2 x) + ${a2}\\sin x + ${a3} = ${a4}$$`,`$$${a1} - ${a1}\\sin^2 x + ${a2}\\sin x + ${a3} = ${a4}$$`,`$$${a1}\\sin^2 x - ${a2}\\sin x - ${ab(b1)} = 0$$`,
     'Let $u = \\sin x$',`$$${a1}u^2 - ${a2}u - ${ab(b1)} = 0$$`,`$$u = \\frac{${a2} \\pm \\sqrt{(-${a2})^2 - 4 \\times ${a1} \\times (${b1})}}{2 \\times ${a1}}$$`,`$$u = ${b5},\\quad u = ${b6}$$`,
@@ -76844,9 +76844,9 @@ const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1'
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const A=[RI(-3,3),RI(-3,3),RI(-3,3)],d=pk([[2,3,6,7],[1,4,8,9],[2,6,9,11],[1,2,2,3]]),p=pk([1,-1]),B=[A[0]+d[0],A[1]+p*d[1],0],z0=A[2]+d[2],z1=A[2]-d[2];
-  const v3=w=>poly([[w[0],'\\mathbf{i}'],[w[1],'\\mathbf{j}'],[w[2],'\\mathbf{k}']]);
+  const pz=A[2]===0?'p':`(p ${A[2]<0?'+':'-'} ${ab(A[2])})`,v3=w=>poly([[w[0],'\\mathbf{i}'],[w[1],'\\mathbf{j}'],[w[2],'\\mathbf{k}']]);
   return{q:[`The points A and B have position vectors $${v3(A)}$ and $${B[0]===0?'':B[0]+'\\mathbf{i}'}${B[1]<0?' - ':B[0]===0?'':' + '}${ab(B[1])===1?'':ab(B[1])}\\mathbf{j} + p\\mathbf{k}$.`.replace('+ 0\\mathbf{j}','').replace('- 0\\mathbf{j}',''),{t:`Given that $AB = ${d[3]}$, find the possible values of $p$.`,m:4}],
-  p:[['A','Solve',[`$\\overrightarrow{AB} = ${d[0]}\\mathbf{i} ${p<0?'-':'+'} ${d[1]}\\mathbf{j} + (p ${A[2]<0?'+':'-'} ${ab(A[2])})\\mathbf{k}$ M1`,`$${d[0]*d[0]} + ${d[1]*d[1]} + (p ${A[2]<0?'+':'-'} ${ab(A[2])})^2 = ${d[3]*d[3]}$ M1`,`$(p ${A[2]<0?'+':'-'} ${ab(A[2])})^2 = ${d[2]*d[2]}$ A1`,`$p = ${z0}$ or $p = ${z1}$ A1`]],
+  p:[['A','Solve',[`$\\overrightarrow{AB} = ${d[0]===1?'':d[0]}\\mathbf{i} ${p<0?'-':'+'} ${d[1]===1?'':d[1]}\\mathbf{j} + ${pz}\\mathbf{k}$ M1`,`$${d[0]*d[0]} + ${d[1]*d[1]} + ${pz}^2 = ${d[3]*d[3]}$ M1`,`$${pz}^2 = ${d[2]*d[2]}$ A1`,`$p = ${z0}$ or $p = ${z1}$ A1`]],
    ['X','Mistakes and misconceptions',['Forgetting to square the distance.','Missing the negative square root.','Subtracting the position vectors the wrong way round (this does not change the answer here, but matters elsewhere).']]]};
 })())}},
 {id:'v3d7',name:'3D Vectors 7',sub:'Is the triangle right-angled or isosceles?',gen(){const R=n=>Math.floor(Math.random()*n);
@@ -87044,7 +87044,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -87463,7 +87463,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -87990,7 +87990,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -88462,7 +88462,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -88874,7 +88874,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -89314,7 +89314,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -89787,7 +89787,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -90164,7 +90164,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -90560,7 +90560,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -90946,7 +90946,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -91386,7 +91386,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -91843,7 +91843,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -92292,7 +92292,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -92702,7 +92702,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -93150,7 +93150,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -93655,7 +93655,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -94083,7 +94083,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -94522,7 +94522,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -95027,7 +95027,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -95463,7 +95463,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -95932,7 +95932,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -96802,7 +96802,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -97465,7 +97465,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -98120,7 +98120,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;
@@ -98801,7 +98801,7 @@ function sup(e) {
     } else if ((_sc0=="3")) {
       r = cat(r,chrw(179));
     } else {
-      r = cat(r,chrw(((8308+val(c))-4)));
+      r = cat(r,({'4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','t':'ᵗ','x':'ˣ','i':'ⁱ','k':'ᵏ','r':'ʳ','m':'ᵐ','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','p':'ᵖ','s':'ˢ','y':'ʸ','(':'⁽',')':'⁾','=':'⁼'})[c]??c);
     }
   }
   __r = r;

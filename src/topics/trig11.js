@@ -10,5 +10,5 @@
    ['B','Solve',[`$$2\\sec x = \\tan^2 x - ${a1}$$`,`$$2\\sec x = (\\sec^2 x - 1) - ${a1}$$`,`$$\\sec^2 x - 2\\sec x - ${a3} = 0$$`,'Let $u = \\sec x$',`$$u^2 - 2u - ${a3} = 0$$`,
     `$$u = \\frac{2 \\pm \\sqrt{(-2)^2 - 4 \\times 1 \\times (-${a3})}}{2} = 1 \\pm ${surd(a3+1)}$$`,`$$\\sec x = ${rd(b3,3)},\\quad \\sec x = ${rd(b4,3)}$$`,`$$\\cos x = ${rd(1/b3,4)},\\quad \\cos x = ${rd(1/b4,4)}$$`,`$$x = ${xs.map(v=>v+'^\\circ').join(',\\ ')}$$`]],
    ['C','Solve',[`$2\\theta - ${a2}$ takes the same values as $x$, in the range $-${a2}^\\circ \\le 2\\theta - ${a2} \\le ${360-a2}^\\circ$:`,`$$2\\theta - ${a2} = ${Xs.map(v=>rd(v,1)).join(',\\ ')}$$`,
-    `$$2\\theta = ${Xs.map(v=>rd(v+a2,1)).join(',\\ ')}$$`,`$$\\theta = ${ths.map(v=>v+'^\\circ').join(',\\ ')}$$`]]]};
+    `$$2\\theta = ${Xs.map(v=>rd(v+a2,1)).join(',\\ ')}$$`,`$$\\theta = ${ths.map(v=>v.toFixed(1)+'^\\circ').join(',\\ ')}$$`]]]};
 }}

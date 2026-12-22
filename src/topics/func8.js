@@ -6,9 +6,9 @@
   const chk=(s,v,o)=>`When $x = ${fTx(s)}$: $${Rt} = ${fTx(v)}$${o?' ✓ valid':', which is negative, so reject'}`;
   const t1=frc(g-b,a-e),t2=frc(-(b+g),a+e);
   return{q:[{t:`a) Solve $|${L}| = ${Rt}$`,m:4},{t:`b) Solve $|${L}| = |${E}|$`,m:3}],
-  p:[['A','|ax + b| = cx + d',['Case 1: the inside is positive',`$$${L} = ${Rt} \\;\\Rightarrow\\; ${poly([[a-c,'x']])} = ${d-b} \\;\\Rightarrow\\; x = ${fTx(s1)}$$`,
-    'Case 2: the inside is negative',`$$-(${L}) = ${Rt} \\;\\Rightarrow\\; ${poly([[-(a+c),'x']])} = ${b+d} \\;\\Rightarrow\\; x = ${fTx(s2)}$$`,'Check: a modulus is never negative, so the right-hand side must be $\\ge 0$',
+  p:[['A','|ax + b| = cx + d',['Case 1: the inside is positive',`$$${L} = ${Rt} ${(a-c)===1?'':`\\;\\Rightarrow\\; ${poly([[a-c,'x']])} = ${d-b}`} \\;\\Rightarrow\\; x = ${fTx(s1)}$$`,
+    'Case 2: the inside is negative',`$$-(${L}) = ${Rt} ${(-(a+c))===1?'':`\\;\\Rightarrow\\; ${poly([[-(a+c),'x']])} = ${b+d}`} \\;\\Rightarrow\\; x = ${fTx(s2)}$$`,'Check: a modulus is never negative, so the right-hand side must be $\\ge 0$',
     chk(s1,v1,ok[0]),chk(s2,v2,ok[1]),sol.length===2?`$$x = ${sol[0]}\\quad\\text{or}\\quad x = ${sol[1]}$$`:`$$x = ${sol[0]}$$`]],
-   ['B','|ax + b| = |ex + g|',['Either the insides are equal, or one is the negative of the other.',`$$${L} = ${E} \\;\\Rightarrow\\; ${poly([[a-e,'x']])} = ${g-b} \\;\\Rightarrow\\; x = ${fTx(t1)}$$`,
-    `$$${L} = -(${E}) \\;\\Rightarrow\\; ${poly([[a+e,'x']])} = ${-(b+g)} \\;\\Rightarrow\\; x = ${fTx(t2)}$$`,'Both sides are moduli, so both solutions are valid.',`$$x = ${fTx(t1)}\\quad\\text{or}\\quad x = ${fTx(t2)}$$`]]]};
+   ['B','|ax + b| = |ex + g|',['Either the insides are equal, or one is the negative of the other.',`$$${L} = ${E} ${(a-e)===1?'':`\\;\\Rightarrow\\; ${poly([[a-e,'x']])} = ${g-b}`} \\;\\Rightarrow\\; x = ${fTx(t1)}$$`,
+    `$$${L} = -(${E}) ${(a+e)===1?'':`\\;\\Rightarrow\\; ${poly([[a+e,'x']])} = ${-(b+g)}`} \\;\\Rightarrow\\; x = ${fTx(t2)}$$`,'Both sides are moduli, so both solutions are valid.',`$$x = ${fTx(t1)}\\quad\\text{or}\\quad x = ${fTx(t2)}$$`]]]};
 }}

@@ -35,7 +35,7 @@
    {t:`d) Given that the person did not choose ${cols[2]}, find the probability that they are ${rows[1]}.`,m:2},
    {t:`e) Determine whether the events "${rows[0]}" and "${cols[0]}" are independent. Show your working.`,m:2}],
   p:[['A','Single event',[`$\\dfrac{${C[2]}}{${N}} = ${Fq(C[2],N)}$ B1`]],
-     ['B','Intersection',[`$\\dfrac{${t[1][1]}}{${N}} = ${Fq(t[1][1],N)}$ B1`]],
+     ['B','Intersection',[`$\\dfrac{${t[1][1]}}{${N}}${gcd(t[1][1],N)===1?'':` = ${Fq(t[1][1],N)}`}$ B1`]],
      ['C','Conditional',[`$\\dfrac{${t[0][0]}}{${R[0]}}$ M1`,`$= ${Fq(t[0][0],R[0])}$ A1`]],
      ['D','Conditional',[`Not ${cols[2]}: $${C[0]+C[1]}$ people, of whom $${t[1][0]+t[1][1]}$ are ${rows[1]} M1`,`$${Fq(t[1][0]+t[1][1],C[0]+C[1])}$ A1`]],
      ['E','Independence',[`$P(\\text{${rows[0]}})\\times P(\\text{${cols[0]}}) = \\dfrac{${R[0]}}{${N}}\\times\\dfrac{${C[0]}}{${N}} = ${F(R[0]*C[0]/N/N,4)}$; $P(\\text{both}) = \\dfrac{${t[0][0]}}{${N}} = ${F(t[0][0]/N,4)}$ M1`,ind?'Equal, so the events are independent A1':'Not equal, so the events are not independent A1']],

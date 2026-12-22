@@ -1,7 +1,7 @@
 {id:'trig18',name:'Trigonometry 18',sub:'Quadratic in tan, then a transformed equation',gen(){
   let a1=0,a2=0,a3=0;while(!(a1!==a2&&a1>a3+3)){a1=R(5)+7;a2=R(4)+2;a3=R(3)+2}
   const a4=R(3)+3,a5=a1-a3,b2=Math.sqrt(a2*a2+4*a5*a3),b3=rd((a2+b2)/(2*a5),2),b4=rd((a2-b2)/(2*a5),2);
-  const b6=rd(Math.atan(b3)*180/Math.PI,1),b7=rd(b6+180,1),b9=rd(Math.atan(b4)*180/Math.PI,1),b10=rd(b9+180,1),b11=rd(b9+360,1),b12=rd(b6/a4,1);
+  const e6=Math.atan((a2+b2)/(2*a5))*180/Math.PI,e9=Math.atan((a2-b2)/(2*a5))*180/Math.PI,b6=rd(e6,1),b7=rd(e6+180,1),b9=rd(e9,1),b10=rd(e9+180,1),b11=rd(e9+360,1),b12=rd(e6/a4,1);
   const th='\\theta',fq=(n,d)=>`\\frac{${n}}{${d}}`;
   return{q:['a) Show that the equation',`$$\\sin${th}(${a1}\\sin${th} - ${a2}\\cos${th}) = ${a3}$$`,'can be written as',{t:`$$${a5}\\tan^2${th} - ${a2}\\tan${th} - ${a3} = 0$$`,m:4},
     'b) Hence solve, for $0 < x < 360^\\circ$,',`$$\\sin x(${a1}\\sin x - ${a2}\\cos x) = ${a3}$$`,{t:'giving your answers to one decimal place.',m:4},

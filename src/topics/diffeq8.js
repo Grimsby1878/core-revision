@@ -44,7 +44,7 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const k=pk([2,3,4]),h0=pk([16,25,36,49,64]),r0=Math.sqrt(h0),T=r0/(k/2)*1;
@@ -52,6 +52,6 @@ return TD((()=>{
   const te=2*r0/k;
   return{q:[`Water leaks from a tank. The depth $h$ cm at time $t$ minutes satisfies $\\dfrac{dh}{dt} = -${k}\\sqrt{h}$. Initially the depth is ${h0} cm.`,{t:'a) Solve the differential equation to find $h$ in terms of $t$.',m:4},{t:'b) Find the time taken for the tank to empty.',m:2}],
   p:[['A','Solve',[`$\\displaystyle \\int h^{-\\frac12}\\,dh = \\int -${k}\\,dt$ M1`,`$2h^{\\frac12} = -${k}t + c$ A1`,`$t = 0$, $h = ${h0}$: $c = ${2*r0}$ M1`,`$h = \\left(${r0} - ${fr(k,2)}t\\right)^2$ A1`]],
-   ['B','Empty',[`$h = 0$ when $${r0} - ${fr(k,2)}t = 0$ M1`,`$t = ${nf(te)}$ minutes A1`]],
+   ['B','Empty',[`$h = 0$ when $${r0} - ${fr(k,2)}t = 0$ M1`,`$t = ${fr(2*r0,k)}${(2*r0)%k?` \\approx ${(Math.round(te*100)/100).toFixed(2)}`:''}$ minutes A1`]],
    ['X','Mistakes and misconceptions',['Integrating $h^{-\\frac12}$ as $-\\tfrac12h^{-\\frac32}$.','Finding $c$ before rearranging and then squaring incorrectly.','Treating the rate as constant.']]]};
 })())}}

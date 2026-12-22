@@ -47,7 +47,7 @@ const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\
 const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
-  const k=pk([2,3,4,5]),a=pk([2,3,6]),it=shuf([[`\\cos ${k}x`,`\\tfrac{1}{${k}}\\sin ${k}x`],[`\\sin ${k}x`,`-\\tfrac{1}{${k}}\\cos ${k}x`],[`e^{${k}x}`,`\\tfrac{1}{${k}}e^{${k}x}`],[`\\dfrac{${a}}{${k}x + 1}`,`\\tfrac{${a}}{${k}}\\ln|${k}x + 1|`],[`\\sec^2 ${k}x`,`\\tfrac{1}{${k}}\\tan ${k}x`],[`\\dfrac{1}{(${k}x - 1)^2}`,`-\\dfrac{1}{${k}(${k}x - 1)}`]]).slice(0,4);
+  const k=pk([2,3,4,5]),a=pk([2,3,6]),it=shuf([[`\\cos ${k}x`,`\\tfrac{1}{${k}}\\sin ${k}x`],[`\\sin ${k}x`,`-\\tfrac{1}{${k}}\\cos ${k}x`],[`e^{${k}x}`,`\\tfrac{1}{${k}}e^{${k}x}`],[`\\dfrac{${a}}{${k}x + 1}`,`${a%k===0?(a/k===1?'':a/k):`\\tfrac{${a}}{${k}}`}\\ln|${k}x + 1|`],[`\\sec^2 ${k}x`,`\\tfrac{1}{${k}}\\tan ${k}x`],[`\\dfrac{1}{(${k}x - 1)^2}`,`-\\dfrac{1}{${k}(${k}x - 1)}`]]).slice(0,4);
   return{q:['Find:',...it.map((t,i)=>({t:`${'abcd'[i]}) $\\displaystyle\\int ${t[0]}\\,dx$`,m:2}))],
   p:[...it.map((t,i)=>['ABCD'[i],`Part ${'abcd'[i]}`,[`$${t[1]} + c$ M1 A1`]]),
    ['X','Mistakes and misconceptions',['Multiplying by '+k+' instead of dividing.','Sign error integrating $\\sin$.','Forgetting the modulus in $\\ln|f(x)|$ or the $+ c$.']]]};

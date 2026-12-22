@@ -26,7 +26,7 @@
   const [what,q,u,mu0,sd,dp,claim,sgn]=Pick(['eggs from a farm','mass','g',60,3.5,1,'a new feed has increased the mean mass',1],['commuters on a train line','journey time','minutes',42,4,0,'new timetables have reduced the mean journey time',-1],['tomato plants in a greenhouse','height','cm',85,6,0,'a new fertiliser has increased the mean height',1],['batteries in a toy','lifetime','hours',12,1.2,1,'a cheaper battery has a lower mean lifetime',-1]);
   const n=RS(8,10,1),gz=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()),shift=sgn*RS(0,1.4,0.1)*sd/Math.sqrt(n),xs=[...Array(n)].map(()=>RDv(mu0+shift+gz()*sd,dp)),
    xb=xs.reduce((s,x)=>s+x,0)/n,se=sd/Math.sqrt(n),z=(xb-mu0)/se,al=Pick(0.05,0.10,0.025),zc=invN(1-al),rej=sgn*z>zc,f=x=>F(x,dp);
-  return{q:[`The ${q} of ${what} is normally distributed with mean ${mu0} ${u} and standard deviation ${sd} ${u}. A farmer believes that ${claim}. The standard deviation is unchanged. A random sample gives these values (${u}):`,xs.map(f).join(',   '),
+  return{q:[`The ${q} of ${what} is normally distributed with mean ${mu0} ${u} and standard deviation ${sd} ${u}. A researcher believes that ${claim}. The standard deviation is unchanged. A random sample gives these values (${u}):`,xs.map(f).join(',   '),
    {t:'a) Calculate the sample mean.',m:1},
    {t:`b) Test, at the ${al*100}% level of significance, whether there is evidence to support the belief.`,m:5}],
   p:[['A','Mean',[`$\\bar{x} = \\dfrac{${F(xs.reduce((s,x)=>s+x,0),dp)}}{${n}} = ${F(xb,3)}$ B1`]],

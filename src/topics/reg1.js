@@ -32,7 +32,7 @@
    {t:`d) Comment on the reliability of using the model to estimate $${yv}$ when $${tv} = ${T*4}$.`,m:1}],
   p:[['A','Find a and b',[`$\\log_{10}${yv} = ${F(c,2)} + ${F(m,3)}${tv}$ M1`,`$${yv} = 10^{${F(c,2)}}\\times\\left(10^{${F(m,3)}}\\right)^{${tv}}$ M1`,`$a = 10^{${F(c,2)}} = ${L(a,3)}$ A1`,`$b = 10^{${F(m,3)}} = ${Sig(b,3)}$ A1`]],
      ['B','Interpret b',[`Each ${tu} the number of ${yu} is multiplied by ${Sig(b,3)}, an increase of about ${F((b-1)*100,1)}% per ${tu} B1`]],
-     ['C','Estimate',[`$${yv} = ${Sig(a,3)}\\times ${Sig(b,3)}^{${t1}}$ M1`,`$${yv} \\approx ${L(y1,3)}$ A1`]],
+     ['C','Estimate',[`$${yv} = 10^{${F(c,2)} + ${F(m,3)}\\times ${t1}}$ (use the unrounded values of $a$ and $b$) M1`,`$${yv} \\approx ${L(y1,3)}$ A1`]],
      ['D','Reliability',[`Unreliable: $${tv} = ${T*4}$ is far outside the range of the data, so this is extrapolation B1`]],
      ['X','Mistakes and misconceptions',['Writing $a = ' + F(c,2) + '$ instead of $10^{' + F(c,2) + '}$.','Using $e$ instead of 10 when the coding uses $\\log_{10}$.','Saying $b$ is "the rate of growth". It is the multiplier per unit of time.']]]};
 }}

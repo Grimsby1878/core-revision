@@ -48,8 +48,8 @@ const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1'
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
   const A=[RI(-3,3),RI(-3,3),RI(-3,3)],d=pk([[2,3,6,7],[1,4,8,9],[2,6,9,11],[1,2,2,3]]),p=pk([1,-1]),B=[A[0]+d[0],A[1]+p*d[1],0],z0=A[2]+d[2],z1=A[2]-d[2];
-  const v3=w=>poly([[w[0],'\\mathbf{i}'],[w[1],'\\mathbf{j}'],[w[2],'\\mathbf{k}']]);
+  const pz=A[2]===0?'p':`(p ${A[2]<0?'+':'-'} ${ab(A[2])})`,v3=w=>poly([[w[0],'\\mathbf{i}'],[w[1],'\\mathbf{j}'],[w[2],'\\mathbf{k}']]);
   return{q:[`The points A and B have position vectors $${v3(A)}$ and $${B[0]===0?'':B[0]+'\\mathbf{i}'}${B[1]<0?' - ':B[0]===0?'':' + '}${ab(B[1])===1?'':ab(B[1])}\\mathbf{j} + p\\mathbf{k}$.`.replace('+ 0\\mathbf{j}','').replace('- 0\\mathbf{j}',''),{t:`Given that $AB = ${d[3]}$, find the possible values of $p$.`,m:4}],
-  p:[['A','Solve',[`$\\overrightarrow{AB} = ${d[0]}\\mathbf{i} ${p<0?'-':'+'} ${d[1]}\\mathbf{j} + (p ${A[2]<0?'+':'-'} ${ab(A[2])})\\mathbf{k}$ M1`,`$${d[0]*d[0]} + ${d[1]*d[1]} + (p ${A[2]<0?'+':'-'} ${ab(A[2])})^2 = ${d[3]*d[3]}$ M1`,`$(p ${A[2]<0?'+':'-'} ${ab(A[2])})^2 = ${d[2]*d[2]}$ A1`,`$p = ${z0}$ or $p = ${z1}$ A1`]],
+  p:[['A','Solve',[`$\\overrightarrow{AB} = ${d[0]===1?'':d[0]}\\mathbf{i} ${p<0?'-':'+'} ${d[1]===1?'':d[1]}\\mathbf{j} + ${pz}\\mathbf{k}$ M1`,`$${d[0]*d[0]} + ${d[1]*d[1]} + ${pz}^2 = ${d[3]*d[3]}$ M1`,`$${pz}^2 = ${d[2]*d[2]}$ A1`,`$p = ${z0}$ or $p = ${z1}$ A1`]],
    ['X','Mistakes and misconceptions',['Forgetting to square the distance.','Missing the negative square root.','Subtracting the position vectors the wrong way round (this does not change the answer here, but matters elsewhere).']]]};
 })())}}

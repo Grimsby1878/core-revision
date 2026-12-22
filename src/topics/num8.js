@@ -44,12 +44,12 @@ function graph(o){
 }
 const pk=a=>a[R(a.length)],nz=(lo,hi)=>{let v;do{v=RI(lo,hi)}while(!v);return v},sgnT=(c,v='')=>c===0?'':(c<0?'- ':'+ ')+(ab(c)===1&&v?'':ab(c))+v,cf=(c,v)=>c===0?'0':(c===1&&v?'':c===-1&&v?'-':c)+v;
 const vec=(p,q)=>{p=+nf(p);q=+nf(q);const I=p===0?'':`${p===1?'':p===-1?'-':p}\\mathbf{i}`;if(q===0)return I||'0';const J=`${Math.abs(q)===1?'':Math.abs(q)}\\mathbf{j}`;return I?`${I} ${q<0?'-':'+'} ${J}`:(q<0?'-':'')+J}; // p i + q j for KaTeX
-const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/([=\s(\-{])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
+const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1').replace(/(^|[=\s(\-{$])1\((?!\))/g,'$1(').replace(/([=\s(\-])1(?=[a-z]|\\(?:sin|cos|tan|sec|cosec|cot|ln|mathbf|sqrt|pi)\b)/g,'$1').replace(/\+ -\s?/g,'- ').replace(/- -\s?/g,'+ ');
  const g=x=>Array.isArray(x)?x.map(g):x&&typeof x==='object'&&!x.html?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,g(v)])):f(x);return g(o)};
 return TD((()=>{
-  const a=pk([2,3,5]),b=pk([1,2,3]);
+  let a,b,r,f,g;do{a=pk([2,3,4,5,6]);b=pk([1,2,3,4,5]);
   // x^3 - a x - b = 0 ; iterate x = cbrt(a x + b)
-  const f=x=>x**3-a*x-b,g=x=>Math.cbrt(a*x+b);let r=2;for(let i=0;i<200;i++)r=g(r);
+  f=x=>x**3-a*x-b;g=x=>Math.cbrt(a*x+b);r=2;for(let i=0;i<200;i++)r=g(r)}while(Math.abs(r*10-Math.round(r*10))<0.05||Math.abs((r*1000)%1-0.5)<0.1);
   const lo=Math.floor(r*10)/10,hi=lo+0.1,x0=Math.round(r),xs=[x0];for(let i=0;i<3;i++)xs.push(g(xs[i]));
   return{q:[`$f(x) = x^3 - ${a}x - ${b}$`,{t:`a) Show that $f(x) = 0$ has a root between $x = ${fmtD(lo,1)}$ and $x = ${fmtD(hi,1)}$.`,m:2},{t:`b) Use the iteration $x_{n+1} = \\sqrt[3]{${a}x_n + ${b}}$ with $x_0 = ${x0}$ to find $x_1$, $x_2$ and $x_3$ to 4 decimal places.`,m:3},{t:'c) Choose a suitable interval to show that the root is '+fmtD(r,3)+' to 3 decimal places.',m:2}],
   p:[['A','Sign change',[`$f(${fmtD(lo,1)}) = ${fmtD(f(lo),3)}$, $f(${fmtD(hi,1)}) = ${fmtD(f(hi),3)}$ M1`,'There is a change of sign and $f$ is continuous, so there is a root A1']],

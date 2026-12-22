@@ -1,6 +1,6 @@
 {id:'arc1',name:'Arcs and Sectors 1',sub:'Triangle containing a sector: cosine rule and area',gen(){
   let a1,a2,a3;do{a1=(R(10)+60)/10;a2=(R(30)+115)/10;a3=(R(20)+70)/10}while(!(a1+a3>a2+0.5));
-  const b3=(a2*a2+a3*a3-a1*a1)/(2*a2*a3),b4=rd(Math.acos(b3),3),b5=rd(0.5*a2*a3*Math.sin(b4),3),b6=rd(0.5*a3*a3*b4,3),b7=rd(b5-b6,3);
+  const b3=(a2*a2+a3*a3-a1*a1)/(2*a2*a3),b4=rd(Math.acos(b3),3),bA=Math.acos(b3),b5=rd(0.5*a2*a3*Math.sin(bA),3),b6=rd(0.5*a3*a3*bA,3),b7=rd(0.5*a2*a3*Math.sin(bA)-0.5*a3*a3*bA,3);
   const Ax=a3*Math.cos(b4),Ay=a3*Math.sin(b4),arc=[];for(let i=0;i<24;i++){const t1=b4*i/24,t2=b4*(i+1)/24;arc.push([a3*Math.cos(t1),a3*Math.sin(t1),a3*Math.cos(t2),a3*Math.sin(t2)])}
   const m=a2*0.05,fig=geo({axes:false,x:[-m*2,a2+m*2],y:[-m*3,Ay+m*3],segs:[[0,0,a2,0],[0,0,Ax,Ay],[Ax,Ay,a2,0],...arc],
     pts:[[0,0,'B',-6,6,'end'],[a3,0,'C',0,18,'middle'],[a2,0,'D',6,6],[Ax,Ay,'A',0,-10,'middle']],txt:[[(Ax+a2)/2+m*0.6,(Ay)/2+m*0.6,`${a1} cm`,'start'],[(a3+a2)/2,-m*1.8,`${a2} cm`],[Ax/2-m*0.6,Ay/2+m*0.4,`${a3} cm`,'end'],[(a3+a2)/2-m*1.5,Ay*0.22,'R']]});
