@@ -59671,6 +59671,129 @@ const T=[
   return{q:[{html:pic},'Mr Allen drives a go-kart up a slope.',`The slope is at ${aa1}° to the horizontal. The go-kart moves at a constant velocity of ${aa2} m s⁻¹. The mass of Mr Allen and the go-kart is ${aa3} kg, and there is a resistive force of ${aa4} N on the go-kart.`,'Calculate the power of the go-kart. (4 marks)'],
   p:[['A','Power',['Forces acting down the slope: the resistive force and the component of the weight.',`$$\\text{weight component} = ${aa3}g\\sin ${aa1}^\\circ = ${b3}\\text{ N}$$`,`$$\\text{total} = ${b3} + ${aa4} = ${b4}\\text{ N}$$`,'At constant velocity the driving force equals this. In one second the go-kart moves ' + aa2 + ' m:',`$$W = F\\Delta s = ${b4}\\times${aa2} = ${b5}\\text{ J}$$`,`$$P = ${b5}\\div 1 = ${b5}\\text{ W}$$`]]]};
 }},
+{id:'p_x17_1_12',subj:'phys',name:'Projectiles (Edexcel 2017 P1 Q12)',sub:'Based on Edexcel June 2017 Paper 1 Q12',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const u=RS(12,15,0.1),th=RS(35,42,0.5),r=th*Math.PI/180,uy=u*Math.sin(r),ux=u*Math.cos(r),h=RS(1.6,2.2,0.05),t=(uy+Math.sqrt(uy*uy+2*g*h))/g,tt=+t.toFixed(2),hh=-(uy*tt-0.5*g*tt*tt),R=ux*tt;
+  return{q:[`A shot is thrown from a height $h$ above the ground with an initial velocity of ${F(u,1)} m s⁻¹ at ${F(th,1)}° to the horizontal. It takes ${F(tt,2)} s to reach the ground. Ignore air resistance.`,
+   {t:`a) Show that the vertical component of the initial velocity is about ${Sig(uy,2)} m s⁻¹.`,m:2},
+   {t:'b) Calculate the height $h$.',m:3},
+   {t:'c) Calculate the horizontal distance travelled.',m:3}],
+  p:[['A','Vertical component',[`$u_v = ${F(u,1)}\\sin ${F(th,1)}°$ (1)`,`$u_v = ${F(uy,2)}$ m s⁻¹ (1)`]],
+     ['B','Height',['Take up as positive: $s = ut + \\tfrac12at^2$ with $a = -9.81$ (1)',`$s = ${F(uy,2)}\\times${F(tt,2)} - 4.905\\times${F(tt,2)}^2 = ${F(-hh,2)}$ m (1)`,`So $h = ${F(hh,2)}$ m (1)`]],
+     ['C','Range',[`$u_h = ${F(u,1)}\\cos ${F(th,1)}° = ${F(ux,2)}$ m s⁻¹ (1)`,`$R = ${F(ux,2)}\\times${F(tt,2)}$ (1)`,`$R = ${F(R,1)}$ m (1)`]],
+     ['X','Mistakes and misconceptions',['Getting a positive displacement for a shot that ends lower than it started.','Using the total speed instead of the horizontal component for the range.','Using $\\cos$ for the vertical component.']]]};
+}},
+{id:'p_x17_1_17',subj:'phys',name:'SUVAT (Edexcel 2017 P1 Q17)',sub:'Based on Edexcel June 2017 Paper 1 Q17',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const thr=RS(3,6,0.5),Lw=2.0,Vc=1.5,a=g*Math.sin(thr*Math.PI/180),ts=[0,0.5,1.0,1.5,2.0],Vs=ts.map(t=>Math.min(Vc,Vc*(0.5*a*t*t)/Lw)),tq=1.5,vq=a*tq,thm=Pick(3,4,5),ok=Math.abs(thr-thm)<=1,t2=2.0,v2=a*t2;
+  return{q:['A friction-free trolley accelerates from rest down a ramp. A metal loop on the trolley slides along a uniform resistance wire AB fixed above the ramp. A 1.5 V cell is connected across AB, and a data logger records the p.d. between the loop and the negative end A as the trolley moves.',
+   {t:'a) Explain how the p.d. recorded changes as the loop moves along the wire.',m:3},
+   `1.5 V corresponds to a distance of ${F(Lw,2)} m. The readings are shown.`,
+   TB(['t / s',...ts.map(x=>F(x,1))],[['p.d. / V',...Vs.map(x=>F(x,3))]]),
+   {t:`b) Determine the acceleration of the trolley and its velocity at ${tq} s.`,m:4},
+   {t:`c) The student measured the angle of the ramp as ${thm}° ± 1°. Determine whether the acceleration agrees with this.`,m:4}],
+  p:[['A','p.d.',['The wire is uniform, so the p.d. along it is proportional to length (potential divider) (1)','As the loop moves from A towards B, the p.d. increases (1)','The trolley accelerates, so the p.d. increases at an increasing rate (1)']],
+     ['B','Acceleration and velocity',[`Distance at 2.0 s $= \\dfrac{${F(Vs[4],3)}}{1.5}\\times${F(Lw,2)} = ${F(Vs[4]/Vc*Lw,3)}$ m (1)`,`$s = \\tfrac12at^2$ gives $a = ${F(a,3)}$ m s⁻² (1)`,`$v = at = ${F(a,3)}\\times${tq}$ (1)`,`$v = ${F(vq,2)}$ m s⁻¹ (1)`]],
+     ['C','Angle',['For a friction-free slope $a = g\\sin\\theta$ (1)',`$\\sin\\theta = \\dfrac{${F(a,3)}}{9.81}$, so $\\theta = ${F(thr,1)}°$ (1)(1)`,ok?`${F(thr,1)}° is within ${thm}° ± 1°, so the measurement agrees (1)`:`${F(thr,1)}° is outside ${thm}° ± 1°, so the measurement does not agree (1)`]],
+     ['X','Mistakes and misconceptions',['Using $v = s/t$ (the average speed) as the speed at an instant.','Using $\\cos\\theta$ for the component of $g$ along the slope.','Thinking the p.d. rises at a steady rate when the trolley is accelerating.']]]};
+}},
+{id:'p_x17_1_18',subj:'phys',name:'Work and Power (Edexcel 2017 P1 Q18)',sub:'Based on Edexcel June 2017 Paper 1 Q18',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Fq=RS(0.02,0.06,0.005),rl=RS(6,10,1)/100,apps=[['electric car',2.0e4,300],['vacuum cleaner',1.4e3,1000],['small pond pump',RS(0.4,0.8,0.1),RS(150,250,10)]],tq=2*Fq*rl/2,res=apps.map(a=>[a[0],a[1],a[2],tq*a[2]]);
+  return{q:['A motor lifts a load. Its axle has radius $r$ and exerts a force $F$ on the rope.',
+   {t:'a) Starting from $P = \\dfrac{W}{t}$, show that power = moment of the force × angular velocity.',m:4},
+   `An electrostatic motor has a rod of length ${F(rl*100,0)} cm pivoted at its centre, with a charged sphere at each end. Each sphere has a constant force of ${F(Fq,3)} N on it, at right angles to the rod.`,
+   TB(['Appliance','Power / W','Angular velocity / rad s⁻¹'],apps.map(a=>[a[0],Sig(a[1],2),String(a[2])])),
+   {t:'b) Deduce which appliance could, in principle, use this motor.',m:4}],
+  p:[['A','Derivation',['$W = Fs$, where $s$ is the distance moved by the rope (1)','In one revolution $s = 2\\pi r$, and the time for one revolution is $\\dfrac{2\\pi}{\\omega}$ (1)','$P = \\dfrac{F\\times 2\\pi r}{2\\pi/\\omega} = Fr\\omega$ (1)','$Fr$ is the moment of the force, so $P$ = moment × $\\omega$ (1)']],
+     ['B','Which appliance',[`Total moment $= 2\\times${F(Fq,3)}\\times${F(rl/2,3)} = ${L(tq,2)}$ N m (1)`,...res.map(a=>`${a[0]}: $P = ${L(tq,2)}\\times${a[2]} = ${Sig(a[3],2)}$ W (needs ${Sig(a[1],2)} W)`),(res.some(a=>a[3]>=a[1])?`So only the ${res.filter(a=>a[3]>=a[1]).map(a=>a[0]).join(' and ')} could use this motor`:'So none of these appliances could use this motor')+' (1)(1)(1)']],
+     ['X','Mistakes and misconceptions',['Using the whole rod length as the radius.','Forgetting there is a force on each end of the rod.','Comparing a moment with a power without multiplying by $\\omega$.']]]};
+}},
+{id:'p_x17_1_mc',subj:'phys',name:'Mechanics Multiple Choice (Edexcel 2017 P1, P2)',sub:'Based on Edexcel June 2017 Paper 1 Q2 and Q4 and Paper 2 Q2',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const shf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},AB='ABCD',mc=o0=>{const o=shf(o0);return{lines:o.map((x,i)=>`${AB[i]}  ${x[0]}`),ans:AB[o.findIndex(x=>x[1])]}};
+  const m1=Pick(0.5,1.0,1.5),m2=m1+Pick(0.5,1.0),u=Pick(2,3,4),pt=Math.abs(m2-m1)*u,ds=[0,(m1+m2)*u,m2*u,m1*u].filter(x=>Math.abs(x-pt)>1e-9).slice(0,3);
+  const q1=mc([[F(pt,1),1],...ds.map(x=>[F(x,1),0])]);
+  const q2=mc([['$\\dfrac{mgh}{\\sin\\theta}$',0],['$\\dfrac{mgh}{\\cos\\theta}$',0],['$mgh$',1],['$mgh\\sin\\theta$',0]]);
+  const Ft=Pick(20,30,40),ex=Pick(6,8,10),Fs=Pick(5,10,15),e1=Fs/(Ft/2)*ex;
+  const q3=mc([[`${F(e1/2,1)} cm`,0],[`${F(e1,1)} cm`,1],[`${F(e1*2,1)} cm`,0],[`${F(e1*4,1)} cm`,0]]);
+  return{q:[{t:`1) A trolley of mass ${F(m1,1)} kg moving at ${u} m s⁻¹ collides with a trolley of mass ${F(m2,1)} kg moving at ${u} m s⁻¹ in the opposite direction. Which could be the total momentum, in kg m s⁻¹, after the collision?`,m:1},...q1.lines,
+   {t:'2) An object of mass $m$ is pushed up a smooth slope at angle $\\theta$ from the ground to a bench of height $h$. Which expression is the work done against gravity on the object?',m:1},...q2.lines,
+   {t:`3) Two identical springs side by side (in parallel) extend by ${ex} cm when a force of ${Ft} N is applied. A force of ${Fs} N is applied to one spring on its own. What is the extension?`,m:1},...q3.lines],
+  p:[['A','Question 1',[`${q1.ans} (1)`,`Momentum is conserved: $${F(m2,1)}\\times${u} - ${F(m1,1)}\\times${u} = ${F(pt,1)}$ before, so the same after`]],
+     ['B','Question 2',[`${q2.ans} (1)`,'Work done against gravity depends only on the vertical height gained']],
+     ['C','Question 3',[`${q3.ans} (1)`,`Each spring carries ${Ft/2} N for ${ex} cm, so $k = ${F(Ft/2/ex,2)}$ N cm⁻¹ and ${Fs} N gives ${F(e1,1)} cm`]],
+     ['X','Mistakes and misconceptions',['Adding the momenta without considering direction.','Using the distance along the slope for the work done against gravity.','Forgetting that the force is shared between parallel springs.']]]};
+}},
+{id:'p_x17_2_16',subj:'phys',name:'Fluids (Edexcel 2017 P2 Q16)',sub:'Based on Edexcel June 2017 Paper 2 Q16',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const V=RS(6,10,0.5)*1e-6,m=+(V*1000*RS(0.6,0.85,0.01)).toPrecision(2),U=1000*V*g,W=m*g,Fl=U-W,p1=1.01e5,mw=1000*V-m,Vleft=V-mw/1000,p2=p1*V/Vleft;
+  return{q:['A "Cartesian diver" made from a plastic pipette floats in a closed bottle full of water, pressed against the lid.',
+   TB(['Quantity','Value'],[['volume of diver (all air inside)',`${Sci(V,2)} m³`],['mass of diver',`${Sig(m,2)} kg`],['density of water','1.0 × 10³ kg m⁻³']]),
+   {t:`a) Show that the downward force of the lid on the diver is about ${Sig(Fl,1)} N.`,m:3},
+   'The bottle is squeezed. Water is forced into the diver, which then hangs at rest in the water. Assume the total volume of the diver stays the same.',
+   {t:`b) Show that the air inside the diver now has a volume of about ${Sci(Vleft,1)} m³.`,m:3},
+   {t:'c) The air was at $1.01\\times10^5$ Pa at first. Calculate its new pressure, assuming constant temperature.',m:2}],
+  p:[['A','Lid force',[`Upthrust $= \\rho Vg = 1000\\times${L(V,2)}\\times9.81 = ${Sig(U,3)}$ N (1)`,`Weight $= ${Sig(m,2)}\\times9.81 = ${Sig(W,3)}$ N (1)`,`Force from lid $= ${Sig(U,3)} - ${Sig(W,3)} = ${Sig(Fl,2)}$ N (1)`]],
+     ['B','Air volume',['At rest in the water: weight of diver + water inside = upthrust (1)',`Mass of water inside $= 1000\\times${L(V,2)} - ${Sig(m,2)} = ${L(mw,2)}$ kg, so its volume is $${L(mw/1000,2)}$ m³ (1)`,`Air volume $= ${L(V,2)} - ${L(mw/1000,2)} = ${L(Vleft,2)}$ m³ (1)`]],
+     ['C','Pressure',['$p_1V_1 = p_2V_2$ (Boyle\'s law) (1)',`$p_2 = \\dfrac{1.01\\times10^5\\times${L(V,2)}}{${L(Vleft,2)}} = ${L(p2,3)}$ Pa (1)`]],
+     ['X','Mistakes and misconceptions',['Forgetting the weight of the diver when finding the lid force.','Using the density of the diver instead of the water for upthrust.','Using pressure law instead of Boyle\'s law when temperature is constant.']]]};
+}},
 {id:'p_x18_1_13',subj:'phys',name:'Moments (Edexcel 2018 P1 Q13)',sub:'Based on Edexcel June 2018 Paper 1 Q13',gen(){
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
@@ -91092,7 +91215,7 @@ const AREAS=[
  [13,'Regression and Correlation','Regression',[1,2,3,4,5,'e24s_2','e22s_6','e19s_3'],'Statistics'],[13,'Probability','Probability',[1,2,3,4,5,'e24s_6','e23s_1','o21s_4','o20s_1'],'Statistics'],[13,'Normal Distribution','Normal Distribution',[1,2,3,4,5,6,'e24s_1','e24s_5','e23s_6','e22s_1','e22s_2','o21s_5','o20s_5','e19s_5'],'Statistics'],[13,'Hypothesis Testing','Hypothesis Testing',[1,2,3,4,'e23s_4'],'Statistics'],
  [13,'Moments','Moments',[1,2,3,4,'e24m_6','e23m_6','e22m_4','o21m_3','o20m_4','e19m_4'],'Mechanics'],[13,'Forces and Friction','Forces',[1,2,3,4,5,11,'e24m_1','e24m_3','e22m_2','o20m_1','e19m_3'],'Mechanics'],[13,'Projectiles','Projectiles',[1,2,3,4,5,'e24m_5','e23m_5','e22m_5','o21m_4','o20m_5','e19m_5'],'Mechanics'],[13,'Further Kinematics','Kinematics',[1,2,3,4,'e24m_4','e23m_3','e22m_1','o21m_5','o20m_3','e19m_1'],'Mechanics']];
 const PAREAS=[
- ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P'],['p_x24_1_18a','P'],['p_x18_3_10','P']]],
+ ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P'],['p_x24_1_18a','P'],['p_x18_3_10','P'],['p_x17_1_17','P']]],
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
  ["Forces",[['p_forces1','P'],['p_forces2',''],['p_forces3',''],['p_forces4','P'],['p_forces5','P'],['p_forces6','P'],['p_forces7',''],['p_forces8',''],['p_forces9',''],['p_forces10','P'],['p_forces11','P'],['p_forces12','P'],['p_pp14q2forces','M'],['p_forces14',''],['p_forces15','P'],['p_x22_1_12','P']]],
  ["Momentum",[['p_momentum1',''],['p_momentum2',''],['p_momentum3',''],['p_momentum4',''],['p_momentum5',''],['p_x24_1_17','P'],['p_x24_3_08','P'],['p_x22_3_07','P'],['p_x18_1_18','P']]],
@@ -91101,11 +91224,11 @@ const PAREAS=[
  ["Moments",[['p_moments1',''],['p_moments2',''],['p_moments3','P'],['p_moments4',''],['p_moments5',''],['p_moments6',''],['p_moments7',''],['p_moments8',''],['p_moments9','P'],['p_moments10','P'],['p_moments11',''],['p_pp12q1moments',''],['p_pp14q1moments',''],['p_moments14',''],['p_moments15',''],['p_x24_1_11','P'],['p_x23_1_14','P'],['p_x18_1_13','P']]],
  ["Energy",[['p_energy1',''],['p_energy2',''],['p_energy3',''],['p_energy4',''],['p_energy5',''],['p_energy6','P'],['p_energy7','P'],['p_energy8','P'],['p_energy9','P'],['p_energy10','P'],['p_energy11','P'],['p_x22_3_03','P']]],
  ["Connected Particles",[['p_connected1',''],['p_connected2',''],['p_connected3',''],['p_connected4','M'],['p_connected5','M'],['p_connected6','M'],['p_pp12q5connected','']]],
- ["Projectiles",[['p_project0',''],['p_project1','P'],['p_project2',''],['p_project3','P'],['p_project4',''],['p_project5',''],['p_project6',''],['p_project7',''],['p_project8',''],['p_project9','P'],['p_project10',''],['p_project12','P'],['p_project13',''],['p_project14',''],['p_x23_1_17a','P']]],
- ["Work and Power",[['p_work1',''],['p_work2',''],['p_work3',''],['p_work4',''],['p_work5',''],['p_work6',''],['p_work7',''],['p_power8',''],['p_work9',''],['p_work10','P'],['p_x22_1_11','P'],['p_x19_3_08','P']]],
+ ["Projectiles",[['p_project0',''],['p_project1','P'],['p_project2',''],['p_project3','P'],['p_project4',''],['p_project5',''],['p_project6',''],['p_project7',''],['p_project8',''],['p_project9','P'],['p_project10',''],['p_project12','P'],['p_project13',''],['p_project14',''],['p_x23_1_17a','P'],['p_x17_1_12','P']]],
+ ["Work and Power",[['p_work1',''],['p_work2',''],['p_work3',''],['p_work4',''],['p_work5',''],['p_work6',''],['p_work7',''],['p_power8',''],['p_work9',''],['p_work10','P'],['p_x22_1_11','P'],['p_x19_3_08','P'],['p_x17_1_18','P']]],
  ["Youngs",[['p_youngs0','P'],['p_young1','P'],['p_young2','P'],['p_youngs3','P'],['p_youngs4','P'],['p_youngs5','P'],['p_youngs6','P'],['p_youngs7','P'],['p_youngs8','P'],['p_youngs9','P'],['p_youngs10','P']]],
  ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P'],['p_mat6','P'],['p_mat7','P'],['p_mat8','P'],['p_mat9','P'],['p_x24_2_mc','P'],['p_x24_3_01','P'],['p_x23_2_mc','P'],['p_x23_2_16','P'],['p_x23_3_05','P'],['p_x22_3_01','P'],['p_x21_2_mc','P'],['p_x21_3_10','P'],['p_x19_3_10','P'],['p_x18_3_06','P']]],
- ["Fluids",[['p_fluid1','P'],['p_fluid2','P'],['p_fluid3','P'],['p_fluid4','P'],['p_fluid5','P'],['p_fluid6','P'],['p_x24_2_17','P'],['p_x24_3_02','P'],['p_x24_3_12','P'],['p_x23_3_11','P'],['p_x22_3_10','P'],['p_x21_2_14','P'],['p_x21_3_03','P'],['p_x18_2_13','P'],['p_x18_3_03','P']]],
+ ["Fluids",[['p_fluid1','P'],['p_fluid2','P'],['p_fluid3','P'],['p_fluid4','P'],['p_fluid5','P'],['p_fluid6','P'],['p_x24_2_17','P'],['p_x24_3_02','P'],['p_x24_3_12','P'],['p_x23_3_11','P'],['p_x22_3_10','P'],['p_x21_2_14','P'],['p_x21_3_03','P'],['p_x18_2_13','P'],['p_x18_3_03','P'],['p_x17_2_16','P']]],
  ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P'],['p_circular6','P'],['p_circular7','P'],['p_circular8','P'],['p_circular9','P'],['p_x24_1_18b','P'],['p_x22_1_13','P'],['p_x21_1_11','P'],['p_x21_3_06','P'],['p_x19_3_03','P'],['p_x18_1_17','P']]],
  ["SHM",[['p_shm1','P'],['p_shm2','P'],['p_shm3','P'],['p_shm4','P'],['p_shm5','P'],['p_shm6','P'],['p_shm7','P'],['p_shm8','P'],['p_shm9','P']]],
  ["Friction",[['p_friction1',''],['p_friction2',''],['p_friction3',''],['p_friction4',''],['p_friction5',''],['p_pp12q3friction',''],['p_friction7',''],['p_friction8',''],['p_friction9','']]],
@@ -91129,7 +91252,7 @@ const PAREAS=[
  ["Nuclear Energy",[['p_nuc1','P'],['p_nuc2','P'],['p_nuc3','P'],['p_nuc4','P'],['p_nuc5','P']]],
  ["Particle Physics",[['p_part1','P'],['p_part2','P'],['p_part3','P'],['p_part4','P'],['p_part5','P'],['p_part6','P'],['p_part7','P'],['p_part8','P']]],
  ["Space",[['p_space1','P'],['p_space2','P'],['p_space3','P'],['p_space4','P'],['p_space5','P'],['p_space6','P'],['p_space7','P'],['p_space8','P']]],
- ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b',''],['p_x24_1_mc','P'],['p_x23_1_mc','P'],['p_x22_1_mc','P']]]];
+ ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b',''],['p_x24_1_mc','P'],['p_x23_1_mc','P'],['p_x22_1_mc','P'],['p_x17_1_mc','P']]]];
 const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
  ['Year 13 June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
  ['Year 13 June 2017 P3',['p_ep17p3_donow','p_ep17p3_pend','p_ep17p3_unc','p_ep17p3_h5','p_ep17p3_sound','p_ep17p3_led','p_ep17p3_h8','p_ep17p3_log','p_ep17p3_gamma','p_ep17p3_sprs','p_ep17p3_h12','p_ep17p3_dopgr','p_ep17p3_kt','p_ep17p3_mass','p_ep17p3_mix','p_ep17p3_x17','p_ep17p3_x18','p_ep17p3_x19','p_ep17p3_x20','p_ep17p3_exit']],
