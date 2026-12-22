@@ -209,7 +209,7 @@ button.pg[aria-pressed=true]{background:#1e7b4f;border-color:#1e7b4f}button.pn[a
 <main>
 <section id="menu" aria-label="Menu">
 <nav class="subj" id="subj" aria-label="Subject"></nav>
-<div class="mbar"><div class="yrs" id="yrs"></div><input id="find" hidden type="search" placeholder="Search, e.g. logs 6" aria-label="Search questions"></div>
+<div class="mbar"><div class="yrs" id="yrs"></div><input id="find" type="search" placeholder="Search all pages, e.g. cobweb or U739" aria-label="Search all pages" autocomplete="off"></div>
 <div class="tools" id="tools"></div>
 <div class="alist" id="areas"></div>
 <div class="rl" id="rl" hidden></div>
@@ -99543,8 +99543,8 @@ function showCard(id){mSel=id;const t=byId[id];const c=$('card');
   if(!t){c.hidden=true;return}c.hidden=false;c.href='#'+t.id;
   c.innerHTML=`<i>${label(t)}</i><b>${t.name}</b><span>${t.sub}</span><em>Open →</em>`;
   for(const a of $('ddl').querySelectorAll('a'))a.classList.toggle('sel',a.dataset.t===id)}
-function openDD(list,anchor){const dd=$('dd');if(!list){dd.hidden=true;return}
-  $('ddl').innerHTML=list.length?list.map(t=>`<li><a href="#${t.id}" data-t="${t.id}">${t.name}${t.subj==='phys'&&t.tag?` <small class="tg">${t.tag}</small>`:''}${PROG[t.id]==='p'?' <small class="ddmark">practise</small>':''}</a></li>`).join(''):'<li class="none">No question matches that.</li>';
+function openDD(list,anchor,wide){const dd=$('dd');if(!list){dd.hidden=true;return}
+  $('ddl').innerHTML=list.length?list.map(t=>`<li><a href="#${t.id}" data-t="${t.id}">${wide?`<small class="tg">${t.subj==='gcse'?'GCSE':t.subj==='fm'?'F.M.':t.subj==='phys'?'Physics':t.subj==='maths'?'Maths':SUBJ[t.subj]}</small> `:''}${t.name}${t.subj==='phys'&&t.tag?` <small class="tg">${t.tag}</small>`:''}${PROG[t.id]==='p'?' <small class="ddmark">practise</small>':''}</a></li>`).join(''):'<li class="none">No question matches that.</li>';
   dd.hidden=false;showCard(list[0]?.id);
   const r=anchor.getBoundingClientRect(),m=$('menu').getBoundingClientRect();
   dd.style.top=(r.bottom-m.top+6)+'px';let left=r.left-m.left;const w=dd.offsetWidth;if(left+w>m.width)left=Math.max(0,m.width-w);dd.style.left=left+'px'}
@@ -99583,9 +99583,23 @@ $('yrs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b
 $('subj').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;e.stopPropagation();mSubj=b.dataset.s;localStorage.setItem('cr-subj',mSubj);$('find').value='';closeDD()});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;e.stopPropagation();const i=+b.dataset.a;if(MENU[i].exam){location.hash=MENU[i].items[0].id;return}
   if(mArea===i){closeDD();return}mArea=i;$('find').value='';drawMenu();openDD(topicsOf(MENU[i]),$('areas').querySelector(`[data-a="${i}"]`))});
-$('find').addEventListener('input',()=>{const q=$('find').value.trim().toLowerCase();mArea=null;drawMenu();
-  if(!q){$('dd').hidden=true;return}const w=q.split(/\s+/);
-  openDD(T.filter(t=>{const s=(t.name+' '+t.sub+' '+(t.sparx||[]).join(' ')).toLowerCase();return w.every(x=>new RegExp('(^|\\W)'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(s))}),$('find'))});
+// ---- search: every page's name, subtitle, homework task codes and area, plus the words of one generated version of it
+const SRCH={w:{},done:false,busy:false};
+const srchOK=t=>t.subj!=='mka'&&t.subj!=='ukmt';
+const srchWords=x=>{const out=[];const walk=v=>{if(typeof v==='string')out.push(v);else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')for(const k in v)if(k!=='svg')walk(v[k])};walk(x);
+  return [...new Set(out.join(' ').replace(/<[^>]*>/g,' ').replace(/\\[a-zA-Z]+/g,' ').toLowerCase().match(/[a-z][a-z'-]{2,}/g)||[])].join(' ')};
+function srchBuild(){if(SRCH.done||SRCH.busy)return;SRCH.busy=true;const list=T.filter(srchOK);let i=0;
+  const step=()=>{const t0=performance.now();while(i<list.length&&performance.now()-t0<12){const t=list[i++];try{SRCH.w[t.id]=srchWords(t.gen())}catch(e){SRCH.w[t.id]=''}}
+    if(i<list.length)setTimeout(step,0);else{SRCH.done=true;SRCH.busy=false;if($('find').value.trim())srchRun()}};step()}
+const srchHead=t=>{const a=MENU.find(m=>m.items.includes(t));return(t.name+' '+t.sub+' '+(t.sparx||[]).join(' ')+' '+(a?a.label+' '+grpName(a)+' '+(a.sect||''):'')+' '+(SUBJ[t.subj]||'')).toLowerCase()};
+const srchRe=x=>new RegExp('(^|[^a-z0-9])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+function srchRun(){const q=$('find').value.trim().toLowerCase();mArea=null;drawMenu();
+  if(!q){$('dd').hidden=true;return}srchBuild();const w=q.split(/\s+/).map(srchRe),hits=[];
+  for(const t of T){if(!srchOK(t))continue;const h=srchHead(t),c=SRCH.w[t.id]||'';let score=0,ok=true;
+    for(const r of w){if(r.test(h))score+=2;else if(r.test(c))score+=1;else{ok=false;break}}if(ok)hits.push([score+(t.subj===mSubj?.5:0),t])}
+  hits.sort((x,y)=>y[0]-x[0]);openDD(hits.slice(0,80).map(x=>x[1]),$('find'),true)}
+$('find').addEventListener('focus',srchBuild);
+$('find').addEventListener('input',srchRun);
 $('find').addEventListener('keydown',e=>{if(e.key==='Enter'&&mSel&&!$('dd').hidden)location.hash=mSel});
 $('ddl').addEventListener('pointerover',e=>{const a=e.target.closest('a[data-t]');if(a&&e.pointerType!=='touch')showCard(a.dataset.t)});
 $('ddl').addEventListener('focusin',e=>{const a=e.target.closest('a[data-t]');if(a&&!lastTouch)showCard(a.dataset.t)});
