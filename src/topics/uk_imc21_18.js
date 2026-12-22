@@ -41,7 +41,7 @@
 
   let c,ok=false;
   for(let t=0;t<500&&!ok;t++){const x=RI(3,7),y=RI(3,7),z=RI(3,7),w=RI(3,7),v=RI(3,7);
-    c=[[(90+x)/99,`$0.\\dot{9}\\dot{${x}}$`,`$\\tfrac{${9-x+1}}{99}$ below 1`],[1+y/99,`$1.\\dot{0}\\dot{${y}}$`,`$\\tfrac{${y}}{99}$ above 1`],[(900+10*z)/999,`$0.\\dot{9}${z}\\dot{0}$`,`$\\tfrac{${100-10*z-1}}{999}$ below 1`],[1+10*w/999,`$1.\\dot{0}${w}\\dot{0}$`,`$\\tfrac{${10*w}}{999}$ above 1`],[0.9+v/90,`$0.9\\dot{${v}}$`,`$\\tfrac{${9-v}}{90}$ below 1`]];
+    c=[[(90+x)/99,`$0.\\dot{9}\\dot{${x}}$`,`$\\tfrac{${9-x}}{99}$ below 1`],[1+y/99,`$1.\\dot{0}\\dot{${y}}$`,`$\\tfrac{${y}}{99}$ above 1`],[(900+10*z)/999,`$0.\\dot{9}${z}\\dot{0}$`,`$\\tfrac{${100-10*z-1}}{999}$ below 1`],[1+10*w/999,`$1.\\dot{0}${w}\\dot{0}$`,`$\\tfrac{${10*w}}{999}$ above 1`],[0.9+v/90,`$0.9\\dot{${v}}$`,`$\\tfrac{${9-v}}{90}$ below 1`]];
     const ds=c.map(e=>Math.abs(1-e[0])).sort((p,q)=>p-q);ok=ds[1]-ds[0]>0.0004}
   const dist=c.map(e=>Math.abs(1-e[0])),bi=dist.indexOf(Math.min(...dist)),o=Shuf(c.map((e,i)=>i));
   return UKR(['Which of these is closest in size to 1?'],{o:o.map(i=>c[i][1]),a:o.indexOf(bi)},[...c.map(e=>`${e[1]} = ${e[0].toFixed(5)}…, which is ${e[2]} (about ${Math.abs(1-e[0]).toFixed(4)}).`),`The closest is ${c[bi][1]}.`],['Only looking at the first two decimal places.','Forgetting which digits repeat.','Thinking numbers above 1 are always further away.']);

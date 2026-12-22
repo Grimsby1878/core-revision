@@ -40,5 +40,5 @@
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
   const av=Pick(15,25,40,60,75,120,150,250),n=Pick(2,4,5,8,10,20,40),eggs=av*n*1000,f=x=>x>=1e6&&x%1e6===0?`${x/1e6} million`:x.toLocaleString('en-GB').replace(/,/g,' '),g=x=>x.toLocaleString('en-GB').replace(/,/g,' ');
-  return UKR([`Turtles on a beach lay ${f(eggs)} eggs in ${n} thousand nests.`,'On average, how many eggs are in each nest?'],UKO(av,[av*10,av*100,av/10,av*1000]),[`${f(eggs)} = ${g(eggs)}`,`${g(eggs)} ÷ ${g(n*1000)} = ${av}`],['Miscounting the zeros in a million or a thousand.','Dividing the wrong way round.','Cancelling zeros from only one of the numbers.']);
+  return UKR([`Turtles on a beach lay ${f(eggs)} eggs in ${n} thousand nests.`,'On average, how many eggs are in each nest?'],UKO(av,[av*10,av*100,av/10,av*1000]),[...(f(eggs)===g(eggs)?[]:[`${f(eggs)} = ${g(eggs)}`]),`${g(eggs)} ÷ ${g(n*1000)} = ${av}`],['Miscounting the zeros in a million or a thousand.','Dividing the wrong way round.','Cancelling zeros from only one of the numbers.']);
 }}
