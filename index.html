@@ -4941,6 +4941,476 @@ const T=[
     `$r = ${f(r1)}$: $a = ${S}\\left(1 - ${f(r1)}\\right) = ${S*(m-k)/m}$`,
     `$r = ${f(r2)}$: $a = ${S}\\left(1 - ${f(r2)}\\right) = ${S*k/m}$`]]]};
 }},
+{id:'e23m_1',name:'SUVAT (Edexcel 2023 P3 Q1)',sub:'Based on Edexcel June 2023 Paper 3 (Mechanics) Q1',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  const a=RS(1.5,4,0.1),t=RS(4,9,1),v=a*t,s=a*t*t/2,dd=RS(20,60,5),dec=v*v/(2*dd),[obj,road]=Pick(['car','road'],['cyclist','track'],['train','track']);
+  return{q:[`A ${obj} is at rest on a straight horizontal ${road}. It accelerates along the ${road} with constant acceleration ${a} m s⁻².`,
+   {t:`a) Find the speed of the ${obj} after ${t} s.`,m:1},
+   {t:`b) Find the distance travelled in the first ${t} s.`,m:2},
+   `The ${obj} then decelerates uniformly and comes to rest after a further ${dd} m.`,
+   {t:'c) Find the deceleration.',m:2}],
+  p:[['A','Speed',[`$v = 0 + ${a}\\times ${t} = ${Sig(v,3)}\\text{ m s}^{-1}$ B1`]],
+     ['B','Distance',[`$s = \\tfrac12 \\times ${a} \\times ${t}^2$ M1`,`$s = ${Sig(s,3)}\\text{ m}$ A1`]],
+     ['C','Deceleration',[`$0 = ${Sig(v,3)}^2 - 2a\\times ${dd}$ M1`,`deceleration $= ${Sig(dec,3)}\\text{ m s}^{-2}$ A1`]],
+     ['X','Mistakes and misconceptions',['Using $s = ut + \\tfrac12at^2$ without squaring $t$.','Using a negative sign in the answer when the question asks for a deceleration.','Using the wrong value for $u$.']]]};
+}},
+{id:'e23m_2',name:'Forces (Edexcel 2023 P3 Q2)',sub:'Based on Edexcel June 2023 Paper 3 (Mechanics) Q2',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  const G=9.8,m=RS(2,8,0.5),acc=RS(0.6,2,0.2),mu0=RS(0.2,0.5,0.05),R=m*G,Fr=mu0*R,Pf=RDv(Fr+m*acc,0),Fv=Pf-m*acc,mu=Fv/R;
+  return{q:[`A particle $P$ of mass ${m} kg is pulled along a rough horizontal plane by a horizontal force of magnitude ${Pf} N. The only resistance is friction of magnitude $F$ newtons.`,SV(320,70,`<line x1="20" y1="50" x2="300" y2="50"/><rect x="130" y="25" width="40" height="25"/><line x1="170" y1="37" x2="250" y2="37"/><path d="M244 32 L250 37 L244 42"/><line x1="130" y1="37" x2="70" y2="37"/><path d="M76 32 L70 37 L76 42"/>${TX(270,37,Pf+' N')}${TX(55,37,'F',1)}${TX(150,15,'P ('+m+' kg)')}`),
+   {t:'a) Find the magnitude of the normal reaction on $P$.',m:1},
+   `$P$ accelerates at ${acc} m s⁻².`,
+   {t:'b) Find the value of $F$.',m:2},
+   {t:'c) Find the coefficient of friction, giving your answer to 2 significant figures.',m:1}],
+  p:[['A','Normal reaction',[`$R = ${m}\\times 9.8 = ${Sig(R,3)}\\text{ N}$ B1`]],
+     ['B','Newton\'s second law',[`$${Pf} - F = ${m}\\times ${acc}$ M1`,`$F = ${Sig(Fv,3)}$ A1`]],
+     ['C','Coefficient of friction',[`$\\mu = \\dfrac{${Sig(Fv,3)}}{${Sig(R,3)}} = ${Sig(mu,2)}$ B1`]],
+     ['X','Mistakes and misconceptions',['Writing $F = ma$ using the friction alone instead of the resultant force.','Using the mass instead of the weight for $R$.','Forgetting to round to 2 significant figures when asked.']]]};
+}},
+{id:'e23m_3',name:'Kinematics (Edexcel 2023 P3 Q3)',sub:'Based on Edexcel June 2023 Paper 3 (Mechanics) Q3',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  let t0,B,c,f,ok=false;while(!ok){t0=RS(1,4,1);B=Pick(2,4,6);c=RS(5,9,1);f=t0*(B+t0)-c;ok=f>0}
+  const sp=Math.sqrt(c*c+f*f),sg=x=>x<0?'- '+(-x):'+ '+x;
+  return{q:[`At time $t$ seconds, where $t \\ge 0$, a particle $P$ has velocity $\\mathbf{v}$ m s⁻¹, where $\\mathbf{v} = (t^2 - ${B}t + ${c})\\mathbf{i} + (2t^2 - ${f})\\mathbf{j}$.`,
+   {t:'a) Find the speed of $P$ when $t = 0$.',m:3},
+   {t:'b) Find the value of $t$ when $P$ is moving parallel to $(\\mathbf{i} + \\mathbf{j})$.',m:2},
+   {t:'c) Find the acceleration of $P$ at time $t$ seconds.',m:2},
+   {t:'d) Find the value of $t$ when the acceleration of $P$ is perpendicular to $\\mathbf{i}$.',m:2}],
+  p:[['A','Speed',[`$\\mathbf{v} = ${c}\\mathbf{i} - ${f}\\mathbf{j}$ M1`,`speed $= \\sqrt{${c}^2 + ${f}^2}$ M1`,`$= ${Sig(sp,3)}\\text{ m s}^{-1}$ A1`]],
+     ['B','Parallel to i + j',[`$t^2 - ${B}t + ${c} = 2t^2 - ${f}$, so $t^2 + ${B}t - ${c+f} = 0$ M1`,`$(t - ${t0})(t + ${B+t0}) = 0$, so $t = ${t0}$ A1`]],
+     ['C','Acceleration',[`$\\mathbf{a} = \\dfrac{d\\mathbf{v}}{dt} = (2t - ${B})\\mathbf{i} + 4t\\mathbf{j}$ M1 A1`]],
+     ['D','Perpendicular to i',[`The $\\mathbf{i}$ component is zero: $2t - ${B} = 0$ M1`,`$t = ${B/2}$ A1`]],
+     ['X','Mistakes and misconceptions',['Giving the velocity vector instead of the speed.','Setting the components equal to 1 instead of equal to each other.','Thinking "perpendicular to i" means the $\\mathbf{j}$ component is zero.']]]};
+}},
+{id:'e23m_4',name:'Kinematics (Edexcel 2023 P3 Q4)',sub:'Based on Edexcel June 2023 Paper 3 (Mechanics) Q4',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  const nf=v=>String(+(+v).toFixed(2)),ax=Pick(2,2.4,3,4),hh=ax/2,t1=RS(1,4,1),T=RS(6,10,1),ux=RDv(-hh*(t1+T),2),Cx=RS(-10,20,2),Ax=RDv(Cx+hh*t1*T,2),ay=Pick(1,0.5,-1,2),uy=RS(-6,6,1),Ay=RS(-15,15,1),cc=RDv(Ay+uy*T+ay*T*T/2,2),vB=[ux+5*ax,uy+5*ay],sp=Math.hypot(...vB);
+  const V=(x,y)=>`(${nf(x,4)}\\mathbf{i} ${y<0?'-':'+'} ${nf(Math.abs(y),4)}\\mathbf{j})`.replace('(−','(-');
+  return{q:['[In this question $\\mathbf{i}$ and $\\mathbf{j}$ are horizontal unit vectors and position vectors are relative to a fixed origin $O$.]',`A particle $P$ moves on a smooth horizontal plane with constant acceleration $${V(ax,ay)}$ m s⁻². At time $t = 0$, $P$ passes through the point $A$ with velocity $${V(ux,uy)}$ m s⁻¹. At time $t = 5$ s, $P$ passes through the point $B$.`,
+   {t:'a) Find the speed of $P$ as it passes through $B$.',m:4},
+   `The position vector of $A$ is $${V(Ax,Ay)}$ m. At time $t = T$ seconds, where $T > 5$, $P$ passes through the point $C$ with position vector $(${Lm(nf(Cx,4))}\\mathbf{i} + c\\mathbf{j})$ m.`,
+   {t:'b) Find the value of $T$.',m:3},
+   {t:'c) Find the value of $c$.',m:3}],
+  p:[['A','Speed at B',[`$\\mathbf{v} = \\mathbf{u} + \\mathbf{a}t = ${V(ux,uy)} + 5${V(ax,ay)}$ M1 A1`,`$= ${V(vB[0],vB[1])}$ A1`,`speed $= ${nf(sp,3)}\\text{ m s}^{-1}$ A1`]],
+     ['B','Find T',[`$\\mathbf{i}$: $${Lm(nf(Ax,4))} + (${Lm(nf(ux,4))})t + ${nf(hh,3)}t^2 = ${Lm(nf(Cx,4))}$ M1`,`$${nf(hh,3)}(t - ${t1})(t - ${T}) = 0$ M1`,`$T = ${T}$ (since $T > 5$) A1`]],
+     ['C','Find c',[`$\\mathbf{j}$: $c = ${Ay} + (${uy})(${T}) + \\tfrac12(${ay})(${T})^2$ M1 A1`,`$c = ${nf(cc,4)}$ A1`]],
+     ['X','Mistakes and misconceptions',['Finding the velocity but not its magnitude.','Forgetting to include the starting position $\\mathbf{r}_0$ in $\\mathbf{r} = \\mathbf{r}_0 + \\mathbf{u}t + \\tfrac12\\mathbf{a}t^2$.','Choosing the root of the quadratic that is less than 5.']]]};
+}},
+{id:'e23m_5',name:'Projectiles (Edexcel 2023 P3 Q5)',sub:'Based on Edexcel June 2023 Paper 3 (Mechanics) Q5',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  const fx=v=>String(+(+v).toFixed(2)),G=9.8,[p1,p2,X,mm]=Pick([1,3,40,4],[1,3,90,6],[1,2,30,3],[1,2,120,6],[1,4,32,4],[1,4,50,5],[2,3,72,6],[2,3,50,5],[1,5,60,6],[2,4,15,3]),s=p1+p2,u=7*mm,K=X/s,Y=K*(p1*p2-1),TT=(()=>{const k=gcd(X,u);return `\\dfrac{${X/k}}{${u/k}\\cos\\alpha}`})();
+  const hmax=tn=>{const xa=u*u*tn/(G*(1+tn*tn));return xa<=X?u*u*tn*tn/(2*G*(1+tn*tn)):Y},H1=hmax(p1),H2=hmax(p2),Hb=Math.max(H1,H2),tb=H2>=H1?p2:p1;
+  const ah=40+70*Math.min(1,Y/X),Ay=140-ah,d=`<line x1="20" y1="140" x2="300" y2="140"/><path d="M30 140 Q140 ${Math.max(5,Ay-90).toFixed(1)} 250 ${Ay.toFixed(1)}"/><circle cx="250" cy="${Ay.toFixed(1)}" r="3" fill="currentColor"/><line x1="250" y1="${Ay.toFixed(1)}" x2="250" y2="140" stroke-dasharray="4 3"/>`+TX(22,150,'O',1)+TX(262,(Ay-8).toFixed(1),'A',1)+TX(140,152,X+' m')+TX(280,(140-ah/2).toFixed(1),fx(Y)+' m');
+  return{q:[`A small ball is projected with speed ${u} m s⁻¹ from a point $O$ on horizontal ground, at an angle $\\alpha$ above the horizontal. After $T$ seconds it passes through the point $A$, which is ${X} m horizontally and ${fx(Y)} m vertically from $O$. The ball is modelled as a particle moving freely under gravity.`,SV(320,165,d),
+   {t:`a) Show that $T = ${TT}$.`,m:2},
+   {t:`b) Show that $\\tan^2\\alpha - ${s}\\tan\\alpha + ${p1*p2} = 0$.`,m:5},
+   {t:`c) Find the greatest possible height of the ball above the ground as it moves from $O$ to $A$.`,m:3},
+   {t:'d) Apart from air resistance, state one other limitation of the model.',m:1}],
+  p:[['A','Time',[`Horizontally: $${X} = ${u}\\cos\\alpha \\times T$ M1`,`$T = ${TT}$ * A1`]],
+     ['B','Quadratic in tan α',[`Vertically: $${fx(Y)} = ${u}\\sin\\alpha\\,T - 4.9T^2$ M1`,`$${fx(Y)} = ${X}\\tan\\alpha - 4.9\\times\\left(${Fq(X,u)}\\right)^2\\sec^2\\alpha$ M1 A1`,`Use $\\sec^2\\alpha = 1 + \\tan^2\\alpha$: $${fx(Y)} = ${X}\\tan\\alpha - ${fx(K)}(1 + \\tan^2\\alpha)$ M1`,`$\\tan^2\\alpha - ${s}\\tan\\alpha + ${p1*p2} = 0$ * A1`]],
+     ['C','Greatest height',[`$\\tan\\alpha = ${p1}$ or $${p2}$; the larger height comes from $\\tan\\alpha = ${tb}$ M1`,`Greatest height $= \\dfrac{(${u}\\sin\\alpha)^2}{2g}$ with $\\sin^2\\alpha = ${Fq(tb*tb,1+tb*tb)}$ M1`,`$= ${Sig(Hb,3)}\\text{ m}$ A1`]],
+     ['D','Limitation',['For example: the ball is not really a particle (it has size and may spin), or the wind is ignored B1']],
+     ['X','Mistakes and misconceptions',['Forgetting that $\\dfrac{1}{\\cos^2\\alpha} = 1 + \\tan^2\\alpha$.','Using only one of the two possible angles.','Using $g$ instead of $\\tfrac12g$ in the vertical equation.']]]};
+}},
+{id:'e23m_6',name:'Moments (Edexcel 2023 P3 Q6)',sub:'Based on Edexcel June 2023 Paper 3 (Mechanics) Q6',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  const [s,c]=Pick([5,4],[4,3],[3,2],[7,4],[2,1],[5,2],[12,5],[8,5]),q=4*s*s+c*c,rq=Math.round(Math.sqrt(q)),sq=rq*rq===q,RF=sq?Fq(rq,2*s):`\\dfrac{\\sqrt{${q}}}{${2*s}}`,hh=Math.hypot(s,c);
+  const ax=60,ay=150;const bx=ax+170*c/hh,by=ay-170*s/hh,wx=bx+2;
+  const d=`<line x1="20" y1="${ay}" x2="${wx+20}" y2="${ay}"/><line x1="${wx}" y1="${ay}" x2="${wx}" y2="10"/><line x1="${ax}" y1="${ay}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke-width="4"/>`+TX(ax-8,ay+12,'A',1)+TX((bx-12).toFixed(1),(by-4).toFixed(1),'B',1)+TX(ax+32,ay-8,'θ',1);
+  return{q:['A rod $AB$ has mass $M$ and length $2a$. The end $A$ is on rough horizontal ground and the end $B$ rests against a smooth vertical wall. The rod makes an angle $\\theta$ with the ground and is at rest in limiting equilibrium.',SV(Math.round(wx+40),ay+20,d),
+   {t:'a) State the direction (towards or away from the wall) of the friction on the rod at $A$, giving a reason.',m:1},
+   'The normal reaction of the wall on the rod at $B$ has magnitude $S$. In an initial model the rod is uniform.',
+   {t:'b) By taking moments about $A$, show that $S = \\tfrac12 Mg\\cot\\theta$.',m:3},
+   `The coefficient of friction between the rod and the ground is $\\mu$, and $\\tan\\theta = \\tfrac{${s}}{${c}}$.`,
+   {t:'c) Find the value of $\\mu$.',m:5},
+   {t:'d) Find, in terms of $M$ and $g$, the magnitude of the resultant force on the rod at $A$.',m:3},
+   'In a new model the rod is non-uniform, with its centre of mass closer to $B$ than to $A$.',
+   {t:'e) State whether the new value of $S$ is larger, smaller or equal to the value in the initial model, giving a reason.',m:1}],
+  p:[['A','Direction of friction',['Towards the wall: the rod would slip with $A$ moving away from the wall, so friction opposes this B1']],
+     ['B','Moments about A',['$S \\times 2a\\sin\\theta = Mg \\times a\\cos\\theta$ M1 A1','$S = \\tfrac12 Mg\\cot\\theta$ * A1']],
+     ['C','Find μ',['Resolve vertically: $R = Mg$ B1','Resolve horizontally: $F = S$ M1',`$S = \\tfrac12 Mg \\times \\tfrac{${c}}{${s}} = ${Fq(c,2*s)}Mg$ A1`,`$F = \\mu R$: $${Fq(c,2*s)}Mg = \\mu Mg$ M1`,`$\\mu = ${Fq(c,2*s)}$ A1`]],
+     ['D','Resultant at A',[`$\\sqrt{R^2 + F^2} = \\sqrt{(Mg)^2 + \\left(${Fq(c,2*s)}Mg\\right)^2}$ M1 A1`,`$= ${RF}Mg$ A1`]],
+     ['E','Non-uniform rod',['Larger: the weight now acts further from $A$, so its moment about $A$ is bigger and $S$ must increase to balance it B1']],
+     ['X','Mistakes and misconceptions',['Putting friction at the wall: the wall is smooth.','Taking the weight to act at $B$ instead of the middle of the rod.','Giving only the normal reaction for part (d) instead of combining it with friction.']]]};
+}},
+{id:'e23s_1',name:'Probability (Edexcel 2023 P3 Q1)',sub:'Based on Edexcel June 2023 Paper 3 (Statistics) Q1',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  let ao,ab,bo,bc,PB,PC,pp,qq,ok=false;const r2=x=>Math.round(x*100)/100;
+  while(!ok){PB=Pick(0.4,0.5,0.6,0.7,0.8);PC=Pick(0.3,0.4,0.5,0.6);bc=r2(PB*PC);ab=RS(0.1,0.3,0.01);bo=r2(PB-ab-bc);ao=RS(0.05,0.2,0.01);pp=r2(PC-bc);qq=r2(1-ao-ab-bo-bc-pp);ok=bo>0.02&&qq>0.02&&pp>0.02}
+  const d=`<rect x="10" y="10" width="330" height="200"/><circle cx="100" cy="75" r="55"/><circle cx="175" cy="100" r="60"/><circle cx="245" cy="145" r="55"/>`+TX(55,25,'A',1)+TX(215,40,'B',1)+TX(310,110,'C',1)+TX(80,70,ao)+TX(140,85,ab)+TX(195,75,bo)+TX(215,135,bc)+TX(260,165,'p',1)+TX(60,170,'q',1);
+  return{q:['The Venn diagram, where $p$ and $q$ are probabilities, shows the events $A$, $B$ and $C$.',SV(350,220,d),
+   {t:'a) Find $P(A)$.',m:1},'The events $B$ and $C$ are independent.',
+   {t:'b) Find the value of $p$ and the value of $q$.',m:3},
+   {t:'c) Find $P(A \\mid B\')$.',m:2}],
+  p:[['A','P(A)',[`$P(A) = ${ao} + ${ab} = ${r2(ao+ab)}$ B1`]],
+     ['B','Independence',[`$P(B) = ${ab} + ${bo} + ${bc} = ${PB}$ B1`,`$P(B \\cap C) = P(B)P(C)$: $${bc} = ${PB}(${bc} + p)$ M1`,`$p = ${pp}$, $q = 1 - (${ao} + ${ab} + ${bo} + ${bc} + ${pp}) = ${qq}$ A1`]],
+     ['C','Conditional',[`$P(A \\mid B') = \\dfrac{P(A \\cap B')}{P(B')} = \\dfrac{${ao}}{${r2(1-PB)}}$ M1`,`$= ${Sig(ao/(1-PB),3)}$ A1`]],
+     ['X','Mistakes and misconceptions',['Treating independent events as mutually exclusive.','Using $P(A \\cap B)$ on top instead of $P(A \\cap B\')$.','Forgetting the region outside all the circles when finding $q$.']]]};
+}},
+{id:'e23s_2',name:'Binomial Distribution (Edexcel 2023 P3 Q2)',sub:'Based on Edexcel June 2023 Paper 3 (Statistics) Q2',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  let pn,pd,p,n,r1,r2,pr1,pr2,pc,N,x0,p0,pt,ok=false;
+  while(!ok){[pn,pd]=Pick([7,50],[1,8],[3,20],[1,10],[2,15]);p=pn/pd;n=Pick(30,40,50);r1=Math.round(n*p)+RS(-1,1,1);r2=Math.max(1,Math.round(n*p)-RS(2,3,1));pr1=binP(n,p,r1);pr2=binC(n,p,r2-1);N=RS(100,150,10);x0=Math.round(N*p*RS(0.4,0.8,0.05));pt=binC(N,p,x0);ok=r1>r2&&pt>0.005&&pt<0.2}
+  pc=10*pr2*pr2*(1-pr2)**3;const [thing,it,who]=Pick(['packets of sweets','contain a prize','Kamil'],['cereal boxes','contain a voucher','Lena'],['eggs','are double-yolked','Owen']);
+  return{q:[`A machine produces ${thing}, and $\\tfrac{${pn}}{${pd}}$ of them ${it}. They are packed ${n} to a crate. The random variable $T$ is the number in a crate that ${it}.`,
+   {t:`a) State a condition needed for $T$ to be modelled by $B(${n}, \\tfrac{${pn}}{${pd}})$.`,m:1},
+   {t:`b) Find (i) the probability that a crate has exactly ${r1} that ${it}, (ii) the probability that a crate has fewer than ${r2} that ${it}.`,m:3},
+   `A shop buys 5 crates.`,
+   {t:`c) Find the probability that exactly 2 of the 5 crates have fewer than ${r2} that ${it}.`,m:2},
+   `${who} claims that the proportion that ${it} is less than $\\tfrac{${pn}}{${pd}}$. In a random sample of ${N}, ${x0} ${it}.`,
+   {t:`d) Use a suitable test, at the 5% level of significance, to assess ${who}'s claim. State your hypotheses clearly.`,m:4}],
+  p:[['A','Condition',['Each one is independent of the others (whether one has the feature does not affect another) B1']],
+     ['B','Probabilities',[`(i) $P(T = ${r1}) = ${F(pr1,4)}$ M1 A1`,`(ii) $P(T < ${r2}) = P(T \\le ${r2-1}) = ${F(pr2,4)}$ A1`]],
+     ['C','Five crates',[`$Y \\sim B(5, ${F(pr2,4)})$: $P(Y = 2) = \\binom{5}{2}(${F(pr2,4)})^2(${F(1-pr2,4)})^3$ M1`,`$= ${F(pc,4)}$ A1`]],
+     ['D','Hypothesis test',[`$H_0: p = ${Fq(pn,pd)}$, $H_1: p < ${Fq(pn,pd)}$ B1`,`$X \\sim B(${N}, ${Fq(pn,pd)})$ M1`,`$P(X \\le ${x0}) = ${F(pt,4)}$ A1`,pt<0.05?`$${F(pt,4)} < 0.05$, so reject $H_0$: there is evidence to support ${who}'s claim A1`:`$${F(pt,4)} > 0.05$, so do not reject $H_0$: there is insufficient evidence to support ${who}'s claim A1`]],
+     ['X','Mistakes and misconceptions',['Using $P(T \\le r)$ for "fewer than $r$".','Forgetting the $\\binom{5}{2}$ in part (c).','Finding $P(X = x)$ instead of $P(X \\le x)$ in the test.','Writing the conclusion without context.']]]};
+}},
+{id:'e23s_3',name:'Data (Edexcel 2023 P3 Q3)',sub:'Based on Edexcel June 2023 Paper 3 (Statistics) Q3',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  const plc=Pick('Leeming','Heathrow','Hurn','Camborne','Leuchars'),yr=Pick(1987,2015),cls=[['0',0],['0.1–0.5',0.3],['0.6–1.0',0.8],['1.1–1.9',1.5],['2.0–4.0',3],['4.1–6.9',5.5],['7.0–12.0',9.5],['12.1–20.9',16.5],['21.0–32.0',26.5]];
+  let fr,tr,ok=false;while(!ok){fr=[RS(40,65,1),RS(12,22,1),RS(12,22,1),RS(14,24,1),RS(12,20,1),RS(6,12,1),RS(5,11,1),RS(3,8,1),RS(1,3,1)];tr=184-fr.reduce((s,x)=>s+x,0);ok=tr>=15&&tr<=35}
+  const Sx=Math.round(fr.reduce((s,f,i)=>s+f*cls[i][1],0)),Sxx=Math.round(fr.reduce((s,f,i)=>s+f*cls[i][1]**2,0)),mean=Sx/184,sd=Math.sqrt(Sxx/184-mean*mean);
+  return{q:[`Ben is studying the Daily Total Rainfall, $x$ mm, in ${plc} for ${yr}. He uses all the data from the large data set and summarises it in a table.`,TB(['x (mm)','Frequency'],[...cls.map((c,i)=>[c[0],fr[i]]),['tr',tr]]),
+   {t:'a) Explain how the data need to be cleaned before Ben can calculate statistics such as the mean and standard deviation.',m:1},
+   `Using all 184 values, Ben estimates $\\sum x = ${Sx}$ and $\\sum x^2 = ${Sxx}$.`,
+   {t:'b) Calculate estimates for (i) the mean Daily Total Rainfall, (ii) the standard deviation of the Daily Total Rainfall.',m:3},
+   `Ben suggests using the mean from (b)(i) to estimate the mean Daily Total Rainfall in ${plc} for the whole of ${yr}.`,
+   {t:'c) Using your knowledge of the large data set, (i) give a reason why these data would not be suitable, (ii) state, giving a reason, how you would expect the estimate in (b)(i) to differ from the actual annual mean.',m:2}],
+  p:[['A','Cleaning',['The "tr" (trace) values must be replaced with a number, for example 0 (trace means less than 0.05 mm) B1']],
+     ['B','Mean and s.d.',[`(i) $\\bar{x} = \\dfrac{${Sx}}{184} = ${F(mean,2)}$ mm B1`,`(ii) $\\sigma = \\sqrt{\\dfrac{${Sxx}}{184} - ${F(mean,3)}^2}$ M1`,`$\\sigma = ${F(sd,2)}$ mm A1`]],
+     ['C','Using the large data set',['(i) The large data set only covers May to October, so it does not represent the whole year B1','(ii) The UK is usually wetter in the winter months, so the estimate is likely to be lower than the actual annual mean B1']],
+     ['X','Mistakes and misconceptions',['Leaving out the trace values instead of replacing them, which changes $n$.','Forgetting to square the mean when finding the variance.','Thinking the large data set covers a whole year.']]]};
+}},
+{id:'e23s_4',name:'Hypothesis Testing (Edexcel 2023 P3 Q4)',sub:'Based on Edexcel June 2023 Paper 3 (Statistics) Q4',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  const mu=RS(170,180,0.1),sg=RS(5.5,8,0.1),h=RDv(mu+sg*RS(0.4,1.2,0.1),0),ph=1-Phi((h-mu)/sg),n=RS(30,70,1),dx=RDv(Pick(1,-1)*sg/Math.sqrt(n)*RS(1.2,2.6,0.1),1),xb=RDv(mu+dx,1),z=(xb-mu)/(sg/Math.sqrt(n)),pv=2*(1-Phi(Math.abs(z))),rej=Math.abs(z)>1.96;
+  const [who,thing]=Pick(['adult men','heights'],['adult women','heights'],['newborn calves','masses']);
+  return{q:[`The heights of adult men in region A of a country are normally distributed with mean ${mu.toFixed(1)} cm and standard deviation ${sg} cm.`,
+   {t:`a) Find the proportion of these men who are taller than ${h} cm.`,m:1},
+   `A student claims that the mean height of adult men in region B is different from region A. A random sample of ${n} adult men from region B has mean height ${xb.toFixed(1)} cm. The student assumes the standard deviation in region B is also ${sg} cm.`,
+   {t:'b) Use a suitable test, at the 5% level of significance, to assess the student\'s claim. State your hypotheses clearly.',m:5},
+   {t:'c) Find the p-value for the test in part (b).',m:1}],
+  p:[['A','Proportion',[`$P(H > ${h}) = ${F(ph,4)}$ B1`]],
+     ['B','Test for the mean',[`$H_0: \\mu = ${mu.toFixed(1)}$, $H_1: \\mu \\ne ${mu.toFixed(1)}$ B1`,`$\\bar{H} \\sim N\\left(${mu.toFixed(1)}, \\dfrac{${sg}^2}{${n}}\\right)$ M1`,`$z = \\dfrac{${xb.toFixed(1)} - ${mu.toFixed(1)}}{${sg}/\\sqrt{${n}}} = ${Lm(F(z,3))}$ (or $P(\\bar{H} ${xb>mu?'>':'<'} ${xb.toFixed(1)}) = ${F(pv/2,4)}$) M1 A1`,rej?`$|z| > 1.96$ (or $${F(pv/2,4)} < 0.025$), so reject $H_0$: there is evidence that the mean height in region B is different A1`:`$|z| < 1.96$ (or $${F(pv/2,4)} > 0.025$), so do not reject $H_0$: there is insufficient evidence that the mean height in region B is different A1`]],
+     ['C','p-value',[`p-value $= 2 \\times ${F(pv/2,4)} = ${F(pv,4)}$ B1`]],
+     ['X','Mistakes and misconceptions',['Using $\\sigma$ instead of $\\sigma/\\sqrt{n}$ for the sample mean.','Comparing with 0.05 in one tail for a two-tailed test.','Forgetting to double the tail probability for the p-value.']]]};
+}},
+{id:'e23s_5',name:'Probability (Edexcel 2023 P3 Q5)',sub:'Based on Edexcel June 2023 Paper 3 (Statistics) Q5',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  let xs,tot,rr,ok=false;while(!ok){xs=[10,20,30,40,50,60,70,80,90,100].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]).slice(0,4).sort((a,b)=>a-b);tot=xs.reduce((s,x)=>s+x,0);rr=Pick(0.2,0.25,0.3,0.4);ok=rr*xs[3]/xs[0]>1}
+  const pr=xs.map(x=>Fq(x,tot)),who=Pick('Tisam','Ravi','Jo'),ra=Fq(xs[2],xs[1]),kk=rr*xs[3];
+  return{q:[`${who} plays a game with a ball, a cup and a spinner. The random variable $X$ is the number the spinner lands on, with distribution`,TB(['x',...xs],[['P(X = x)','a','b','c','d']]),`${who} spins the spinner to get $x$, stands $x$ cm from the cup and throws the ball at the cup. $S$ is the event that the ball lands in the cup. ${who}'s model assumes that`,`• $P(S \\mid \\{X = x\\}) = \\dfrac{k}{x}$, where $k$ is a constant`,`• $P(S \\cap \\{X = x\\})$ is the same whatever the value of $x$.`,
+   {t:`a) Show that $c = ${ra}b$.`,m:2},
+   {t:'b) Find the probability distribution of $X$.',m:3},
+   `Nav throws the ball many times from ${xs[3]} cm and gets it in the cup ${Math.round(rr*100)}% of the time.`,
+   {t:`c) State, giving a reason, why ${who}'s model is not suitable to describe Nav playing the game for all values of $X$.`,m:1}],
+  p:[['A','Show c',[`$P(S \\cap \\{X = ${xs[1]}\\}) = \\dfrac{k}{${xs[1]}}b$ and $P(S \\cap \\{X = ${xs[2]}\\}) = \\dfrac{k}{${xs[2]}}c$ M1`,`These are equal, so $c = ${ra}b$ * A1`]],
+     ['B','Distribution',[`In the same way, $a : b : c : d = ${xs.join(' : ')}$ M1`,`$a + b + c + d = 1$ M1`,`$a = ${pr[0]}$, $b = ${pr[1]}$, $c = ${pr[2]}$, $d = ${pr[3]}$ A1`]],
+     ['C','Not suitable',[`$\\dfrac{k}{${xs[3]}} = ${rr}$ gives $k = ${Sig(kk,3)}$, so $P(S \\mid \\{X = ${xs[0]}\\}) = \\dfrac{${Sig(kk,3)}}{${xs[0]}} > 1$, which is impossible B1`]],
+     ['X','Mistakes and misconceptions',['Setting the conditional probabilities equal instead of the joint probabilities.','Forgetting that the four probabilities must add to 1.','Thinking a probability greater than 1 is just "very likely".']]]};
+}},
+{id:'e23s_6',name:'Normal Distribution (Edexcel 2023 P3 Q6)',sub:'Based on Edexcel June 2023 Paper 3 (Statistics) Q6',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+  const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989422804014327*Math.exp(-z*z/2),q=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>=0?1-q:q};
+  const invN=p=>{let lo=-9,hi=9;for(let j=0;j<70;j++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+  const lnC=(n,r)=>{let s=0;for(let i=1;i<=r;i++)s+=Math.log(n-r+i)-Math.log(i);return s};
+  const binP=(n,p,x)=>x<0||x>n?0:Math.exp(lnC(n,x)+x*Math.log(p)+(n-x)*Math.log(1-p)),binC=(n,p,x)=>{let s=0;for(let i=0;i<=x;i++)s+=binP(n,p,i);return Math.min(1,s)};
+  const rcrit=(n,al)=>{const k=(n-4)/2,f=r=>Math.pow(Math.max(0,1-r*r),k),I=(a,b)=>{const N=2000,h=(b-a)/N;let s=f(a)+f(b);for(let i=1;i<N;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3},tot=I(0,1);let lo=0,hi=1;for(let j=0;j<40;j++){const m=(lo+hi)/2;if(I(m,1)/tot>2*al)lo=m;else hi=m}return (lo+hi)/2};
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),Fq=(n,d)=>{const k=gcd(n,d);return d/k===1?String(n/k):`\\dfrac{${n/k}}{${d/k}}`};
+  const D4=x=>F(x,4),Lm=s=>String(s).split(mn).join('-');
+  const SV=(w,h,body)=>({html:`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;display:block;margin:6px 0" fill="none" stroke="currentColor" stroke-width="1.6" font-family="inherit" font-size="16">${body}</svg>`});
+  const TX=(x,y,s,o)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="middle"${o?' font-style="italic"':''}>${s}</text>`;
+  const venn2=(la,lb,v)=>SV(400,220,`<rect x="10" y="10" width="380" height="200"/><circle cx="150" cy="112" r="82"/><circle cx="245" cy="112" r="82"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(110,112,v[0])}${TX(197,112,v[1])}${TX(285,112,v[2])}${TX(360,190,v[3])}`);
+  const venn3=(la,lb,lc,v)=>SV(400,290,`<rect x="10" y="10" width="380" height="270"/><circle cx="150" cy="110" r="78"/><circle cx="245" cy="110" r="78"/><circle cx="197" cy="185" r="78"/>${TX(70,30,la,1)}${TX(325,30,lb,1)}${TX(300,262,lc,1)}${TX(118,90,v[0])}${TX(277,90,v[1])}${TX(197,225,v[2])}${TX(197,80,v[3])}${TX(150,160,v[4])}${TX(245,160,v[5])}${TX(197,135,v[6])}${TX(360,262,v[7])}`);
+  const Tidy=o=>{const f=x=>typeof x==='string'?x.replace(/(^|[^\d.])1(\\mathbf|t\b)/g,'$1$2'):Array.isArray(x)?x.map(f):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,f(v)])):x;return f(o)};
+
+  const Fc=n=>1-(n+1)*Math.exp(-n),N=Pick(80,90,100,120),nn=4,kk=N/Fc(nn),bd=[0,4,7,12,16,20,40],fr=[];
+  for(let i=0;i<6;i++){const a=bd[i]/10,b=bd[i+1]/10;fr.push(Math.max(1,Math.round(kk*(Fc(b)-Fc(a)))))}
+  let dif=N-fr.reduce((s,x)=>s+x,0);fr[2]+=dif;const fd=fr.map((f,i)=>f/(bd[i+1]-bd[i])),mids=bd.slice(0,6).map((b,i)=>(b+bd[i+1])/2),mean=fr.reduce((s,f,i)=>s+f*mids[i],0)/N,sd=Math.sqrt(fr.reduce((s,f,i)=>s+f*mids[i]**2,0)/N-mean*mean);
+  const lo=Pick(4,7,12),hi=Pick(20,40),i0=bd.indexOf(lo),i1=bd.indexOf(hi),ph=fr.slice(i0,i1).reduce((s,x)=>s+x,0)/N,mR=+mean.toFixed(1),sR=+sd.toFixed(1),pn=Phi((hi-mR)/sR)-Phi((lo-mR)/sR),kI=Math.round(kk),px=kI*(Fc(hi/10)-Fc(lo/10))/N;
+  const W=330,H=200,sx=t=>40+t*7,ymax=Math.ceil(Math.max(...fd)),sy=v=>H-25-v*(H-45)/ymax;let d=`<line x1="40" y1="${H-25}" x2="${sx(40)+10}" y2="${H-25}"/><line x1="40" y1="${H-25}" x2="40" y2="12"/>`;
+  for(let t=0;t<=40;t+=10)d+=TX(sx(t),H-12,t);for(let v=0;v<=ymax;v++)d+=TX(30,sy(v),v)+`<line x1="40" y1="${sy(v)}" x2="${sx(40)}" y2="${sy(v)}" stroke-width="0.4"/>`;
+  fr.forEach((f,i)=>d+=`<rect x="${sx(bd[i])}" y="${sy(fd[i]).toFixed(1)}" width="${sx(bd[i+1])-sx(bd[i])}" height="${(H-25-sy(fd[i])).toFixed(1)}" fill="#c8c8c8"/>`);d+=TX(190,H+4,'Time in hours');
+  return{q:[`A researcher records the number of hours, $T$, that ${N} patients stay in hospital after an operation. The histogram summarises the results (frequency density on the vertical axis).`,SV(W+20,H+12,d),
+   {t:`a) Use the histogram to estimate $P(${lo} < T < ${hi})$.`,m:2},
+   `For these patients the mean is ${mR} hours and the standard deviation is ${sR} hours. Tomas suggests $T \\sim N(${mR}, ${sR}^2)$.`,
+   {t:'b) With reference to the histogram, state, giving a reason, whether Tomas\' model could be suitable.',m:1},
+   `Xiang suggests the frequency polygon could be modelled by $y = kxe^{-x}$, $0 \\le x \\le ${nn}$, where $x$ is measured in tens of hours and $k$ is a constant.`,
+   {t:'c) Use algebraic integration to show that $\\displaystyle\\int_0^n xe^{-x}\\,dx = 1 - (n+1)e^{-n}$.',m:4},
+   {t:`d) Show that, for Xiang's model, $k = ${kI}$ to the nearest integer.`,m:2},
+   {t:`e) Estimate $P(${lo} < T < ${hi})$ using (i) Tomas' model, (ii) Xiang's curve with $k = ${kI}$.`,m:4},
+   {t:'f) State one limitation of Xiang\'s model.',m:1}],
+  p:[['A','From the histogram',[`Frequencies from ${lo} to ${hi} hours: ${fr.slice(i0,i1).join(' + ')} = ${fr.slice(i0,i1).reduce((s,x)=>s+x,0)} M1`,`$P(${lo} < T < ${hi}) \\approx \\dfrac{${fr.slice(i0,i1).reduce((s,x)=>s+x,0)}}{${N}} = ${F(ph,3)}$ A1`]],
+     ['B','Normal model?',['Not suitable: the histogram is not symmetrical (it is positively skewed), and the normal model would give a probability for $T < 0$ B1']],
+     ['C','Integration by parts',['$u = x$, $\\dfrac{dv}{dx} = e^{-x}$, so $v = -e^{-x}$ M1','$\\int xe^{-x}dx = -xe^{-x} + \\int e^{-x}dx = -xe^{-x} - e^{-x}$ A1','$\\left[-xe^{-x} - e^{-x}\\right]_0^n = -ne^{-n} - e^{-n} + 1$ M1','$= 1 - (n+1)e^{-n}$ * A1']],
+     ['D','Find k',[`Total frequency: $k\\left(1 - ${nn+1}e^{-${nn}}\\right) = ${N}$ M1`,`$k = ${F(kk,2)} = ${kI}$ to the nearest integer * A1`]],
+     ['E','Two estimates',[`(i) $P(${lo} < T < ${hi}) = ${F(pn,4)}$ M1 A1`,`(ii) $\\dfrac{${kI}}{${N}}\\left[\\left(1 - ${hi/10+1}e^{-${hi/10}}\\right) - \\left(1 - ${lo/10+1}e^{-${lo/10}}\\right)\\right]$ M1`,`$= ${F(px,3)}$ A1`]],
+     ['F','Limitation',[`For example: it gives no patients staying longer than ${nn*10} hours, or $k$ was rounded B1`]],
+     ['X','Mistakes and misconceptions',['Reading frequency density as frequency: frequency = frequency density × class width.','Forgetting to change hours into tens of hours for Xiang\'s model.','Choosing $u = e^{-x}$ in integration by parts, which makes the integral harder.']]]};
+}},
 {id:'e24m_1',name:'Forces (Edexcel 2024 P3 Q1)',sub:'Based on Edexcel June 2024 Paper 3 (Mechanics) Q1',gen(){
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
   const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
@@ -87916,15 +88386,15 @@ const AREAS=[
  [12,'Trigonometry','Trigonometry',[1,2,3,16,17,18,19,21,22,23]],[12,'Vectors','Vectors',[1,2,3,4,5]],
  [12,'Surds','Surds',[1,2,3,4,5]],[12,'Indices','Indices',[1,2,3,4,5]],[12,'Inequalities','Inequalities',[1,2,3,4]],
  [12,'Proof (Year 12 and 13)','Proof',[1,2,3,4]],
- [12,'Sampling','Sampling',[1,2],'Statistics'],[12,'Data Presentation and Interpretation','Data',[1,2,3,4,5,'e24s_3'],'Statistics'],[12,'Correlation','Correlation',[1,2],'Statistics'],[12,'Probability','Probability',[6,7],'Statistics'],[12,'Binomial Distribution','Binomial Distribution',[1,2,3],'Statistics'],[12,'Hypothesis Testing','Hypothesis Testing',[5,6,7,'e24s_4'],'Statistics'],
- [12,'SUVAT','SUVAT',[1,2,3,4],'Mechanics'],[12,'Kinematics','Kinematics',[5,6,7,8,'e24m_2'],'Mechanics'],[12,'Forces and Newton’s Laws','Forces',[6,7,8,9,10],'Mechanics'],
+ [12,'Sampling','Sampling',[1,2],'Statistics'],[12,'Data Presentation and Interpretation','Data',[1,2,3,4,5,'e24s_3','e23s_3'],'Statistics'],[12,'Correlation','Correlation',[1,2],'Statistics'],[12,'Probability','Probability',[6,7,'e23s_5'],'Statistics'],[12,'Binomial Distribution','Binomial Distribution',[1,2,3,'e23s_2'],'Statistics'],[12,'Hypothesis Testing','Hypothesis Testing',[5,6,7,'e24s_4'],'Statistics'],
+ [12,'SUVAT','SUVAT',[1,2,3,4,'e23m_1'],'Mechanics'],[12,'Kinematics','Kinematics',[5,6,7,8,'e24m_2','e23m_4'],'Mechanics'],[12,'Forces and Newton’s Laws','Forces',[6,7,8,9,10,'e23m_2'],'Mechanics'],
  [13,'Partial Fractions','Partial Fractions',[1,2,3,4,5,6]],[13,'Differentiation','Differentiation',[3,4,5,6,7,8,9,13,14,15,16]],
  [13,'Integration','Integration',[5,6,7,8,9,10,11,12,13,14,20,23,24,25,26,27,29,30,31]],
  [13,'Trigonometry','Trigonometry',[4,5,6,7,8,9,10,11,12,13,14,15,20,24,25,26]],[13,'Differential Equations','Differential Equations',[1,2,3,4,5,6]],
  [13,'Functions','Functions',[1,2,3,4,5,6,7,8,9,10,11]],[13,'Sequences','Sequences',[1,2,3,4,5,6,7,8,9,10]],[13,'Numerical Methods','Numerical',[1,2,3,4,5,6]],
  [13,'Arcs and Sectors','Arcs and Sectors',[1,2,3,4,5,6,7,8,9,10]],[13,'Parametric Equations','Parametric Equations',[1,2,3,4,5,6]],[13,'Binomial','Binomial',[4,5,6,7,8,9,10]],
- [13,'Regression and Correlation','Regression',[1,2,3,4,5,'e24s_2'],'Statistics'],[13,'Probability','Probability',[1,2,3,4,5,'e24s_6'],'Statistics'],[13,'Normal Distribution','Normal Distribution',[1,2,3,4,5,6,'e24s_1','e24s_5'],'Statistics'],[13,'Hypothesis Testing','Hypothesis Testing',[1,2,3,4],'Statistics'],
- [13,'Moments','Moments',[1,2,3,4,'e24m_6'],'Mechanics'],[13,'Forces and Friction','Forces',[1,2,3,4,5,11,'e24m_1','e24m_3'],'Mechanics'],[13,'Projectiles','Projectiles',[1,2,3,4,5,'e24m_5'],'Mechanics'],[13,'Further Kinematics','Kinematics',[1,2,3,4,'e24m_4'],'Mechanics']];
+ [13,'Regression and Correlation','Regression',[1,2,3,4,5,'e24s_2'],'Statistics'],[13,'Probability','Probability',[1,2,3,4,5,'e24s_6','e23s_1'],'Statistics'],[13,'Normal Distribution','Normal Distribution',[1,2,3,4,5,6,'e24s_1','e24s_5','e23s_6'],'Statistics'],[13,'Hypothesis Testing','Hypothesis Testing',[1,2,3,4,'e23s_4'],'Statistics'],
+ [13,'Moments','Moments',[1,2,3,4,'e24m_6','e23m_6'],'Mechanics'],[13,'Forces and Friction','Forces',[1,2,3,4,5,11,'e24m_1','e24m_3'],'Mechanics'],[13,'Projectiles','Projectiles',[1,2,3,4,5,'e24m_5','e23m_5'],'Mechanics'],[13,'Further Kinematics','Kinematics',[1,2,3,4,'e24m_4','e23m_3'],'Mechanics']];
 const PAREAS=[
  ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P']]],
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
