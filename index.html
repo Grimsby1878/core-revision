@@ -59672,6 +59672,282 @@ const T=[
   return{q:[{html:pic},'Mr Allen drives a go-kart up a slope.',`The slope is at ${aa1}° to the horizontal. The go-kart moves at a constant velocity of ${aa2} m s⁻¹. The mass of Mr Allen and the go-kart is ${aa3} kg, and there is a resistive force of ${aa4} N on the go-kart.`,'Calculate the power of the go-kart. (4 marks)'],
   p:[['A','Power',['Forces acting down the slope: the resistive force and the component of the weight.',`$$\\text{weight component} = ${aa3}g\\sin ${aa1}^\\circ = ${b3}\\text{ N}$$`,`$$\\text{total} = ${b3} + ${aa4} = ${b4}\\text{ N}$$`,'At constant velocity the driving force equals this. In one second the go-kart moves ' + aa2 + ' m:',`$$W = F\\Delta s = ${b4}\\times${aa2} = ${b5}\\text{ J}$$`,`$$P = ${b5}\\div 1 = ${b5}\\text{ W}$$`]]]};
 }},
+{id:'p_x24_1_11',subj:'phys',name:'Moments (Edexcel 2024 P1 Q11)',sub:'Based on Edexcel June 2024 Paper 1 Q11',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Lb=RS(9,13,0.5),Wb=RS(25000,40000,500),Wg=RS(20000,35000,500),Wr=RS(6000,10000,100),dg=RS(1,2,0.5),dr=RS(0.5,1.5,0.5);
+  const xp=(Wg*dg+Wb*Lb/2+Wr*(Lb-dr))/(Wg+Wb+Wr),y=Math.abs(Lb/2-xp),side=xp<Lb/2?'gold':'robbers';
+  return{q:[`In a film, a bus carrying gold bars and a gang of robbers ends up balanced on the edge of a cliff. The bus balances on a pivot at a distance $y$ from its centre. The centre of mass of the gold is ${F(dg,1)} m from one end of the bus and the centre of mass of the robbers is ${F(dr,1)} m from the other end.`,
+   TB(['Quantity','Value'],[['length of bus',`${F(Lb,1)} m`],['weight of bus (uniform)',`${Wb} N`],['weight of gold',`${Wg} N`],['weight of robbers',`${Wr} N`]]),
+   {t:'a) State what is meant by the moment of a force about a point.',m:1},
+   {t:'b) Calculate the distance $y$ when the bus is balanced.',m:4}],
+  p:[['A','Definition',['Force × perpendicular distance from the line of action of the force to the point (1)']],
+     ['B','Find y',[`Measure distances from the gold end; let the pivot be at $x$ (1)`,`Clockwise = anticlockwise: $${Wg}(x - ${F(dg,1)}) = ${Wb}(${F(Lb/2,2)} - x) + ${Wr}(${F(Lb-dr,2)} - x)$ (1)`,`$x = ${F(xp,2)}$ m (1)`,`$y = ${F(Lb/2,2)} - ${F(xp,2)} = ${Sig(y,2)}$ m, on the ${side} side of the centre (1)`]],
+     ['X','Mistakes and misconceptions',['Using the distance along the bus instead of the perpendicular distance from the pivot.','Leaving out the weight of the bus itself, which acts at its centre.','Measuring the gold and robber distances from the same end.']]]};
+}},
+{id:'p_x24_1_17',subj:'phys',name:'Momentum (Edexcel 2024 P1 Q17)',sub:'Based on Edexcel June 2024 Paper 1 Q17',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const Ek=RS(5,9,0.1)*1e-13,ma=6.64e-27,p=Math.sqrt(2*ma*Ek),v=p/ma;
+  return{q:[`An alpha particle (mass $6.64\\times 10^{-27}$ kg) has an initial kinetic energy of $${L(Ek,2)}$ J. It moves directly towards a gold nucleus.`,
+   {t:'a) Determine the initial momentum of the alpha particle.',m:3},
+   {t:'b) Calculate the initial speed of the alpha particle.',m:1},
+   'The interaction is elastic and the alpha particle recoils.',
+   {t:'c) State what is meant by an elastic interaction.',m:1},
+   {t:'d) The alpha particle rebounds with almost the same speed. Calculate the change in its momentum.',m:2}],
+  p:[['A','Momentum',['$E_k = \\dfrac{p^2}{2m}$ (1)',`$p = \\sqrt{2\\times 6.64\\times 10^{-27}\\times ${L(Ek,2)}}$ (1)`,`$p = ${L(p,2)}$ kg m s⁻¹ (1)`]],
+     ['B','Speed',[`$v = \\dfrac{p}{m} = ${L(v,2)}$ m s⁻¹ (1)`]],
+     ['C','Elastic',['Total kinetic energy is conserved (1)']],
+     ['D','Change in momentum',['Momentum is a vector: it reverses direction (1)',`$\\Delta p = 2p = ${L(2*p,2)}$ kg m s⁻¹ (1)`]],
+     ['X','Mistakes and misconceptions',['Using $p = 2mE_k$ without the square root.','Saying an elastic collision conserves momentum: all collisions do; elastic means kinetic energy is conserved.','Getting a change in momentum of zero by ignoring direction.']]]};
+}},
+{id:'p_x24_1_18a',subj:'phys',name:'SUVAT (Edexcel 2024 P1 Q18)',sub:'Based on Edexcel June 2024 Paper 1 Q18',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const V=Pick(300,320,340,360),v1=V-Pick(60,80,100),t1=RS(150,250,10),t2=t1+RS(150,300,10),Dk=Pick(35,40,45,50),Vm=V/3.6,v1m=v1/3.6,a1=v1m/t1,a2=(Vm-v1m)/(t2-t1),dist=0.5*v1m*t1+0.5*(v1m+Vm)*(t2-t1),ok=dist<=Dk*1000;
+  const W=320,Hh=180,sx=x=>40+x/(t2*1.15)*260,sy=y=>150-y/400*130;
+  let d=`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" style="max-width:100%;font-size:11px" fill="none" stroke="currentColor"><line x1="40" y1="150" x2="310" y2="150"/><line x1="40" y1="150" x2="40" y2="10"/><polyline points="${sx(0)},${sy(0)} ${sx(t1)},${sy(v1)} ${sx(t2)},${sy(V)} ${sx(t2*1.12)},${sy(V)}" stroke-width="2"/>`;
+  for(let y=0;y<=400;y+=100)d+=`<text x="34" y="${sy(y)+4}" text-anchor="end" fill="currentColor" stroke="none">${y}</text>`;
+  d+=`<line x1="${sx(t1)}" y1="150" x2="${sx(t1)}" y2="${sy(v1)}" stroke-dasharray="3 3"/><line x1="${sx(t2)}" y1="150" x2="${sx(t2)}" y2="${sy(V)}" stroke-dasharray="3 3"/><line x1="40" y1="${sy(v1)}" x2="${sx(t1)}" y2="${sy(v1)}" stroke-dasharray="3 3"/><text x="${sx(t1)}" y="164" text-anchor="middle" fill="currentColor" stroke="none">${t1}</text><text x="${sx(t2)}" y="164" text-anchor="middle" fill="currentColor" stroke="none">${t2}</text><text x="44" y="${sy(v1)-4}" fill="currentColor" stroke="none">${v1}</text><text x="300" y="176" fill="currentColor" stroke="none">t / s</text><text x="44" y="10" fill="currentColor" stroke="none">v / km h⁻¹</text></svg>`;
+  return{q:[`A specification for a new train says that it must accelerate from rest to ${V} km h⁻¹ within ${Dk} km of level track. The speed-time graph shows a test run: the train reaches ${v1} km h⁻¹ after ${t1} s and ${V} km h⁻¹ after ${t2} s, with uniform acceleration in each stage.`,{html:d},
+   {t:`a) Calculate the acceleration of the train in each stage.`,m:3},
+   {t:'b) Deduce whether the train met the specification on this test run.',m:3}],
+  p:[['A','Acceleration',[`Convert: ${v1} km h⁻¹ $= ${F(v1m,1)}$ m s⁻¹ and ${V} km h⁻¹ $= ${F(Vm,1)}$ m s⁻¹ (1)`,`First stage: $a = \\dfrac{${F(v1m,1)}}{${t1}} = ${Sig(a1,2)}$ m s⁻² (1)`,`Second stage: $a = \\dfrac{${F(Vm-v1m,1)}}{${t2-t1}} = ${Sig(a2,2)}$ m s⁻² (1)`]],
+     ['B','Specification',['Distance = area under the graph (1)',`$s = \\tfrac12(${F(v1m,1)})(${t1}) + \\tfrac12(${F(v1m,1)} + ${F(Vm,1)})(${t2-t1}) = ${Sig(dist/1000,3)}$ km (1)`,ok?`${Sig(dist/1000,3)} km is less than ${Dk} km, so the specification was met (1)`:`${Sig(dist/1000,3)} km is more than ${Dk} km, so the specification was not met (1)`]],
+     ['X','Mistakes and misconceptions',['Forgetting to convert km h⁻¹ into m s⁻¹ (divide by 3.6).','Using the gradient instead of the area to find the distance.','Treating the whole run as one uniform acceleration.']]]};
+}},
+{id:'p_x24_1_18b',subj:'phys',name:'Circular Motion (Edexcel 2024 P1 Q18)',sub:'Based on Edexcel June 2024 Paper 1 Q18',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const v1=Pick(150,180,200,220),r1=RS(1200,2000,100),v2=Pick(300,320,360),m=RS(300,500,20)*1000,r2=r1*(v2/v1)**2,Fc=m*(v2/3.6)**2/r2;
+  return{q:['On a curved track there is a maximum safe speed for a train.',
+   {t:'a) Explain why there is a maximum safe speed for a train on a curved track.',m:4},
+   `At ${v1} km h⁻¹ the minimum safe radius of curvature is ${r1} m.`,
+   {t:`b) Calculate the minimum safe radius of curvature for a speed of ${v2} km h⁻¹.`,m:2},
+   {t:`c) The train has a mass of ${Sci(m,2)} kg. Calculate the centripetal force needed at ${v2} km h⁻¹ on the curve in (b).`,m:2}],
+  p:[['A','Explain',['A resultant (centripetal) force towards the centre of the curve is needed (1)','It is provided by the rails pushing sideways on the wheels (the flanges) (1)','$F = \\dfrac{mv^2}{r}$, so a greater speed needs a greater force (1)','The rails/wheels can only provide a limited force, so above a certain speed the train cannot follow the curve and may derail or topple (1)']],
+     ['B','Radius',[`The maximum force is the same, so $\\dfrac{v^2}{r}$ is constant: $r \\propto v^2$ (1)`,`$r = ${r1}\\times\\left(\\dfrac{${v2}}{${v1}}\\right)^2 = ${Sig(r2,3)}$ m (1)`]],
+     ['C','Force',[`$v = ${F(v2/3.6,1)}$ m s⁻¹, $F = \\dfrac{mv^2}{r}$ (1)`,`$F = ${L(Fc,2)}$ N (1)`]],
+     ['X','Mistakes and misconceptions',['Talking about a "centrifugal force" pushing outwards: the resultant force acts towards the centre.','Thinking $r \\propto v$: the radius scales with $v^2$.','Leaving the speeds in km h⁻¹ when calculating the force.']]]};
+}},
+{id:'p_x24_1_mc',subj:'phys',name:'Mechanics Multiple Choice (Edexcel 2024 P1)',sub:'Based on Edexcel June 2024 Paper 1 Q3, Q8 and Q9',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const shf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},AB='ABCD';
+  const mc=(opts)=>{const o=shf(opts);return{lines:o.map((x,i)=>`${AB[i]}  ${x[0]}`),ans:AB[o.findIndex(x=>x[1])]}};
+  const Pw=RS(3,9,0.1),E=RS(0.2,0.9,0.05),t=RS(0.8,2.5,0.1);
+  const q1=mc([[`$${F(Pw,1)} - (${F(E,2)}\\times ${F(t,1)})$`,0],[`$(${F(Pw,1)}\\times ${F(t,1)}) - ${F(E,2)}$`,1],[`$(${F(Pw,1)}\\div ${F(t,1)}) + ${F(E,2)}$`,0],[`$(${F(Pw,1)}\\times ${F(t,1)}) + ${F(E,2)}$`,0]]);
+  const n=RS(3,9,1),T=RS(12,40,2),w=2*Math.PI*n/T;
+  const q2=mc([[`${Sig(w,2)} rad s⁻¹`,1],[`${Sig(n/T,2)} rad s⁻¹`,0],[`${Sig(2*Math.PI*T/n,2)} rad s⁻¹`,0],[`${Sig(360*n/T,2)} rad s⁻¹`,0]]);
+  const m=RS(50,90,5),a=RS(0.8,2.5,0.1),dn=Pick(true,false);
+  const q3=mc([[`$R = ${m}\\times 9.81$`,0],[`$R = ${m}\\times ${F(a,1)}$`,0],[`$R = (${m}\\times 9.81) + (${m}\\times ${F(a,1)})$`,!dn],[`$R = (${m}\\times 9.81) - (${m}\\times ${F(a,1)})$`,dn]]);
+  return{q:[{t:`1) A toy car moves up a slope at constant speed. Its motor has a power output of ${F(Pw,1)} W. The car gains ${F(E,2)} J of gravitational potential energy in ${F(t,1)} s. Which expression gives the work done, in J, against resistive forces?`,m:1},...q1.lines,
+   {t:`2) A roundabout completes ${n} revolutions in ${T} s. What is its angular velocity?`,m:1},...q2.lines,
+   {t:`3) A person of mass ${m} kg stands in a lift that is accelerating ${dn?'downwards':'upwards'} at ${F(a,1)} m s⁻². Which gives the normal reaction $R$, in N, on the person?`,m:1},...q3.lines],
+  p:[['A','Question 1',[`${q1.ans} (1)`,`Energy from the motor $= Pt = ${F(Pw*t,2)}$ J; ${F(E,2)} J goes to GPE and the rest is work against resistive forces.`]],
+     ['B','Question 2',[`${q2.ans} (1)`,`$\\omega = \\dfrac{2\\pi n}{t} = \\dfrac{2\\pi\\times ${n}}{${T}} = ${Sig(w,2)}$ rad s⁻¹`]],
+     ['C','Question 3',[`${q3.ans} (1)`,dn?'Accelerating downwards: $mg - R = ma$, so $R = mg - ma$':'Accelerating upwards: $R - mg = ma$, so $R = mg + ma$']],
+     ['X','Mistakes and misconceptions',['Treating power as energy: multiply by time to get energy.','Using revolutions per second as the angular velocity: multiply by $2\\pi$.','Thinking the reaction always equals the weight, even when the lift accelerates.']]]};
+}},
+{id:'p_x24_2_17',subj:'phys',name:'Fluids (Edexcel 2024 P2 Q17)',sub:'Based on Edexcel June 2024 Paper 2 Q17',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const V=RS(2400,3200,100),T1=RS(15,22,1),T2=RS(100,130,5),r1=1.2,r2=r1*(T1+273)/(T2+273),mb=RS(300,450,10),mp=RS(200,400,20),U=RS(30000,36000,500),ma=r2*V,Wt=(ma+mb+mp)*g,can=U>Wt;
+  return{q:['A hot air balloon is filled with air that is heated so that it expands to fill the envelope. The envelope is open at the bottom, so the air pressure inside equals the pressure outside. The balloon takes off when the upthrust is more than the total weight of the balloon, the hot air inside and the passengers.',
+   TB(['Quantity','Value'],[['volume of hot air in envelope',`${V} m³`],['temperature of hot air',`${T2} °C`],['density of air at '+T1+' °C','1.2 kg m⁻³'],['mass of balloon',`${mb} kg`],['mass of passengers',`${mp} kg`],['upthrust when full',`${U} N`]]),
+   {t:'a) Deduce whether the balloon can take off.',m:6},
+   {t:'b) Explain why the upthrust on the balloon is equal to the weight of the air it displaces.',m:2}],
+  p:[['A','Take off?',['At constant pressure $\\rho \\propto \\dfrac{1}{T}$ (from $pV = NkT$) (1)',`$\\rho = 1.2\\times\\dfrac{${T1+273}}{${T2+273}} = ${Sig(r2,3)}$ kg m⁻³ (1)`,`Mass of hot air $= ${Sig(r2,3)}\\times ${V} = ${Sig(ma,3)}$ kg (1)`,`Total mass $= ${Sig(ma+mb+mp,3)}$ kg (1)`,`Weight $= ${Sig(Wt,3)}$ N (1)`,can?`${U} N > ${Sig(Wt,3)} N, so the balloon can take off (1)`:`${U} N < ${Sig(Wt,3)} N, so the balloon cannot take off (1)`]],
+     ['B','Upthrust',['The pressure in a fluid increases with depth, so there is a greater upward force on the bottom than downward force on the top (1)','This difference equals the weight of fluid that would fill the same volume (Archimedes\' principle) (1)']],
+     ['X','Mistakes and misconceptions',['Using temperatures in °C in the density ratio: use kelvin.','Leaving out the weight of the hot air itself.','Comparing a mass with a force: multiply masses by $g$.']]]};
+}},
+{id:'p_x24_2_mc',subj:'phys',name:'Materials Multiple Choice (Edexcel 2024 P2)',sub:'Based on Edexcel June 2024 Paper 2 Q8 and Q10',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const shf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},AB='ABCD',mc=o0=>{const o=shf(o0);return{lines:o.map((x,i)=>`${AB[i]}  ${x[0]}`),ans:AB[o.findIndex(x=>x[1])]}};
+  const W=RS(1,6,1),k=RS(20,80,10);
+  const q1=mc([[`$\\tfrac12\\times ${W}\\times ${k}$`,0],[`$\\tfrac12\\times ${W}\\times ${k}^2$`,0],[`$\\tfrac12\\times \\dfrac{${W}}{${k}}$`,0],[`$\\tfrac12\\times \\dfrac{${W}^2}{${k}}$`,1]]);
+  const lf=Pick(2,3,0.5),df=Pick(0.5,2,3),ff=Pick(2,3,0.5),ex=ff*lf/(df*df),nm=x=>x===0.5?'\\tfrac12':String(x),fe=x=>{const r=+x.toFixed(4);const fr=[[0.25,'\\dfrac{e}{4}'],[0.5,'\\dfrac{e}{2}'],[1/3,'\\dfrac{e}{3}'],[2/3,'\\dfrac{2e}{3}'],[0.75,'\\dfrac{3e}{4}'],[1/9,'\\dfrac{e}{9}'],[2/9,'\\dfrac{2e}{9}'],[1/8,'\\dfrac{e}{8}'],[1/6,'\\dfrac{e}{6}'],[1/18,'\\dfrac{e}{18}'],[3/4,'\\dfrac{3e}{4}'],[1/12,'\\dfrac{e}{12}'],[1/16,'\\dfrac{e}{16}'],[3/8,'\\dfrac{3e}{8}'],[4/9,'\\dfrac{4e}{9}'],[3/2,'\\dfrac{3e}{2}'],[9/4,'\\dfrac{9e}{4}'],[1.5,'\\dfrac{3e}{2}'],[4.5,'\\dfrac{9e}{2}'],[2.25,'\\dfrac{9e}{4}'],[13.5,'\\dfrac{27e}{2}']];for(const [v,s] of fr)if(Math.abs(v-r)<1e-6)return s;return (r===1?'':String(r))+'e'};
+  const ds=[...new Set([ex,ff*lf/df,ff*lf*df*df,ex*2,ex/2,ff*lf].map(x=>+x.toFixed(4)))].filter(x=>Math.abs(x-ex)>1e-6).slice(0,3);
+  const q2=mc([[`$${fe(ex)}$`,1],...ds.map(x=>[`$${fe(x)}$`,0])]);
+  return{q:[{t:`1) A weight of ${W} N hangs from a spring of spring constant ${k} N m⁻¹. Which gives the elastic strain energy stored, in J?`,m:1},...q1.lines,
+   {t:`2) A wire of length $l$ and diameter $d$ is fixed at one end. A force $F$ produces an extension $e$. A second wire of the same material has length $${nm(lf)}l$ and diameter $${nm(df)}d$. A force of $${nm(ff)}F$ is applied. What is its extension?`,m:1},...q2.lines],
+  p:[['A','Question 1',[`${q1.ans} (1)`,'$\\Delta x = \\dfrac{F}{k}$, so $E = \\tfrac12 F\\Delta x = \\tfrac12\\dfrac{F^2}{k}$']],
+     ['B','Question 2',[`${q2.ans} (1)`,`$e = \\dfrac{Fl}{AE}$ and $A \\propto d^2$, so the extension is multiplied by $\\dfrac{${nm(ff)}\\times ${nm(lf)}}{(${nm(df)})^2}$`]],
+     ['X','Mistakes and misconceptions',['Using $E = \\tfrac12 Fk$ instead of $\\tfrac12 F\\Delta x$.','Forgetting that area depends on diameter squared.','Thinking a thicker wire stretches more because it is "bigger".']]]};
+}},
+{id:'p_x24_3_01',subj:'phys',name:'Materials (Edexcel 2024 P3 Q1)',sub:'Based on Edexcel June 2024 Paper 3 Q1',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const kk=RS(7,9,0.2),ms=[0.05,0.1,0.25,0.5,0.75,1.0],ex=ms.map(m=>m*kk*RS(0.94,1.06,0.01)),L0=RS(1.5,2.5,0.25),ys=Pick(0.03,0.04,0.05),emax=ex[5],strain=emax/100/L0,beyond=strain>ys;
+  return{q:['A student stretched a length of nylon fishing line by hanging masses from it over a pulley. The extension was found for each mass.',
+   TB(['Mass / kg','Extension / cm'],ms.map((m,i)=>[String(m),i%2?F(ex[i],1):F(ex[i],1).replace(/\.0$/,'')])),
+   {t:'a) Criticise the recording of these results.',m:2},
+   {t:'b) Describe how the extension could be measured as accurately as possible.',m:3},
+   `The strain at the yield point for this nylon is ${ys}. The original length of the line was ${F(L0,2)} m.`,
+   {t:'c) (i) State what is meant by the yield point. (ii) Determine whether the line was stretched beyond its yield point.',m:3}],
+  p:[['A','Recording',['The extensions are not all recorded to the same number of decimal places / precision (1)','The masses are not to a consistent number of significant figures (for example 0.1 and 1.0) and only one set of readings is shown (no repeats) (1)']],
+     ['B','Accurate extension',['Use a marker (a pointer or tape flag) fixed to the line next to a metre rule (1)','Read at eye level / perpendicular to the scale to avoid parallax (1)','Use a long length of line so the extension is large; or use a travelling microscope (1)']],
+     ['C','Yield point',['(i) The point beyond which the material deforms plastically: large extension for little or no extra force (1)',`(ii) $\\varepsilon = \\dfrac{${F(emax/100,3)}}{${F(L0,2)}} = ${Sig(strain,2)}$ (1)`,beyond?`${Sig(strain,2)} > ${ys}, so it was stretched beyond the yield point (1)`:`${Sig(strain,2)} < ${ys}, so it was not stretched beyond the yield point (1)`]],
+     ['X','Mistakes and misconceptions',['Using the extension in cm with the length in m when working out strain.','Confusing the yield point with the breaking point.','Saying "more decimal places is better" without noting the inconsistency.']]]};
+}},
+{id:'p_x24_3_02',subj:'phys',name:'Fluids (Edexcel 2024 P3 Q2)',sub:'Based on Edexcel June 2024 Paper 3 Q2',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const t=RS(1.4,2.4,0.01),d=RS(18,26,0.01),V=Math.PI*(d/2)**2*t*1e-9,pu=(2*0.01/d+0.01/t)*100,pure=Math.random()<0.5,rho=pure?19300*RS(0.98,1.02,0.005):Pick(16000,17200,15500),m=+(rho*V*1000).toFixed(1),den=m/1000/V,lo=den*(1-pu/100-0.05/m),hi=den*(1+pu/100+0.05/m),ok=19300>=lo&&19300<=hi;
+  return{q:['A student wants to find out whether a gold coin is pure gold. Digital calipers (resolution 0.01 mm) were used to measure its thickness $t$ and diameter $d$.',
+   `$t = ${F(t,2)}$ mm, $d = ${F(d,2)}$ mm`,
+   {t:'a) Calculate the volume $V$ of the coin and the percentage uncertainty in $V$.',m:7},
+   `The mass of the coin was ${F(m,1)} g, measured on a balance with a resolution of 0.1 g. The density of pure gold is $1.93\\times 10^4$ kg m⁻³.`,
+   {t:'b) Assess whether the coin could be made from pure gold.',m:4},
+   {t:'c) Explain two changes that would improve the method.',m:4}],
+  p:[['A','Volume',[`$V = \\pi\\left(\\dfrac{d}{2}\\right)^2 t = \\pi\\times(${F(d/2,3)}\\times10^{-3})^2\\times ${F(t,2)}\\times10^{-3}$ (1)`,`$V = ${L(V,3)}$ m³ (1)`,'Uncertainty in each reading = ±0.01 mm (resolution) (1)',`%U in $d = ${Sig(0.01/d*100,2)}\\%$, so in $d^2$ it is ${Sig(0.02/d*100,2)}% (1)`,`%U in $t = ${Sig(0.01/t*100,2)}\\%$ (1)`,`Add: %U in $V = ${Sig(pu,2)}\\%$ (1)(1)`]],
+     ['B','Pure gold?',[`$\\rho = \\dfrac{${F(m/1000,4)}}{${L(V,3)}} = ${Sig(den,3)}$ kg m⁻³ (1)`,`%U in mass $= ${Sig(0.05/m*100,2)}\\%$ (using half the resolution), total about ${Sig(pu+0.05/m*100,2)}% (1)`,`Range ${Sig(lo,3)} to ${Sig(hi,3)} kg m⁻³ (1)`,ok?'$1.93\\times 10^4$ lies in this range, so the coin could be pure gold (1)':'$1.93\\times 10^4$ is outside this range, so the coin is not pure gold (1)']],
+     ['C','Improvements',['Measure the thickness and diameter at several places and average, to reduce random error / allow for the coin not being uniform (1)(1)','Measure a stack of identical coins (or use displacement of water for the volume) to reduce the percentage uncertainty (1)(1)']],
+     ['X','Mistakes and misconceptions',['Using the diameter instead of the radius in $\\pi r^2$.','Forgetting to double the percentage uncertainty in $d$ because it is squared.','Not converting mm to m and g to kg before calculating the density.']]]};
+}},
+{id:'p_x24_3_08',subj:'phys',name:'Momentum (Edexcel 2024 P3 Q8)',sub:'Based on Edexcel June 2024 Paper 3 Q8',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const mc=RS(10,30,1)/1000,mb=RS(80,200,10)/1000,u=RS(3,8,0.5),v=mc*u/(mc+mb),h=v*v/(2*g),loss=0.5*mc*u*u-0.5*(mc+mb)*v*v,Lp=RS(0.8,1.6,0.05),tq=Math.PI/2*Math.sqrt(Lp/g),Tp=4*tq,ks=RS(0.1,0.3,0.01),ms=ks*Tp*Tp/(4*Math.PI**2);
+  return{q:[`A small ball of modelling clay of mass ${F(mc*1000,0)} g is fired horizontally at ${F(u,1)} m s⁻¹ at a wooden pendulum bob of mass ${F(mb*1000,0)} g. The clay sticks to the bob, which swings to one side.`,
+   {t:'a) Describe how the principles of conservation of momentum and conservation of energy apply, from firing to the bob reaching its maximum height.',m:6},
+   {t:'b) Calculate the speed of the bob just after the impact and the height it rises.',m:4},
+   {t:'c) Calculate the kinetic energy lost in the impact.',m:2},
+   {t:`d) The effective length of the pendulum is ${F(Lp,2)} m. Show that the time for the bob to move from its lowest to its highest position is about ${Sig(tq,1)} s.`,m:3},
+   {t:`e) The bob is hung from a spring of stiffness ${F(ks,2)} N m⁻¹ and oscillates vertically with the same period as the pendulum. Calculate the mass that would give this period.`,m:2}],
+  p:[['A','Principles',['Elastic potential energy in the spring gun is transferred to kinetic energy of the clay (1)','Momentum of the clay before the collision = momentum of clay + bob just after (1)','The collision is inelastic: kinetic energy is not conserved; some becomes thermal energy/sound/deforming the clay (1)','Total energy is still conserved (1)','After the impact, kinetic energy is transferred to gravitational potential energy as the bob rises (1)','Momentum of the bob is not conserved as it rises, because a resultant force (weight and tension) acts (1)']],
+     ['B','Speed and height',[`$${F(mc,3)}\\times ${F(u,1)} = ${F(mc+mb,3)}v$ (1)`,`$v = ${Sig(v,3)}$ m s⁻¹ (1)`,`$\\tfrac12 v^2 = gh$ (1)`,`$h = ${Sig(h*100,2)}$ cm (1)`]],
+     ['C','KE lost',[`$\\tfrac12(${F(mc,3)})(${F(u,1)})^2 - \\tfrac12(${F(mc+mb,3)})(${Sig(v,3)})^2$ (1)`,`$= ${Sig(loss,2)}$ J (1)`]],
+     ['D','Quarter period',[`$T = 2\\pi\\sqrt{\\dfrac{l}{g}} = ${Sig(Tp,3)}$ s (1)`,'Lowest to highest is a quarter of an oscillation (1)',`$\\dfrac{T}{4} = ${Sig(tq,2)}$ s (1)`]],
+     ['E','Mass',[`$m = \\dfrac{kT^2}{4\\pi^2}$ (1)`,`$m = ${Sig(ms,2)}$ kg (1)`]],
+     ['X','Mistakes and misconceptions',['Using conservation of kinetic energy in the impact: it is inelastic.','Using the clay\'s mass alone after it has stuck to the bob.','Using half a period for lowest to highest: it is a quarter.']]]};
+}},
+{id:'p_x24_3_12',subj:'phys',name:'Fluids (Edexcel 2024 P3 Q12)',sub:'Based on Edexcel June 2024 Paper 3 Q12',gen(){
+  const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
+  const F=(x,d)=>{const v=RDv(x,d);return (v<0?mn:'')+Math.abs(v).toFixed(d)};
+  const Ex=x=>Math.floor(Math.log10(Math.abs(x))+1e-9);
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'},sup=e=>String(e).split('').map(c=>SUP[c]).join('');
+  const Sci=(x,sf)=>{if(x===0)return'0';let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1)+' × 10'+sup(E)};
+  const Sig=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000)return Sci(x,sf);let E=Ex(x);if(Math.abs(RDv(x,sf-1-E))>=10**(E+1))E++;const dp=sf-1-E;if(dp<=0){const k=10**(E-sf+1);return F(Math.sign(x)*Math.floor(Math.abs(x)/k+0.5)*k,0)}return F(x,dp)};
+  const L=(x,sf)=>{if(x===0)return'0';if(Math.abs(x)<0.01||Math.abs(x)>=10000){let E=Ex(x),m=x/10**E;if(Math.abs(RDv(m,sf-1))>=10){m/=10;E++}return F(m,sf-1).replace(mn,'-')+'\\times 10^{'+E+'}'}return Sig(x,sf).replace(mn,'-')};
+  const P=(x,s)=>+(+x).toPrecision(s);
+  const RS=(a,b,st)=>RDv(a+st*Math.floor((Math.floor((b-a)/st+0.5)+1)*Math.random()),6),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
+  const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
+  const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
+
+  const r=RS(3.5,5,0.05)*1e-3,rb=7750,rc=1330,dd=RS(20,25,0.5),pcs=[25,30,35,40,45],etas=pcs.map((p,i)=>+(RS(8,12,0.5)+i*RS(4,6,0.5)).toFixed(1)),k=Pick(0,1,2,3,4),ts0=2*r*r*g*(rb-rc)/(9*etas[k]),t0=dd/100/ts0,ts=[0,0,0].map(()=>+(t0*RS(0.97,1.03,0.01)).toFixed(1)),tm=(ts[0]+ts[1]+ts[2])/3,v=dd/100/tm,eta=2*r*r*g*(rb-rc)/(9*v),claim=Pick(30,35,40),ci=pcs.indexOf(claim),near=pcs[etas.reduce((b,e,i)=>Math.abs(e-eta)<Math.abs(etas[b]-eta)?i:b,0)];
+  return{q:['A student measured the viscosity of melted chocolate with a falling-ball method. A thin rod was attached to the ball so its motion could be seen. The time for the ball to fall a distance at terminal velocity was measured three times.',
+   TB(['Distance / cm','t₁ / s','t₂ / s','t₃ / s'],[[F(dd,1),F(ts[0],1),F(ts[1],1),F(ts[2],1)]]),
+   '$v = \\dfrac{2r^2 g(\\rho_B - \\rho_C)}{9\\eta}$',
+   TB(['Cocoa / %',...pcs.map(String)],[['η / Pa s',...etas.map(e=>F(e,1))]]),
+   `$r = ${L(r,3)}$ m, $\\rho_B = 7750$ kg m⁻³, $\\rho_C = 1330$ kg m⁻³. The wrapper says the chocolate is ${claim}% cocoa.`,
+   {t:`a) Assess whether the timing data supports a cocoa content of ${claim}%.`,m:5},
+   {t:'b) Explain one reason why the data may lead to an inaccurate conclusion.',m:2}],
+  p:[['A','Assess',[`Mean time $= ${F(tm,2)}$ s (1)`,`$v = \\dfrac{${F(dd/100,3)}}{${F(tm,2)}} = ${L(v,3)}$ m s⁻¹ (1)`,`$\\eta = \\dfrac{2r^2 g(\\rho_B - \\rho_C)}{9v}$ (1)`,`$\\eta = ${Sig(eta,3)}$ Pa s (1)`,near===claim?`This matches about ${claim}% in the table, so the data supports the claim (1)`:`This matches about ${near}% rather than ${claim}%, so the data does not support the claim (1)`]],
+     ['B','Inaccuracy',['The rod adds mass and drag, so the ball is not falling freely as Stokes\' law assumes (1)','The measuring cylinder walls are close to the ball, which increases the drag; or the chocolate temperature may change, changing $\\eta$ (1)']],
+     ['X','Mistakes and misconceptions',['Using the radius in mm or the distance in cm.','Forgetting to use the density difference $(\\rho_B - \\rho_C)$.','Timing before the ball reaches terminal velocity.']]]};
+}},
 {id:'p_young1',subj:'phys',name:"Young's Modulus 1",sub:'Rod stretched by a hanging block',gen(){
   const sf=(x,s)=>{const e=Math.floor(Math.log10(Math.abs(x)));return `${nf(rd(x/10**e,s-1))}\\times 10^{${e}}`};
   const aa1=R(200)+150,aa2=(R(20)+15)/10,aa3=(R(20)+5)/100,aa4=R(10)+60,aa6=(R(35)+45)*10,aa5=aa3/200;
@@ -90022,21 +90298,21 @@ const AREAS=[
  [13,'Regression and Correlation','Regression',[1,2,3,4,5,'e24s_2','e22s_6','e19s_3'],'Statistics'],[13,'Probability','Probability',[1,2,3,4,5,'e24s_6','e23s_1','o21s_4','o20s_1'],'Statistics'],[13,'Normal Distribution','Normal Distribution',[1,2,3,4,5,6,'e24s_1','e24s_5','e23s_6','e22s_1','e22s_2','o21s_5','o20s_5','e19s_5'],'Statistics'],[13,'Hypothesis Testing','Hypothesis Testing',[1,2,3,4,'e23s_4'],'Statistics'],
  [13,'Moments','Moments',[1,2,3,4,'e24m_6','e23m_6','e22m_4','o21m_3','o20m_4','e19m_4'],'Mechanics'],[13,'Forces and Friction','Forces',[1,2,3,4,5,11,'e24m_1','e24m_3','e22m_2','o20m_1','e19m_3'],'Mechanics'],[13,'Projectiles','Projectiles',[1,2,3,4,5,'e24m_5','e23m_5','e22m_5','o21m_4','o20m_5','e19m_5'],'Mechanics'],[13,'Further Kinematics','Kinematics',[1,2,3,4,'e24m_4','e23m_3','e22m_1','o21m_5','o20m_3','e19m_1'],'Mechanics']];
 const PAREAS=[
- ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P']]],
+ ["SUVAT",[['p_suvat1',''],['p_suvat2','P'],['p_suvat3',''],['p_suvat4',''],['p_suvat5','P'],['p_suvat6',''],['p_suvat7',''],['p_suvat8',''],['p_suvat9',''],['p_suvat10',''],['p_suvat11',''],['p_suvat12',''],['p_suvat13',''],['p_suvat14',''],['p_suvat15','M'],['p_suvat16','M'],['p_suvat17','M'],['p_suvat18','P'],['p_suvat19',''],['p_pp12q2suvat',''],['p_pp14q3suvat',''],['p_suvat22','P'],['p_x24_1_18a','P']]],
  ["Variable Acceleration",[['p_var1','M'],['p_var2','M'],['p_var3','M']]],
  ["Forces",[['p_forces1','P'],['p_forces2',''],['p_forces3',''],['p_forces4','P'],['p_forces5','P'],['p_forces6','P'],['p_forces7',''],['p_forces8',''],['p_forces9',''],['p_forces10','P'],['p_forces11','P'],['p_forces12','P'],['p_pp14q2forces','M'],['p_forces14',''],['p_forces15','P']]],
- ["Momentum",[['p_momentum1',''],['p_momentum2',''],['p_momentum3',''],['p_momentum4',''],['p_momentum5','']]],
+ ["Momentum",[['p_momentum1',''],['p_momentum2',''],['p_momentum3',''],['p_momentum4',''],['p_momentum5',''],['p_x24_1_17','P'],['p_x24_3_08','P']]],
  ["Momentum in 2D",[['p_momentum6','P'],['p_momentum7','P'],['p_momentum8','P'],['p_momentum9','P'],['p_momentum10','P'],['p_momentum11','P']]],
  ["Impulse",[['p_impulse1','P'],['p_impulse2','P'],['p_impulse3','P'],['p_impulse4','P'],['p_impulse5','P'],['p_impulse6','P'],['p_impulse7','P']]],
- ["Moments",[['p_moments1',''],['p_moments2',''],['p_moments3','P'],['p_moments4',''],['p_moments5',''],['p_moments6',''],['p_moments7',''],['p_moments8',''],['p_moments9','P'],['p_moments10','P'],['p_moments11',''],['p_pp12q1moments',''],['p_pp14q1moments',''],['p_moments14',''],['p_moments15','']]],
+ ["Moments",[['p_moments1',''],['p_moments2',''],['p_moments3','P'],['p_moments4',''],['p_moments5',''],['p_moments6',''],['p_moments7',''],['p_moments8',''],['p_moments9','P'],['p_moments10','P'],['p_moments11',''],['p_pp12q1moments',''],['p_pp14q1moments',''],['p_moments14',''],['p_moments15',''],['p_x24_1_11','P']]],
  ["Energy",[['p_energy1',''],['p_energy2',''],['p_energy3',''],['p_energy4',''],['p_energy5',''],['p_energy6','P'],['p_energy7','P'],['p_energy8','P'],['p_energy9','P'],['p_energy10','P'],['p_energy11','P']]],
  ["Connected Particles",[['p_connected1',''],['p_connected2',''],['p_connected3',''],['p_connected4','M'],['p_connected5','M'],['p_connected6','M'],['p_pp12q5connected','']]],
  ["Projectiles",[['p_project0',''],['p_project1','P'],['p_project2',''],['p_project3','P'],['p_project4',''],['p_project5',''],['p_project6',''],['p_project7',''],['p_project8',''],['p_project9','P'],['p_project10',''],['p_project12','P'],['p_project13',''],['p_project14','']]],
  ["Work and Power",[['p_work1',''],['p_work2',''],['p_work3',''],['p_work4',''],['p_work5',''],['p_work6',''],['p_work7',''],['p_power8',''],['p_work9',''],['p_work10','P']]],
  ["Youngs",[['p_youngs0','P'],['p_young1','P'],['p_young2','P'],['p_youngs3','P'],['p_youngs4','P'],['p_youngs5','P'],['p_youngs6','P'],['p_youngs7','P'],['p_youngs8','P'],['p_youngs9','P'],['p_youngs10','P']]],
- ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P'],['p_mat6','P'],['p_mat7','P'],['p_mat8','P'],['p_mat9','P']]],
- ["Fluids",[['p_fluid1','P'],['p_fluid2','P'],['p_fluid3','P'],['p_fluid4','P'],['p_fluid5','P'],['p_fluid6','P']]],
- ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P'],['p_circular6','P'],['p_circular7','P'],['p_circular8','P'],['p_circular9','P']]],
+ ["Materials",[['p_mat1','P'],['p_mat2','P'],['p_mat3','P'],['p_mat4','P'],['p_mat5','P'],['p_mat6','P'],['p_mat7','P'],['p_mat8','P'],['p_mat9','P'],['p_x24_2_mc','P'],['p_x24_3_01','P']]],
+ ["Fluids",[['p_fluid1','P'],['p_fluid2','P'],['p_fluid3','P'],['p_fluid4','P'],['p_fluid5','P'],['p_fluid6','P'],['p_x24_2_17','P'],['p_x24_3_02','P'],['p_x24_3_12','P']]],
+ ["Circular Motion",[['p_circular1','P'],['p_circular2','P'],['p_circular3','P'],['p_circular4','P'],['p_circular5','P'],['p_circular6','P'],['p_circular7','P'],['p_circular8','P'],['p_circular9','P'],['p_x24_1_18b','P']]],
  ["SHM",[['p_shm1','P'],['p_shm2','P'],['p_shm3','P'],['p_shm4','P'],['p_shm5','P'],['p_shm6','P'],['p_shm7','P'],['p_shm8','P'],['p_shm9','P']]],
  ["Friction",[['p_friction1',''],['p_friction2',''],['p_friction3',''],['p_friction4',''],['p_friction5',''],['p_pp12q3friction',''],['p_friction7',''],['p_friction8',''],['p_friction9','']]],
  ["Circuits",[['p_elec1','P'],['p_elec2','P'],['p_elec3','P'],['p_elec4','P'],['p_elec5','P'],['p_elec6','P'],['p_elec7','P'],['p_elec8','P']]],
@@ -90059,7 +90335,7 @@ const PAREAS=[
  ["Nuclear Energy",[['p_nuc1','P'],['p_nuc2','P'],['p_nuc3','P'],['p_nuc4','P'],['p_nuc5','P']]],
  ["Particle Physics",[['p_part1','P'],['p_part2','P'],['p_part3','P'],['p_part4','P'],['p_part5','P'],['p_part6','P'],['p_part7','P'],['p_part8','P']]],
  ["Space",[['p_space1','P'],['p_space2','P'],['p_space3','P'],['p_space4','P'],['p_space5','P'],['p_space6','P'],['p_space7','P'],['p_space8','P']]],
- ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b','']]]];
+ ["Past Papers and Mixed",[['p_multiple',''],['p_pp12q1moments',''],['p_pp12q2suvat',''],['p_pp12q3friction',''],['p_pp12q5connected',''],['p_pp14q1moments',''],['p_pp14q2forces',''],['p_pp14q3suvat',''],['p_p3a',''],['p_p3b',''],['p_x24_1_mc','P']]]];
 const EXAMS=[['Year 13 June 2017 P1',['p_ep17_donow', 'p_ep17_mom', 'p_ep17_pdiv', 'p_ep17_proj', 'p_ep17_hinge', 'p_ep17_pump', 'p_ep17_cape', 'p_ep17_rc', 'p_ep17_mev', 'p_ep17_ramp', 'p_ep17_motor', 'p_ep17_mix', 'p_ep17_long', 'p_ep17_exit']],
  ['Year 13 June 2017 P2',['p_ep17p2_donow','p_ep17p2_spr','p_ep17p2_shc','p_ep17p2_orbit','p_ep17p2_h6','p_ep17p2_diver','p_ep17p2_eye','p_ep17p2_h9','p_ep17p2_k40','p_ep17p2_gw','p_ep17p2_h12','p_ep17p2_dopp','p_ep17p2_mix','p_ep17p2_x15','p_ep17p2_x16','p_ep17p2_x17','p_ep17p2_x18','p_ep17p2_exit']],
  ['Year 13 June 2017 P3',['p_ep17p3_donow','p_ep17p3_pend','p_ep17p3_unc','p_ep17p3_h5','p_ep17p3_sound','p_ep17p3_led','p_ep17p3_h8','p_ep17p3_log','p_ep17p3_gamma','p_ep17p3_sprs','p_ep17p3_h12','p_ep17p3_dopgr','p_ep17p3_kt','p_ep17p3_mass','p_ep17p3_mix','p_ep17p3_x17','p_ep17p3_x18','p_ep17p3_x19','p_ep17p3_x20','p_ep17p3_exit']],
