@@ -668,7 +668,7 @@ const label=t=>t.subj==='mka'&&!t.paper?'MKA':t.paper?`${t.paper} · page ${pape
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 // tidy a maths segment: drop a coefficient 1 before a letter (1x -> x, 1A -> A) and turn "+ -\frac" or "+ -x" into "- "
-const tidyM=m=>m.replace(/(^|[=+\-(\[{,:]\s*|\s)1(?=[a-fi-kn-rt-zABDFLMPQRTXY])/g,'$1').replace(/\+\s*-\s*(?=\\frac|\\dfrac|\\tfrac|[a-zA-Z])/g,'- ');
+const tidyM=m=>m.replace(/(^|[=+\-(\[{,:]\s*|\s)1(?=[a-fi-kn-rt-zABDFLMPQRTXY]|\\sqrt)/g,'$1').replace(/\+\s*-\s*(?=\\frac|\\dfrac|\\tfrac|[a-zA-Z])/g,'- ');
 function math(s){
   if(!window.katex)return esc(s);
   return s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/).map(p=>{

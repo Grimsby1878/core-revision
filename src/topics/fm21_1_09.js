@@ -42,5 +42,5 @@
   const a=RI(1,4),b=RI(1,7)*Pick(1,-1),c=RI(1,4),d=RI(1,7)*Pick(1,-1),e=RI(1,6)*Pick(1,-1);
   const q2=[a*c,a*d+b*c,b*d],cu=[q2[0],q2[1]+e*q2[0],q2[2]+e*q2[1],e*q2[2]];
   return{q:[{t:`Expand and simplify fully $${Bk(a,b)}${Bk(c,d)}(x ${Sg(e)})$`,m:3}],
-  p:[['A','Answer',[`$${Bk(a,b)}${Bk(c,d)} = ${Pl([q2[0],'x^2'],[q2[1],'x'],[q2[2],''])}$ M1`,`$${Pl([q2[0],'x^3'],[q2[1],'x^2'],[q2[2],'x'])} ${Sg(e*q2[0])}x^2 ${Sg(e*q2[1])}x ${Sg(e*q2[2])}$ M1`,`$${Pl([cu[0],'x^3'],[cu[1],'x^2'],[cu[2],'x'],[cu[3],''])}$ A1`]],['X','Mistakes and misconceptions',['Multiplying only two of the brackets.','Sign errors with the negative terms.','Collecting the x² and x terms wrongly.']]]};
+  p:[['A','Answer',[`$${Bk(a,b)}${Bk(c,d)} = ${Pl([q2[0],'x^2'],[q2[1],'x'],[q2[2],''])}$ M1`,`$${Pl([q2[0],'x^3'],[q2[1],'x^2'],[q2[2],'x'])} ${Sg(e*q2[0])}x^2 ${e*q2[1]?Sg(e*q2[1])+'x ':''}${Sg(e*q2[2])}$ M1`,`$${Pl([cu[0],'x^3'],[cu[1],'x^2'],[cu[2],'x'],[cu[3],''])}$ A1`]],['X','Mistakes and misconceptions',['Multiplying only two of the brackets.','Sign errors with the negative terms.','Collecting the x² and x terms wrongly.']]]};
 }}

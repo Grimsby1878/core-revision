@@ -39,7 +39,7 @@
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
-  const p=Pick(3,5,7),q=RI(2,4),r=Pick(1,3),e1=Fn(2*p-r,2),e2=Fn(p+2*q-r,2);const sh=(n,d)=>d===1?`x^{${n}}`:`x^{\\frac{${n}}{${d}}}`;
+  const p=Pick(3,5,7),q=RI(2,4),r=p===3?1:Pick(1,3),e1=Fn(2*p-r,2),e2=Fn(p+2*q-r,2);const sh=(n,d)=>d===1?`x^{${n}}`:`x^{\\frac{${n}}{${d}}}`;
   return{q:[{t:`Simplify $\\dfrac{\\sqrt{x^{${p}}}\\left(\\sqrt{x^{${p}}} + x^{${q}}\\right)}{\\sqrt{x^{${r}}}}$`.replace('x^{1}','x'),m:3},'Give your answer as a sum of powers of x.'],
   p:[['A','Answer',[`$\\sqrt{x^{${p}}} = x^{\\frac{${p}}{2}}$ and $\\sqrt{x^{${r}}} = x^{\\frac{${r}}{2}}$ M1`.replace('x^{1}','x'),`Numerator $= x^{${p}} + x^{\\frac{${p+2*q}}{2}}$ M1`,`$${sh(...e1)} + ${sh(...e2)}$ A1`]],['X','Mistakes and misconceptions',['Multiplying powers instead of adding them.','Thinking √(x^a) = x^(a − 2).','Only dividing one of the terms by the denominator.']]]};
 }}

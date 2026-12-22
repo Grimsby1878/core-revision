@@ -39,7 +39,7 @@
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
-  const a=RI(1,6),b=RI(1,6),m=RI(1,4),M=m===1?'':m,A=a===1?'':a,B=b===1?'':b;
+  let a,b,m;do{a=RI(1,6);b=RI(1,6);m=RI(1,4)}while(gcd(a,b*m)!==1);const M=m===1?'':m,A=a===1?'':a,B=b===1?'':b;
   const den=`${a} + ${b*m}k`;
   return{q:['In these simultaneous equations, k is a positive constant.',`$${A}x + ${B}y = k$ \u2003 $y = ${M}kx$`,{t:'Solve the simultaneous equations. Give the answers in their simplest form in terms of k.',m:3}],
   p:[['A','Answer',[`$${A}x + ${B}(${M}kx) = k$, so $x(${den}) = k$ M1`,`$x = \\dfrac{k}{${den}}$ A1`,`$y = ${M}k \\times \\dfrac{k}{${den}} = \\dfrac{${M}k^2}{${den}}$ A1`]],['X','Mistakes and misconceptions',['Not factorising out x, so x appears on both sides.',`Cancelling the k on top with the k in $${den}$.`,'Forgetting to work out y.']]]};

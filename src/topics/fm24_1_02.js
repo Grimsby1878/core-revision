@@ -39,7 +39,7 @@
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
-  const p=RI(1,7),q=RI(1,7),[u,v]=Pick(['x','y'],['a','b'],['m','n'],['p','q']),P=p===1?'':p,Q=q===1?'':q;
+  let p,q;do{p=RI(1,7);q=RI(1,7)}while(gcd(p,q)!==1);const [u,v]=Pick(['x','y'],['a','b'],['m','n'],['p','q']),P=p===1?'':p,Q=q===1?'':q;
   return{q:[{t:`Factorise $${p*p===1?'':p*p}${u}^2 - ${q*q===1?'':q*q}${v}^2$`,m:1}],
   p:[['A','Answer',[`$(${P}${u} + ${Q}${v})(${P}${u} - ${Q}${v})$ B1`,`Both terms are squares: $(${P}${u})^2 - (${Q}${v})^2$.`]],['X','Mistakes and misconceptions',[`Writing $(${P}${u} - ${Q}${v})^2$.`,'Forgetting to square root the numbers.','Thinking a sum of two squares factorises the same way.']]]};
 }}

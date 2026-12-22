@@ -40,6 +40,6 @@
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
   const a=RI(1,4),k=RI(2,6),b=a*k*k,s=k*Pick(1,-1),d2=2*b/s**3;
-  return{q:[`For a curve y = f(x), $\\dfrac{dy}{dx} = ${a===1?'':a} - \\dfrac{${b}}{x^2}$`,{t:`a) Show that the curve has a turning point where x = ${s}.`.replace('-','−'),m:1},{t:'b) Use $\\dfrac{d^2y}{dx^2}$ to work out the nature of this turning point. You must show your working.',m:2}],
+  return{q:[`For a curve y = f(x), $\\dfrac{dy}{dx} = ${a} - \\dfrac{${b}}{x^2}$`,{t:`a) Show that the curve has a turning point where x = ${s}.`.replace('-','−'),m:1},{t:'b) Use $\\dfrac{d^2y}{dx^2}$ to work out the nature of this turning point. You must show your working.',m:2}],
   p:[['A','Part a',[`At x = ${s}: $${a} - \\dfrac{${b}}{${s*s}} = 0$, so dy/dx = 0 B1`]],['B','Part b',[`$\\dfrac{d^2y}{dx^2} = \\dfrac{${2*b}}{x^3}$ M1`,`At x = ${s}: $\\dfrac{${2*b}}{${s**3}} = ${Fx(d2,3)}$ ${d2>0?'> 0, so it is a minimum':'< 0, so it is a maximum'} A1`]],['X','Mistakes and misconceptions',['Differentiating $-\\dfrac{b}{x^2}$ wrongly: write it as $-bx^{-2}$ first.','Mixing up positive (minimum) and negative (maximum).',`Forgetting that a negative number cubed is negative.`]]]};
 }}

@@ -41,6 +41,6 @@
 
   let P,Q,R,n,V;do{P=RI(2,9);Q=RI(5,40);R=RI(1,6);n=RI(3,40);V=(P*n+Q)/(n+R)}while(V!==Math.round(V)||Q===P*R||V===P);
   const k=RI(3,9),u=RI(2,9),v=V-u*k,an=Pl([u,'n'],[v,'']),bn=`\\dfrac{${Pl([P,'n'],[Q,''])}}{n + ${R}}`;
-  return{q:[TB(['Sequence','nth term'],[['A',`${u}n ${v<0?'−':'+'} ${Math.abs(v)}`.replace(/ \+ 0$/,'')],['B',`(${P}n + ${Q}) ÷ (n + ${R})`]]),`The ${k}th term of sequence A is also a term of sequence B.`,{t:'Work out the position of that term in sequence B.',m:3}],
-  p:[['A','Answer',[`${k}th term of A $= ${u} \\times ${k} ${Sg(v)} = ${V}$ M1`,`$${bn} = ${V}$, so $${P}n + ${Q} = ${V}n + ${V*R}$ M1`,`$n = ${n}$ A1`]],['X','Mistakes and misconceptions',['Substituting the value into sequence A again instead of solving for n in B.','Multiplying only one term by the denominator.',`Giving the value ${V} instead of its position.`]]]};
+  return{q:[TB(['Sequence','nth term'],[['A',`${u}n ${v<0?'−':'+'} ${Math.abs(v)}`.replace(/ \+ 0$/,'')],['B',`(${P}n + ${Q}) ÷ (n + ${R})`]]),`The ${Od(k)} term of sequence A is also a term of sequence B.`,{t:'Work out the position of that term in sequence B.',m:3}],
+  p:[['A','Answer',[`${Od(k)} term of A $= ${u} \\times ${k} ${Sg(v)} = ${V}$ M1`,`$${bn} = ${V}$, so $${P}n + ${Q} = ${V}n + ${V*R}$ M1`,`$n = ${n}$ A1`]],['X','Mistakes and misconceptions',['Substituting the value into sequence A again instead of solving for n in B.','Multiplying only one term by the denominator.',`Giving the value ${V} instead of its position.`]]]};
 }}

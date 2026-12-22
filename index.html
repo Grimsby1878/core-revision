@@ -9692,7 +9692,7 @@ return TD((()=>{
   const a=RI(1,4),b=RI(1,7)*Pick(1,-1),c=RI(1,4),d=RI(1,7)*Pick(1,-1),e=RI(1,6)*Pick(1,-1);
   const q2=[a*c,a*d+b*c,b*d],cu=[q2[0],q2[1]+e*q2[0],q2[2]+e*q2[1],e*q2[2]];
   return{q:[{t:`Expand and simplify fully $${Bk(a,b)}${Bk(c,d)}(x ${Sg(e)})$`,m:3}],
-  p:[['A','Answer',[`$${Bk(a,b)}${Bk(c,d)} = ${Pl([q2[0],'x^2'],[q2[1],'x'],[q2[2],''])}$ M1`,`$${Pl([q2[0],'x^3'],[q2[1],'x^2'],[q2[2],'x'])} ${Sg(e*q2[0])}x^2 ${Sg(e*q2[1])}x ${Sg(e*q2[2])}$ M1`,`$${Pl([cu[0],'x^3'],[cu[1],'x^2'],[cu[2],'x'],[cu[3],''])}$ A1`]],['X','Mistakes and misconceptions',['Multiplying only two of the brackets.','Sign errors with the negative terms.','Collecting the x² and x terms wrongly.']]]};
+  p:[['A','Answer',[`$${Bk(a,b)}${Bk(c,d)} = ${Pl([q2[0],'x^2'],[q2[1],'x'],[q2[2],''])}$ M1`,`$${Pl([q2[0],'x^3'],[q2[1],'x^2'],[q2[2],'x'])} ${Sg(e*q2[0])}x^2 ${e*q2[1]?Sg(e*q2[1])+'x ':''}${Sg(e*q2[2])}$ M1`,`$${Pl([cu[0],'x^3'],[cu[1],'x^2'],[cu[2],'x'],[cu[3],''])}$ A1`]],['X','Mistakes and misconceptions',['Multiplying only two of the brackets.','Sign errors with the negative terms.','Collecting the x² and x terms wrongly.']]]};
 }},
 {id:'fm21_1_10',subj:'fm',name:'nth Term of a Quadratic Sequence (AQA FM 2021 P1 Q10)',sub:'Based on AQA Level 2 Further Maths June 2021 Paper 1 Q10',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -10345,7 +10345,7 @@ return TD((()=>{
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
-  let a,b,c,x,y,th;do{a=Pick(1,2,3);b=Pick(2,3,4);c=RI(5,9);x=RI(5,40);y=(180-2*a*x)/c;th=180-a*x-b*y}while(!Number.isInteger(y)||y<4||th<60||th>130||a*x<20||b*y<20||c*y<50||c*y>140);
+  let a,b,c,x,y,th;do{a=Pick(1,2,3);b=Pick(2,3,4);c=RI(5,9);x=RI(5,40);y=(180-2*a*x)/c;th=180-a*x-b*y}while(c===2*b||!Number.isInteger(y)||y<4||th<60||th>130||a*x<20||b*y<20||c*y<50||c*y>140);
   const cx=150,cy=125,R=95,pt=d=>[cx+R*Math.cos(d*Math.PI/180),cy-R*Math.sin(d*Math.PI/180)],[Kx,Ky]=pt(95),[Hx,Hy]=pt(160),[Jx,Jy]=pt(315),[Fx2,Fy2]=pt(250);
   const dxT=-Math.sin(250*Math.PI/180),dyT=-Math.cos(250*Math.PI/180),Ex=Fx2-dxT*110,Ey=Fy2-dyT*110,Gx=Fx2+dxT*110,Gy=Fy2+dyT*110;
   const t1=((Hx-Kx)*(Fy2-Ky)-(Hy-Ky)*(Fx2-Kx)),den=((Jx-Hx)*(Fy2-Ky)-(Jy-Hy)*(Fx2-Kx)),ss=-t1/den,Lx=Hx+ss*(Jx-Hx),Ly=Hy+ss*(Jy-Hy);
@@ -12075,7 +12075,7 @@ return TD((()=>{
   let s,t,r;do{s=Pick(2,3,4,5);t=Pick(1,-1,2,-2);r=RI(1,9)*Pick(1,-1)}while(gcd(Math.abs(r),s)!==1||Math.abs(s*t)>8);
   const al=s*t,q=-al*r/s,pn=al*s+r;
   return{q:['Solve the simultaneous equations',`$x - y = ${Fr(pn,s)}$ \u2003 $xy = ${q}$`,{t:'Do not use trial and improvement. You must show your working.',m:6}],
-  p:[['A','Answer',[`$y = x - ${pn<0?'\\left('+Fr(pn,s)+'\\right)':Fr(pn,s)}$ M1`,`$x\\left(x - ${pn<0?'\\left('+Fr(pn,s)+'\\right)':Fr(pn,s)}\\right) = ${q}$ M1`,`$${Pl([s,'x^2'],[-pn,'x'],[-q*s,''])} = 0$ A1`,`$(x ${Sg(-al)})(${s}x ${Sg(-r)}) = 0$ M1`,`$x = ${al}$, $y = ${Fr(-r,s)}$ A1`,`$x = ${Fr(r,s)}$, $y = ${-al}$ A1`]],['X','Mistakes and misconceptions',['Not multiplying through by the denominator to clear the fraction.','Pairing the x and y values the wrong way round.','Sign errors when substituting.']]]};
+  p:[['A','Answer',[`$y = x ${pn<0?'+ '+Fr(-pn,s):'- '+Fr(pn,s)}$ M1`,`$x\\left(x ${pn<0?'+ '+Fr(-pn,s):'- '+Fr(pn,s)}\\right) = ${q}$ M1`,`$${Pl([s,'x^2'],[-pn,'x'],[-q*s,''])} = 0$ A1`,`$(x ${Sg(-al)})(${s}x ${Sg(-r)}) = 0$ M1`,`$x = ${al}$, $y = ${Fr(-r,s)}$ A1`,`$x = ${Fr(r,s)}$, $y = ${-al}$ A1`]],['X','Mistakes and misconceptions',['Not multiplying through by the denominator to clear the fraction.','Pairing the x and y values the wrong way round.','Sign errors when substituting.']]]};
 }},
 {id:'fm22_1_17',subj:'fm',name:'Tangent to a Circle at an Exact Point (AQA FM 2022 P1 Q17)',sub:'Based on AQA Level 2 Further Maths June 2022 Paper 1 Q17',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -15131,7 +15131,7 @@ return TD((()=>{
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
-  const a=RI(1,6),b=RI(1,6),m=RI(1,4),M=m===1?'':m,A=a===1?'':a,B=b===1?'':b;
+  let a,b,m;do{a=RI(1,6);b=RI(1,6);m=RI(1,4)}while(gcd(a,b*m)!==1);const M=m===1?'':m,A=a===1?'':a,B=b===1?'':b;
   const den=`${a} + ${b*m}k`;
   return{q:['In these simultaneous equations, k is a positive constant.',`$${A}x + ${B}y = k$ \u2003 $y = ${M}kx$`,{t:'Solve the simultaneous equations. Give the answers in their simplest form in terms of k.',m:3}],
   p:[['A','Answer',[`$${A}x + ${B}(${M}kx) = k$, so $x(${den}) = k$ M1`,`$x = \\dfrac{k}{${den}}$ A1`,`$y = ${M}k \\times \\dfrac{k}{${den}} = \\dfrac{${M}k^2}{${den}}$ A1`]],['X','Mistakes and misconceptions',['Not factorising out x, so x appears on both sides.',`Cancelling the k on top with the k in $${den}$.`,'Forgetting to work out y.']]]};
@@ -15363,7 +15363,7 @@ return TD((()=>{
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
-  const p=RI(1,7),q=RI(1,7),[u,v]=Pick(['x','y'],['a','b'],['m','n'],['p','q']),P=p===1?'':p,Q=q===1?'':q;
+  let p,q;do{p=RI(1,7);q=RI(1,7)}while(gcd(p,q)!==1);const [u,v]=Pick(['x','y'],['a','b'],['m','n'],['p','q']),P=p===1?'':p,Q=q===1?'':q;
   return{q:[{t:`Factorise $${p*p===1?'':p*p}${u}^2 - ${q*q===1?'':q*q}${v}^2$`,m:1}],
   p:[['A','Answer',[`$(${P}${u} + ${Q}${v})(${P}${u} - ${Q}${v})$ B1`,`Both terms are squares: $(${P}${u})^2 - (${Q}${v})^2$.`]],['X','Mistakes and misconceptions',[`Writing $(${P}${u} - ${Q}${v})^2$.`,'Forgetting to square root the numbers.','Thinking a sum of two squares factorises the same way.']]]};
 }},
@@ -17055,7 +17055,7 @@ return TD((()=>{
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
-  const p=Pick(3,5,7),q=RI(2,4),r=Pick(1,3),e1=Fn(2*p-r,2),e2=Fn(p+2*q-r,2);const sh=(n,d)=>d===1?`x^{${n}}`:`x^{\\frac{${n}}{${d}}}`;
+  const p=Pick(3,5,7),q=RI(2,4),r=p===3?1:Pick(1,3),e1=Fn(2*p-r,2),e2=Fn(p+2*q-r,2);const sh=(n,d)=>d===1?`x^{${n}}`:`x^{\\frac{${n}}{${d}}}`;
   return{q:[{t:`Simplify $\\dfrac{\\sqrt{x^{${p}}}\\left(\\sqrt{x^{${p}}} + x^{${q}}\\right)}{\\sqrt{x^{${r}}}}$`.replace('x^{1}','x'),m:3},'Give your answer as a sum of powers of x.'],
   p:[['A','Answer',[`$\\sqrt{x^{${p}}} = x^{\\frac{${p}}{2}}$ and $\\sqrt{x^{${r}}} = x^{\\frac{${r}}{2}}$ M1`.replace('x^{1}','x'),`Numerator $= x^{${p}} + x^{\\frac{${p+2*q}}{2}}$ M1`,`$${sh(...e1)} + ${sh(...e2)}$ A1`]],['X','Mistakes and misconceptions',['Multiplying powers instead of adding them.','Thinking √(x^a) = x^(a − 2).','Only dividing one of the terms by the denominator.']]]};
 }},
@@ -18433,8 +18433,8 @@ return TD((()=>{
 
   let P,Q,R,n,V;do{P=RI(2,9);Q=RI(5,40);R=RI(1,6);n=RI(3,40);V=(P*n+Q)/(n+R)}while(V!==Math.round(V)||Q===P*R||V===P);
   const k=RI(3,9),u=RI(2,9),v=V-u*k,an=Pl([u,'n'],[v,'']),bn=`\\dfrac{${Pl([P,'n'],[Q,''])}}{n + ${R}}`;
-  return{q:[TB(['Sequence','nth term'],[['A',`${u}n ${v<0?'−':'+'} ${Math.abs(v)}`.replace(/ \+ 0$/,'')],['B',`(${P}n + ${Q}) ÷ (n + ${R})`]]),`The ${k}th term of sequence A is also a term of sequence B.`,{t:'Work out the position of that term in sequence B.',m:3}],
-  p:[['A','Answer',[`${k}th term of A $= ${u} \\times ${k} ${Sg(v)} = ${V}$ M1`,`$${bn} = ${V}$, so $${P}n + ${Q} = ${V}n + ${V*R}$ M1`,`$n = ${n}$ A1`]],['X','Mistakes and misconceptions',['Substituting the value into sequence A again instead of solving for n in B.','Multiplying only one term by the denominator.',`Giving the value ${V} instead of its position.`]]]};
+  return{q:[TB(['Sequence','nth term'],[['A',`${u}n ${v<0?'−':'+'} ${Math.abs(v)}`.replace(/ \+ 0$/,'')],['B',`(${P}n + ${Q}) ÷ (n + ${R})`]]),`The ${Od(k)} term of sequence A is also a term of sequence B.`,{t:'Work out the position of that term in sequence B.',m:3}],
+  p:[['A','Answer',[`${Od(k)} term of A $= ${u} \\times ${k} ${Sg(v)} = ${V}$ M1`,`$${bn} = ${V}$, so $${P}n + ${Q} = ${V}n + ${V*R}$ M1`,`$n = ${n}$ A1`]],['X','Mistakes and misconceptions',['Substituting the value into sequence A again instead of solving for n in B.','Multiplying only one term by the denominator.',`Giving the value ${V} instead of its position.`]]]};
 }},
 {id:'fm25_2_02',subj:'fm',name:'Area in a Circle Equation (AQA FM 2025 P2 Q2)',sub:'Based on AQA Level 2 Further Maths June 2025 Paper 2 Q2',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -19077,7 +19077,7 @@ return TD((()=>{
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
   const a=RI(1,4),k=RI(2,6),b=a*k*k,s=k*Pick(1,-1),d2=2*b/s**3;
-  return{q:[`For a curve y = f(x), $\\dfrac{dy}{dx} = ${a===1?'':a} - \\dfrac{${b}}{x^2}$`,{t:`a) Show that the curve has a turning point where x = ${s}.`.replace('-','−'),m:1},{t:'b) Use $\\dfrac{d^2y}{dx^2}$ to work out the nature of this turning point. You must show your working.',m:2}],
+  return{q:[`For a curve y = f(x), $\\dfrac{dy}{dx} = ${a} - \\dfrac{${b}}{x^2}$`,{t:`a) Show that the curve has a turning point where x = ${s}.`.replace('-','−'),m:1},{t:'b) Use $\\dfrac{d^2y}{dx^2}$ to work out the nature of this turning point. You must show your working.',m:2}],
   p:[['A','Part a',[`At x = ${s}: $${a} - \\dfrac{${b}}{${s*s}} = 0$, so dy/dx = 0 B1`]],['B','Part b',[`$\\dfrac{d^2y}{dx^2} = \\dfrac{${2*b}}{x^3}$ M1`,`At x = ${s}: $\\dfrac{${2*b}}{${s**3}} = ${Fx(d2,3)}$ ${d2>0?'> 0, so it is a minimum':'< 0, so it is a maximum'} A1`]],['X','Mistakes and misconceptions',['Differentiating $-\\dfrac{b}{x^2}$ wrongly: write it as $-bx^{-2}$ first.','Mixing up positive (minimum) and negative (maximum).',`Forgetting that a negative number cubed is negative.`]]]};
 }},
 {id:'fm25_2_16',subj:'fm',name:'Alternate Segment Theorem (AQA FM 2025 P2 Q16)',sub:'Based on AQA Level 2 Further Maths June 2025 Paper 2 Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -99425,7 +99425,7 @@ const label=t=>t.subj==='mka'&&!t.paper?'MKA':t.paper?`${t.paper} · page ${pape
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 // tidy a maths segment: drop a coefficient 1 before a letter (1x -> x, 1A -> A) and turn "+ -\frac" or "+ -x" into "- "
-const tidyM=m=>m.replace(/(^|[=+\-(\[{,:]\s*|\s)1(?=[a-fi-kn-rt-zABDFLMPQRTXY])/g,'$1').replace(/\+\s*-\s*(?=\\frac|\\dfrac|\\tfrac|[a-zA-Z])/g,'- ');
+const tidyM=m=>m.replace(/(^|[=+\-(\[{,:]\s*|\s)1(?=[a-fi-kn-rt-zABDFLMPQRTXY]|\\sqrt)/g,'$1').replace(/\+\s*-\s*(?=\\frac|\\dfrac|\\tfrac|[a-zA-Z])/g,'- ');
 function math(s){
   if(!window.katex)return esc(s);
   return s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/).map(p=>{

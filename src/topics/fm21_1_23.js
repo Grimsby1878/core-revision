@@ -39,7 +39,7 @@
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
-  let a,b,c,x,y,th;do{a=Pick(1,2,3);b=Pick(2,3,4);c=RI(5,9);x=RI(5,40);y=(180-2*a*x)/c;th=180-a*x-b*y}while(!Number.isInteger(y)||y<4||th<60||th>130||a*x<20||b*y<20||c*y<50||c*y>140);
+  let a,b,c,x,y,th;do{a=Pick(1,2,3);b=Pick(2,3,4);c=RI(5,9);x=RI(5,40);y=(180-2*a*x)/c;th=180-a*x-b*y}while(c===2*b||!Number.isInteger(y)||y<4||th<60||th>130||a*x<20||b*y<20||c*y<50||c*y>140);
   const cx=150,cy=125,R=95,pt=d=>[cx+R*Math.cos(d*Math.PI/180),cy-R*Math.sin(d*Math.PI/180)],[Kx,Ky]=pt(95),[Hx,Hy]=pt(160),[Jx,Jy]=pt(315),[Fx2,Fy2]=pt(250);
   const dxT=-Math.sin(250*Math.PI/180),dyT=-Math.cos(250*Math.PI/180),Ex=Fx2-dxT*110,Ey=Fy2-dyT*110,Gx=Fx2+dxT*110,Gy=Fy2+dyT*110;
   const t1=((Hx-Kx)*(Fy2-Ky)-(Hy-Ky)*(Fx2-Kx)),den=((Jx-Hx)*(Fy2-Ky)-(Jy-Hy)*(Fx2-Kx)),ss=-t1/den,Lx=Hx+ss*(Jx-Hx),Ly=Hy+ss*(Jy-Hy);

@@ -42,5 +42,5 @@
   let s,t,r;do{s=Pick(2,3,4,5);t=Pick(1,-1,2,-2);r=RI(1,9)*Pick(1,-1)}while(gcd(Math.abs(r),s)!==1||Math.abs(s*t)>8);
   const al=s*t,q=-al*r/s,pn=al*s+r;
   return{q:['Solve the simultaneous equations',`$x - y = ${Fr(pn,s)}$ \u2003 $xy = ${q}$`,{t:'Do not use trial and improvement. You must show your working.',m:6}],
-  p:[['A','Answer',[`$y = x - ${pn<0?'\\left('+Fr(pn,s)+'\\right)':Fr(pn,s)}$ M1`,`$x\\left(x - ${pn<0?'\\left('+Fr(pn,s)+'\\right)':Fr(pn,s)}\\right) = ${q}$ M1`,`$${Pl([s,'x^2'],[-pn,'x'],[-q*s,''])} = 0$ A1`,`$(x ${Sg(-al)})(${s}x ${Sg(-r)}) = 0$ M1`,`$x = ${al}$, $y = ${Fr(-r,s)}$ A1`,`$x = ${Fr(r,s)}$, $y = ${-al}$ A1`]],['X','Mistakes and misconceptions',['Not multiplying through by the denominator to clear the fraction.','Pairing the x and y values the wrong way round.','Sign errors when substituting.']]]};
+  p:[['A','Answer',[`$y = x ${pn<0?'+ '+Fr(-pn,s):'- '+Fr(pn,s)}$ M1`,`$x\\left(x ${pn<0?'+ '+Fr(-pn,s):'- '+Fr(pn,s)}\\right) = ${q}$ M1`,`$${Pl([s,'x^2'],[-pn,'x'],[-q*s,''])} = 0$ A1`,`$(x ${Sg(-al)})(${s}x ${Sg(-r)}) = 0$ M1`,`$x = ${al}$, $y = ${Fr(-r,s)}$ A1`,`$x = ${Fr(r,s)}$, $y = ${-al}$ A1`]],['X','Mistakes and misconceptions',['Not multiplying through by the denominator to clear the fraction.','Pairing the x and y values the wrong way round.','Sign errors when substituting.']]]};
 }}
