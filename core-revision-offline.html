@@ -79853,7 +79853,7 @@ function new_a6() {
   zt = cat(zt,"n is an integer.",nl(),"List all the possible values of n such that",nl(),s((-p))," < ",s(lin(k,q,("n")))," ",chrw(8804)," ",s(r),nl(),"(3 marks)");
   sett("Q2",zt);
   zt = "";
-  zt = cat(zt,s(iif((q>0),("Subtract"),("Add")))," ",s(abs(q))," from every part:   ",s(((-p)-q))," < ",s(k),"n ",chrw(8804)," ",s((r-q)),nl(),"Divide every part by ",s(k),":   ",s(frac(((-p)-q),k))," < n ",chrw(8804)," ",s(frac((r-q),k)),nl(),"n = ",s(intlist((int(((((-p)-q))/k))+1),int((((r-q))/k)))));
+  zt = cat(zt,s(iif((q>0),("Subtract"),("Add")))," ",s(abs(q)),s(iif((q>0),(" from"),(" to")))," every part:   ",s(((-p)-q))," < ",s(k),"n ",chrw(8804)," ",s((r-q)),nl(),"Divide every part by ",s(k),":   ",s(frac(((-p)-q),k))," < n ",chrw(8804)," ",s(frac((r-q),k)),nl(),"n = ",s(intlist((int(((((-p)-q))/k))+1),int((((r-q))/k)))));
   sett("Ans2",zt);
   zi = 0;
   D4: do {
@@ -80620,7 +80620,7 @@ function new_s2() {
     zi = (zi+1);
   } while ((((((r==b)||(b==g))||(r==g)))&&(zi<20000)));
   zt = "";
-  zt = cat(zt,"A bag has ",s(r)," red, ",s(b)," blue and ",s(g)," green counters.",nl(),"One counter is taken at random.",nl(),"(a)  Find P(red).     (b)  Find P(not green).",nl(),"(c)  ",s(k)," more red counters are added. Find the new P(red).");
+  zt = cat(zt,"A bag has ",s(r)," red, ",s(b)," blue and ",s(g)," green counters.",nl(),"One counter is taken at random.",nl(),"(a)  Find P(red).     (b)  Find P(not green).",nl(),"(c)  ",s(k),s(iif((k==1),(" more red counter is added"),(" more red counters are added"))),". Find the new P(red).");
   sett("Q3",zt);
   zt = "";
   zt = cat(zt,"(a)  Total = ",s(((r+b)+g)),",   P(red) = ",s(fracw(r,((r+b)+g))),nl(),"(b)  P(not green) = ",s((r+b)),"/",s(((r+b)+g)),s(iif((frac((r+b),((r+b)+g))==((s((r+b))+("/"))+s(((r+b)+g)))),(""),((" = ")+frac((r+b),((r+b)+g))))),nl(),"(c)  Red = ",s((r+k)),",  total = ",s((((r+b)+g)+k)),nl(),"      P(red) = ",s(fracw((r+k),(((r+b)+g)+k))));
@@ -81167,7 +81167,7 @@ function newn5() {
   u = clng((5*randi(2,20)));
   diff = clng((((b-a))*u));
   sett("Q1",cat(nm1[(2*i)]," and ",nm1[((2*i)+1)]," share some money in the ratio ",a," : ",b,".",nl(),nm1[((2*i)+1)]," gets ",gbp(),diff," more than ",nm1[(2*i)],".",nl(),"How much money did they share?  (3 marks)"));
-  sett("Ans1",cat("Difference in parts = ",b," - ",a," = ",(b-a),iif(((b-a)==1)," part"," parts"),nl(),(b-a),iif(((b-a)==1)," part = "," parts = "),gbp(),diff,",  so 1 part = ",gbp(),u,nl(),"Total parts = ",(a+b),nl(),"Total = ",(a+b),tx(),u," = ",gbp(),(((a+b))*u)));
+  sett("Ans1",cat("Difference in parts = ",b," - ",a," = ",(b-a),iif(((b-a)==1)," part"," parts"),nl(),(b-a),iif(((b-a)==1)," part = "," parts = "),gbp(),diff,iif(((b-a)==1),"",cat(",  so 1 part = ",gbp(),u)),nl(),"Total parts = ",(a+b),nl(),"Total = ",(a+b),tx(),u," = ",gbp(),(((a+b))*u)));
   D2: do {
     a = clng(randi(1,7));
     b = clng(randi(2,9));
@@ -81334,7 +81334,7 @@ function newa3() {
   xv = randi((-6),6);
   d = clng((b-(a*xv)));
   sett("Q2",cat("Solve   ",d," - ",a,"x ",ges()," ",b,"     (2 marks)"));
-  sett("Ans2",cat(iif((d<0),cat("Add ",(-d)),cat("Subtract ",d)),":   -",a,"x ",ges()," ",(b-d),nl(),"Divide by -",a," and FLIP the sign:",nl(),"x ",les()," ",nm(xv)));
+  sett("Ans2",cat(iif((d<0),cat("Add ",(-d)),cat("Subtract ",d)),":   -",a,"x ",ges()," ",(b-d),nl(),"Divide by -",a," and FLIP the sign:",nl(),"x ",les()," ",nm((-xv))));
   D4: do {
     r1 = clng(randi((-7),6));
     r2 = clng(randi((-6),8));
@@ -81482,7 +81482,7 @@ function newa6() {
   } while (((abs(m)<2)||(p==0)));
   c2 = clng((q+(p/m)));
   sett("Q2",cat("Find the equation of the line perpendicular to",nl(),"y = ",lin(m,c),"  that passes through (",p,", ",q,").  (3 marks)"));
-  sett("Ans2",cat("Perpendicular gradient = -1/",br(m)," = ",frac((-1),m),nl(),"y = ",fco((-1),m),"x + c:   ",q," = ",frb((-1),m),tx(),br(p)," + c,   c = ",c2,nl(),"y = ",fco((-1),m),"x",iif((c2!=0),sgnn(c2),"")));
+  sett("Ans2",cat("Perpendicular gradient = -1/",br(m),iif((("-1/"+br(m))==String(frac((-1),m))),"",cat(" = ",frac((-1),m))),nl(),"y = ",fco((-1),m),"x + c:   ",q," = ",frb((-1),m),tx(),br(p)," + c,   c = ",c2,nl(),"y = ",fco((-1),m),"x",iif((c2!=0),sgnn(c2),"")));
   x1 = clng(randi((-6),6));
   y1 = clng(randi((-6),6));
   x2 = clng((x1+(2*randi((-4),4))));
@@ -82919,7 +82919,7 @@ function newa3() {
   xv = randi((-6),6);
   d = clng((b-(a*xv)));
   sett("Q2",cat("Solve   ",d," - ",a,"x ",ges()," ",b,"     (2 marks)"));
-  sett("Ans2",cat(iif((d<0),cat("Add ",(-d)),cat("Subtract ",d)),":   -",a,"x ",ges()," ",(b-d),nl(),"Divide by -",a," and FLIP the sign:",nl(),"x ",les()," ",nm(xv)));
+  sett("Ans2",cat(iif((d<0),cat("Add ",(-d)),cat("Subtract ",d)),":   -",a,"x ",ges()," ",(b-d),nl(),"Divide by -",a," and FLIP the sign:",nl(),"x ",les()," ",nm((-xv))));
   D4: do {
     r1 = clng(randi((-7),6));
     r2 = clng(randi((-6),8));
@@ -83541,7 +83541,7 @@ function news3() {
     D4: do {
       fd[i] = (randi(2,16)/2);
       f[i] = clng((fd[i]*w));
-    } while ((f[i]!=int(f[i])));
+    } while (((fd[i]*w)!=int((fd[i]*w))));
     tot = clng((tot+f[i]));
     setpos(cat("hb",i),(ox+(edges[(i-1)]*sx)),(oy-(fd[i]*sy)),(w*sx),(fd[i]*sy));
     sett(cat("hl",i),nm(fd[i]));

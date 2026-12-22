@@ -982,7 +982,7 @@ function newa3() {
   xv = randi((-6),6);
   d = clng((b-(a*xv)));
   sett("Q2",cat("Solve   ",d," - ",a,"x ",ges()," ",b,"     (2 marks)"));
-  sett("Ans2",cat(iif((d<0),cat("Add ",(-d)),cat("Subtract ",d)),":   -",a,"x ",ges()," ",(b-d),nl(),"Divide by -",a," and FLIP the sign:",nl(),"x ",les()," ",nm(xv)));
+  sett("Ans2",cat(iif((d<0),cat("Add ",(-d)),cat("Subtract ",d)),":   -",a,"x ",ges()," ",(b-d),nl(),"Divide by -",a," and FLIP the sign:",nl(),"x ",les()," ",nm((-xv))));
   D4: do {
     r1 = clng(randi((-7),6));
     r2 = clng(randi((-6),8));
@@ -1604,7 +1604,7 @@ function news3() {
     D4: do {
       fd[i] = (randi(2,16)/2);
       f[i] = clng((fd[i]*w));
-    } while ((f[i]!=int(f[i])));
+    } while (((fd[i]*w)!=int((fd[i]*w))));
     tot = clng((tot+f[i]));
     setpos(cat("hb",i),(ox+(edges[(i-1)]*sx)),(oy-(fd[i]*sy)),(w*sx),(fd[i]*sy));
     sett(cat("hl",i),nm(fd[i]));
