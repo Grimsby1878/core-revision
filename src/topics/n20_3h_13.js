@@ -42,5 +42,5 @@
   let p,q,r,s;do{p=RI(2,30);q=RI(2,12);r=RI(1,9);s=RI(2,9)}while(gcd(p,q)!==1||gcd(r,s)!==1||gcd(p*r,q*s)===1);const N=p*r,D=q*s,g=gcd(N,D);
   const k=RI(2,5),m=k*RI(2,6),n=k*RI(2,6),nm=Pick('Sofia','Ben','Ola','Jay');
   return{q:[{t:`a) Simplify $\\dfrac{${p}a}{${q}} \\times \\dfrac{${r===1?'':r}a}{${s}}$ Give your answer as a single fraction in its simplest form.`,m:2},`b) ${nm} is trying to simplify $\\dfrac{${m}c + ${n}}{${k}}$`,`${nm}'s method: divide ${m}c by ${k}, then add ${n}.`,{t:'Evaluate the method.',m:1}],
-  p:[['A','Part a',[`$\\dfrac{${N}a^2}{${D}}$ M1`,`$= ${D/g===1?`${N/g}a^2`:`\\dfrac{${N/g}a^2}{${D/g}}`}$ A1`]],['B','Part b',[`Wrong: both terms must be divided by ${k}. It should be $${m/k}c + ${n/k}$ B1`]],['X','Mistakes and misconceptions',['Adding instead of multiplying the a terms (a × a = a²).','Not cancelling fully.','Dividing only one term of a sum by the denominator.']]]};
+  p:[['A','Part a',[`$\\dfrac{${N}a^2}{${D}}$ M1`,`$= ${D/g===1?`${N/g===1?'':N/g}a^2`:`\\dfrac{${N/g}a^2}{${D/g}}`}$ A1`]],['B','Part b',[`Wrong: both terms must be divided by ${k}. It should be $${m/k===1?'':m/k}c + ${n/k}$ B1`]],['X','Mistakes and misconceptions',['Adding instead of multiplying the a terms (a × a = a²).','Not cancelling fully.','Dividing only one term of a sum by the denominator.']]]};
 }}

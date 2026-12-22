@@ -39,7 +39,7 @@
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
-  const opts=[];for(const an of [60,120])for(let a=2;a<=12;a++)for(let x=2;x<=24;x++){if(x===a)continue;const b2=x*x+a*a+(an===60?-a*x:a*x),b=Math.round(Math.sqrt(b2));if(b*b===b2&&b!==x&&b!==a)opts.push([an,a,x,b])}
+  const opts=[];for(const an of [60,120])for(let a=2;a<=12;a++)for(let x=2;x<=24;x++){if(x===a||(an===60&&x<a))continue;const b2=x*x+a*a+(an===60?-a*x:a*x),b=Math.round(Math.sqrt(b2));if(b*b===b2&&b!==x&&b!==a)opts.push([an,a,x,b])}
   const [an,a,x,b]=Pick(...opts),cs=an===60?'\\dfrac{1}{2}':'-\\dfrac{1}{2}',other=an===60?a-x:-a-x;
   const ang=an*Math.PI/180,sc=200/Math.max(x,b,a*1.5),dir=Math.atan2(10,-x*sc)-ang,r0x=a*sc*Math.cos(dir),mnx=Math.min(-x*sc,r0x),Qx=30-mnx,Qy=40,Px=Qx-x*sc,Py=Qy+10,Rx=Qx+r0x,Ry=Qy+a*sc*Math.sin(dir),Wd=Math.max(Qx,Rx)+50;
   const d=`<polygon points="${Px.toFixed(1)},${Py} ${Qx},${Qy} ${Rx.toFixed(1)},${Ry.toFixed(1)}"/>`+TX(Px-6,Py+4,'P','end')+TX(Qx+6,Qy,'Q','start')+TX(Rx+4,Ry+14,'R','start')+TX((Px+Qx)/2,(Py+Qy)/2-6,'x cm')+TX((Qx+Rx)/2+8,(Qy+Ry)/2+4,a+' cm','start')+TX((Px+Rx)/2-6,(Py+Ry)/2+16,b+' cm','end')+TX(Qx-14,Qy+16,an+'°','end');

@@ -49,8 +49,8 @@ const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1'
 return TD((()=>{
   let p,q;do{p=RI(-3,2);q=RI(p+1,4)}while(0);const a=RI(1,3),m=nz(-3,3);
   // x = t + a? use x = t^2, y = 2t ... line y = m x + c with roots t=p,q: 2t = m t^2 + c? choose x = t, y = t^2 + ... simpler: x = t^2 - 1? Use x = 2t, y = t^2 ; line y = kx + c -> t^2 - 2k t - c = 0 roots p,q -> 2k = p + q, c = -pq
-  const k=frc(p+q,2),c=-p*q;
-  return{q:[`A curve has parametric equations $x = 2t$, $y = t^2$. The line $l$ has equation $y = ${fr(k[0],k[1])==='0'?'':fr(k[0],k[1])==='1'?'':fr(k[0],k[1])==='-1'?'-':fr(k[0],k[1])}${fr(k[0],k[1])==='0'?'':'x'} ${c<0?'-':'+'} ${ab(c)}$.`.replace('y =  ','y = '),{t:'Find the coordinates of the points where $l$ meets the curve.',m:5}],
+  const k=frc(p+q,2),c=-p*q,kf=fr(k[0],k[1]),kx=k[0]===0?'':(kf==='1'?'':kf==='-1'?'-':kf)+'x',LN=kx?kx+(c?` ${c<0?'-':'+'} ${ab(c)}`:''):`${c}`;
+  return{q:[`A curve has parametric equations $x = 2t$, $y = t^2$. The line $l$ has equation $y = ${LN}$.`.replace('y =  ','y = '),{t:'Find the coordinates of the points where $l$ meets the curve.',m:5}],
   p:[['A','Solve',[`Substitute: $t^2 = ${fr(k[0],k[1])}(2t) ${c<0?'-':'+'} ${ab(c)}$ M1`,`$${poly([[1,'t^2'],[-(p+q),'t'],[-c,'']])} = 0$ A1`,`$(t ${p<0?'+':'-'} ${ab(p)})(t ${q<0?'+':'-'} ${ab(q)}) = 0$ M1`,`$(${2*p}, ${p*p})$ and $(${2*q}, ${q*q})$ A1 A1`]],
    ['X','Mistakes and misconceptions',['Giving $t$ values instead of coordinates.','Substituting $t$ into the wrong equation.','Missing one of the points.']]]};
 })())}}

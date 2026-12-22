@@ -41,5 +41,5 @@
 
   const w=Pick(5,5,10),f=[RI(2,9),RI(5,14),RI(1,8),RI(0,4)].filter((x,i)=>i<3||x>0),N=f.reduce((a,b)=>a+b),mids=f.map((_,i)=>i*w+(w-1)/2),S=f.reduce((s,x,i)=>s+x*mids[i],0);
   return{q:[`The number of goals scored by ${N} players in a season is shown.`,TB(['Goals','Frequency'],f.map((x,i)=>[`${i*w} to ${i*w+w-1}`,x])),{t:'Work out an estimate of the mean number of goals per player. Give your answer as a decimal.',m:3}],
-  p:[['A','Answer',[`Midpoints: ${mids.map(Fx).join(', ')} M1`,`Total ≈ ${f.map((x,i)=>`${x} × ${Fx(mids[i])}`).join(' + ')} = ${Fx(S)} M1`,`Mean ≈ ${Fx(S)} ÷ ${N} = ${Fx(S/N,3)} A1`]],['X','Mistakes and misconceptions',['Dividing by the number of groups instead of the total frequency.','Using the class width or upper limit instead of the midpoint.',`Using midpoints like ${w/2} for 0 to ${w-1}: for whole numbers the midpoint is ${Fx((w-1)/2)}.`]]]};
+  p:[['A','Answer',[`Midpoints: ${mids.map(x=>Fx(x)).join(', ')} M1`,`Total ≈ ${f.map((x,i)=>`${x} × ${Fx(mids[i])}`).join(' + ')} = ${Fx(S)} M1`,`Mean ≈ ${Fx(S)} ÷ ${N} = ${Fx(S/N,3)} A1`]],['X','Mistakes and misconceptions',['Dividing by the number of groups instead of the total frequency.','Using the class width or upper limit instead of the midpoint.',`Using midpoints like ${w/2} for 0 to ${w-1}: for whole numbers the midpoint is ${Fx((w-1)/2)}.`]]]};
 }}

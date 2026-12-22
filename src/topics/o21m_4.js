@@ -30,7 +30,7 @@
    {t:'b) Find the speed of the stone just before it hits the ground.',m:4},
    {t:'c) State one limitation of the model, other than ignoring air resistance, that could affect your answers.',m:1}],
   p:[['A','Time',[`Vertical: $-${Hc} = ${us}t - 5t^2$ M1 A1`,`$5t^2 - ${us}t - ${Hc} = 0$ M1`,`$t = ${t}$ s A1`]],
-     ['B','Speed',[`Horizontal velocity $= ${uc}$ m s⁻¹ (unchanged) B1`,`Vertical velocity $= ${us} - 10\\times ${t} = ${us-10*t}$ m s⁻¹ M1`,`Speed $= \\sqrt{${uc}^2 + ${us-10*t}^2}$ M1`,`$= ${Sig(v,3)}$ m s⁻¹ A1`]],
+     ['B','Speed',[`Horizontal velocity $= ${uc}$ m s⁻¹ (unchanged) B1`,`Vertical velocity $= ${us} - 10\\times ${t} = ${us-10*t}$ m s⁻¹ M1`,`Speed $= \\sqrt{${uc}^2 + ${us-10*t<0?`(${us-10*t})`:us-10*t}^2}$ M1`,`$= ${Sig(v,3)}$ m s⁻¹ A1`]],
      ['C','Limitation',['For example: $g$ is not exactly 10 m s⁻², or the stone has size and may spin B1']],
      ['X','Mistakes and misconceptions',['Taking the displacement as $+'+Hc+'$ instead of $-'+Hc+'$.','Using the time to the top of the flight.','Giving the vertical velocity instead of the speed.']]]};
 }}

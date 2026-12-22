@@ -40,7 +40,8 @@
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
   let p,q,r,a;do{p=RI(6,15);q=RI(p+4,p+14);r=RI(8,q+6);a=p*r/q}while(r===q||a!==Math.round(a*10)/10);
-  const t=(ox,s,L1,L2)=>`<polygon points="${ox},${30} ${ox+20*s},${90} ${ox+150*s},${90}"/>`+TX(ox-4,62,L1,'end')+TX(ox+80*s,108,L2);
+  const ARC=(P,Q1,Q2,r)=>{const u=Q=>{const dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy);return[P[0]+dx/L*r,P[1]+dy/L*r]},a=u(Q1),b=u(Q2),cr=(Q1[0]-P[0])*(Q2[1]-P[1])-(Q1[1]-P[1])*(Q2[0]-P[0]);return`<path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} A${r},${r} 0 0 ${cr>0?1:0} ${b[0].toFixed(1)},${b[1].toFixed(1)}" stroke-width="1.3"/>`};
+  const t=(ox,s,L1,L2)=>{const A=[ox,30],B=[ox+20*s,90],C=[ox+150*s,90];return`<polygon points="${A.join(',')} ${B.join(',')} ${C.join(',')}"/>`+ARC(C,B,A,22)+ARC(A,B,C,16)+ARC(A,B,C,21)+TX(ox-4,62,L1,'end')+TX(ox+80*s,108,L2)};
   return{q:['These two triangles are similar (not drawn accurately). Matching angles are marked the same.',SV(420,115,t(50,1,p+' cm',q+' cm')+t(250,r/q>1.1?1:0.8,'a',r+' cm')),{t:'Work out the value of a.',m:2}],
   p:[['A','Answer',[`Scale factor = ${r} ÷ ${q} M1`,`a = ${p} × ${r} ÷ ${q} = ${Fx(a)} cm A1`]],['X','Mistakes and misconceptions',['Adding or subtracting the difference in lengths instead of multiplying.','Using the scale factor upside down.','Matching the wrong sides.']]]};
 }}

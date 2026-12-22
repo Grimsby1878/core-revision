@@ -39,8 +39,9 @@
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
+  const C1=(k,x)=>(k===1?'':k)+x;
   const m=RI(2,6),n=RI(1,5),c=RI(2,4),r=RI(1,5),u=RI(1,4),v=RI(1,4);
-  const num=`${m+r}a + ${n}b - ${r}a`,den=`${c*m+u}a + ${c*n+v}b - ${u}a - ${v}b`;
+  const num=`${m+r}a + ${C1(n,'b')} - ${C1(r,'a')}`,den=`${c*m+u}a + ${c*n+v}b - ${C1(u,'a')} - ${C1(v,'b')}`;
   return{q:['a and b are positive values.',{t:`Show that $\\dfrac{${num}}{${den}}$ always simplifies to the same value.`,m:3}],
-  p:[['A','Answer',[`Top: $${m}a + ${n}b$ M1`,`Bottom: $${c*m}a + ${c*n}b = ${c}(${m}a + ${n}b)$ M1`,`So the fraction is $\\dfrac{1}{${c}}$ for any a and b A1`]],['X','Mistakes and misconceptions',['Cancelling single terms from the top and the bottom.','Collecting a and b terms together.','Substituting one pair of numbers: that does not show it is always true.']]]};
+  p:[['A','Answer',[`Top: $${m}a + ${C1(n,'b')}$ M1`,`Bottom: $${c*m}a + ${c*n}b = ${c}(${m}a + ${C1(n,'b')})$ M1`,`So the fraction is $\\dfrac{1}{${c}}$ for any a and b A1`]],['X','Mistakes and misconceptions',['Cancelling single terms from the top and the bottom.','Collecting a and b terms together.','Substituting one pair of numbers: that does not show it is always true.']]]};
 }}

@@ -5665,8 +5665,8 @@ function genmix(s) {
   en = (rs(4,12,0.1)*0.0000000000001);
   z = clng(pick(13,29,47,79,82));
   rr = ((((8990000000*2)*z)*Math.pow(1.6E-19,2))/en);
-  sett(s,"Q4",cat("An alpha particle with kinetic energy ",sci(en,2)," J approaches a nucleus with Z = ",z,". Find the closest approach."));
-  sett(s,"Ans4",cat("r = kQq/E(k) = 8.99 {x} 10{^9} {x} 2 {x} ",z," {x} (1.6 {x} 10{^-19}){^2} {div} ",sci(en,2)," = ",sci(rr,2)," m"));
+  sett(s,"Q4",cat("An alpha particle with kinetic energy ",sci(en,3)," J approaches a nucleus with Z = ",z,". Find the closest approach."));
+  sett(s,"Ans4",cat("r = kQq/E(k) = 8.99 {x} 10{^9} {x} 2 {x} ",z," {x} (1.6 {x} 10{^-19}){^2} {div} ",sci(en,3)," = ",sci(rr,2)," m"));
   rho = rs(0.1,2,0.01);
   l = rs(0.05,0.5,0.005);
   a = (rs(1,9,0.1)*0.000001);

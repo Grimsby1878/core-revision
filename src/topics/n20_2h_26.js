@@ -40,6 +40,6 @@
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
   const n1=RI(15,40),m1=RI(10,30),n2=RI(10,30),m2=RI(40,99)/10,ub=n1*(m1+0.5)+n2*(m2+0.05),L=Math.round(ub)+Pick(-6,-3,-1,2,4,7),nm=Pick('Edith','Raj','Nell','Owen');
-  return{q:[`${nm}'s van can safely carry a maximum load of ${L} kg. ${nm} wants to carry`,`${n1} sacks of potatoes, each of mass ${m1} kg to the nearest kilogram, and`,`${n2} sacks of carrots, each of mass ${Fx(m2)} kg to 1 decimal place.`,{t:'Can the van definitely carry them safely in one journey? You must show your working.',m:4}],
+  return{q:[`${nm}'s van can safely carry a maximum load of ${L} kg. ${nm} wants to carry`,`${n1} sacks of potatoes, each of mass ${m1} kg to the nearest kilogram, and`,`${n2} sacks of carrots, each of mass ${F(m2,1)} kg to 1 decimal place.`,{t:'Can the van definitely carry them safely in one journey? You must show your working.',m:4}],
   p:[['A','Answer',[`Upper bounds: ${Fx(m1+0.5)} kg and ${Fx(m2+0.05)} kg B1 B1`,`${n1} × ${Fx(m1+0.5)} + ${n2} × ${Fx(m2+0.05)} = ${Fx(ub,2)} kg M1`,`${ub<=L?'Yes':'No'}: the greatest possible load is ${Fx(ub,2)} kg, which is ${ub<=L?'not more than':'more than'} ${L} kg A1`]],['X','Mistakes and misconceptions',['Using the stated masses instead of the upper bounds.','Using ± 0.5 for a mass given to 1 decimal place (it is ± 0.05).','Using lower bounds: "definitely safe" needs the worst case.']]]};
 }}

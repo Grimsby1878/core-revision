@@ -39,7 +39,7 @@
    {t:'a) Work out the total number of parcels.',m:2},
    {t:`b) Estimate the number of parcels with mass between ${lo} kg and ${hi} kg.`,m:3},
    {t:'c) Estimate the median mass.',m:2}],
-  p:[['A','Total',[`Frequency = frequency density × width: ${fs.map(Fx).join(', ')} M1`,`Total $= ${Fx(N)}$ A1`]],
+  p:[['A','Total',[`Frequency = frequency density × width: ${fs.map(x=>Fx(x)).join(', ')} M1`,`Total $= ${Fx(N)}$ A1`]],
      ['B','Estimate in a range',[`Use the area of the bars from ${lo} to ${hi} M1`,`Assume values are spread evenly within each class M1`,`≈ ${Fx(part(lo,hi),2)} A1`]],
      ['C','Median',(()=>{let c=0;for(let i=0;i<5;i++){if(c+fs[i]>=N/2){const x=cls[i][0]+(N/2-c)/fd[i];return[`Half the total is ${Fx(N/2)}; that parcel lies in $${cls[i][0]} < m \\le ${cls[i][1]}$ M1`,`$${cls[i][0]} + \\dfrac{${Fx(N/2-c)}}{${Fx(fd[i])}} \\approx ${F(x,1)}$ kg A1`]}c+=fs[i]}})()],
      ['X','Mistakes and misconceptions',['Reading frequency straight off the vertical axis. Frequency is the AREA of the bar.','Forgetting to split a class when the range starts or ends part-way through it.','Using the midpoint of the whole range as the median.']]]};

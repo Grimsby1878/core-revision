@@ -37,5 +37,5 @@
 
   const a=RI(2,9),b=RI(2,5),c=RI(2,7);
   return{q:[{t:`Expand $(x^2 - ${a}xy)(${b}x + ${c}y)$`,m:2}],
-  p:[['A','Solution',[`$${b}x^3 + ${c}x^2y - ${a*b}x^2y - ${a*c}xy^2$ M1`,`$${b}x^3 ${Sg(c-a*b)}x^2y - ${a*c}xy^2$ A1`].map(s=>s.replace('+ 1x^2y','+ x^2y').replace('- 1x^2y','- x^2y'))],['X','Mistakes and misconceptions',['Missing one of the four products.','Not collecting the two x²y terms.','Sign errors with the negative term.']]]};
+  p:[['A','Solution',[`$${b}x^3 + ${c}x^2y - ${a*b}x^2y - ${a*c}xy^2$ M1`,`$${b}x^3 ${c-a*b===0?'':Sg(c-a*b)+'x^2y '}- ${a*c}xy^2$ A1`].map(s=>s.replace('+ 1x^2y','+ x^2y').replace('- 1x^2y','- x^2y'))],['X','Mistakes and misconceptions',['Missing one of the four products.','Not collecting the two x²y terms.','Sign errors with the negative term.']]]};
 }}

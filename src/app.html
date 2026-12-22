@@ -667,11 +667,13 @@ const paperOf=t=>MENU.find(a=>a.exam&&a.label===t.paper);
 const label=t=>t.subj==='mka'&&!t.paper?'MKA':t.paper?`${t.paper} · page ${paperOf(t).items.indexOf(t)+1} of ${paperOf(t).items.length}`:t.subj==='y10'?'Year 10':t.subj==='fm'?`Further Maths${t.fsect?' · '+t.fsect:''}${t.sparx&&t.sparx.length?' · '+t.sparx.join(', '):''}`:t.subj==='ukmt'?'UKMT':t.subj==='gcse'?`GCSE Grade ${t.grade}${t.sparx&&t.sparx.length?' · '+t.sparx.join(', '):''}`:`Year ${t.year}`;
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+// tidy a maths segment: drop a coefficient 1 before a letter (1x -> x, 1A -> A) and turn "+ -\frac" or "+ -x" into "- "
+const tidyM=m=>m.replace(/(^|[=+\-(\[{,:]\s*|\s)1(?=[a-fi-kn-rt-zABDFLMPQRTXY])/g,'$1').replace(/\+\s*-\s*(?=\\frac|\\dfrac|\\tfrac|[a-zA-Z])/g,'- ');
 function math(s){
   if(!window.katex)return esc(s);
   return s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/).map(p=>{
-    if(p.startsWith('$$'))return katex.renderToString(p.slice(2,-2),{displayMode:true,throwOnError:false});
-    if(p.startsWith('$'))return katex.renderToString(p.slice(1,-1),{throwOnError:false});
+    if(p.startsWith('$$'))return katex.renderToString(tidyM(p.slice(2,-2)),{displayMode:true,throwOnError:false});
+    if(p.startsWith('$'))return katex.renderToString(tidyM(p.slice(1,-1)),{throwOnError:false});
     return esc(p);}).join('');
 }
 const line=l=>typeof l==='string'?(l.startsWith('<div class="scroll">')?l:`<p class="ln">${math(l)}</p>`):l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;

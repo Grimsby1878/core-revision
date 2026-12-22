@@ -40,6 +40,6 @@
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
   let a,p,q;do{a=Pick(2,3,5,7);p=RI(-9,9);q=RI(-9,9)}while(!p||!q||p%a===0||a*q+p===0);const b=a*q+p,c=p*q;
-  return{q:[{t:`Factorise $${a}x^2 ${Sg(b)}x ${Sg(c)}$`,m:2}],
+  return{q:[{t:`Factorise $${a}x^2 ${Math.abs(b)===1?(b<0?'-':'+'):Sg(b)}x ${Sg(c)}$`,m:2}],
   p:[['A','Answer',[`Find two numbers that multiply to ${a} × ${c} = ${a*c} and add to ${b}: ${a*q} and ${p} M1`,`$(${a}x ${Sg(p)})(x ${Sg(q)})$ A1`]],['X','Mistakes and misconceptions',['Using factors of c that add to b, ignoring the coefficient of x².','Sign errors with the negative constant.','Not checking by expanding.']]]};
 }}

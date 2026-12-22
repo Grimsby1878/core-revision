@@ -10108,7 +10108,7 @@ return TD((()=>{
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
-  const opts=[];for(const an of [60,120])for(let a=2;a<=12;a++)for(let x=2;x<=24;x++){if(x===a)continue;const b2=x*x+a*a+(an===60?-a*x:a*x),b=Math.round(Math.sqrt(b2));if(b*b===b2&&b!==x&&b!==a)opts.push([an,a,x,b])}
+  const opts=[];for(const an of [60,120])for(let a=2;a<=12;a++)for(let x=2;x<=24;x++){if(x===a||(an===60&&x<a))continue;const b2=x*x+a*a+(an===60?-a*x:a*x),b=Math.round(Math.sqrt(b2));if(b*b===b2&&b!==x&&b!==a)opts.push([an,a,x,b])}
   const [an,a,x,b]=Pick(...opts),cs=an===60?'\\dfrac{1}{2}':'-\\dfrac{1}{2}',other=an===60?a-x:-a-x;
   const ang=an*Math.PI/180,sc=200/Math.max(x,b,a*1.5),dir=Math.atan2(10,-x*sc)-ang,r0x=a*sc*Math.cos(dir),mnx=Math.min(-x*sc,r0x),Qx=30-mnx,Qy=40,Px=Qx-x*sc,Py=Qy+10,Rx=Qx+r0x,Ry=Qy+a*sc*Math.sin(dir),Wd=Math.max(Qx,Rx)+50;
   const d=`<polygon points="${Px.toFixed(1)},${Py} ${Qx},${Qy} ${Rx.toFixed(1)},${Ry.toFixed(1)}"/>`+TX(Px-6,Py+4,'P','end')+TX(Qx+6,Qy,'Q','start')+TX(Rx+4,Ry+14,'R','start')+TX((Px+Qx)/2,(Py+Qy)/2-6,'x cm')+TX((Qx+Rx)/2+8,(Qy+Ry)/2+4,a+' cm','start')+TX((Px+Rx)/2-6,(Py+Ry)/2+16,b+' cm','end')+TX(Qx-14,Qy+16,an+'°','end');
@@ -21883,7 +21883,7 @@ return TD((()=>{
    {t:'a) Work out the total number of parcels.',m:2},
    {t:`b) Estimate the number of parcels with mass between ${lo} kg and ${hi} kg.`,m:3},
    {t:'c) Estimate the median mass.',m:2}],
-  p:[['A','Total',[`Frequency = frequency density × width: ${fs.map(Fx).join(', ')} M1`,`Total $= ${Fx(N)}$ A1`]],
+  p:[['A','Total',[`Frequency = frequency density × width: ${fs.map(x=>Fx(x)).join(', ')} M1`,`Total $= ${Fx(N)}$ A1`]],
      ['B','Estimate in a range',[`Use the area of the bars from ${lo} to ${hi} M1`,`Assume values are spread evenly within each class M1`,`≈ ${Fx(part(lo,hi),2)} A1`]],
      ['C','Median',(()=>{let c=0;for(let i=0;i<5;i++){if(c+fs[i]>=N/2){const x=cls[i][0]+(N/2-c)/fd[i];return[`Half the total is ${Fx(N/2)}; that parcel lies in $${cls[i][0]} < m \\le ${cls[i][1]}$ M1`,`$${cls[i][0]} + \\dfrac{${Fx(N/2-c)}}{${Fx(fd[i])}} \\approx ${F(x,1)}$ kg A1`]}c+=fs[i]}})()],
      ['X','Mistakes and misconceptions',['Reading frequency straight off the vertical axis. Frequency is the AREA of the bar.','Forgetting to split a class when the range starts or ends part-way through it.','Using the midpoint of the whole range as the median.']]]};
@@ -32129,7 +32129,7 @@ return TD((()=>{
 
   const a=RI(2,9),b=RI(2,5),c=RI(2,7);
   return{q:[{t:`Expand $(x^2 - ${a}xy)(${b}x + ${c}y)$`,m:2}],
-  p:[['A','Solution',[`$${b}x^3 + ${c}x^2y - ${a*b}x^2y - ${a*c}xy^2$ M1`,`$${b}x^3 ${Sg(c-a*b)}x^2y - ${a*c}xy^2$ A1`].map(s=>s.replace('+ 1x^2y','+ x^2y').replace('- 1x^2y','- x^2y'))],['X','Mistakes and misconceptions',['Missing one of the four products.','Not collecting the two x²y terms.','Sign errors with the negative term.']]]};
+  p:[['A','Solution',[`$${b}x^3 + ${c}x^2y - ${a*b}x^2y - ${a*c}xy^2$ M1`,`$${b}x^3 ${c-a*b===0?'':Sg(c-a*b)+'x^2y '}- ${a*c}xy^2$ A1`].map(s=>s.replace('+ 1x^2y','+ x^2y').replace('- 1x^2y','- x^2y'))],['X','Mistakes and misconceptions',['Missing one of the four products.','Not collecting the two x²y terms.','Sign errors with the negative term.']]]};
 }},
 {id:'j23_2h_16',subj:'gcse',name:'Comparing Gradients (AQA Jun 2023 2H Q16)',sub:'Based on AQA June 2023 Paper 2H Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -33206,7 +33206,7 @@ return TD((()=>{
   cl.forEach(([a,c],i)=>b+=`<rect x="${X(a)}" y="${Y(fd[i])}" width="${X(c)-X(a)}" height="${200-Y(fd[i])}" fill="currentColor" fill-opacity=".2"/>`);b+=TX(X(220),234,'Time (minutes)')+`<text x="10" y="110" fill="currentColor" stroke="none" text-anchor="middle" font-size="13" transform="rotate(-90 10 110)">Frequency density</text>`;
   const mn=RI(3,6),lq=mn+RI(3,7),md=lq+RI(3,7),iq=RI(6,10),mx=lq+iq+RI(2,5);
   return{q:[`${N} runners started a marathon. Some did not finish.`,'The histogram shows the times of the runners who finished.',SV(X(310)+10,244,b),{t:'a) How many runners did not finish?',m:3},`The runners who did not finish ran: least ${mn} miles, greatest ${mx} miles, lower quartile ${lq} miles, median ${md} miles, interquartile range ${iq} miles.`,{t:'b) Write down the five values you would use to draw a box plot.',m:3}],
-  p:[['A','Part a',[`Frequencies = frequency density × width: ${fr.map(Fx).join(', ')} M1`,`Total finishers = ${Fx(tot)} M1`,`${N} − ${Fx(tot)} = ${Fx(N-tot)} A1`]],['B','Part b',[`Min ${mn}, LQ ${lq}, median ${md}, UQ ${lq+iq} (= ${lq} + ${iq}), max ${mx} B3`]],['X','Mistakes and misconceptions',['Reading the bar heights as frequencies.','Using the wrong class widths (they are not all equal).',`Plotting ${iq} as the upper quartile instead of ${lq} + ${iq}.`]]]};
+  p:[['A','Part a',[`Frequencies = frequency density × width: ${fr.map(x=>Fx(x)).join(', ')} M1`,`Total finishers = ${Fx(tot)} M1`,`${N} − ${Fx(tot)} = ${Fx(N-tot)} A1`]],['B','Part b',[`Min ${mn}, LQ ${lq}, median ${md}, UQ ${lq+iq} (= ${lq} + ${iq}), max ${mx} B3`]],['X','Mistakes and misconceptions',['Reading the bar heights as frequencies.','Using the wrong class widths (they are not all equal).',`Plotting ${iq} as the upper quartile instead of ${lq} + ${iq}.`]]]};
 }},
 {id:'j23_3h_16',subj:'gcse',name:'Ratio in Right-angled Triangles (AQA Jun 2023 3H Q16)',sub:'Based on AQA June 2023 Paper 3H Q16',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -40229,10 +40229,11 @@ return TD((()=>{
   const UKL=(c,ds)=>{const v=[c];for(const d of ds)if(v.length<5&&!v.some(x=>Math.abs(x[0]-d[0])<1e-9||x[1]===d[1]))v.push(d);v.sort((a,b)=>a[0]-b[0]);return{o:v.map(x=>x[1]),a:v.indexOf(c)}};
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
+  const C1=(k,x)=>(k===1?'':k)+x;
   const m=RI(2,6),n=RI(1,5),c=RI(2,4),r=RI(1,5),u=RI(1,4),v=RI(1,4);
-  const num=`${m+r}a + ${n}b - ${r}a`,den=`${c*m+u}a + ${c*n+v}b - ${u}a - ${v}b`;
+  const num=`${m+r}a + ${C1(n,'b')} - ${C1(r,'a')}`,den=`${c*m+u}a + ${c*n+v}b - ${C1(u,'a')} - ${C1(v,'b')}`;
   return{q:['a and b are positive values.',{t:`Show that $\\dfrac{${num}}{${den}}$ always simplifies to the same value.`,m:3}],
-  p:[['A','Answer',[`Top: $${m}a + ${n}b$ M1`,`Bottom: $${c*m}a + ${c*n}b = ${c}(${m}a + ${n}b)$ M1`,`So the fraction is $\\dfrac{1}{${c}}$ for any a and b A1`]],['X','Mistakes and misconceptions',['Cancelling single terms from the top and the bottom.','Collecting a and b terms together.','Substituting one pair of numbers: that does not show it is always true.']]]};
+  p:[['A','Answer',[`Top: $${m}a + ${C1(n,'b')}$ M1`,`Bottom: $${c*m}a + ${c*n}b = ${c}(${m}a + ${C1(n,'b')})$ M1`,`So the fraction is $\\dfrac{1}{${c}}$ for any a and b A1`]],['X','Mistakes and misconceptions',['Cancelling single terms from the top and the bottom.','Collecting a and b terms together.','Substituting one pair of numbers: that does not show it is always true.']]]};
 }},
 {id:'n20_2h_20',subj:'gcse',name:'Angles in a Regular Polygon (AQA Nov 2020 2H Q20)',sub:'Based on AQA November 2020 Paper 2H Q20',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -40513,7 +40514,7 @@ return TD((()=>{
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
   let a,p,q;do{a=Pick(2,3,5,7);p=RI(-9,9);q=RI(-9,9)}while(!p||!q||p%a===0||a*q+p===0);const b=a*q+p,c=p*q;
-  return{q:[{t:`Factorise $${a}x^2 ${Sg(b)}x ${Sg(c)}$`,m:2}],
+  return{q:[{t:`Factorise $${a}x^2 ${Math.abs(b)===1?(b<0?'-':'+'):Sg(b)}x ${Sg(c)}$`,m:2}],
   p:[['A','Answer',[`Find two numbers that multiply to ${a} × ${c} = ${a*c} and add to ${b}: ${a*q} and ${p} M1`,`$(${a}x ${Sg(p)})(x ${Sg(q)})$ A1`]],['X','Mistakes and misconceptions',['Using factors of c that add to b, ignoring the coefficient of x².','Sign errors with the negative constant.','Not checking by expanding.']]]};
 }},
 {id:'n20_2h_26',subj:'gcse',name:'Bounds and Safe Loads (AQA Nov 2020 2H Q26)',sub:'Based on AQA November 2020 Paper 2H Q26',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -40558,7 +40559,7 @@ return TD((()=>{
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
   const n1=RI(15,40),m1=RI(10,30),n2=RI(10,30),m2=RI(40,99)/10,ub=n1*(m1+0.5)+n2*(m2+0.05),L=Math.round(ub)+Pick(-6,-3,-1,2,4,7),nm=Pick('Edith','Raj','Nell','Owen');
-  return{q:[`${nm}'s van can safely carry a maximum load of ${L} kg. ${nm} wants to carry`,`${n1} sacks of potatoes, each of mass ${m1} kg to the nearest kilogram, and`,`${n2} sacks of carrots, each of mass ${Fx(m2)} kg to 1 decimal place.`,{t:'Can the van definitely carry them safely in one journey? You must show your working.',m:4}],
+  return{q:[`${nm}'s van can safely carry a maximum load of ${L} kg. ${nm} wants to carry`,`${n1} sacks of potatoes, each of mass ${m1} kg to the nearest kilogram, and`,`${n2} sacks of carrots, each of mass ${F(m2,1)} kg to 1 decimal place.`,{t:'Can the van definitely carry them safely in one journey? You must show your working.',m:4}],
   p:[['A','Answer',[`Upper bounds: ${Fx(m1+0.5)} kg and ${Fx(m2+0.05)} kg B1 B1`,`${n1} × ${Fx(m1+0.5)} + ${n2} × ${Fx(m2+0.05)} = ${Fx(ub,2)} kg M1`,`${ub<=L?'Yes':'No'}: the greatest possible load is ${Fx(ub,2)} kg, which is ${ub<=L?'not more than':'more than'} ${L} kg A1`]],['X','Mistakes and misconceptions',['Using the stated masses instead of the upper bounds.','Using ± 0.5 for a mass given to 1 decimal place (it is ± 0.05).','Using lower bounds: "definitely safe" needs the worst case.']]]};
 }},
 {id:'n20_2h_27',subj:'gcse',name:'Probability Without Replacement (AQA Nov 2020 2H Q27)',sub:'Based on AQA November 2020 Paper 2H Q27',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
@@ -41113,7 +41114,8 @@ return TD((()=>{
   const UKF=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return[n/d,d===1?String(n):(n<0?'$-':'$')+'\\dfrac{'+Math.abs(n)+'}{'+d+'}$']};
 
   let p,q,r,a;do{p=RI(6,15);q=RI(p+4,p+14);r=RI(8,q+6);a=p*r/q}while(r===q||a!==Math.round(a*10)/10);
-  const t=(ox,s,L1,L2)=>`<polygon points="${ox},${30} ${ox+20*s},${90} ${ox+150*s},${90}"/>`+TX(ox-4,62,L1,'end')+TX(ox+80*s,108,L2);
+  const ARC=(P,Q1,Q2,r)=>{const u=Q=>{const dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy);return[P[0]+dx/L*r,P[1]+dy/L*r]},a=u(Q1),b=u(Q2),cr=(Q1[0]-P[0])*(Q2[1]-P[1])-(Q1[1]-P[1])*(Q2[0]-P[0]);return`<path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} A${r},${r} 0 0 ${cr>0?1:0} ${b[0].toFixed(1)},${b[1].toFixed(1)}" stroke-width="1.3"/>`};
+  const t=(ox,s,L1,L2)=>{const A=[ox,30],B=[ox+20*s,90],C=[ox+150*s,90];return`<polygon points="${A.join(',')} ${B.join(',')} ${C.join(',')}"/>`+ARC(C,B,A,22)+ARC(A,B,C,16)+ARC(A,B,C,21)+TX(ox-4,62,L1,'end')+TX(ox+80*s,108,L2)};
   return{q:['These two triangles are similar (not drawn accurately). Matching angles are marked the same.',SV(420,115,t(50,1,p+' cm',q+' cm')+t(250,r/q>1.1?1:0.8,'a',r+' cm')),{t:'Work out the value of a.',m:2}],
   p:[['A','Answer',[`Scale factor = ${r} ÷ ${q} M1`,`a = ${p} × ${r} ÷ ${q} = ${Fx(a)} cm A1`]],['X','Mistakes and misconceptions',['Adding or subtracting the difference in lengths instead of multiplying.','Using the scale factor upside down.','Matching the wrong sides.']]]};
 }},
@@ -41298,7 +41300,7 @@ return TD((()=>{
   let p,q,r,s;do{p=RI(2,30);q=RI(2,12);r=RI(1,9);s=RI(2,9)}while(gcd(p,q)!==1||gcd(r,s)!==1||gcd(p*r,q*s)===1);const N=p*r,D=q*s,g=gcd(N,D);
   const k=RI(2,5),m=k*RI(2,6),n=k*RI(2,6),nm=Pick('Sofia','Ben','Ola','Jay');
   return{q:[{t:`a) Simplify $\\dfrac{${p}a}{${q}} \\times \\dfrac{${r===1?'':r}a}{${s}}$ Give your answer as a single fraction in its simplest form.`,m:2},`b) ${nm} is trying to simplify $\\dfrac{${m}c + ${n}}{${k}}$`,`${nm}'s method: divide ${m}c by ${k}, then add ${n}.`,{t:'Evaluate the method.',m:1}],
-  p:[['A','Part a',[`$\\dfrac{${N}a^2}{${D}}$ M1`,`$= ${D/g===1?`${N/g}a^2`:`\\dfrac{${N/g}a^2}{${D/g}}`}$ A1`]],['B','Part b',[`Wrong: both terms must be divided by ${k}. It should be $${m/k}c + ${n/k}$ B1`]],['X','Mistakes and misconceptions',['Adding instead of multiplying the a terms (a × a = a²).','Not cancelling fully.','Dividing only one term of a sum by the denominator.']]]};
+  p:[['A','Part a',[`$\\dfrac{${N}a^2}{${D}}$ M1`,`$= ${D/g===1?`${N/g===1?'':N/g}a^2`:`\\dfrac{${N/g}a^2}{${D/g}}`}$ A1`]],['B','Part b',[`Wrong: both terms must be divided by ${k}. It should be $${m/k===1?'':m/k}c + ${n/k}$ B1`]],['X','Mistakes and misconceptions',['Adding instead of multiplying the a terms (a × a = a²).','Not cancelling fully.','Dividing only one term of a sum by the denominator.']]]};
 }},
 {id:'n20_3h_14',subj:'gcse',name:'Percentage Change in Perimeter (AQA Nov 2020 3H Q14)',sub:'Based on AQA November 2020 Paper 3H Q14',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -41434,7 +41436,7 @@ return TD((()=>{
 
   const w=Pick(5,5,10),f=[RI(2,9),RI(5,14),RI(1,8),RI(0,4)].filter((x,i)=>i<3||x>0),N=f.reduce((a,b)=>a+b),mids=f.map((_,i)=>i*w+(w-1)/2),S=f.reduce((s,x,i)=>s+x*mids[i],0);
   return{q:[`The number of goals scored by ${N} players in a season is shown.`,TB(['Goals','Frequency'],f.map((x,i)=>[`${i*w} to ${i*w+w-1}`,x])),{t:'Work out an estimate of the mean number of goals per player. Give your answer as a decimal.',m:3}],
-  p:[['A','Answer',[`Midpoints: ${mids.map(Fx).join(', ')} M1`,`Total ≈ ${f.map((x,i)=>`${x} × ${Fx(mids[i])}`).join(' + ')} = ${Fx(S)} M1`,`Mean ≈ ${Fx(S)} ÷ ${N} = ${Fx(S/N,3)} A1`]],['X','Mistakes and misconceptions',['Dividing by the number of groups instead of the total frequency.','Using the class width or upper limit instead of the midpoint.',`Using midpoints like ${w/2} for 0 to ${w-1}: for whole numbers the midpoint is ${Fx((w-1)/2)}.`]]]};
+  p:[['A','Answer',[`Midpoints: ${mids.map(x=>Fx(x)).join(', ')} M1`,`Total ≈ ${f.map((x,i)=>`${x} × ${Fx(mids[i])}`).join(' + ')} = ${Fx(S)} M1`,`Mean ≈ ${Fx(S)} ÷ ${N} = ${Fx(S/N,3)} A1`]],['X','Mistakes and misconceptions',['Dividing by the number of groups instead of the total frequency.','Using the class width or upper limit instead of the midpoint.',`Using midpoints like ${w/2} for 0 to ${w-1}: for whole numbers the midpoint is ${Fx((w-1)/2)}.`]]]};
 }},
 {id:'n20_3h_17',subj:'gcse',name:'Areas of Rectangles and Quadratics (AQA Nov 2020 3H Q17)',sub:'Based on AQA November 2020 Paper 3H Q17',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -41762,7 +41764,7 @@ return TD((()=>{
   const K=[40,140],L=[300,140],J=[130,30],M=[(J[0]+K[0])/2,(J[1]+K[1])/2],N=[J[0]+(L[0]-J[0])*m/(m+n),J[1]+(L[1]-J[1])*m/(m+n)];
   const d=`<polygon points="${[J,K,L].map(x=>x.join(',')).join(' ')}"/><circle cx="${M[0]}" cy="${M[1]}" r="3" fill="currentColor"/><circle cx="${N[0].toFixed(1)}" cy="${N[1].toFixed(1)}" r="3" fill="currentColor"/>`+TX(J[0],J[1]-8,'J')+TX(K[0]-8,K[1]+5,'K','end')+TX(L[0]+8,L[1]+5,'L','start')+TX(M[0]-8,M[1],'M','end')+TX(N[0]+4,N[1]-8,'N','start')+TX(170,160,`<tspan font-weight="700">${p}a</tspan>`)+TX((N[0]+L[0])/2+10,(N[1]+L[1])/2-6,`<tspan font-weight="700">${q}b</tspan>`,'start');
   return{q:['In triangle JKL, M is the midpoint of JK and JN : NL = '+m+' : '+n+'.',`$\\overrightarrow{KL} = ${p}\\mathbf{a}$ and $\\overrightarrow{NL} = ${q}\\mathbf{b}$`,SV(340,170,d),{t:'Work out $\\overrightarrow{JM}$ in terms of a and b. Give your answer in its simplest form.',m:3}],
-  p:[['A','Answer',[`$\\overrightarrow{JL} = \\dfrac{${m+n}}{${n}} \\times ${q}\\mathbf{b} = ${jl}\\mathbf{b}$ M1`,`$\\overrightarrow{JK} = \\overrightarrow{JL} + \\overrightarrow{LK} = ${jl}\\mathbf{b} - ${p}\\mathbf{a}$ M1`,`$\\overrightarrow{JM} = \\tfrac{1}{2}\\overrightarrow{JK} = ${jm_b}\\mathbf{b} - ${jm_a}\\mathbf{a}$ A1`]],['X','Mistakes and misconceptions',['Using KL instead of LK (the direction matters).',`Thinking JL is ${m} times NL instead of ${m+n}/${n} times.`,'Forgetting to halve for the midpoint.']]]};
+  p:[['A','Answer',[`$\\overrightarrow{JL} = ${n===1?m+n:`\\dfrac{${m+n}}{${n}}`} \\times ${q}\\mathbf{b} = ${jl}\\mathbf{b}$ M1`,`$\\overrightarrow{JK} = \\overrightarrow{JL} + \\overrightarrow{LK} = ${jl}\\mathbf{b} - ${p}\\mathbf{a}$ M1`,`$\\overrightarrow{JM} = \\tfrac{1}{2}\\overrightarrow{JK} = ${jm_b}\\mathbf{b} - ${jm_a}\\mathbf{a}$ A1`]],['X','Mistakes and misconceptions',['Using KL instead of LK (the direction matters).',`Thinking JL is ${m} times NL instead of ${m+n}/${n} times.`,'Forgetting to halve for the midpoint.']]]};
 }},
 {id:'n20_3h_24',subj:'gcse',name:'Rates of Change from a Curve (AQA Nov 2020 3H Q24)',sub:'Based on AQA November 2020 Paper 3H Q24',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -43752,7 +43754,7 @@ return TD((()=>{
   const GRID=(x0,x1,y0,y1,s=24,pad=24)=>{const W=(x1-x0)*s+2*pad,H=(y1-y0)*s+2*pad,X=x=>pad+(x-x0)*s,Y=y=>pad+(y1-y)*s;let b='';for(let x=x0;x<=x1;x++)b+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke-width="0.5" opacity=".35"/>`;for(let y=y0;y<=y1;y++)b+=`<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke-width="0.5" opacity=".35"/>`;if(x0<=0&&x1>=0)b+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}"/>`;if(y0<=0&&y1>=0)b+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}"/>`;for(let x=x0;x<=x1;x++)if(x)b+=`<text x="${X(x)}" y="${Y(0)+14}" fill="currentColor" stroke="none" text-anchor="middle" font-size="11">${x<0?'−'+(-x):x}</text>`;for(let y=y0;y<=y1;y++)if(y)b+=`<text x="${X(0)-5}" y="${Y(y)+4}" fill="currentColor" stroke="none" text-anchor="end" font-size="11">${y<0?'−'+(-y):y}</text>`;b+=`<text x="${X(x1)+10}" y="${Y(0)+4}" fill="currentColor" stroke="none" font-style="italic">x</text><text x="${X(0)}" y="${Y(y1)-8}" fill="currentColor" stroke="none" text-anchor="middle" font-style="italic">y</text>`;return{W,H,X,Y,b}};
   const VENN=(reg,lab='')=>{const u='v'+Math.random().toString(36).slice(2,8);const A='<circle cx="62" cy="55" r="32"/>',B='<circle cx="98" cy="55" r="32"/>';let d=`<defs><clipPath id="${u}a">${A}</clipPath><clipPath id="${u}b">${B}</clipPath><mask id="${u}na"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="62" cy="55" r="32" fill="black"/></mask><mask id="${u}nb"><rect x="0" y="0" width="160" height="110" fill="white"/><circle cx="98" cy="55" r="32" fill="black"/></mask></defs>`,sh='',f='fill="currentColor" fill-opacity=".28" stroke="none"';if(reg.includes('ab'))sh+=`<g clip-path="url(#${u}a)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('a_'))sh+=`<g mask="url(#${u}nb)"><circle cx="62" cy="55" r="32" ${f}/></g>`;if(reg.includes('_b'))sh+=`<g mask="url(#${u}na)"><circle cx="98" cy="55" r="32" ${f}/></g>`;if(reg.includes('__'))sh+=`<g mask="url(#${u}na)"><g mask="url(#${u}nb)"><rect x="8" y="10" width="144" height="92" ${f}/></g></g>`;return`<svg viewBox="0 0 160 125" style="width:150px;display:inline-block;margin:4px 10px 4px 0;vertical-align:top" fill="none" stroke="currentColor" stroke-width="1.4">${d}${sh}<rect x="8" y="10" width="144" height="92"/>${A}${B}<text x="40" y="30" fill="currentColor" stroke="none" font-size="13">A</text><text x="114" y="30" fill="currentColor" stroke="none" font-size="13">B</text><text x="12" y="8" fill="currentColor" stroke="none" font-size="12">ξ</text><text x="80" y="120" fill="currentColor" stroke="none" font-size="14" text-anchor="middle">${lab}</text></svg>`};
 
-  const S=Shuf([['p + n','Sometimes','e.g. 5 + (−2) = 3 but 2 + (−5) = −3'],['p − n','Always','subtracting a negative adds, so p − n = p + |n| > 0'],['n − p','Never','a negative minus a positive is always negative'],['p^2 + n^2','Always','both squares are positive'],['pn','Never','positive × negative = negative'],['p^3 \\div n^3','Never','p³ is positive and n³ is negative'],['\\dfrac{p}{n}','Never','positive ÷ negative = negative'],['n^2 - p','Sometimes','e.g. 3² − 4 = 5 but 1² − 4 = −3'],['pn^2','Always','n² is positive, so p × n² is positive'],['p + n^2','Always','both parts are positive'],['n^3','Never','a negative cubed is negative']]).slice(0,4);
+  const S=Shuf([['p + n','Sometimes','e.g. 5 + (−2) = 3 but 2 + (−5) = −3'],['p − n','Always','subtracting a negative adds, so p − n = p + |n| > 0'],['n − p','Never','a negative minus a positive is always negative'],['p^2 + n^2','Always','both squares are positive'],['pn','Never','positive × negative = negative'],['p^3 \\div n^3','Never','p³ is positive and n³ is negative'],['\\dfrac{p}{n}','Never','positive ÷ negative = negative'],['n^2 - p','Sometimes','e.g. (−3)² − 4 = 5 but (−1)² − 4 = −3'],['pn^2','Always','n² is positive, so p × n² is positive'],['p + n^2','Always','both parts are positive'],['n^3','Never','a negative cubed is negative']]).slice(0,4);
   return{q:['p is a positive number. n is a negative number.',{t:'For each statement, decide whether it is always true, sometimes true or never true.',m:4},...S.map((s,i)=>`${'abcd'[i]})  $${s[0]}$ is positive`)],
   p:[['A','Answer',S.map((s,i)=>`${'abcd'[i]}) ${s[1]}: ${s[2]} B1`)],['X','Mistakes and misconceptions',['Testing only one pair of numbers before deciding.','Forgetting that squaring a negative gives a positive.','Thinking subtracting always makes a number smaller.']]]};
 }},
@@ -47996,7 +47998,7 @@ return TD((()=>{
   let pts=[];for(let t=0;t<=40.001;t+=0.5)pts.push(`${F(X(t),1)},${F(Y(cr(t)),1)}`);b+=`<polyline points="${pts.join(' ')}" stroke-width="2.4"/>`+TX(X(20),Y(0)+34,'Time (s)')+`<text x="14" y="${Y(4)}" fill="currentColor" stroke="none" text-anchor="middle" transform="rotate(-90 14 ${Y(4)})">Velocity (m/s)</text>`;
   const est=5*(v[0]+2*(v[1]+v[2]+v[3])+v[4]);
   return{q:['Here is the velocity-time graph of a cyclist for 40 seconds.',SV(X(40)+20,Y(0)+42,b),{t:'a) Split the area under the graph into four strips of equal width to estimate the distance travelled in the 40 seconds.',m:3},{t:'b) Work out the average acceleration over the 40 seconds. State the units.',m:2}],
-  p:[['A','Part a',[`Velocities at 0, 10, 20, 30, 40 s: ${v.map(Fx).join(', ')} B1`,`Trapezia: $\\dfrac{10}{2}(${Fx(v[0])} + ${Fx(v[1])}) + \\dfrac{10}{2}(${Fx(v[1])} + ${Fx(v[2])}) + \\dfrac{10}{2}(${Fx(v[2])} + ${Fx(v[3])}) + \\dfrac{10}{2}(${Fx(v[3])} + ${Fx(v[4])})$ M1`,`$= ${Fx(est)}$ m A1`]],['B','Part b',[`$${Fx(v[4])} \\div 40 = ${Fx(v[4]/40,4)}$ M1`,'m/s² A1']],['X','Mistakes and misconceptions',['Using rectangles or triangles that do not follow the curve.','Using the maximum velocity for the average acceleration.','Average acceleration = change in velocity ÷ time.']]]};
+  p:[['A','Part a',[`Velocities at 0, 10, 20, 30, 40 s: ${v.map(x=>Fx(x)).join(', ')} B1`,`Trapezia: $\\dfrac{10}{2}(${Fx(v[0])} + ${Fx(v[1])}) + \\dfrac{10}{2}(${Fx(v[1])} + ${Fx(v[2])}) + \\dfrac{10}{2}(${Fx(v[2])} + ${Fx(v[3])}) + \\dfrac{10}{2}(${Fx(v[3])} + ${Fx(v[4])})$ M1`,`$= ${Fx(est)}$ m A1`]],['B','Part b',[`$${Fx(v[4])} \\div 40 = ${Fx(v[4]/40,4)}$ M1`,'m/s² A1']],['X','Mistakes and misconceptions',['Using rectangles or triangles that do not follow the curve.','Using the maximum velocity for the average acceleration.','Average acceleration = change in velocity ÷ time.']]]};
 }},
 {id:'n23_2h_24',subj:'gcse',name:'Multiplying Algebraic Fractions (AQA Nov 2023 2H Q24)',sub:'Based on AQA November 2023 Paper 2H Q24',gen(){  const RI=(a,b)=>a+Math.floor((b-a+1)*Math.random()),Pick=(...v)=>v[Math.floor(v.length*Math.random())];
   const Shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -56839,7 +56841,7 @@ return TD((()=>{
    {t:'b) Find the speed of the stone just before it hits the ground.',m:4},
    {t:'c) State one limitation of the model, other than ignoring air resistance, that could affect your answers.',m:1}],
   p:[['A','Time',[`Vertical: $-${Hc} = ${us}t - 5t^2$ M1 A1`,`$5t^2 - ${us}t - ${Hc} = 0$ M1`,`$t = ${t}$ s A1`]],
-     ['B','Speed',[`Horizontal velocity $= ${uc}$ m s⁻¹ (unchanged) B1`,`Vertical velocity $= ${us} - 10\\times ${t} = ${us-10*t}$ m s⁻¹ M1`,`Speed $= \\sqrt{${uc}^2 + ${us-10*t}^2}$ M1`,`$= ${Sig(v,3)}$ m s⁻¹ A1`]],
+     ['B','Speed',[`Horizontal velocity $= ${uc}$ m s⁻¹ (unchanged) B1`,`Vertical velocity $= ${us} - 10\\times ${t} = ${us-10*t}$ m s⁻¹ M1`,`Speed $= \\sqrt{${uc}^2 + ${us-10*t<0?`(${us-10*t})`:us-10*t}^2}$ M1`,`$= ${Sig(v,3)}$ m s⁻¹ A1`]],
      ['C','Limitation',['For example: $g$ is not exactly 10 m s⁻², or the stone has size and may spin B1']],
      ['X','Mistakes and misconceptions',['Taking the displacement as $+'+Hc+'$ instead of $-'+Hc+'$.','Using the time to the top of the flight.','Giving the vertical velocity instead of the speed.']]]};
 }},
@@ -65621,7 +65623,7 @@ return TD((()=>{
 {id:'p_youngs10',subj:'phys',name:"Young's Modulus 10",sub:'Strain, uncertainty and the Young modulus of a wire',gen(){
   const F=(x,d)=>rd(x,d).toFixed(d),S=(x,s)=>{const n=x<0;x=Math.abs(x);let e=Math.floor(Math.log10(x)+1e-9),m=rd(x/10**e,s-1);if(m>=10){m/=10;e++}return (n?'-':'')+m.toFixed(s-1)+(e?`\\times 10^{${e}}`:'')};
   const a1=(R(41)+180)/100,a2=(R(9)+4)*5,a3=(R(16)+30)/100,ym=(R(31)+180)*1e9,ar=Math.PI*(a3/1000)**2/4,et=a2*a1/(ar*ym)*1000;
-  const e1=rd(et*(1+(R(5)+2)/100),1),e2=rd(et*(1-(R(5)+2)/100),1),e3=rd(et*(1+(R(5)-2)/100),1),em=(e1+e2+e3)/3,emx=Math.max(e1,e2,e3),emn=Math.min(e1,e2,e3),hr=(emx-emn)/2,sm=em/1000/a1,su=hr/1000/a1,ee=0.5*a2*em/1000,b1=a2/ar/sm;
+  const e1=rd(et*(1+(R(5)+2)/100),1),e2=rd(et*(1-(R(5)+2)/100),1),e3=rd(et*(1+(R(5)-2)/100),1),em=(e1+e2+e3)/3,emx=Math.max(e1,e2,e3),emn=Math.min(e1,e2,e3),hr=(emx-emn)/2,sm=em/1000/a1,su=hr/1000/a1,ee=0.5*a2*em/1000,b1=a2/ar/sm;if(hr===0)return this.gen();
   return{q:[`A student measured the Young modulus of a metal wire. The initial length of the wire was ${F(a1,3)} m. A force of ${a2} N was applied and the extension was measured three times: ${F(e1,1)} mm, ${F(e2,1)} mm, ${F(e3,1)} mm.`,'a) Calculate the mean strain and its absolute uncertainty. (4 marks)','b) Calculate the elastic strain energy in the stretched wire. (2 marks)','c) Describe how the student could find the cross-sectional area of the wire. (4 marks)',`d) The diameter of the wire is ${F(a3,2)} mm. Calculate the Young modulus of the metal. (3 marks)`],
   p:[['A','Mean strain and uncertainty',[`$$\\text{mean extension} = \\frac{${F(e1,1)} + ${F(e2,1)} + ${F(e3,1)}}{3} = ${F(em,2)}\\text{ mm}$$`,`$$\\text{strain} = \\frac{\\Delta x}{x} = \\frac{${S(em/1000,3)}}{${F(a1,3)}} = ${S(sm,3)}$$`,`$$\\text{uncertainty in extension} = \\tfrac12\\text{ range} = \\frac{${F(emx,1)} - ${F(emn,1)}}{2} = \\pm${F(hr,2)}\\text{ mm}$$`,`$$\\text{uncertainty in strain} = \\frac{${S(hr/1000,2)}}{${F(a1,3)}} = \\pm${S(su,2)}$$`,'(Strain has no unit.)']],
      ['B','Elastic strain energy',['$$\\Delta E = \\tfrac12F\\Delta x$$',`$$\\Delta E = \\tfrac12\\times${a2}\\times${S(em/1000,3)} = ${F(ee,3)}\\text{ J}$$`]],
@@ -65774,8 +65776,8 @@ const TD=o=>{const f=s=>typeof s!=='string'?s:s.replace(/\((x|y) [-+] 0\)/g,'$1'
 return TD((()=>{
   let p,q;do{p=RI(-3,2);q=RI(p+1,4)}while(0);const a=RI(1,3),m=nz(-3,3);
   // x = t + a? use x = t^2, y = 2t ... line y = m x + c with roots t=p,q: 2t = m t^2 + c? choose x = t, y = t^2 + ... simpler: x = t^2 - 1? Use x = 2t, y = t^2 ; line y = kx + c -> t^2 - 2k t - c = 0 roots p,q -> 2k = p + q, c = -pq
-  const k=frc(p+q,2),c=-p*q;
-  return{q:[`A curve has parametric equations $x = 2t$, $y = t^2$. The line $l$ has equation $y = ${fr(k[0],k[1])==='0'?'':fr(k[0],k[1])==='1'?'':fr(k[0],k[1])==='-1'?'-':fr(k[0],k[1])}${fr(k[0],k[1])==='0'?'':'x'} ${c<0?'-':'+'} ${ab(c)}$.`.replace('y =  ','y = '),{t:'Find the coordinates of the points where $l$ meets the curve.',m:5}],
+  const k=frc(p+q,2),c=-p*q,kf=fr(k[0],k[1]),kx=k[0]===0?'':(kf==='1'?'':kf==='-1'?'-':kf)+'x',LN=kx?kx+(c?` ${c<0?'-':'+'} ${ab(c)}`:''):`${c}`;
+  return{q:[`A curve has parametric equations $x = 2t$, $y = t^2$. The line $l$ has equation $y = ${LN}$.`.replace('y =  ','y = '),{t:'Find the coordinates of the points where $l$ meets the curve.',m:5}],
   p:[['A','Solve',[`Substitute: $t^2 = ${fr(k[0],k[1])}(2t) ${c<0?'-':'+'} ${ab(c)}$ M1`,`$${poly([[1,'t^2'],[-(p+q),'t'],[-c,'']])} = 0$ A1`,`$(t ${p<0?'+':'-'} ${ab(p)})(t ${q<0?'+':'-'} ${ab(q)}) = 0$ M1`,`$(${2*p}, ${p*p})$ and $(${2*q}, ${q*q})$ A1 A1`]],
    ['X','Mistakes and misconceptions',['Giving $t$ values instead of coordinates.','Substituting $t$ into the wrong equation.','Missing one of the points.']]]};
 })())}},
@@ -92524,8 +92526,8 @@ function genmix(s) {
   en = (rs(4,12,0.1)*0.0000000000001);
   z = clng(pick(13,29,47,79,82));
   rr = ((((8990000000*2)*z)*Math.pow(1.6E-19,2))/en);
-  sett(s,"Q4",cat("An alpha particle with kinetic energy ",sci(en,2)," J approaches a nucleus with Z = ",z,". Find the closest approach."));
-  sett(s,"Ans4",cat("r = kQq/E(k) = 8.99 {x} 10{^9} {x} 2 {x} ",z," {x} (1.6 {x} 10{^-19}){^2} {div} ",sci(en,2)," = ",sci(rr,2)," m"));
+  sett(s,"Q4",cat("An alpha particle with kinetic energy ",sci(en,3)," J approaches a nucleus with Z = ",z,". Find the closest approach."));
+  sett(s,"Ans4",cat("r = kQq/E(k) = 8.99 {x} 10{^9} {x} 2 {x} ",z," {x} (1.6 {x} 10{^-19}){^2} {div} ",sci(en,3)," = ",sci(rr,2)," m"));
   rho = rs(0.1,2,0.01);
   l = rs(0.05,0.5,0.005);
   a = (rs(1,9,0.1)*0.000001);
@@ -99421,11 +99423,13 @@ const paperOf=t=>MENU.find(a=>a.exam&&a.label===t.paper);
 const label=t=>t.subj==='mka'&&!t.paper?'MKA':t.paper?`${t.paper} · page ${paperOf(t).items.indexOf(t)+1} of ${paperOf(t).items.length}`:t.subj==='y10'?'Year 10':t.subj==='fm'?`Further Maths${t.fsect?' · '+t.fsect:''}${t.sparx&&t.sparx.length?' · '+t.sparx.join(', '):''}`:t.subj==='ukmt'?'UKMT':t.subj==='gcse'?`GCSE Grade ${t.grade}${t.sparx&&t.sparx.length?' · '+t.sparx.join(', '):''}`:`Year ${t.year}`;
 
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+// tidy a maths segment: drop a coefficient 1 before a letter (1x -> x, 1A -> A) and turn "+ -\frac" or "+ -x" into "- "
+const tidyM=m=>m.replace(/(^|[=+\-(\[{,:]\s*|\s)1(?=[a-fi-kn-rt-zABDFLMPQRTXY])/g,'$1').replace(/\+\s*-\s*(?=\\frac|\\dfrac|\\tfrac|[a-zA-Z])/g,'- ');
 function math(s){
   if(!window.katex)return esc(s);
   return s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/).map(p=>{
-    if(p.startsWith('$$'))return katex.renderToString(p.slice(2,-2),{displayMode:true,throwOnError:false});
-    if(p.startsWith('$'))return katex.renderToString(p.slice(1,-1),{throwOnError:false});
+    if(p.startsWith('$$'))return katex.renderToString(tidyM(p.slice(2,-2)),{displayMode:true,throwOnError:false});
+    if(p.startsWith('$'))return katex.renderToString(tidyM(p.slice(1,-1)),{throwOnError:false});
     return esc(p);}).join('');
 }
 const line=l=>typeof l==='string'?(l.startsWith('<div class="scroll">')?l:`<p class="ln">${math(l)}</p>`):l.html?l.html:`<p class="ln mk"><span>${math(l.t)}</span><i>(${l.m} mark${l.m>1?'s':''})</i></p>`;
