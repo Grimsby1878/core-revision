@@ -1,8 +1,8 @@
 {id:'p_impulse7',subj:'phys',name:'Impulse 7',sub:'Golf ball: impulse from a force-time graph, then can it reach the green?',gen(){
   let aa1,aa2,aa3,aa4,aa5,b1,b2,b25,b3,b4=2;
-  while(!(b4<1)){aa1=(R(15)+35)/1000;aa2=(R(9)+31)/10;aa3=(R(9)+71)/10;aa5=[1,2,5][R(3)];aa4=(R(6)+12)*5*aa5;
+  while(!(b4<1)){aa1=(R(15)+35)/1000;aa2=(R(9)+31)/10;aa3=(R(9)+71)/10;aa5=[1,2][R(2)];
     b1=rd(2/Math.PI*4800*aa5*0.0005,3);b2=rd(b1/aa1,1);b25=rd(b2*aa2,3);b3=rd(aa3+4.9*aa2*aa2,3);b4=rd(b3/b25,3)}
-  const b5=Math.asin(b4),b6=rd(b5*180/Math.PI,1),b7=rd(Math.cos(b5)*b2*aa2,2),pk=4.8*aa5;
+  const b5=Math.asin(b4),b6=rd(b5*180/Math.PI,1),b7=rd(Math.cos(b5)*b2*aa2,2),pk=4.8*aa5;aa4=Math.round(b7*[0.8,0.9,1.1,1.2][R(4)]/5)*5;
   const X=t=>50+t*500,Y=f=>190-f*160/(5*aa5);let pts='';for(let i=0;i<=40;i++){const t=0.5*i/40;pts+=`${X(t)},${Y(pk*Math.sin(Math.PI*t/0.5))} `}
   let grid='';for(let i=0;i<=25;i++){grid+=`<line x1="${X(i*0.02)}" y1="30" x2="${X(i*0.02)}" y2="190" stroke="currentColor" stroke-width="${i%5?0.3:0.8}" opacity=".5"/>`}for(let j=0;j<=20;j++){grid+=`<line x1="50" y1="${190-j*8}" x2="300" y2="${190-j*8}" stroke="currentColor" stroke-width="${j%4?0.3:0.8}" opacity=".5"/>`}
   const g=svgWrap([0,0,330,220],`${grid}<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.2"/>${[0,1,2,3,4,5].map(k=>`<text x="44" y="${Y(k*aa5)+4}" text-anchor="end" font-size="12">${k*aa5}</text>`).join('')}${[0,0.1,0.2,0.3,0.4,0.5].map(t=>`<text x="${X(t)}" y="206" text-anchor="middle" font-size="12">${t}</text>`).join('')}<text x="20" y="20">F / kN</text><text x="306" y="194" font-size="12">t / ms</text>`);
@@ -12,5 +12,5 @@
   p:[['A','Area = impulse',['Impulse $= F\\Delta t$, which is the area under a force-time graph.']],
      ['B','Velocity of the ball',['Change of momentum = impulse = area under the graph.',`Counting squares (or treating the curve as half a sine wave) gives an area of about $${b1}$ N s. (A triangle of height ${pk} kN would give $\\tfrac{1}{2} \\times 0.0005 \\times ${pk*1000} = ${nf(0.25*pk)}$ N s, an underestimate.)`,`$$mv = ${b1}$$`,`$$v = ${b1} \\div ${aa1} = ${b2}\\text{ m s}^{-1}$$`]],
      ['C','Can it land on the green?',['Use SUVAT vertically to find the angle of the initial velocity:',suv(aa3,`${b2}\\sin\\theta`,'\\text{not needed}',-9.8,aa2),'$$s = ut + \\tfrac{1}{2}at^2$$',`$$${aa3} = ${b2}\\sin\\theta \\times ${aa2} - \\tfrac{1}{2} \\times 9.8 \\times ${aa2}^2$$`,`$$${b25}\\sin\\theta = ${b3}$$`,`$$\\sin\\theta = ${b4} \\;\\Rightarrow\\; \\theta = ${b6}^\\circ$$`,
-      `$$\\text{Horizontal distance} = ${b2}\\cos ${b6}^\\circ \\times ${aa2} = ${b7}\\text{ m}$$`,b7<aa4?`No: the ball travels only ${b7} m horizontally, less than the ${aa4} m to the green, so it falls short.`:`Yes: the green starts ${aa4} m away and the ball travels ${b7} m horizontally, so it reaches the green and could land on it (assuming the green extends that far).`]]]};
+      `$$\\text{Horizontal distance} = ${b2}\\cos ${b6}^\\circ \\times ${aa2} = ${b7}\\text{ m}$$`,b7<aa4?`No: the ball travels only ${b7} m horizontally, less than the ${aa4} m to the green, so it falls short.`:`Yes: the green starts ${aa4} m away and the ball travels ${b7} m horizontally, so it reaches the green and could land on it.`]]]};
 }}

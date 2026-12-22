@@ -1,6 +1,6 @@
 {id:'p_moments9',subj:'phys',name:'Moments 9',sub:'Basketball set blown over by the wind',gen(){
   const aa1=R(20)+70,aa2=(R(40)+20)/10,aa3=R(8)+21,aa4=(R(8)+41)/100,aa5=(R(3)+2)*5,aa6=(R(6)+18)/10,aa7=(R(3)+3)/10,aa9=90-aa5,aa11=+nf(aa6+aa7);
-  const c=d=>Math.cos(d*Math.PI/180),b1=+nf(aa1+aa2),b2=rd(b1*9.81,1),b3=rd(b2*aa4*c(aa5),2),b4=rd(aa3*aa6*c(aa9),2),b5=rd(aa11*c(aa5),2),b6=rd(b3-b4,2),b7=rd(b6/b5,2);
+  const c=d=>Math.cos(d*Math.PI/180),b1=+nf(aa1+aa2),b2=rd(b1*9.81,1),b3=rd(b2*aa4*c(aa5),2),b4=rd(aa3*aa6*c(aa9),2),b5=rd(aa11*c(aa5),2),b6=rd(b3-b4,2),b7=rd((b1*9.81*aa4*c(aa5)-aa3*aa6*c(aa9))/(aa11*c(aa5)),2);
   const t=aa5*Math.PI/180,px=150,py=220,S=80,ux=-Math.sin(t),uy=-Math.cos(t),bx=Math.cos(t),byy=-Math.sin(t);
   const P=d=>[px+ux*d*S,py+uy*d*S],B=d=>[px+bx*d*S,py+byy*d*S];
   const [wx,wy]=P(aa6),[fx,fy]=P(aa11),[gx,gy]=B(aa4),[ex,ey]=B(1.0),[tx,ty]=P(aa11+0.25);

@@ -1408,7 +1408,7 @@ function gendonow(s) {
   const v = pick([1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11], [3, 4, 12, 13], [2, 10, 11, 15], [6, 6, 7, 11]);
   const sgn = () => pick("", "{neg}"), ord = pick([0, 1, 2], [1, 0, 2], [2, 1, 0], [0, 2, 1]);
   const c = ord.map(i => v[i]);
-  const q2 = ["Find {bar}" + c[0] + "i " + (Math.random() < 0.5 ? "+ " : "{neg} ") + c[1] + "j " + (Math.random() < 0.5 ? "+ " : "{neg} ") + c[2] + "k{bar}.", "{sqrt}(" + c[0] * c[0] + " + " + c[1] * c[1] + " + " + c[2] * c[2] + ") = {sqrt}" + v[3] * v[3] + " = " + v[3]];
+  const c1 = x => x === 1 ? "" : x, q2 = ["Find {bar}" + c1(c[0]) + "i " + (Math.random() < 0.5 ? "+ " : "{neg} ") + c1(c[1]) + "j " + (Math.random() < 0.5 ? "+ " : "{neg} ") + c1(c[2]) + "k{bar}.", "{sqrt}(" + c[0] * c[0] + " + " + c[1] * c[1] + " + " + c[2] * c[2] + ") = {sqrt}" + v[3] * v[3] + " = " + v[3]];
   // 3. arithmetic sum
   const n = RIj(10, 60);
   const q3 = pick(["Find the sum of the integers from 1 to " + n + ".", "{half} {x} " + n + " {x} " + (n + 1) + " = " + n * (n + 1) / 2],
@@ -2251,7 +2251,7 @@ function gensoap(s) {
   let pr = 0, kc = 0, fc = 0, be = 0, n1 = 0, n2 = 0, p1 = 0, l2 = 0, least = 0;
   D1: do {
     pr = pick(1.5,2,2.5,3);
-    kc = rs(0.4,1.6,0.02);
+    kc = rs(0.4,1.6,0.02); if (kc == 1) kc = 1.02;
     fc = clng(rs(200,900,4));
   } while (!((kc<(pr-0.3))));
   be = (fc/((pr-kc)));
@@ -2358,7 +2358,7 @@ function genexit(s) {
   setq(s,"Q2",2,cat("Find {Sig} from r = ",st," to {inf} of ",a1," {x} (1/",mm,")^r."));
   sett(s,"Ans2",cat("a = ",fr(a1,Math.pow(mm,st)),", ratio 1/",mm,":  S{inf} = ",fr(a1,(Math.pow(mm,((st-1)))*((mm-1))))));
   pr = pick(1.5,2,2.5,3);
-  kc = rs(0.4,1.2,0.02);
+  kc = rs(0.4,1.2,0.02); if (kc == 1) kc = 1.02;
   fc = clng(rs(200,900,4));
   setq(s,"Q3",3,cat("Daily cost y = ",n(kc),"x + ",fc," for x items, each sold for ",mon(pr),". Find the least x that gives a profit."));
   sett(s,"Ans3",cat(n(pr),"x > ",n(kc),"x + ",fc,":  x > ",f((fc/((pr-kc))),2),",  so ",(int((fc/((pr-kc))))+1)));
@@ -2760,7 +2760,7 @@ function genh8(s) {
   const p = RIj(1, 4), q = RIj(-3, 5);
   const q1 = HQ("Why does g(x) = (x {neg} " + p + "){^2}" + terms(q, "", false) + ", x ∈ ℝ, have no inverse?", ["it is not continuous", "it is many-to-one", "its range is all real numbers", "it has no x-intercepts"], 1,
     "only one-to-one functions have inverses");
-  const kc = n(rs(0.3, 1.5, 0.01)), fc = RIj(150, 900);
+  const kc = n((x => x == 1 ? 1.01 : x)(rs(0.3, 1.5, 0.01))), fc = RIj(150, 900);
   const which = pick(0, 1);
   const q2 = which === 0
     ? HQ("Daily cost y = " + kc + "x + " + fc + " for x items. The " + fc + " is", ["the cost of each item", "the fixed daily cost", "the daily profit", "the selling price"], 1, "it is the cost when x = 0")

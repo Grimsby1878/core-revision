@@ -1,6 +1,6 @@
 {id:'p_shm1',subj:'phys',name:'SHM 1',sub:'Simple pendulum and a garden swing',gen(){
   const a1=R(10)+10,a2=R(20)+35,a3=(R(10)+20)*10,a4=R(15)+15,h=a3/1000;
-  const b1=rd(a2/a1,1),b2=rd(b1*b1*9.81/(4*Math.PI*Math.PI),2),b3=rd(a4*9.81*h,2),b4=rd(Math.sqrt(2*b3/a4),2);
+  const b1=rd(a2/a1,3),b2=rd((a2/a1)**2*9.81/(4*Math.PI*Math.PI),2),b3=rd(a4*9.81*h,2),b4=rd(Math.sqrt(2*b3/a4),2);
   const swing=svgWrap([0,0,300,170],`<g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 160 L150 12 L240 160"/><line x1="95" y1="100" x2="205" y2="100"/></g><line x1="150" y1="14" x2="208" y2="112" stroke="currentColor" stroke-width="1.4"/><rect x="196" y="110" width="26" height="6" fill="currentColor" transform="rotate(-30 208 112)"/><circle cx="210" cy="86" r="7" fill="currentColor" opacity=".6"/><path d="M50 120 Q150 170 250 120" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/><rect x="20" y="160" width="260" height="6" fill="currentColor" opacity=".3"/>`);
   const W=300,H=150,x0=30,y0=125,w=250,hh=90;
   let d='';for(let i=0;i<=80;i++){const t=i/80;d+=(i?'L':'M')+(x0+w*t).toFixed(1)+' '+(y0-hh*Math.sin(2*Math.PI*t)**2).toFixed(1)+' ';}

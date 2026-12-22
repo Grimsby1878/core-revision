@@ -57472,7 +57472,7 @@ return TD((()=>{
 }},
 {id:'p_connected1',subj:'phys',name:'Connected 1',sub:'Two particles pulled along a rough plane',gen(){
   let a1,a2,a3,a4,a5;do{a1=R(30)+50;a2=R(40)+20;a3=R(25)+30;a4=R(3)+5;a5=R(4)+2}while(!(a1>a2&&a4>a5));a1/=10;a2/=10;
-  const b1=a3-(a4+a5),b2=rd(a1+a2,1),b4=rd(b1/b2,2),b5=rd(a2*b4,3),b7=rd(b5+a5,2);
+  const b1=a3-(a4+a5),b2=rd(a1+a2,1),b4=rd(b1/b2,2),b5=rd(a2*b1/b2,3),b7=rd(a2*b1/b2+a5,2);
   const ar=(x1,x2,y)=>{const d=x2>x1?1:-1;return`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><path d="M${x2-8*d} ${y-5} L${x2} ${y} L${x2-8*d} ${y+5} Z"/>`};
   const pic=svgWrap([0,0,320,130],`<line x1="10" y1="80" x2="310" y2="80" stroke="currentColor" stroke-width="2"/><rect x="40" y="50" width="60" height="30" fill="none" stroke="currentColor" stroke-width="2"/><rect x="170" y="50" width="60" height="30" fill="none" stroke="currentColor" stroke-width="2"/><line x1="100" y1="65" x2="170" y2="65" stroke="currentColor" stroke-width="1.6"/>
   <text x="70" y="70" text-anchor="middle" font-size="12">Q ${a2} kg</text><text x="200" y="70" text-anchor="middle" font-size="12">P ${a1} kg</text>
@@ -57495,7 +57495,7 @@ return TD((()=>{
 }},
 {id:'p_connected3',subj:'phys',name:'Connected 3',sub:'Car towing a trailer, then braking',gen(){
   const aa1=(R(5)+8)*100,aa2=(R(3)+2)*100,aa3=(R(4)+1)*50,aa4=(R(3)+1)*50,aa5=(R(5)+10)*100,aa6=(R(3)+2)*50;
-  const b1=aa1+aa2,b2=aa5-aa3-aa4,b3=rd(b2/b1,3),b4=rd(aa2*b3+aa4,1),b5=rd((aa4+aa6)/aa2,3),b6=rd(aa6-aa3+aa1*b5,3);
+  const b1=aa1+aa2,b2=aa5-aa3-aa4,b3=rd(b2/b1,3),b4=rd(aa2*b2/b1+aa4,1),b5=rd((aa4+aa6)/aa2,3),b6=rd(aa6-aa3+aa1*b5,3);
   return{q:[`A car of mass ${aa1} kg pulls a trailer of mass ${aa2} kg along a straight horizontal road using a light tow bar parallel to the road.`,`The resistances to motion of the car and the trailer are ${aa3} N and ${aa4} N respectively. The engine produces a constant driving force on the car of ${aa5} N.`,'a) Find the acceleration of the car and trailer. (2 marks)','b) Find the tension in the tow bar. (3 marks)','The driver sees that the traffic lights ahead have turned red. The driver reduces the engine force to zero and applies the brakes, which produce a force of F newtons on the car. The car and trailer decelerate.',`c) Given that the resistances are unchanged and the thrust in the tow bar is ${aa6} N, find F. (7 marks)`],
   p:[['A','Acceleration',['Whole system, F = ma:',`$$${aa5} - ${aa3} - ${aa4} - T + T = (${aa1} + ${aa2})a$$`,`$$${b1}a = ${b2}$$`,`$$a = ${b3}\\text{ m s}^{-2}$$`]],
      ['B','Tension',['Trailer, F = ma:',`$$T - ${aa4} = ${aa2}\\times${b3}$$`,`$$T = ${b4}\\text{ N}$$`]],
@@ -57972,7 +57972,7 @@ return TD((()=>{
   const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
   const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
 
-  const h=6.63e-34,c=3e8,E1=-RS(10,15,0.1),E2=RDv(E1+RS(5,8,0.1),1),E3=RDv(E2+RS(1.5,3,0.1),1),E4=RDv(E3+RS(0.5,1.2,0.1),1),Es=[E1,E2,E3,E4],dmin=E4-E3,lmax=h*c/(dmin*QE),dmax=E4-E1,lmin=h*c/(dmax*QE);
+  const h=6.63e-34,c=3e8,E4=-RS(0.3,0.9,0.1),E3=RDv(E4-RS(0.5,1.2,0.1),1),E2=RDv(E3-RS(1.5,3,0.1),1),E1=RDv(E2-RS(5,8,0.1),1),Es=[E1,E2,E3,E4],dmin=E4-E3,lmax=h*c/(dmin*QE),dmax=E4-E1,lmin=h*c/(dmax*QE);
   return{q:[`An atom has four energy levels: ${Es.map(e=>F(e,1)).join(' eV, ')} eV. Electrons are excited to the highest level and then fall back.`,
    {t:'a) State the number of different photon energies that can be emitted.',m:1},
    {t:'b) Calculate the longest wavelength emitted.',m:2},
@@ -58291,7 +58291,7 @@ return TD((()=>{
 }},
 {id:'p_energy7',subj:'phys',name:'Energy 7',sub:'Parcel on a conveyor belt',gen(){
   const a1=R(8)+10,a2=(R(12)+10)/10,a3=(R(20)+70)/100,a4=R(10)+30,a5=R(8)+15,a6=a2;
-  const b1=rd(0.5*a1*a2*a2,2),b2=rd(b1/a4,2),b4=rd(a6*Math.sin(a5*Math.PI/180),3),b5=rd(a1*9.8*b4,1);
+  const b1=rd(0.5*a1*a2*a2,2),b2=rd(b1/a4,2),b4=rd(a6*Math.sin(a5*Math.PI/180),3),b5=rd(a1*9.8*a6*Math.sin(a5*Math.PI/180),1);
   const t=a5*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
   const pic=svgWrap([0,0,320,150],`<g stroke="currentColor" stroke-width="2" fill="none"><circle cx="30" cy="70" r="10"/><circle cx="150" cy="70" r="10"/><line x1="30" y1="60" x2="150" y2="60"/><line x1="30" y1="80" x2="150" y2="80"/><rect x="45" y="38" width="28" height="22"/><line x1="20" y1="10" x2="58" y2="38"/></g>
   <g stroke="currentColor" stroke-width="1.6" fill="currentColor"><line x1="90" y1="46" x2="130" y2="46"/><path d="M125 42 L135 46 L125 50 Z"/></g><text x="14" y="28" font-size="11">chute</text><text x="96" y="40" font-size="11">${a2} m s⁻¹</text><text x="70" y="100" text-anchor="middle" font-size="11">belt</text>
@@ -58319,7 +58319,7 @@ return TD((()=>{
 }},
 {id:'p_energy9',subj:'phys',name:'Energy 9',sub:'Ball thrown down that rebounds',gen(){
   const a1=(R(10)+80)/10,a2=(R(20)+40)/10,a3=(R(4)+3)/100,a4=(R(10)+40)/10;
-  const b1r=a1*a1+2*9.81*a2,b2=rd(Math.sqrt(b1r),1),b1=rd(b1r,2),b3=rd((b2-a1)/9.81,2),b4=rd(0.5*a3*a1*a1,2),b5=rd(a4*a4/19.6,2),b6=rd(a3*9.81*(a2-b5),2),b7=rd(b4+b6,2);
+  const b1r=a1*a1+2*9.81*a2,b2=rd(Math.sqrt(b1r),1),b1=rd(b1r,2),b3=rd((b2-a1)/9.81,2),b4=rd(0.5*a3*a1*a1,2),b5=rd(a4*a4/19.62,2),b6=rd(a3*9.81*(a2-b5),2),b7=rd(b4+b6,2);
   const pic=svgWrap([0,0,320,150],`<line x1="20" y1="135" x2="130" y2="135" stroke="currentColor" stroke-width="2"/><line x1="190" y1="135" x2="300" y2="135" stroke="currentColor" stroke-width="2"/><circle cx="70" cy="25" r="8" fill="none" stroke="currentColor" stroke-width="2"/><line x1="40" y1="33" x2="110" y2="33" stroke="currentColor" stroke-dasharray="4 3"/><text x="114" y="37">A</text>
   <g stroke="currentColor" stroke-width="1.6" fill="currentColor"><line x1="70" y1="36" x2="70" y2="60"/><path d="M66 55 L70 64 L74 55 Z"/></g><line x1="45" y1="33" x2="45" y2="135" stroke="currentColor"/><text x="40" y="90" text-anchor="end" font-size="12">${a2} m</text><text x="78" y="56" font-size="12">${a1} m s⁻¹</text>
   <circle cx="245" cy="97" r="8" fill="none" stroke="currentColor" stroke-width="2"/><line x1="215" y1="105" x2="280" y2="105" stroke="currentColor" stroke-dasharray="4 3"/><text x="284" y="109">B</text><line x1="220" y1="105" x2="220" y2="135" stroke="currentColor"/><text x="214" y="124" text-anchor="end" font-style="italic">h</text><text x="245" y="80" text-anchor="middle" font-size="11">highest point after rebound</text>`);
@@ -58327,7 +58327,7 @@ return TD((()=>{
   p:[['A','Speed at the ground',[suv(a2,a1,'?',9.81,'-'),'$$v^2 = u^2 + 2as$$',`$$v^2 = ${a1}^2 + 2\\times 9.81\\times${a2} = ${b1}$$`,`$$v = ${b2}\\text{ m s}^{-1}$$`]],
      ['B','Time',['$$v = u + at \\;\\Rightarrow\\; t = \\frac{v-u}{a}$$',`$$t = \\frac{${b2} - ${a1}}{9.81} = ${b3}\\text{ s}$$`]],
      ['C','Change in KE',['The KE at B is zero (highest point).',`$$\\Delta\\text{KE} = \\tfrac12\\times${a3}\\times${a1}^2 - 0 = ${b4}\\text{ J (decrease)}$$`]],
-     ['D','Change in GPE',['Find the height of B from the rebound speed:',`$$h = \\frac{${a4}^2}{2\\times 9.8} = ${b5}\\text{ m}$$`,`$$\\Delta\\text{GPE} = ${a3}\\times 9.81\\times(${a2} - ${b5}) = ${b6}\\text{ J (decrease)}$$`]],
+     ['D','Change in GPE',['Find the height of B from the rebound speed:',`$$h = \\frac{${a4}^2}{2\\times 9.81} = ${b5}\\text{ m}$$`,`$$\\Delta\\text{GPE} = ${a3}\\times 9.81\\times(${a2} - ${b5}) = ${b6}\\text{ J (decrease)}$$`]],
      ['E','Total change',[`$$\\text{Total energy lost} = ${b4} + ${b6} = ${b7}\\text{ J}$$`,'This energy is lost in the impact with the ground, transferred to sound and thermal energy.']]]};
 }},
 {id:'p_ep17_donow',subj:'phys',name:'Year 13 June 2017 P1: Do Now',sub:'Five warm-up questions (components, momentum, units, forces, MeV)',gen(){
@@ -60140,8 +60140,8 @@ return TD((()=>{
       b+=`<line x1="${f(sx)}" y1="${f(sy)}" x2="${f(ex)}" y2="${f(ey)}" stroke="currentColor" stroke-width="1.6"/><path d="M${f(ex)} ${f(ey)} l${f(-8*dx-4*dy)} ${f(-8*dy+4*dx)} l${f(8*dy)} ${f(-8*dx)}z" fill="currentColor"/><text x="${f(lx)}" y="${f(ly)}" font-size="12" text-anchor="middle">${a[2]}</text>`;
       X0=Math.min(X0,lx-40);X1=Math.max(X1,lx+40);Y0=Math.min(Y0,ly-14);Y1=Math.max(Y1,ly+6);}
     return svgWrap([f(X0),f(Y0),f(X1-X0),f(Y1-Y0)],b)};
-  const a1=(R(15)+10)/10,a2=R(15)+25,a3=(R(10)+5)/10,t=a2*Math.PI/180;
-  const b1=rd(a1*9.8*Math.sin(t)-a1*a3,1),b2=rd(a1*9.8*Math.cos(t),1),b3=rd(b1/b2,3);
+  const a1=(R(15)+11)/10,a2=R(15)+25,a3=(R(10)+5)/10,t=a2*Math.PI/180;
+  const b1=rd(a1*9.8*Math.sin(t)-a1*a3,1),b2=rd(a1*9.8*Math.cos(t),1),b3=rd((a1*9.8*Math.sin(t)-a1*a3)/(a1*9.8*Math.cos(t)),3);
   const pic=slope(a2,[[270,50,`${a1}g`],[90+a2,45,'R'],[a2,45,'F'],[180+a2,40,`a = ${a3}`]]);
   return{q:[{html:pic},`A particle of mass ${a1} kg is sliding down a rough slope that is inclined at ${a2}° to the horizontal.`,`Given that the acceleration of the particle is ${a3} m s⁻², find the coefficient of friction between the particle and the slope. (6 marks)`],
   p:[['A','Friction',['Resolving parallel to the slope (down the slope positive), F = ma:',`$$${a1}g\\sin ${a2}^\\circ - F = ${a1} \\times ${a3}$$`,`$$F = ${a1}g\\sin ${a2}^\\circ - ${nf(a1*a3)} = ${b1}\\text{ N}$$`]],
@@ -60157,7 +60157,7 @@ return TD((()=>{
       X0=Math.min(X0,lx-40);X1=Math.max(X1,lx+40);Y0=Math.min(Y0,ly-14);Y1=Math.max(Y1,ly+6);}
     return svgWrap([f(X0),f(Y0),f(X1-X0),f(Y1-Y0)],b)};
   let a1,a2,a3,a5,t,b1,b2,b3;
-  do{a1=(R(15)+10)/10;a2=R(15)+15;a3=(R(10)+15)/100;a5=(R(300)+100)/1000;t=a2*Math.PI/180;
+  do{a1=(R(15)+11)/10;a2=R(15)+15;a3=(R(10)+15)/100;a5=(R(300)+100)/1000;t=a2*Math.PI/180;
     b2=rd(a1*9.8*Math.cos(t),1);b3=rd(a5*b2,2);b1=rd(a1*9.8*Math.sin(t)-a1*a3-b3,2);}while(b1<0.5);
   const pic=slope(a2,[[270,50,`${a1}g`],[90+a2,45,'R'],[a2,50,'P'],[a2+150,0,''],[180+a2,40,`a = ${a3}`]].filter(x=>x[1]));
   return{q:[{html:pic},`A particle of mass ${a1} kg is sliding down a rough slope that is inclined at ${a2}° to the horizontal.`,'A force of magnitude P N acts parallel to the slope, pulling the particle up the slope.',`The acceleration of the particle is ${a3} m s⁻² down the slope, and the coefficient of friction between the particle and the slope is ${a5}.`,'Find the value of P. (4 marks)'],
@@ -60751,7 +60751,7 @@ return TD((()=>{
 }},
 {id:'p_impulse2',subj:'phys',name:'Impulse 2',sub:'Railway trucks couple together: kinetic energy before and after',gen(){
   let a1,a2,a3,b1,b2,b3,b7,b4,b5,b6,c1,c2,c3,c4=0;
-  while(!(c4>0)){a1=(R(5)+9)*1000;a2=(R(5)+15)*1000;a3=(R(8)+10)*1000;b1=a1+a2;b2=rd(a3/a1,3);b3=rd(0.5*a1*b2*b2,2);b7=Math.floor(b3+0.5);b4=a3*a3;b5=2*a1;b6=rd(b4/b5,2);c1=rd(a3/b1,3);c2=rd(0.5*b1*c1*c1,3);c3=Math.floor(c2+0.5);c4=b6-c3}
+  while(!(c4>0)){a1=(R(5)+9)*1000;a2=(R(5)+15)*1000;a3=(R(8)+10)*1000;b1=a1+a2;b2=rd(a3/a1,3);b3=rd(a3*a3/(2*a1),2);b7=Math.floor(b3+0.5);b4=a3*a3;b5=2*a1;b6=rd(b4/b5,2);c1=rd(a3/b1,3);c2=rd(a3*a3/(2*b1),3);c3=Math.floor(c2+0.5);c4=b6-c3}
   return{q:[`A railway truck of mass ${a1} kg with momentum ${a3} kg m s⁻¹ collides with a stationary truck of mass ${a2} kg.`,'The trucks stay together after the collision.','a) Calculate the total kinetic energy before the collision.','b) Calculate the final velocity of the trucks.','c) State whether the collision is elastic or inelastic. Give a reason for your answer.'],
   p:[['A','Kinetic energy before',['Momentum $p = mv$, so $v = p \\div m$',`$$v = ${a3} \\div ${a1} = ${b2}\\text{ m s}^{-1}$$`,'$$E_k = \\tfrac{1}{2}mv^2$$',`$$E_k = \\tfrac{1}{2} \\times ${a1} \\times ${b2}^2 = ${b3}\\text{ J} \\approx ${b7}\\text{ J}$$`,'Or, using $E_k = \\dfrac{p^2}{2m}$:',`$$E_k = \\frac{${a3}^2}{2 \\times ${a1}} = \\frac{${b4}}{${b5}} = ${b6}\\text{ J}$$`]],
      ['B','Final velocity',[`$$${a3} + 0 = ${b1}v$$`,`$$v = ${c1}\\text{ m s}^{-1}$$`]],
@@ -60794,9 +60794,9 @@ return TD((()=>{
 }},
 {id:'p_impulse7',subj:'phys',name:'Impulse 7',sub:'Golf ball: impulse from a force-time graph, then can it reach the green?',gen(){
   let aa1,aa2,aa3,aa4,aa5,b1,b2,b25,b3,b4=2;
-  while(!(b4<1)){aa1=(R(15)+35)/1000;aa2=(R(9)+31)/10;aa3=(R(9)+71)/10;aa5=[1,2,5][R(3)];aa4=(R(6)+12)*5*aa5;
+  while(!(b4<1)){aa1=(R(15)+35)/1000;aa2=(R(9)+31)/10;aa3=(R(9)+71)/10;aa5=[1,2][R(2)];
     b1=rd(2/Math.PI*4800*aa5*0.0005,3);b2=rd(b1/aa1,1);b25=rd(b2*aa2,3);b3=rd(aa3+4.9*aa2*aa2,3);b4=rd(b3/b25,3)}
-  const b5=Math.asin(b4),b6=rd(b5*180/Math.PI,1),b7=rd(Math.cos(b5)*b2*aa2,2),pk=4.8*aa5;
+  const b5=Math.asin(b4),b6=rd(b5*180/Math.PI,1),b7=rd(Math.cos(b5)*b2*aa2,2),pk=4.8*aa5;aa4=Math.round(b7*[0.8,0.9,1.1,1.2][R(4)]/5)*5;
   const X=t=>50+t*500,Y=f=>190-f*160/(5*aa5);let pts='';for(let i=0;i<=40;i++){const t=0.5*i/40;pts+=`${X(t)},${Y(pk*Math.sin(Math.PI*t/0.5))} `}
   let grid='';for(let i=0;i<=25;i++){grid+=`<line x1="${X(i*0.02)}" y1="30" x2="${X(i*0.02)}" y2="190" stroke="currentColor" stroke-width="${i%5?0.3:0.8}" opacity=".5"/>`}for(let j=0;j<=20;j++){grid+=`<line x1="50" y1="${190-j*8}" x2="300" y2="${190-j*8}" stroke="currentColor" stroke-width="${j%4?0.3:0.8}" opacity=".5"/>`}
   const g=svgWrap([0,0,330,220],`${grid}<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.2"/>${[0,1,2,3,4,5].map(k=>`<text x="44" y="${Y(k*aa5)+4}" text-anchor="end" font-size="12">${k*aa5}</text>`).join('')}${[0,0.1,0.2,0.3,0.4,0.5].map(t=>`<text x="${X(t)}" y="206" text-anchor="middle" font-size="12">${t}</text>`).join('')}<text x="20" y="20">F / kN</text><text x="306" y="194" font-size="12">t / ms</text>`);
@@ -60806,7 +60806,7 @@ return TD((()=>{
   p:[['A','Area = impulse',['Impulse $= F\\Delta t$, which is the area under a force-time graph.']],
      ['B','Velocity of the ball',['Change of momentum = impulse = area under the graph.',`Counting squares (or treating the curve as half a sine wave) gives an area of about $${b1}$ N s. (A triangle of height ${pk} kN would give $\\tfrac{1}{2} \\times 0.0005 \\times ${pk*1000} = ${nf(0.25*pk)}$ N s, an underestimate.)`,`$$mv = ${b1}$$`,`$$v = ${b1} \\div ${aa1} = ${b2}\\text{ m s}^{-1}$$`]],
      ['C','Can it land on the green?',['Use SUVAT vertically to find the angle of the initial velocity:',suv(aa3,`${b2}\\sin\\theta`,'\\text{not needed}',-9.8,aa2),'$$s = ut + \\tfrac{1}{2}at^2$$',`$$${aa3} = ${b2}\\sin\\theta \\times ${aa2} - \\tfrac{1}{2} \\times 9.8 \\times ${aa2}^2$$`,`$$${b25}\\sin\\theta = ${b3}$$`,`$$\\sin\\theta = ${b4} \\;\\Rightarrow\\; \\theta = ${b6}^\\circ$$`,
-      `$$\\text{Horizontal distance} = ${b2}\\cos ${b6}^\\circ \\times ${aa2} = ${b7}\\text{ m}$$`,b7<aa4?`No: the ball travels only ${b7} m horizontally, less than the ${aa4} m to the green, so it falls short.`:`Yes: the green starts ${aa4} m away and the ball travels ${b7} m horizontally, so it reaches the green and could land on it (assuming the green extends that far).`]]]};
+      `$$\\text{Horizontal distance} = ${b2}\\cos ${b6}^\\circ \\times ${aa2} = ${b7}\\text{ m}$$`,b7<aa4?`No: the ball travels only ${b7} m horizontally, less than the ${aa4} m to the green, so it falls short.`:`Yes: the green starts ${aa4} m away and the ball travels ${b7} m horizontally, so it reaches the green and could land on it.`]]]};
 }},
 {id:'p_lens1',subj:'phys',name:'Refraction and Lenses 1',sub:"Snell's law: angle, speed and wavelength in a material",gen(){
   const RDv=(x,d)=>Math.sign(x)*Math.floor(Math.abs(x)*10**d+0.5)/10**d,mn='−';
@@ -60903,7 +60903,7 @@ return TD((()=>{
   p:[['A','Power',[`$P = \\dfrac1f = \\dfrac{1}{${f}} = ${Sig(1/f,3)}\\text{ D}$ (1)`]],
      ['B','Image distance',['$\\dfrac1u + \\dfrac1v = \\dfrac1f$ (1)',`$\\dfrac1v = \\dfrac{1}{${f}} - \\dfrac{1}{${F(u,3)}}$, so $v = ${L(v*100,3)}\\text{ cm}$ (1)`]],
      ['C','Magnification',[`$m = \\dfrac{v}{u} = ${L(m,3)}$ (1)`,`Image height $= ${L(m*h,3)}\\text{ cm}$ (1)`,`Real, inverted and ${m>1?'magnified':'diminished'} (1)`]],
-     ['D','Combined lenses',[`$P = ${Sig(1/f,3)} + (${P2}) = ${Sig(1/f+P2,3)}\\text{ D}$ (1)`,`$f = \\dfrac1P = ${L(100/(1/f+P2),3)}\\text{ cm}$ ${1/f+P2<0?'(diverging)':''} (1)`]],
+     ['D','Combined lenses',[`$P = ${Sig(1/f,3)} ${P2<0?'- '+(-P2):'+ '+P2} = ${Sig(1/f+P2,3)}\\text{ D}$ (1)`,`$f = \\dfrac1P = ${L(100/(1/f+P2),3)}\\text{ cm}$ ${1/f+P2<0?'(diverging)':''} (1)`]],
      ['X','Mistakes and misconceptions',['Using centimetres in P = 1/f. Power in dioptres needs f in metres.','Forgetting to take the reciprocal at the end of 1/u + 1/v = 1/f.','Thinking a real image is always magnified.']]]};
 }},
 {id:'p_lens5',subj:'phys',name:'Refraction and Lenses 5',sub:'Magnifying glass: virtual image',gen(){
@@ -61515,7 +61515,7 @@ return TD((()=>{
 }},
 {id:'p_moments9',subj:'phys',name:'Moments 9',sub:'Basketball set blown over by the wind',gen(){
   const aa1=R(20)+70,aa2=(R(40)+20)/10,aa3=R(8)+21,aa4=(R(8)+41)/100,aa5=(R(3)+2)*5,aa6=(R(6)+18)/10,aa7=(R(3)+3)/10,aa9=90-aa5,aa11=+nf(aa6+aa7);
-  const c=d=>Math.cos(d*Math.PI/180),b1=+nf(aa1+aa2),b2=rd(b1*9.81,1),b3=rd(b2*aa4*c(aa5),2),b4=rd(aa3*aa6*c(aa9),2),b5=rd(aa11*c(aa5),2),b6=rd(b3-b4,2),b7=rd(b6/b5,2);
+  const c=d=>Math.cos(d*Math.PI/180),b1=+nf(aa1+aa2),b2=rd(b1*9.81,1),b3=rd(b2*aa4*c(aa5),2),b4=rd(aa3*aa6*c(aa9),2),b5=rd(aa11*c(aa5),2),b6=rd(b3-b4,2),b7=rd((b1*9.81*aa4*c(aa5)-aa3*aa6*c(aa9))/(aa11*c(aa5)),2);
   const t=aa5*Math.PI/180,px=150,py=220,S=80,ux=-Math.sin(t),uy=-Math.cos(t),bx=Math.cos(t),byy=-Math.sin(t);
   const P=d=>[px+ux*d*S,py+uy*d*S],B=d=>[px+bx*d*S,py+byy*d*S];
   const [wx,wy]=P(aa6),[fx,fy]=P(aa11),[gx,gy]=B(aa4),[ex,ey]=B(1.0),[tx,ty]=P(aa11+0.25);
@@ -61605,14 +61605,14 @@ return TD((()=>{
      ['C','Why it differs',['Momentum is not likely to be conserved because it is not a closed system. For example, friction from the road acts on the cars during the collision.']]]};
 }},
 {id:'p_momentum4',subj:'phys',name:'Momentum 4',sub:'Tennis ball hit by a racquet: force, then distance travelled',gen(){
-  const aa1=(R(60)+30)/10,aa2=(R(4)+2)*10,aa3=R(8)+21,aa4=(R(10)+21)/10,b1=rd(aa1/100*aa3,2),b2=aa2/1000,b3=rd(b1/b2,2),b4=rd(Math.sqrt(aa4/4.9),2),b5=rd(aa3*b4,2);
+  const aa1=(R(60)+30)/10,aa2=(R(4)+2)*10,aa3=R(8)+21,aa4=(R(10)+21)/10,b1=rd(aa1/100*aa3,3),b2=aa2/1000,b3=rd(aa1/100*aa3/b2,2),b4=rd(Math.sqrt(aa4/4.9),3),b5=rd(aa3*Math.sqrt(aa4/4.9),2);
   return{q:[`A stationary ball of mass ${aa1} × 10⁻² kg is hit horizontally with a tennis racquet.`,`The ball is in contact with the racquet for ${aa2} ms and leaves the racquet with speed ${aa3} m s⁻¹.`,'a) Calculate','i) the change in momentum of the ball','ii) the average force that the racquet exerts on the ball.',`b) Calculate the horizontal distance travelled by the ball if it leaves the racquet at a height of ${aa4} m.`,'c) Explain what is meant by an inelastic collision. Suggest a reason why the collision between the ball and the racquet is inelastic.'],
   p:[['A','Momentum and force',['momentum = mass × velocity',`$$\\Delta p = ${aa1} \\times 10^{-2} \\times ${aa3} = ${b1}\\text{ N s}$$`,'force = change in momentum ÷ time',`$$F = \\frac{${b1}}{${b2}} = ${b3}\\text{ N}$$`]],
      ['B','Horizontal distance',['Vertical motion (to find the time):',suv(aa4,0,'\\text{not needed}',9.8,'?'),'$$s = ut + \\tfrac{1}{2}at^2$$',`$$${aa4} = 0 + 4.9t^2 \\;\\Rightarrow\\; t^2 = \\frac{${aa4}}{4.9}$$`,`$$t = ${b4}\\text{ s}$$`,'Horizontal motion (constant speed):',`$$s = ${aa3} \\times ${b4} = ${b5}\\text{ m}$$`]],
      ['C','Inelastic collision',['An inelastic collision is one in which kinetic energy is not conserved.','Some kinetic energy is transferred to sound and to heat (thermal energy) in the ball and strings.']]]};
 }},
 {id:'p_momentum5',subj:'phys',name:'Momentum 5',sub:'Skid marks: speed after and before a collision',gen(){
-  const aa1=(R(4)+14)*100,aa2=(R(4)+9)*100,aa3=(R(20)+60)/10,aa4=(R(10)+50)/10,aa5=aa1+aa2,b1=rd(2*aa3*aa4,2),b2=rd(Math.sqrt(b1),2),b4=rd(aa5*b2/aa1,2);
+  const aa1=(R(4)+14)*100,aa2=(R(4)+9)*100,aa3=(R(20)+60)/10,aa4=(R(10)+50)/10,aa5=aa1+aa2,b1=rd(2*aa3*aa4,2),b2=rd(Math.sqrt(b1),2),b4=rd(aa5*Math.sqrt(2*aa3*aa4)/aa1,2);
   return{q:['A vehicle that skids can leave a mark on the road surface. This skid mark can be used to calculate the velocity of the vehicle at the start of the skid.',`At a test track, a car of mass ${aa1} kg crashed into the back of a stationary car of mass ${aa2} kg. The two cars skidded along the road together, leaving skid marks of length ${aa3} m.`,`The cars decelerated at ${aa4} m s⁻² and stopped at the end of the skid.`,
     {t:'a) What was the velocity of the two cars at the start of the skid?',m:3},{t:`b) Calculate the velocity at which the car of mass ${aa1} kg hit the stationary car.`,m:3},{t:'c) In practice, the velocity of the car is not exactly the same as calculated in b). Explain why.',m:2}],
   p:[['A','Velocity at the start of the skid',[suv(aa3,'?',0,'-'+aa4,'\\text{not needed}'),'$$v^2 = u^2 + 2as$$',`$$0 = u^2 + 2 \\times (-${aa4}) \\times ${aa3}$$`,`$$u^2 = ${b1}$$`,`$$u = ${b2}\\text{ m s}^{-1}$$`]],
@@ -61826,7 +61826,7 @@ return TD((()=>{
   p:[['A','Model answer',["(a) √h = 4 − u, so h = (4 − u)² and dh = −2(4 − u) du", "∫ −2(4 − u)/u du = ∫ (2 − 8/u) du = 2u − 8 ln|u| + c", "= 8 − 2√h − 8 ln|4 − √h| + c = −8 ln|4 − √h| − 2√h + k", "(b) Growth stops when √h = 4, so heights are less than 16 m (0 < h < 16)", "(c) ∫ dh/(4 − √h) = ∫ t^0.25/20 dt = t^1.25/25 + c", "t = 0, h = 1: c = −8 ln 3 − 2", "h = 12: −8 ln(4 − √12) − 2√12 = t^1.25/25 − 8 ln 3 − 2", "t^1.25 = 221.3, so t = 75.2 years"]]]};
 }},
 {id:'p_multiple',subj:'phys',name:'Physics Questions (Multiple)',sub:'79 multiple-choice exam questions',gen(){
-  const D=[["Strain = change in length ÷ original length", "Correct answer = B"], ["Force is a vector quantity - as is displacement", "Correct answer = B"], ["Horizontal velocity is constant - so either A or C", "Velocity starts as positive then instantaneously zero then negative", "Correct answer = C"], ["X is brittle - it has very little yield and rupture occurs with no noticeable rate in elongation", "Y is ductile - there is some plastic deformation after Hooke's Law has been obeyed. Hard materials resist plastic deformation", "Correct answer = A"], ["Resolving Vertically - downward force = W", "Upward force = 3T cosθ therefore 3T cosθ = W", "Correct answer = C"], ["Correct answer = C"], ["Conservation of energy mgh = ½mv²", "gh = ½v² therefore v = √2gh", "Correct answer = D"], ["Newton's 1st = a body remains at rest or constant speed unless acted upon by a force", "Newton's 3rd = when two bodies interact, they exert equal and opposite forces on each other", "Correct answer = D"], ["Work Done = Scalar (no direction just magnitude)", "Displacement = vector (direction and magnitude)", "Correct answer = B"], ["F=kx --> 2.5 = 4k --> k = 5/8", "F=5x/8 --> 10 = 5x/8  --> x = 16.", "Correct answer = C (an ADDITIONAL 12cm)"], ["The reaction has to be perpendicular to slope so either A or C", "C is incorrect as the Tension is too short (F + horizontal component of W)", "Correct answer = A"], ["u=0, s=? a=9.8 t = 1.6     s = ut + ½at²", "s = ½ x 9.8 x 1.6² --> s = 12.544", "Correct answer = B"], ["Both A & B are incorrect as the ball falls from rest (i.e. v = 0 at t = 0)", "C is not correct as the ball rebounds with a greater velocity than the velocity it hit the ground", "Correct answer = D"], ["A & B are incorrect as both time and volume are scalar", "C is incorrect because although velocity is a vector, speed is scalar", "Correct answer = D"], ["C&D are incorrect as they concern the circumference (i.e. distance travelled)", "A is not correct as it is only half the distance", "Correct answer = B"], ["v² = u² + 2as --> v² = 2 x 9.81 x 1.5 --> v² = 29.43", "KE = ½mv² --> KE = ½ x 0.04 x 29.43 --> KE = 0.5886", "Correct answer = D"], ["Constant velocity therefore all forces are in equilibrium", "Correct answer = B"], ["Using Pythagoras", "R = √4² + 3² therefore R = 5", "Correct answer = C"], ["h = 450sin25 (using trigonometry)", "Work done = mgh = 80 x g x 450sin25", "Correct answer = D"], ["Extension of M is the same as L - which is x", "Extension of N is the same as L and M", "Correct answer = D"], ["Acceleration is not a force", "Correct answer = D"], ["F = kx --> 5 = 25x --> x = 0.2m", "Two springs therefore extension = 0.1m", "Correct answer = A"], ["W.D. = F x d - the greatest work done is the force with greatest horizontal component", "cos(30) > cos (45) > cos(60)", "Correct answer = C"], ["Work Done is the area under a force / extension graph", "Not answer A as the area is greater than the projected triangle", "Correct answer = B"], ["Newton's 3rd = when two bodies interact, they exert equal and opposite forces on each other", "Correct answer = D"], ["work done is a scalar, velocity is a vector", "weight is a vector", "Correct answer = D"], ["brittle materials do not deform plastically, ductile materials deform under tension", "tough is about the energy required to fracture", "Correct answer = C"], ["a = (v - u) / t", "a = 30 / 7.5", "Correct answer = C"], ["A is not correct because Q has the same change in Egrav.", "Correct answer = B"], ["This object is decelerating because the gradient of the graph is decreasing.", "A & B are not correct because the object would be accelerating, D is not correct because there would be no change of velocity", "Correct answer = C"], ["Newton's 1st = a body remains at rest or constant speed unless acted upon by a force", "A is not correct because they are equal according to Newton’s third law, B is not correct because Nt > Nb due to the weight of the box.  D is not correct because Nt > Wt due to the weight of the box", "Correct answer = C"], ["C is correct because half the force is on each spring so the spring constant is doubled, which will halve the extension for a given load", "Correct answer = C"], ["The bubble is moving at constant velocity - therefore all forces are in equilibrium", "Resolving vertically: drag + weight = upthrust", "Correct answer = C"], ["The key part of the question is whilst braking... need to find the area under the graph from 1s", "½ x 5 x 15 = 37.5m", "Correct answer = A"], ["A = nano and giga, C = nano and mega, D = pico and mega", "Correct answer = B"], ["GPE = mgh - since maass and height are the same, GPE is the same - so either C or D are correct", "Power = Work Done ÷ time. Since student P has lower time, the power generated is higher", "Correct answer = C"], ["The initial velocity is in a downward direction - so displacement is negative from starting point", "D is incorrect as the displacement cannot instantaneously change position", "Correct answer = B"], ["the reading on the scales (assuming it is in newtons) = ma + mg. There is only a change in the reading as the lift starts its motion i.e. the reading goes from mg to mg + ma", "The reading will increase - B is incorrect as the reading increases from mg to mg + ma at the instant it starts to accelerate only (constant acceleration)", "Correct answer = A"], ["W is the force required to fracture the wire, X is the yield point (beyond this point, permananent deformation will occur", "Z is the limit of proportionality (the point beyond which Hooke's law is no longer true when stretching a material)", "Correct answer = A"], ["Acceleration of a velocity / time graph is the gradient of the line. The gradient of the line is negative - so this rules out A & C", "Gradient = Δy ÷ Δx = -15/2 = -7.5", "Correct answer = B"], ["Distance - not displacement - so area between the velocity line and x-axis", "½ x 2 x 15 + ½ x 2 x 15 = 30m", "Correct answer = C"], ["Perpendicular component of W is W cosθ", "As θ increases, cosθ decreases", "Correct answer = A"], ["F = kx therefore k = F/x", "k = 1.5/0.03 = 50", "Correct answer = D"], ["The horizontal component of velocity is constant as there are no external forces acting on it", "The only external forces acting is gravity in a vertical direction", "Correct answer = C"], ["A is incorrect since this graph shows a constant velocity, B is incorrect since the graph is plotted against distance, not time.", "D is incorrect since this shows an increasing acceleration. C is correct as it shows a constant acceleration for the constant resultant force.", "Correct answer = C"], ["power = work done / time. Work done = mgh", "power = 650 x 9.81 x 140 / 25 = 35708", "Correct answer = C"], ["Displacement = √6² + 6²", "Displacement = √72", "Correct answer = D"], ["Constant speed therefore resultant forces are in equilibrium - therefore horizontal forces in equilibrium", "Tp cosθ + Tq cos 2θ", "Correct answer = B"], ["Check the gradient is correct", "acceleration is the gradient of a velocity / time graph", "Correct answer = B"], ["Using SOH CAH TOA", "sin(22.6) = 5.5 / vel therefore vel = 5.5/sin22.6", "Correct answer = C"], ["Consider clockwise and anttclockwise moments around pivot", "Which arrangement has both in same direction (not in equilibrium)", "Correct answer = B"], ["Normal force acts up perpendicular to slope - rules out B and D", "Normal force is perpendicular to Force which acts up slope", "Correct answer = A"], ["GPE = mgh", "Notice weight is given (i.e. mg) - so just weight x height", "Correct answer = B"], ["SUVAT = s = ut + ½at²", "Note distance is in cm", "Correct answer = A"], ["Resultant Force: T = mg + D", "T - mg - D = ma", "Correct answer = D"], ["Resolve perpendicular to lever & moment = perdicular force x distance", "Perpendicular force = Wcosθ", "Correct answer = B"], ["From formula sheet T = 2π/ω therefore ω = 2π/T", "T = time for one complete oscillation = 1/50 therefore ω = 2π x 50", "Correct answer = D"], ["Conservation of momentum", "Momentum before = 0.5 x 2 + -1 x 1 = 0", "Correct answer = A"], ["Correct answer is A", "C & D are not correct as the velocity must switch sign when ball rebounds", "B is not correct as rebound velocity will be about 0.7 x initial velocity"], ["Correct answer is A", "The other diagrams are not showing forces in equilibrium"], ["Correct answer is B", "Work done = power x time (5.2 x 1.1)", "Change in energy is 0.4 - so work done against resistive forces = 5.2 x 1.1 - 0.4"], ["Correct answer is A", "Angular Velocity = 5 x 2π/20"], ["Correct answer is D", "mg - r = ma"], ["Correct answer is B", "According to m/s the others are correct equations in vertical plane"], ["Correct answer is B", "gravitational force is equal to centripetal force, so the velocity is independent of the mass of the satellite"], ["Correct answer is C", "A & B are incorrect because the atomic mass number must decrease by 16, which corresponds to 4 alpha decays", "D is not correct because the atomic number would decrease by 8 due to alpha decay, then increase by 6 due to beta decay"], ["Correct answer is D", "elastic strain energy is equal to ½F²/k"], ["Correct answer is B", "A is not correct because the initial gradient is not zero. The acceleration at the start is zero, so the velocity graph must have an initial gradient of zero", "C is not correct because the initial gradient is not zero", "D is not correct because the velocity in the first quarter cycle is decreasing"], ["Correct answer is D", "doubling the force and the length whilst halving the diameter leads to an increase by a factor of 16"], ["Correct answer is D", "A&B - car keeps moving with centripetal motion", "C - car keeps moving with circular motion"], ["Correct answer is D", "efficiency = useful output/input = 40/44"], ["Correct answer is D", "A is not the correct answer, as change in momentum is the same.", "B is not the correct answer, as change in velocity is the same.", "C is not the correct answer, as force decreases."], ["Correct answer is B", "the gradient of the velocity graph must increase."], ["Correct answer is B", "A is not correct as Ek = 0 when x = amplitude", "C and D are not correct as Ek is a scalar quantity"], ["Correct answer is B", "Q moves faster than P as it has a smaller mass and they have the same magnitude of momentum."], ["Correct answer is A", "the only force on the ball is weight"], ["Correct answer is C", "√(2 x 9.81 x 0.83) + 1.72² from combining the vertical velocity from v² = u² + 2as and horizontal velocity of the ball"], ["Correct answer is C", "W s: from P = ΔE/t, energy = power × time, so 1 J = 1 W s", "A is not correct because this answer is the unit of force x time", "B is not correct because this answer is the unit of force", "D is not correct because this answer is the unit of momentum"], ["Correct answer is A The v-t graph is a graph of the gradient of the s-t graph.", "B is not correct because this answer shows a decreasing positive velocity, followed by an increasing negative velocity", "C is not correct because this answer shows a constant positive velocity followed by a constant negative velocity then an increasing Negative velocity", "D is not correct because this answer shows a velocity of zero, then an infinite velocity, followed by a velocity of zero again."]];
+  const D=[["Strain = change in length ÷ original length", "Correct answer = B"], ["Force is a vector quantity - as is displacement", "Correct answer = B"], ["Horizontal velocity is constant - so either A or C", "Velocity starts as positive then instantaneously zero then negative", "Correct answer = C"], ["X is brittle - it has very little yield and rupture occurs with no noticeable rate in elongation", "Y is ductile - there is some plastic deformation after Hooke's Law has been obeyed. Hard materials resist plastic deformation", "Correct answer = A"], ["Resolving Vertically - downward force = W", "Upward force = 3T cosθ therefore 3T cosθ = W", "Correct answer = C"], ["Correct answer = C"], ["Conservation of energy mgh = ½mv²", "gh = ½v² therefore v = √2gh", "Correct answer = D"], ["Newton's 1st = a body remains at rest or constant speed unless acted upon by a force", "Newton's 3rd = when two bodies interact, they exert equal and opposite forces on each other", "Correct answer = D"], ["Work Done = Scalar (no direction just magnitude)", "Displacement = vector (direction and magnitude)", "Correct answer = B"], ["F=kx --> 2.5 = 4k --> k = 5/8", "F=5x/8 --> 10 = 5x/8  --> x = 16.", "Correct answer = C (an ADDITIONAL 12cm)"], ["The reaction has to be perpendicular to slope so either A or C", "C is incorrect as the Tension is too short (F + horizontal component of W)", "Correct answer = A"], ["u=0, s=? a=9.8 t = 1.6     s = ut + ½at²", "s = ½ x 9.8 x 1.6² --> s = 12.544", "Correct answer = B"], ["Both A & B are incorrect as the ball falls from rest (i.e. v = 0 at t = 0)", "C is not correct as the ball rebounds with a greater velocity than the velocity it hit the ground", "Correct answer = D"], ["A & B are incorrect as both time and volume are scalar", "C is incorrect because although velocity is a vector, speed is scalar", "Correct answer = D"], ["C&D are incorrect as they concern the circumference (i.e. distance travelled)", "A is not correct as it is only half the distance", "Correct answer = B"], ["v² = u² + 2as --> v² = 2 x 9.81 x 1.5 --> v² = 29.43", "KE = ½mv² --> KE = ½ x 0.04 x 29.43 --> KE = 0.5886", "Correct answer = D"], ["Constant velocity therefore all forces are in equilibrium", "Correct answer = B"], ["Using Pythagoras", "R = √4² + 3² therefore R = 5", "Correct answer = C"], ["h = 450sin25 (using trigonometry)", "Work done = mgh = 80 x g x 450sin25", "Correct answer = D"], ["Extension of M is the same as L - which is x", "Extension of N is the same as L and M", "Correct answer = D"], ["Acceleration is not a force", "Correct answer = D"], ["F = kx --> 5 = 25x --> x = 0.2m", "Two springs therefore extension = 0.1m", "Correct answer = A"], ["W.D. = F x d - the greatest work done is the force with greatest horizontal component", "cos(30) > cos (45) > cos(60)", "Correct answer = C"], ["Work Done is the area under a force / extension graph", "Not answer A as the area is greater than the projected triangle", "Correct answer = B"], ["Newton's 3rd = when two bodies interact, they exert equal and opposite forces on each other", "Correct answer = D"], ["work done is a scalar, velocity is a vector", "weight is a vector", "Correct answer = D"], ["brittle materials do not deform plastically, ductile materials deform under tension", "tough is about the energy required to fracture", "Correct answer = C"], ["a = (v - u) / t", "a = 30 / 7.5", "Correct answer = C"], ["A is not correct because Q has the same change in Egrav.", "Correct answer = B"], ["This object is decelerating because the gradient of the graph is decreasing.", "A & B are not correct because the object would be accelerating, D is not correct because there would be no change of velocity", "Correct answer = C"], ["Newton's 1st = a body remains at rest or constant speed unless acted upon by a force", "A is not correct because they are equal according to Newton’s third law, B is not correct because Nt > Nb due to the weight of the box.  D is not correct because Nt > Wt due to the weight of the box", "Correct answer = C"], ["C is correct because half the force is on each spring so the spring constant is doubled, which will halve the extension for a given load", "Correct answer = C"], ["The bubble is moving at constant velocity - therefore all forces are in equilibrium", "Resolving vertically: drag + weight = upthrust", "Correct answer = C"], ["The key part of the question is whilst braking... need to find the area under the graph from 1s", "½ x 5 x 15 = 37.5m", "Correct answer = A"], ["A = nano and giga, C = nano and mega, D = pico and mega", "Correct answer = B"], ["GPE = mgh - since maass and height are the same, GPE is the same - so either C or D are correct", "Power = Work Done ÷ time. Since student P has lower time, the power generated is higher", "Correct answer = C"], ["The initial velocity is in a downward direction - so displacement is negative from starting point", "D is incorrect as the displacement cannot instantaneously change position", "Correct answer = B"], ["the reading on the scales (assuming it is in newtons) = ma + mg. There is only a change in the reading as the lift starts its motion i.e. the reading goes from mg to mg + ma", "The reading will increase - B is incorrect as the reading increases from mg to mg + ma at the instant it starts to accelerate only (constant acceleration)", "Correct answer = A"], ["W is the force required to fracture the wire, X is the yield point (beyond this point, permananent deformation will occur", "Z is the limit of proportionality (the point beyond which Hooke's law is no longer true when stretching a material)", "Correct answer = A"], ["Acceleration of a velocity / time graph is the gradient of the line. The gradient of the line is negative - so this rules out A & C", "Gradient = Δy ÷ Δx = -15/2 = -7.5", "Correct answer = B"], ["Distance - not displacement - so area between the velocity line and x-axis", "½ x 2 x 15 + ½ x 2 x 15 = 30m", "Correct answer = C"], ["Perpendicular component of W is W cosθ", "As θ increases, cosθ decreases", "Correct answer = A"], ["F = kx therefore k = F/x", "k = 1.5/0.03 = 50", "Correct answer = D"], ["The horizontal component of velocity is constant as there are no external forces acting on it", "The only external forces acting is gravity in a vertical direction", "Correct answer = C"], ["A is incorrect since this graph shows a constant velocity, B is incorrect since the graph is plotted against distance, not time.", "D is incorrect since this shows an increasing acceleration. C is correct as it shows a constant acceleration for the constant resultant force.", "Correct answer = C"], ["power = work done / time. Work done = mgh", "power = 650 x 9.81 x 140 / 25 = 35708", "Correct answer = C"], ["Displacement = √6² + 6²", "Displacement = √72", "Correct answer = D"], ["Constant speed therefore resultant forces are in equilibrium - therefore horizontal forces in equilibrium", "Tp cosθ + Tq cos 2θ", "Correct answer = B"], ["Check the gradient is correct", "acceleration is the gradient of a velocity / time graph", "Correct answer = B"], ["Using SOH CAH TOA", "sin(22.6) = 5.5 / vel therefore vel = 5.5/sin22.6", "Correct answer = C"], ["Consider clockwise and anttclockwise moments around pivot", "Which arrangement has both in same direction (not in equilibrium)", "Correct answer = B"], ["Normal force acts up perpendicular to slope - rules out B and D", "Normal force is perpendicular to Force which acts up slope", "Correct answer = A"], ["GPE = mgh", "Notice weight is given (i.e. mg) - so just weight x height", "Correct answer = B"], ["SUVAT = s = ut + ½at²", "Note distance is in cm", "Correct answer = A"], ["Resultant Force: T = mg + D", "T - mg - D = ma", "Correct answer = D"], ["Resolve perpendicular to lever & moment = perdicular force x distance", "Perpendicular force = Wcosθ", "Correct answer = B"], ["From formula sheet T = 2π/ω therefore ω = 2π/T", "T = time for one complete oscillation = 1/50 therefore ω = 2π x 50", "Correct answer = D"], ["Conservation of momentum", "Momentum before = 0.5 x 2 + (−1) x 1 = 0", "Correct answer = A"], ["Correct answer is A", "C & D are not correct as the velocity must switch sign when ball rebounds", "B is not correct as rebound velocity will be about 0.7 x initial velocity"], ["Correct answer is A", "The other diagrams are not showing forces in equilibrium"], ["Correct answer is B", "Work done = power x time (5.2 x 1.1)", "Change in energy is 0.4 - so work done against resistive forces = 5.2 x 1.1 - 0.4"], ["Correct answer is A", "Angular Velocity = 5 x 2π/20"], ["Correct answer is D", "mg - r = ma"], ["Correct answer is B", "According to m/s the others are correct equations in vertical plane"], ["Correct answer is B", "gravitational force is equal to centripetal force, so the velocity is independent of the mass of the satellite"], ["Correct answer is C", "A & B are incorrect because the atomic mass number must decrease by 16, which corresponds to 4 alpha decays", "D is not correct because the atomic number would decrease by 8 due to alpha decay, then increase by 6 due to beta decay"], ["Correct answer is D", "elastic strain energy is equal to ½F²/k"], ["Correct answer is B", "A is not correct because the initial gradient is not zero. The acceleration at the start is zero, so the velocity graph must have an initial gradient of zero", "C is not correct because the initial gradient is not zero", "D is not correct because the velocity in the first quarter cycle is decreasing"], ["Correct answer is D", "doubling the force and the length whilst halving the diameter leads to an increase by a factor of 16"], ["Correct answer is D", "A&B - car keeps moving with centripetal motion", "C - car keeps moving with circular motion"], ["Correct answer is D", "efficiency = useful output/input = 40/44"], ["Correct answer is D", "A is not the correct answer, as change in momentum is the same.", "B is not the correct answer, as change in velocity is the same.", "C is not the correct answer, as force decreases."], ["Correct answer is B", "the gradient of the velocity graph must increase."], ["Correct answer is B", "A is not correct as Ek = 0 when x = amplitude", "C and D are not correct as Ek is a scalar quantity"], ["Correct answer is B", "Q moves faster than P as it has a smaller mass and they have the same magnitude of momentum."], ["Correct answer is A", "the only force on the ball is weight"], ["Correct answer is C", "√(2 x 9.81 x 0.83) + 1.72² from combining the vertical velocity from v² = u² + 2as and horizontal velocity of the ball"], ["Correct answer is C", "W s: from P = ΔE/t, energy = power × time, so 1 J = 1 W s", "A is not correct because this answer is the unit of force x time", "B is not correct because this answer is the unit of force", "D is not correct because this answer is the unit of momentum"], ["Correct answer is A The v-t graph is a graph of the gradient of the s-t graph.", "B is not correct because this answer shows a decreasing positive velocity, followed by an increasing negative velocity", "C is not correct because this answer shows a constant positive velocity followed by a constant negative velocity then an increasing Negative velocity", "D is not correct because this answer shows a velocity of zero, then an infinite velocity, followed by a velocity of zero again."]];
   const n=R(D.length)+1,L=D[n-1],ai=L.findIndex(x=>/^Correct answer (=|is) [A-D]/.test(x)),ans=L[ai].replace(/^Correct answer (=|is) /,''),rest=L.filter((_,i)=>i!==ai);
   const src=(typeof MCQ==='object'&&MCQ[n])||('mcq/q'+n+'.webp');
   return{q:[`Multiple-choice question ${n} of ${D.length}`,{html:`<img src="${src}" alt="Multiple-choice question ${n}" style="max-width:100%;background:#fff;border-radius:6px;padding:6px">`},'Choose A, B, C or D. (1 mark)'],
@@ -61846,7 +61846,7 @@ return TD((()=>{
   const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
 
   const [nm,A,Z,mnuc]=Pick(['helium-4',4,2,4.001506],['carbon-12',12,6,11.996709],['oxygen-16',16,8,15.990526],['iron-56',56,26,55.920663],['uranium-235',235,92,234.993422]),mp=1.007276,mnn=1.008665,N=A-Z,tot=Z*mp+N*mnn,dm=tot-mnuc,BE=dm*931.5,be=BE/A;
-  return{q:[`The mass of a ${nm} nucleus is ${mnuc} u. (proton mass = 1.007276 u, neutron mass = 1.008665 u, 1 u = 931.5 MeV/c² = 1.66 × 10⁻²⁷ kg)`,
+  return{q:[`The mass of ${/^[aeiou]/.test(nm)?'an':'a'} ${nm} nucleus is ${mnuc} u. (proton mass = 1.007276 u, neutron mass = 1.008665 u, 1 u = 931.5 MeV/c² = 1.66 × 10⁻²⁷ kg)`,
    {t:'a) State the numbers of protons and neutrons in the nucleus.',m:1},
    {t:'b) Calculate the mass defect.',m:2},
    {t:'c) Calculate the binding energy in MeV and in joules.',m:2},
@@ -61922,7 +61922,7 @@ return TD((()=>{
   const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
   const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
 
-  const k=Pick(1,1,2,5,0.5,10),Lum=3.83e26*k,c=3.00e8,dm=Lum/(c*c),Q=26.7*1.6e-13,n=Lum/Q,Msun=1.99e30*Math.pow(k,0.28),yrs=1e10;
+  const k=Pick(1,1,2,5,0.5,10),Lum=P(3.83e26*k,3),c=3.00e8,dm=Lum/(c*c),Q=26.7*1.6e-13,n=Lum/Q,Msun=P(1.99e30*Math.pow(k,0.28),3),yrs=1e10;
   return{q:[`A star has a luminosity (power output) of ${Sci(Lum,3)} W. Its energy comes from fusing hydrogen into helium; each complete reaction releases 26.7 MeV. (c = 3.00 × 10⁸ m s⁻¹, 1 MeV = 1.60 × 10⁻¹³ J)`,
    {t:'a) Calculate the mass converted into energy each second.',m:2},
    {t:'b) Calculate the number of fusion reactions each second.',m:2},
@@ -62218,7 +62218,7 @@ return TD((()=>{
   const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
   const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
 
-  const h=6.63e-34,[met,phi]=Pick(['sodium',2.28],['potassium',2.30],['calcium',2.87],['zinc',4.30],['caesium',2.10]),f1=RS(0.7,1.0,0.05)*1e15*(phi>4?1.3:1),f2=f1+RS(0.3,0.6,0.05)*1e15,K1=P((h*f1-phi*QE)/QE,3),K2=P((h*f2-phi*QE)/QE,3),hc=(K2-K1)*QE/(f2-f1),phic=hc*f1/QE-K1,f0=phic*QE/hc;
+  const h=6.63e-34,[met,phi]=Pick(['sodium',2.28],['potassium',2.30],['calcium',2.87],['zinc',4.30],['caesium',2.10]),f1=P(phi*QE/h*RS(1.15,1.6,0.05),2),f2=f1+RS(0.3,0.6,0.05)*1e15,K1=P((h*f1-phi*QE)/QE,3),K2=P((h*f2-phi*QE)/QE,3),hc=(K2-K1)*QE/(f2-f1),phic=hc*f1/QE-K1,f0=phic*QE/hc;
   return{q:[`Light of different frequencies falls on a ${met} surface. At ${Sci(f1,3)} Hz the maximum kinetic energy of the photoelectrons is ${K1} eV; at ${Sci(f2,3)} Hz it is ${K2} eV. (e = 1.60 × 10⁻¹⁹ C)`,
    {t:'a) Use the two points to find the gradient of a graph of maximum kinetic energy (in J) against frequency, and state what it represents.',m:3},
    {t:'b) Calculate the work function in eV.',m:2},
@@ -62337,9 +62337,9 @@ return TD((()=>{
 {id:'p_pp12q1moments',subj:'phys',name:'Moments 12',sub:'Past paper: boy standing on a beam on two supports',gen(){
   let a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11;
   do{a1=R(10)+15;a2=(R(20)+40)/10;a3=(R(10)+10)/10;a4=(R(5)+2)/10;a5=R(10)+55;a6=(R(10)+25)/10;
-    a7=rd(a2-a4-a3,1);a8=rd(a2-a6-a4,1);a9=rd(a2/2-a4,1);a10=rd(a2/2-a3,1);a11=rd(a6-a3,1);
+    a7=rd(a2-a4-a3,2);a8=rd(a2-a6-a4,2);a9=rd(a2/2-a4,2);a10=rd(a2/2-a3,2);a11=rd(a6-a3,2);
   }while(a8<=0); // P must lie between C and D
-  const b1=rd((a8*a5+a9*a1)/a7,1),b2=+nf(a1+a5-b1),b3=+nf(a10*a1),b4=rd(b3/a5,2),b5=rd(a11+b4,2);
+  const b1=rd((a8*a5+a9*a1)/a7,2),b2=+nf(a1+a5-b1),b3=+nf(a10*a1),b4=rd(b3/a5,2),b5=rd(a11+b4,2);
   const S=280/a2,x0=20,y=80,X=d=>x0+d*S,C=X(a3),D=X(a2-a4),P=X(a6);
   const pic=svgWrap([0,0,320,165],`<line x1="${x0}" y1="${y}" x2="${X(a2)}" y2="${y}" stroke="currentColor" stroke-width="4"/><line x1="${C}" y1="${y}" x2="${C}" y2="${y+40}" stroke="currentColor" stroke-width="2"/><line x1="${D}" y1="${y}" x2="${D}" y2="${y+40}" stroke="currentColor" stroke-width="2"/><line x1="10" y1="${y+40}" x2="310" y2="${y+40}" stroke="currentColor" stroke-width="1.5"/>
   <circle cx="${P}" cy="${y-36}" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M${P} ${y-31} L${P} ${y-15} M${P-7} ${y-25} L${P+7} ${y-25} M${P} ${y-15} L${P-6} ${y-2} M${P} ${y-15} L${P+6} ${y-2}" stroke="currentColor" stroke-width="1.6" fill="none"/>
@@ -62351,7 +62351,7 @@ return TD((()=>{
      ['B','Greatest distance',['When the beam is about to tilt about C, the reaction at D is zero. Let X be the boy\'s position, a distance CX from C towards A.','Taking moments about C:',`$$${a10}\\times${a1}g = ${a5}g\\times CX$$`,`$$CX = \\frac{${b3}}{${a5}} = ${b4}\\text{ m}$$`,`$$\\text{Distance from P} = ${b4} + ${a11} = ${b5}\\text{ m}$$`,`(${a11} m is the distance from P to C.)`]]]};
 }},
 {id:'p_pp12q2suvat',subj:'phys',name:'SUVAT 20',sub:'Past paper 12 Q2: motorcyclist overtakes a cyclist',gen(){
-  const a1=(R(10)+15)/10,a2=(R(20)+30)/10,a3=(R(10)+40)/10,a4=nf(a1*a2),a5=rd(0.5*a4*a2,3),a6=rd(a3/2,1);
+  const a1=(R(10)+15)/10,a2=(R(20)+30)/10,a3=(R(10)+40)/10,a4=nf(a1*a2),a5=rd(0.5*a4*a2,3),a6=nf(a3/2);
   const b2=Math.sqrt(a4*a4+4*a6*a5),b3=rd((+a4+b2)/(2*a6),1),b4=rd((+a4-b2)/(2*a6),1);
   const tE=a2+b3,vM=a3*b3,vmax=Math.max(vM,a4),X=t=>40+t*250/tE,Y=v=>170-v*140/vmax;
   const g=svgWrap([0,0,380,200],`<g stroke="currentColor" fill="none" stroke-width="1.8"><line x1="40" y1="170" x2="350" y2="170"/><line x1="40" y1="178" x2="40" y2="12"/><path d="M346 166 L354 170 L346 174 M36 16 L40 8 L44 16"/><polyline points="40,170 ${X(a2)},${Y(a4)} 320,${Y(a4)}" stroke-width="2.4"/><line x1="${X(a2)}" y1="170" x2="${X(tE)}" y2="${Y(vM)}" stroke-width="2.4"/></g><g stroke="currentColor" stroke-dasharray="5 4"><line x1="40" y1="${Y(a4)}" x2="${X(a2)}" y2="${Y(a4)}"/><line x1="${X(a2)}" y1="${Y(a4)}" x2="${X(a2)}" y2="170"/><line x1="${X(tE)}" y1="${Y(vM)}" x2="${X(tE)}" y2="170"/></g>
@@ -62446,8 +62446,8 @@ return TD((()=>{
      ['C','Speeds',['At the highest point the vertical velocity is 0, so the speed is the horizontal component:',`$$v = ${aa1}\\cos ${aa2}^\\circ = ${b10}\\text{ m s}^{-1}$$`,'When it lands, the horizontal component is still the same. Vertically, v = u + at:',`$$v_{\\uparrow} = ${aa1}\\sin ${aa2}^\\circ - 9.8\\times${b6} = ${b11}\\text{ m s}^{-1}$$`,`$$\\text{speed} = \\sqrt{${b12}^2 + (${b11})^2} = ${b14}\\text{ m s}^{-1}$$`]]]};
 }},
 {id:'p_project1',subj:'phys',name:'Projectiles 1',sub:'Long jump: time, distance and a lower landing',gen(){
-  const aa1=(R(20)+70)/10,aa2=(R(10)+25)/10,aa3=(R(4)+3)*10,aa4=aa3/100,b2=rd(aa2/4.9,2),b4=rd(aa1*b2,2);
-  const c2=Math.sqrt(aa2*aa2+4*4.9*aa4),c5=rd((aa2+c2)/9.8,3),c6=rd((aa2-c2)/9.8,3),c8=rd(aa1*c5,3),c9=rd(c8-b4,3);
+  const aa1=(R(20)+70)/10,aa2=(R(10)+25)/10,aa3=(R(4)+3)*10,aa4=aa3/100,b2=rd(aa2/4.9,3),b4=rd(aa1*aa2/4.9,2);
+  const c2=Math.sqrt(aa2*aa2+4*4.9*aa4),c5=rd((aa2+c2)/9.8,3),c6=rd((aa2-c2)/9.8,3),c8=rd(aa1*c5,3),c9=rd(aa1*(aa2+c2)/9.8-aa1*aa2/4.9,3);
   return{q:['An athlete performs a long jump.',`At take-off the athlete's horizontal speed is ${aa1} m s⁻¹ and vertical speed is ${aa2} m s⁻¹.`,"a) Find the total time the athlete spends in the air. Assume the centre of gravity is at the same height at take-off and landing.",'b) Calculate the horizontal distance jumped.',`c) In reality, on landing the centre of gravity is ${aa3} cm lower than at take-off. Calculate the extra horizontal distance this lets the athlete jump.`],
   p:[['A','Time in the air',['Vertically, s = 0 on landing:','$$s = ut + \\tfrac12at^2$$',`$$0 = ${aa2}t - 4.9t^2 = t(${aa2} - 4.9t)$$`,`$$t = 0 \\text{ or } t = ${aa2}\\div 4.9 = ${b2}\\text{ s}$$`]],
      ['B','Horizontal distance',[`$$s = ut = ${aa1}\\times${b2} = ${b4}\\text{ m}$$`]],
@@ -62464,7 +62464,7 @@ return TD((()=>{
   p:[['A','Find U',[`Vertically: s = ${aa5}, u = U sin ${aa1}°, a = −10:`,`$$${aa5} = U\\sin ${aa1}^\\circ\\,t - 5t^2$$`,`Horizontally: s = ${aa2}, u = U cos ${aa1}°, a = 0:`,`$$${aa2} = U\\cos ${aa1}^\\circ\\,t \\;\\Rightarrow\\; t = \\frac{${aa2}}{U\\cos ${aa1}^\\circ}$$`,'Substitute for t:',`$$${aa5} = ${aa2}\\tan ${aa1}^\\circ - \\frac{${aa6}}{(U\\cos ${aa1}^\\circ)^2}$$`,`$$\\frac{${aa6}}{(U\\cos ${aa1}^\\circ)^2} = ${aa2}\\tan ${aa1}^\\circ - ${aa5} = ${b4}$$`,`$$(U\\cos ${aa1}^\\circ)^2 = ${aa6}\\div${b4} = ${b5}$$`,`$$U\\cos ${aa1}^\\circ = ${b6}$$`,`$$U = ${b8}\\text{ m s}^{-1}$$`]]]};
 }},
 {id:'p_project12',subj:'phys',name:'Projectiles 12',sub:'Dropping a crate from an aircraft',gen(){
-  const a1=R(20)+85,a2=R(10)+30,a3=(R(15)+55)/10,b1=rd(a2*a2/19.6,1),b2=rd(a2/9.8,1),b3=rd(a1*b2,1);
+  const a1=R(20)+85,a2=R(10)+30,a3=(R(15)+55)/10,b1=rd(a2*a2/19.6,1),b2=rd(a2/9.8,2),b3=rd(a1*a2/9.8,1);
   const pic=svgWrap([0,0,320,150],`<line x1="10" y1="135" x2="310" y2="135" stroke="currentColor" stroke-width="2"/><path d="M30 25 L90 25 L100 18 L104 25 L110 28 L90 32 L35 32 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="115" y1="28" x2="150" y2="28"/><path d="M145 24 L155 28 L145 32 Z"/></g><text x="160" y="32" font-size="12">${a1} m s⁻¹</text><text x="60" y="48">P</text><circle cx="65" cy="36" r="3" fill="currentColor"/><text x="66" y="150">R</text><text x="250" y="150">Q</text><line x1="65" y1="40" x2="65" y2="135" stroke="currentColor" stroke-dasharray="3 3"/>`);
   let d='';for(let i=0;i<=30;i++){const x=i/30;d+=(i?'L':'M')+(40+x*220)+' '+(20+x*x*100)}
   const path=svgWrap([0,0,300,140],`<line x1="10" y1="122" x2="290" y2="122" stroke="currentColor" stroke-width="2"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/><text x="34" y="16">P</text><text x="258" y="138">Q</text>`);
@@ -62551,7 +62551,7 @@ return TD((()=>{
 }},
 {id:'p_project7',subj:'phys',name:'Projectiles 7',sub:'Golf ball landing on a raised surface',gen(){
   const aa1=(R(100)+250)/10,aa2=R(10)+58,aa3=(R(20)+30)/10,t=aa2*Math.PI/180,b4=aa1*Math.sin(t),b8=Math.sqrt(b4*b4-4*4.9*aa3);
-  const c3=rd((b4-b8)/9.8,2),c4=rd((b4+b8)/9.8,2),c6=rd(Math.cos(t)*aa1*c4,2),c8=rd(b4-9.8*c4,2),c9=rd(aa1*Math.cos(t),2),c12=rd(Math.sqrt(c8*c8+c9*c9),1);
+  const c3=rd((b4-b8)/9.8,2),c4=rd((b4+b8)/9.8,2),c6=rd(Math.cos(t)*aa1*(b4+b8)/9.8,2),c8=rd(b4-9.8*c4,2),c9=rd(aa1*Math.cos(t),2),c12=rd(Math.sqrt(c8*c8+c9*c9),1);
   const T=(b4+b8)/9.8,ux=aa1*Math.cos(t),H=b4*b4/19.6,sx=240/(ux*T),sy=110/H;let d='';for(let i=0;i<=40;i++){const tt=T*i/40;d+=(i?'L':'M')+(30+ux*tt*sx)+' '+(145-(b4*tt-4.9*tt*tt)*sy)}
   const lx=30+ux*((b4-b8)/9.8)*sx,ly=145-aa3*sy;
   const pic=svgWrap([0,0,320,160],`<path d="M10 145 L${lx+20} 145 L${lx+20} ${ly} L310 ${ly}" fill="none" stroke="currentColor" stroke-width="2"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="30" y1="145" x2="${30+40*Math.cos(t)}" y2="${145-40*Math.sin(t)}" stroke="currentColor" stroke-width="2"/>
@@ -62919,7 +62919,7 @@ return TD((()=>{
 }},
 {id:'p_shm1',subj:'phys',name:'SHM 1',sub:'Simple pendulum and a garden swing',gen(){
   const a1=R(10)+10,a2=R(20)+35,a3=(R(10)+20)*10,a4=R(15)+15,h=a3/1000;
-  const b1=rd(a2/a1,1),b2=rd(b1*b1*9.81/(4*Math.PI*Math.PI),2),b3=rd(a4*9.81*h,2),b4=rd(Math.sqrt(2*b3/a4),2);
+  const b1=rd(a2/a1,3),b2=rd((a2/a1)**2*9.81/(4*Math.PI*Math.PI),2),b3=rd(a4*9.81*h,2),b4=rd(Math.sqrt(2*b3/a4),2);
   const swing=svgWrap([0,0,300,170],`<g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 160 L150 12 L240 160"/><line x1="95" y1="100" x2="205" y2="100"/></g><line x1="150" y1="14" x2="208" y2="112" stroke="currentColor" stroke-width="1.4"/><rect x="196" y="110" width="26" height="6" fill="currentColor" transform="rotate(-30 208 112)"/><circle cx="210" cy="86" r="7" fill="currentColor" opacity=".6"/><path d="M50 120 Q150 170 250 120" fill="none" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/><rect x="20" y="160" width="260" height="6" fill="currentColor" opacity=".3"/>`);
   const W=300,H=150,x0=30,y0=125,w=250,hh=90;
   let d='';for(let i=0;i<=80;i++){const t=i/80;d+=(i?'L':'M')+(x0+w*t).toFixed(1)+' '+(y0-hh*Math.sin(2*Math.PI*t)**2).toFixed(1)+' ';}
@@ -63020,12 +63020,12 @@ return TD((()=>{
   const m=RS(0.2,2.0,0.1),k=RS(20,200,10),A=RS(2,10,1)/100,w=Math.sqrt(k/m),Et=0.5*k*A*A,fr=Pick(0.25,0.5,0.6,0.8),x=fr*A,Ep=0.5*k*x*x,Ek=Et-Ep,v=Math.sqrt(2*Ek/m);
   return{q:[`A trolley of mass ${F(m,1)} kg is held between two springs on a horizontal track. The combined stiffness of the springs is ${k} N m⁻¹. It is displaced by ${F(A*100,0)} cm and released, and oscillates with simple harmonic motion. Ignore friction.`,
    {t:'a) Calculate the total energy of the oscillation.',m:2},
-   {t:`b) Calculate the potential energy and the kinetic energy when the displacement is ${F(x*100,1)} cm.`,m:2},
+   {t:`b) Calculate the potential energy and the kinetic energy when the displacement is ${F(x*100,2)} cm.`,m:2},
    {t:'c) Calculate the speed of the trolley at this displacement.',m:2},
    {t:'d) Describe how the kinetic energy and the potential energy change during one complete oscillation.',m:2},
    {t:'e) Friction is now present. Describe and explain how the motion changes.',m:2}],
   p:[['A','Total energy',['Total energy = elastic energy at maximum displacement: $E = \\tfrac12kA^2$ (1)',`$E = \\tfrac12\\times ${k}\\times ${F(A,2)}^2 = ${L(Et,3)}\\text{ J}$ (1)`]],
-     ['B','Energies at x = '+F(x*100,1)+' cm',[`$E_p = \\tfrac12kx^2 = \\tfrac12\\times ${k}\\times ${F(x,3)}^2 = ${L(Ep,3)}\\text{ J}$ (1)`,`$E_k = ${L(Et,3)} - ${L(Ep,3)} = ${L(Ek,3)}\\text{ J}$ (1)`]],
+     ['B','Energies at x = '+F(x*100,2)+' cm',[`$E_p = \\tfrac12kx^2 = \\tfrac12\\times ${k}\\times ${F(x,4)}^2 = ${L(Ep,3)}\\text{ J}$ (1)`,`$E_k = ${L(Et,3)} - ${L(Ep,3)} = ${L(Ek,3)}\\text{ J}$ (1)`]],
      ['C','Speed',['$E_k = \\tfrac12mv^2$ (1)',`$v = \\sqrt{\\dfrac{2\\times ${L(Ek,3)}}{${F(m,1)}}} = ${L(v,3)}\\text{ m s}^{-1}$ (1)`]],
      ['D','Energy changes',['Kinetic energy is maximum at the equilibrium position and zero at maximum displacement; potential energy is the opposite (1)','The total stays constant, and each energy reaches its maximum twice per oscillation (1)']],
      ['E','With friction',['The motion is damped: the amplitude decreases over time (1)','Work is done against friction, so energy is transferred from the oscillator to the surroundings (thermal energy) (1)']],
@@ -63095,7 +63095,7 @@ return TD((()=>{
   const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
   const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
 
-  const T=RS(3000,25000,500),rr=Pick(0.01,0.5,1,2,5,20,100)*RS(0.8,1.2,0.1),r=rr*6.96e8,s=5.67e-8,Lum=4*Math.PI*r*r*s*T**4,Ls=3.83e26,L2=Lum*RS(2,10,1);
+  const T=RS(3000,25000,500),rr=Pick(0.01,0.5,1,2,5,20,100)*RS(0.8,1.2,0.1),r=P(rr*6.96e8,3),s=5.67e-8,Lum=4*Math.PI*r*r*s*T**4,Ls=3.83e26,L2=P(Lum*RS(2,10,1),3);
   return{q:[`A star has a surface temperature of ${T} K and a radius of ${Sci(r,3)} m. (σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴, luminosity of the Sun = 3.83 × 10²⁶ W)`,
    {t:'a) Calculate the luminosity of the star.',m:2},
    {t:'b) Express this as a multiple of the luminosity of the Sun.',m:1},
@@ -63457,7 +63457,7 @@ return TD((()=>{
      ['B','Distance PQ',[suv('?',aa2,b1,aa5,aa6),'$$s = \\tfrac{1}{2}(u + v)t$$',`$$s = \\tfrac{1}{2}(${aa2} + ${b1}) \\times ${aa6}$$`,`$$s = ${b2}\\text{ m}$$`]]]};
 }},
 {id:'p_suvat13',subj:'phys',name:'SUVAT 13',sub:'Time above a point B: find its height h',gen(){
-  const aa1=R(10)+27,aa2=(R(10)+20)/10,aa3=nf(aa2/2),b1=rd(aa1/9.8,2),b2=rd(b1-aa3,2),b3=rd(aa1*b2-4.9*b2*b2,2);
+  const aa1=R(10)+27,aa2=(R(10)+20)/10,aa3=nf(aa2/2),b1=rd(aa1/9.8,3),b2=rd(aa1/9.8-aa3,3),b3=rd(aa1*aa1/19.6-4.9*aa3*aa3,2);
   return{q:[`A particle is projected vertically upwards with a speed of ${aa1} m s⁻¹ from a point A.`,`The point B is $h$ metres above A. The particle moves freely under gravity and is above B for a time of ${aa2} s.`,{t:'Calculate the value of $h$.',m:5}],
   p:[['A','Value of h',['At the top of the flight:',suv('\\text{not needed}',aa1,0,-9.8,'?'),'$$v = u + at$$',`$$0 = ${aa1} - 9.8t$$`,`$$t = ${b1}\\text{ s}$$`,
       `The particle spends ${aa2} s above B, so by symmetry it takes ${aa3} s to rise from B to the top. It passes B ${aa3} s before the top:`,`$$${b1} - ${aa3} = ${b2}\\text{ s}$$`,
@@ -63465,7 +63465,7 @@ return TD((()=>{
 }},
 {id:'p_suvat14',subj:'phys',name:'SUVAT 14',sub:'Two cars side by side: when does B overtake A?',gen(){
   const aa1=R(10)+27,aa2=R(6)+18,aa3=(R(10)+35)/10,aa4=R(20)+65,aa5=nf(aa3/2),aa6=aa1-aa2;
-  const b1=rd(aa2*aa2+2*aa3*aa4,3),b2=rd(Math.sqrt(b1),1),b3=rd((b2-aa2)/aa3,3),b4=rd(aa1*b3,1),b5=rd(aa6/aa5,1);
+  const b1=rd(aa2*aa2+2*aa3*aa4,3),b2=rd(Math.sqrt(b1),2),b3=rd((Math.sqrt(b1)-aa2)/aa3,3),b4=rd(aa1*(Math.sqrt(b1)-aa2)/aa3,1),b5=rd(aa6/aa5,1);
   return{q:['Two cars, A and B, are moving in the same direction along a straight horizontal road. At time $t = 0$, they are side by side, passing a point O on the road.',`Car A travels at a constant speed of ${aa1} m s⁻¹.`,`Car B passes O with a speed of ${aa2} m s⁻¹ and has a constant acceleration of ${aa3} m s⁻². Find:`,
     {t:`a) the speed of B when it has travelled ${aa4} m from O`,m:2},{t:`b) the distance of A from O when B is ${aa4} m from O`,m:3},{t:'c) the time when B overtakes A.',m:4}],
   p:[['A','Speed of B',[suv(aa4,aa2,'?',aa3,'\\text{not needed}'),'$$v^2 = u^2 + 2as$$',`$$v^2 = ${aa2}^2 + 2 \\times ${aa3} \\times ${aa4} = ${b1}$$`,`$$v = ${b2}\\text{ m s}^{-1}$$`]],
@@ -63539,7 +63539,7 @@ return TD((()=>{
       'Then use $F = ma$. He has stopped pedalling, so there is no forward force, only the resistance $R$.',`$$0 - R = ${aa3} \\times (-${b2})$$`,`$$R = ${b3}\\text{ N}$$`]]]};
 }},
 {id:'p_suvat2',subj:'phys',name:'SUVAT 2',sub:'Road train: braking distance and length',gen(){
-  const a1=R(5)+13,a2=R(10)+65,a3=R(12)+22,b1=a1*a1,b2=2*a2,b4=rd(b1/b2,2),c1=a3*a3,c2=nf(2*b4),c4=rd(c1/(2*b4),2);
+  const a1=R(5)+13,a2=R(10)+65,a3=R(12)+22,b1=a1*a1,b2=2*a2,b4=rd(b1/b2,4),c1=a3*a3,c2=nf(rd(2*b4,4)),c4=rd(c1*a2/b1,2);
   const d1=(R(7)+32)/10,d2=R(8)+25,d3=R(15)+125,d5=rd(d3/3.6,3),e1=rd(d5*d5,1),e2=d2*d2,e3=nf(2*d1),e6=rd((e1-e2)/(2*d1),1);
   return{q:['Road trains are used in Australia to transport freight across large, flat areas of the country. They consist of at least three trailers connected to a cab unit that pulls them along.',
     `a) The braking distance of a road train travelling at ${a1} m s⁻¹ is ${a2} m. Assuming that the same braking force is applied at all speeds, find the braking distance of a road train travelling at ${a3} m s⁻¹.`,
@@ -63993,12 +63993,12 @@ return TD((()=>{
   while(!(b1>0&&b4<a4)){a1=(R(3)+1)*3;a2=(R(4)+3)*2;a3=R(8)+1;a4=R(3)+3;b1=a2*a2-4*a1*a3;if(b1>0)b4=rd((a2+Math.sqrt(b1))/(2*a1),2)}
   const a5=a1*2,a6=a1/3,a7=a2/2,b5=rd((a2-Math.sqrt(b1))/(2*a1),2),b6=rd(a5*a4-a2,1),S=t=>a6*t**3-a7*t*t+a3*t;
   const b7=rd(S(b5),3),b8=rd(S(b4),3),b9=rd(b8-b7,3),b10=Math.abs(b9),b11=rd(S(a4),3),b12=rd(b11-b8,3),b13=rd(b7+b10+b12,3);
-  const sv=t=>`${a6===1?'':a6} \\times ${t}^3 - ${a7} \\times ${t}^2 + ${a3} \\times ${t}`;
+  const pb=x=>x<0?`(${x})`:x,sv=t=>`${a6===1?'':a6} \\times ${t}^3 - ${a7} \\times ${t}^2 + ${a3} \\times ${t}`;
   return{q:['A body moves in a straight line. Its velocity $v$ m s⁻¹ at time $t$ seconds is given by',`$$v = ${a1}t^2 - ${a2}t + ${a3}$$`,'Find:',{t:'a) the values of $t$ when the body is instantaneously at rest',m:3},{t:`b) the acceleration of the body when $t = ${a4}$`,m:3},{t:`c) the total distance travelled by the body in the interval $0 \\le t \\le ${a4}$.`,m:4}],
   p:[['A','At rest',['At rest, $v = 0$:',`$$${a1}t^2 - ${a2}t + ${a3} = 0$$`,`$$t = ${b5},\\quad t = ${b4}$$`]],
      ['B','Acceleration',['Acceleration: differentiate the velocity.',`$$a = \\frac{dv}{dt} = ${a5}t - ${a2}$$`,`$$t = ${a4}:\\quad a = ${a5} \\times ${a4} - ${a2} = ${b6}\\text{ m s}^{-2}$$`]],
      ['C','Total distance',['Displacement: integrate the velocity (with $s = 0$ at $t = 0$).',`$$s = \\int (${a1}t^2 - ${a2}t + ${a3})\\,dt = ${a6===1?'':a6}t^3 - ${a7}t^2 + ${a3}t$$`,`The body changes direction at $t = ${b5}$ and $t = ${b4}$, so find each stage separately.`,
-      `From $t = 0$ to $t = ${b5}$: $s = ${sv(b5)} = ${b7}$ m`,`From $t = ${b5}$ to $t = ${b4}$: $s = ${b8} - ${b7} = ${b9}$, a distance of ${b10} m`,`From $t = ${b4}$ to $t = ${a4}$: $s = ${b11} - ${b8} = ${b12}$ m`,`$$\\text{Total distance} = ${b7} + ${b10} + ${b12} = ${b13}\\text{ m}$$`]]]};
+      `From $t = 0$ to $t = ${b5}$: $s = ${sv(b5)} = ${b7}$ m`,`From $t = ${b5}$ to $t = ${b4}$: $s = ${b8} - ${pb(b7)} = ${b9}$, a distance of ${b10} m`,`From $t = ${b4}$ to $t = ${a4}$: $s = ${b11} - ${pb(b8)} = ${b12}$ m`,`$$\\text{Total distance} = ${b7} + ${b10} + ${b12} = ${b13}\\text{ m}$$`]]]};
 }},
 {id:'p_var2',subj:'phys',name:'Variable Acceleration 2',sub:'Acceleration proportional to (a − t²): find the displacement',gen(){
   let a1,a2,n;do{a1=R(5)+5;a2=R(4)+3;n=3*a1*a2-a2**3}while(n<=0);
@@ -64009,7 +64009,7 @@ return TD((()=>{
       `$$s = \\int ${kf}\\left(${a1}t - \\tfrac{1}{3}t^3\\right)dt = ${kf}\\left(${b3}t^2 - \\tfrac{1}{12}t^4\\right) + c$$`,'When $t = 0$, $s = 0$ (initially at O), so $c = 0$.',`$$s = ${kf}\\left(${b3}t^2 - \\tfrac{1}{12}t^4\\right)$$`]]]};
 }},
 {id:'p_var3',subj:'phys',name:'Variable Acceleration 3',sub:'Velocity vector with powers of t: speed, acceleration, position',gen(){
-  const a1=rd((R(10)+90)/10*3,1),a2=rd((R(40)+120)/10*1.5,1),a3=(R(3)+2)**2,a4=nf(a1*2),a5=nf(a2/2),a6=rd(a1/3,1),a7=rd(a2/1.5,1),a9=4;
+  const a1=rd((R(10)+90)/10*3,1),a2=rd((R(20)+60)/5*1.5,1),a3=(R(3)+2)**2,a4=nf(a1*2),a5=nf(a2/2),a6=rd(a1/3,1),a7=rd(a2/1.5,1),a9=4;
   let a10=R(5)+2,a11=R(5)+2;if(a10===a11)a10++;
   const b1=rd(a3*a3*a1,2),b2=rd(Math.sqrt(a3)*a2,2),b4=rd(Math.sqrt(b1*b1+b2*b2),2);
   const c1=nf(a6*64+a10),c2=nf(a7*8+a11),c3=nf(a6+a10),c4=nf(a7+a11);
@@ -64247,7 +64247,7 @@ return TD((()=>{
      ['C','Longer rope',['A longer rope makes a smaller angle with the direction of motion.','The smaller the angle, the larger cos θ, so a smaller tension gives the same forward component of force.']]]};
 }},
 {id:'p_work5',subj:'phys',name:'Work and Power 5',sub:'Roller coaster launch: acceleration and power',gen(){
-  const aa1=R(15)+130,aa2=(R(8)+21)/10,aa4=aa1*1000,aa5=rd(aa4/3600,1),aa7=rd(aa5/aa2,1),aa8=aa7*10000,aa10=rd(0.5*aa7*aa2*aa2,2),aa11=+nf(aa8*aa10),aa13=Math.floor(aa11/aa2/1000+0.5),aa15=Math.floor(0.5*10000*aa5*aa5+0.5),aa17=Math.floor(aa15/aa2/1000+0.5);
+  const aa1=R(15)+130,aa2=(R(8)+21)/10,aa4=aa1*1000,aa5=rd(aa4/3600,2),aa7=rd(aa5/aa2,2),aa8=Math.round(aa7*10000),aa10=rd(0.5*aa7*aa2*aa2,2),aa11=Math.round(aa8*aa10),aa13=Math.floor(aa11/aa2/1000+0.5),aa15=Math.floor(0.5*10000*aa5*aa5+0.5),aa17=Math.floor(aa15/aa2/1000+0.5);
   return{q:[`The 'Stealth' roller coaster at the Saltash Theme Park is advertised as reaching ${aa1} km h⁻¹ from rest in ${aa2} seconds.`,"Most roller coasters are driven slowly up to the top of a slope at the start of the ride. The carriages on 'Stealth' are instead accelerated horizontally from rest at ground level by a hydraulic launch system, before rising to the top of the first slope.",'a) Calculate the average acceleration of the carriages in m s⁻².','b) The ride assumes the mass of the carriages and passengers is 10 000 kg. Calculate the minimum average power that the launch system must develop.','c) Suggest why this power is a minimum value.',"d) If the mass of the passengers is much greater than for earlier launches, 'rollback' can happen: the carriages do not quite reach the top of the first slope and roll back to the start. Explain why rollback would happen.",'e) Suggest why roller coasters may have a greater acceleration once the lubricating oil between the moving parts has warmed up.'],
   p:[['A','Acceleration',[`$$${aa1}\\text{ km h}^{-1} = ${aa4}\\text{ m h}^{-1} = ${aa4}\\div 3600 = ${aa5}\\text{ m s}^{-1}$$`,'$$a = \\frac{v - u}{t}$$',`$$a = ${aa5}\\div${aa2} = ${aa7}\\text{ m s}^{-2}$$`]],
      ['B','Minimum power',['Method 1, using work done:',`$$F = ma = 10\\,000\\times${aa7} = ${aa8}\\text{ N}$$`,`$$s = \\tfrac12at^2 = \\tfrac12\\times${aa7}\\times${aa2}^2 = ${aa10}\\text{ m}$$`,`$$W = ${aa8}\\times${aa10} = ${aa11}\\text{ J}$$`,`$$P = ${aa11}\\div${aa2} \\approx ${aa13}\\text{ kW}$$`,'Method 2, using the energy transferred:',`$$\\text{KE} = \\tfrac12\\times 10\\,000\\times${aa5}^2 = ${aa15}\\text{ J}$$`,`$$P = ${aa15}\\div${aa2} \\approx ${aa17}\\text{ kW}$$`]],
@@ -64497,7 +64497,7 @@ return TD((()=>{
    {t:`b) Calculate the terminal velocity this predicts for the ${nm} raindrop. ($\\rho = 1.0\\times10^3$ kg m⁻³, $\\eta = 1.8\\times10^{-5}$ Pa s)`,m:2},
    {t:'c) Explain whether Stokes\' law is suitable for raindrops.',m:3}],
   p:[['A','Derivation',['At terminal velocity weight = drag: $\\tfrac43\\pi r^3\\rho g = 6\\pi\\eta rv$ (1)','So $v = \\dfrac{2\\rho gr^2}{9\\eta}$ (1)']],
-     ['B','Prediction',[`$r = ${L(rr,2)}$ m (1)`,`$v = ${Sig(vs,2)}$ m s⁻¹ (1)`]],
+     ['B','Prediction',[`$r = ${L(rr,3)}$ m (1)`,`$v = ${Sig(vs,2)}$ m s⁻¹ (1)`]],
      ['C','Suitable?',[`The prediction (${Sig(vs,2)} m s⁻¹) is ${vs>vm[k]*1.3?'much bigger than':'close to'} the measured ${F(vm[k],1)} m s⁻¹ (1)`,'Stokes\' law only applies to small spheres moving slowly with laminar (non-turbulent) flow (1)','Larger raindrops fall fast, the flow is turbulent and drops are not spherical, so Stokes\' law is only suitable for very small drops (1)']],
      ['X','Mistakes and misconceptions',['Using the diameter instead of the radius.','Applying Stokes\' law when the flow is turbulent.','Forgetting to convert mm to m.']]]};
 }},
@@ -64788,7 +64788,7 @@ return TD((()=>{
   const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
   const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
 
-  const Fm=RS(4,8,0.5),tc=RS(0.4,0.6,0.05),m=0.046,I=0.5*Fm*1000*tc/1000,v=I/m,th=RS(25,40,1),r=th*Math.PI/180,hg=RS(5,9,0.5),uy=v*Math.sin(r),tf=Math.max(1,Math.round(10*(uy+Math.sqrt(Math.max(0,uy*uy-2*g*hg)))/g)/10),h=uy*tf-0.5*g*tf*tf,x=v*Math.cos(r)*tf,far=Pick(false,true),dg=Math.round(x/5)*5+(far?Pick(-25,25):0),ok=Math.abs(h-hg)<1.5&&Math.abs(x-dg)<6;
+  const Fm=RS(4,8,0.5),tc=RS(0.4,0.6,0.05),m=0.046,I=0.5*Fm*1000*tc/1000,v=I/m,th=RS(25,40,1),r=th*Math.PI/180,hg=RS(5,9,0.5),uy=v*Math.sin(r),tf=Math.max(1,Math.round(10*(uy+Math.sqrt(Math.max(0,uy*uy-2*g*hg)))/g)/10),h=uy*tf-0.5*g*tf*tf,x=v*Math.cos(r)*tf,far=Pick(false,true),dg=Math.round(x/5)*5+(far?(x<40?25:Pick(-25,25)):0),ok=Math.abs(h-hg)<1.5&&Math.abs(x-dg)<6;
   const W=300,H=150,d=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;font-size:11px" fill="none" stroke="currentColor"><line x1="40" y1="120" x2="280" y2="120"/><line x1="40" y1="120" x2="40" y2="15"/><polyline points="40,120 ${40+200*tc/1.2/0.5*0.6},25 ${40+200*tc/0.6},120" stroke-width="2"/><text x="44" y="22" fill="currentColor" stroke="none">${F(Fm,1)}</text><text x="${40+200*tc/0.6}" y="134" text-anchor="middle" fill="currentColor" stroke="none">${F(tc,2)}</text><text x="40" y="134" text-anchor="middle" fill="currentColor" stroke="none">0</text><text x="250" y="145" fill="currentColor" stroke="none">t / ms</text><text x="44" y="12" fill="currentColor" stroke="none">F / kN</text></svg>`;
   return{q:[`A golf ball of mass 0.046 kg is hit by a club. The graph shows the force on the ball, which rises to ${F(Fm,1)} kN and falls back to zero over ${F(tc,2)} ms (treat it as a triangle).`,{html:d},
    {t:'a) State why the area under the graph represents impulse.',m:1},
@@ -65570,7 +65570,7 @@ return TD((()=>{
   const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
   const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
 
-  const r=RS(3.5,5,0.05)*1e-3,rb=7750,rc=1330,dd=RS(20,25,0.5),pcs=[25,30,35,40,45],etas=pcs.map((p,i)=>+(RS(8,12,0.5)+i*RS(4,6,0.5)).toFixed(1)),k=Pick(0,1,2,3,4),ts0=2*r*r*g*(rb-rc)/(9*etas[k]),t0=dd/100/ts0,ts=[0,0,0].map(()=>+(t0*RS(0.97,1.03,0.01)).toFixed(1)),tm=(ts[0]+ts[1]+ts[2])/3,v=dd/100/tm,eta=2*r*r*g*(rb-rc)/(9*v),claim=Pick(30,35,40),ci=pcs.indexOf(claim),near=pcs[etas.reduce((b,e,i)=>Math.abs(e-eta)<Math.abs(etas[b]-eta)?i:b,0)];
+  const r=RS(3.5,5,0.05)*1e-3,rb=7750,rc=1330,dd=RS(20,25,0.5),pcs=[25,30,35,40,45],etas=(()=>{let e=RS(8,12,0.5);return pcs.map((p,i)=>+(i?(e+=RS(4,6,0.5)):e).toFixed(1))})(),k=Pick(0,1,2,3,4),ts0=2*r*r*g*(rb-rc)/(9*etas[k]),t0=dd/100/ts0,ts=[0,0,0].map(()=>+(t0*RS(0.97,1.03,0.01)).toFixed(1)),tm=(ts[0]+ts[1]+ts[2])/3,v=dd/100/tm,eta=2*r*r*g*(rb-rc)/(9*v),claim=Pick(30,35,40),ci=pcs.indexOf(claim),near=pcs[etas.reduce((b,e,i)=>Math.abs(e-eta)<Math.abs(etas[b]-eta)?i:b,0)];
   return{q:['A student measured the viscosity of melted chocolate with a falling-ball method. A thin rod was attached to the ball so its motion could be seen. The time for the ball to fall a distance at terminal velocity was measured three times.',
    TB(['Distance / cm','t₁ / s','t₂ / s','t₃ / s'],[[F(dd,1),F(ts[0],1),F(ts[1],1),F(ts[2],1)]]),
    '$v = \\dfrac{2r^2 g(\\rho_B - \\rho_C)}{9\\eta}$',
@@ -65594,7 +65594,7 @@ return TD((()=>{
 }},
 {id:'p_young2',subj:'phys',name:"Young's Modulus 2",sub:'Concrete column under a load',gen(){
   const aa1=(R(4)+3)*1000,aa2=R(6)+17,aa3=R(10)+10,aa4=R(6)+17,aa5=aa3/200;
-  const b1=rd(aa1*9.8,1),b3=rd(Math.PI*aa5*aa5,6),b4=Math.floor(b1/b3+0.5),b7=String(b4).length-1,b9=rd(b4/10**b7,2),c1=b9*10**b7,c3=rd(c1/(aa2*1e9),6),c4=rd(aa4*1e6*b3,6),c5=Math.floor(c4/9.8+0.5);
+  const b1=rd(aa1*9.8,1),b3=rd(Math.PI*aa5*aa5,6),b4=Math.floor(b1/b3+0.5),b7=String(b4).length-1,b9=rd(b4/10**b7,2),c1=b9*10**b7,c3=rd(b4/(aa2*1e9),7),c4=rd(aa4*1e6*b3,6),c5=Math.floor(c4/9.8+0.5);
   const sci=x=>{const e=Math.floor(Math.log10(x));return `${nf(rd(x/10**e,2))}\\times 10^{${e}}`};
   return{q:[`A ${aa1} kg block rests on a concrete column (E = ${aa2} × 10⁹ N m⁻²) with a diameter of ${aa3} cm.`,'a) What is the compressive stress on the column?','b) Calculate the compressive strain of the column.',`c) The ultimate compressive strength of the column is ${aa4} × 10⁶ N m⁻². What is the maximum force that can be applied without it breaking?`,'d) What is the maximum mass the column can support?'],
   p:[['A','Stress',[`$$F = ${aa1}g = ${b1}\\text{ N},\\quad r = ${aa5}\\text{ m}$$`,`$$A = \\pi\\times${aa5}^2 = ${b3}\\text{ m}^2$$`,`$$\\text{stress} = \\frac{F}{A} = \\frac{${b1}}{${b3}} = ${b4}\\text{ N m}^{-2} \\approx ${b9}\\times 10^{${b7}}\\text{ N m}^{-2}$$`]],
@@ -65654,7 +65654,7 @@ return TD((()=>{
 }},
 {id:'p_youngs5',subj:'phys',name:"Young's Modulus 5",sub:'Stress in a broken leg bone',gen(){
   const aa1=(R(4)+7)*10,aa2=(R(6)+19)/10,aa3=(R(10)+25)/100,aa4=R(5)+23,aa5=(R(3)+4)/10,aa6=nf(aa5/10*14),aa7=aa4/2000;
-  const b2=aa6/100,b3=Math.floor(8e7/b2+0.5),b4=Math.floor(b3/1e9+0.5),b5=nf(2*9.8*aa2),b6=rd(Math.sqrt(2*9.8*aa2),2),b7=rd(aa1*b6/aa3,1),b8=rd(2*Math.PI*aa7*aa7,7),b9=Math.floor(b7/b8+0.5),b10=rd(b9/1e6,2);
+  const b2=aa6/100,b3=Math.floor(8e7/b2+0.5),b4=Math.floor(b3/1e9+0.5),b5=nf(2*9.8*aa2),b6=rd(Math.sqrt(2*9.8*aa2),2),b7=rd(aa1*Math.sqrt(2*9.8*aa2)/aa3,1),b8=rd(2*Math.PI*aa7*aa7,7),b9=Math.floor(b7/b8+0.5),b10=rd(b9/1e6,2);
   const ox=50,oy=180,W=240,H=160,X=u=>ox+u/5*W,Y=s=>oy-s/160*H;
   let g='';for(let i=0;i<=50;i++){const x=ox+i*W/50;g+=`<line x1="${x}" y1="${oy-H}" x2="${x}" y2="${oy}" stroke="currentColor" stroke-opacity="${i%10?0.12:0.35}"/>`}
   for(let j=0;j<=32;j++){const y=oy-j*H/32;g+=`<line x1="${ox}" y1="${y}" x2="${ox+W}" y2="${y}" stroke="currentColor" stroke-opacity="${j%4?0.12:0.35}"/>`}
@@ -65668,7 +65668,7 @@ return TD((()=>{
      ['D','Stress on each tibia',['Both legs share the force:',`$$A = 2\\times\\pi\\times${aa7}^2 = ${b8}\\text{ m}^2$$`,`$$\\text{stress} = \\frac{${b7}}{${b8}} = ${b9}\\text{ Pa} \\approx ${b10}\\text{ MPa}$$`,'This is far less than the maximum stress the bone can withstand (150 MPa), so this stress alone is unlikely to have caused the fracture.']]]};
 }},
 {id:'p_youngs6',subj:'phys',name:"Young's Modulus 6",sub:'Is the picture wire safe?',gen(){
-  const a1=R(10)+65,a2=(R(7)+33)/10,a3=(R(10)+65)/100,a4=(R(20)+103)/10,b1=nf(a4/2),b4=rd(a4/2/Math.cos(a1*Math.PI/180),1),b5=rd(b4/a2,1),c4=rd(b5*1e7*a3/1.3e11,6),c5=nf(rd(c4*1000,6)),safe=c4*1000<1;
+  const a1=R(10)+65,a2=(R(7)+33)/10,a3=(R(10)+65)/100,a4=(R(20)+103)/10,b1=nf(a4/2),b4=rd(a4/2/Math.cos(a1*Math.PI/180),1),b5=rd(a4/2/Math.cos(a1*Math.PI/180)/a2,1),c4=rd(b5*1e7*a3/1.3e11,6),c5=nf(rd(c4*1000,6)),safe=c4*1000<1;
   const t=a1*Math.PI/180,nx=160,ny=40,L=130,ex=nx+L*Math.sin(t),ey=ny+L*Math.cos(t);
   const pic=svgWrap([0,0,320,150],`<rect x="${320-ex}" y="20" width="${2*ex-320}" height="120" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M${320-ex} ${ey} L${nx} ${ny} L${ex} ${ey}" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="${nx}" cy="${ny}" r="4" fill="currentColor"/><text x="${nx}" y="${ny+20}" text-anchor="middle" font-size="12">nail</text>
   <line x1="${ex}" y1="20" x2="${ex}" y2="${ey}" stroke="currentColor" stroke-dasharray="3 3"/><text x="${ex-34}" y="${ey-20}" font-size="12">${a1}°</text><text x="${nx}" y="120" text-anchor="middle" font-size="12">back of picture</text>`);
@@ -65701,8 +65701,8 @@ return TD((()=>{
      ['E','Extension',['$$E = \\frac{\\text{stress}}{\\text{strain}} = \\frac{\\text{stress}\\times l}{\\Delta l} \\;\\Rightarrow\\; \\Delta l = \\frac{\\text{stress}\\times l}{E}$$',`$$\\Delta l = \\frac{${b3}\\times 10^8\\times${a4}}{${a5}\\times 10^{11}} = ${b5}\\text{ m}$$`]]]};
 }},
 {id:'p_youngs9',subj:'phys',name:"Young's Modulus 9",sub:'Young modulus from a force–extension graph',gen(){
-  const a1=(R(4)+2)*5;let a2=R(4)+2;if(a2===3)a2=10;a2/=10;const a3=(R(20)+40)*10,a5=(R(10)+20)/10,a6=(R(10)+50)/10,a7=nf(a1*3.7),a8=nf(a2*4),a9=rd(a6/2,1);
-  const b1=Math.floor(a7/(a8/1000)+0.5),b2=rd(a9*a9,2),b3=Math.floor(b1*a5/(b2/1e8*Math.PI)+0.5),b4=rd(b3/1e11,2),b5r=a3/(b2/1e8*Math.PI),a4=Math.floor(b5r/1e8+0.5)*100,b5=Math.floor(b5r/1e6+0.5),safe=b5<a4;
+  const a1=(R(4)+2)*5;let a2=R(4)+2;if(a2===3)a2=10;a2/=10;const a3=(R(20)+40)*10,a5=(R(10)+20)/10,a6=(R(10)+50)/10,a7=nf(a1*3.7),a8=nf(a2*4),a9=nf(a6/2);
+  const b1=Math.floor(a7/(a8/1000)+0.5),b2=rd(a9*a9,4),b3=Math.floor(b1*a5/(b2/1e8*Math.PI)+0.5),b4=rd(b3/1e11,2),b5r=a3/(b2/1e8*Math.PI),a4=Math.floor(b5r/1e8+0.5)*100,b5=Math.floor(b5r/1e6+0.5),safe=b5<a4;
   const ox=50,oy=170,W=240,H=150,X=u=>ox+u/5*W,Y=v=>oy-v/4*H;
   let g='';for(let i=0;i<=25;i++){const x=ox+i*W/25;g+=`<line x1="${x}" y1="${oy-H}" x2="${x}" y2="${oy}" stroke="currentColor" stroke-opacity="${i%5?0.12:0.35}"/>`}
   for(let j=0;j<=20;j++){const y=oy-j*H/20;g+=`<line x1="${ox}" y1="${y}" x2="${ox+W}" y2="${y}" stroke="currentColor" stroke-opacity="${j%5?0.12:0.35}"/>`}
@@ -65711,7 +65711,7 @@ return TD((()=>{
   return{q:['A student carried out an experiment to find the Young modulus of a material in the form of a wire, adding weights and measuring the extensions.',`The wire had an unstretched length of ${a5} m and a diameter of ${a6} × 10⁻⁴ m. The student's graph of weight against extension is shown; the limit of proportionality was not exceeded.`,{html:pic},'a) State what is meant by the limit of proportionality. (1 mark)','b) Determine the gradient of the graph. (2 marks)','c) Use your gradient to find the Young modulus of the material. (3 marks)',`d) The breaking stress of this material is ${a4} MPa. Deduce whether it is safe for the student to increase the weight to ${a3} N. (3 marks)`],
   p:[['A','Limit of proportionality',["The point up to which Hooke's law is obeyed, so the extension is proportional to the force."]],
      ['B','Gradient',[`Point on the line: (${a8} × 10⁻³ m, ${a7} N)`,`$$\\text{gradient} = \\frac{${a7} - 0}{${a8}\\times 10^{-3} - 0} = ${b1}\\text{ N m}^{-1}$$`]],
-     ['C','Young modulus',['$$E = \\frac{F/A}{\\Delta x/x} = \\frac{F}{\\Delta x}\\times\\frac{x}{A}$$',`$$A = \\pi(${a9}\\times 10^{-4})^2 = ${b2}\\times 10^{-8}\\pi\\text{ m}^2$$`,`$$E = \\frac{${b1}\\times${a5}}{${b2}\\times 10^{-8}\\pi} = ${b3}\\text{ Pa} \\approx ${b4}\\times 10^{11}\\text{ Pa}$$`]],
+     ['C','Young modulus',['$$E = \\frac{F/A}{\\Delta x/x} = \\frac{F}{\\Delta x}\\times\\frac{x}{A}$$',`$$A = \\pi(${a9}\\times 10^{-4})^2 = ${b2}\\times 10^{-8}\\pi\\text{ m}^2$$`,`$$E = \\frac{${b1}\\times${a5}}{${b2}\\times 10^{-8}\\pi} = ${b3}\\text{ Pa} \\approx ${rd(b3/10**Math.floor(Math.log10(b3)),2)}\\times 10^{${Math.floor(Math.log10(b3))}}\\text{ Pa}$$`]],
      ['D','Is it safe?',[`$$\\text{stress} = \\frac{F}{A} = \\frac{${a3}}{${b2}\\times 10^{-8}\\pi} = ${b5}\\text{ MPa}$$`,safe?`Yes, it is safe to increase the weight to ${a3} N, because ${b5} MPa is less than the breaking stress of ${a4} MPa.`:`No, it is not safe to increase the weight to ${a3} N, because ${b5} MPa is more than the breaking stress of ${a4} MPa.`]]]};
 }},
 {id:'par1',name:'Parametric Equations 1',sub:'Point, Cartesian equation and gradient',gen(){
@@ -87194,8 +87194,8 @@ function genbeam(s) {
   w = (m*g);
   dcm = (xp-(l/2));
   t = ((w*dcm)/xp);
-  sett(s,"QText",cat("A uniform beam of mass ",sci(m,3)," kg and length ",f(l,1)," m rocks on a pivot P that is ",f(xp,1)," m from one end. At that end a vertical rod exerts a force T that holds the beam at rest at ",ang,"{deg} to the horizontal. Other forces can be neglected.|","(a) Find the weight of the beam.   (b) How far is the beam's centre of mass from P?   (c) Find T."));
-  setsteps(s,array(cat("(a) W = mg = ",sci(m,3)," {x} 9.81 = ",sci(w,3)," N"),cat("Uniform beam: centre of mass is at the middle, ",f((l/2),2)," m from each end"),cat("(b) Distance from P = ",f(xp,1)," {neg} ",f((l/2),2)," = ",f(dcm,2)," m (on the same side as T)"),cat("Moments about P: T {x} ",f(xp,1)," cos ",ang,"{deg} = W {x} ",f(dcm,2)," cos ",ang,"{deg} {mdash} the cos ",ang,"{deg} cancels"),cat("(c) T = ",sci(w,3)," {x} ",f(dcm,2)," {div} ",f(xp,1)," = ",sci(t,2)," N")));
+  sett(s,"QText",cat("A uniform beam of mass ",sci(m,3)," kg and length ",f(l,1)," m rocks on a pivot P that is ",f(xp,2)," m from one end. At that end a vertical rod exerts a force T that holds the beam at rest at ",ang,"{deg} to the horizontal. Other forces can be neglected.|","(a) Find the weight of the beam.   (b) How far is the beam's centre of mass from P?   (c) Find T."));
+  setsteps(s,array(cat("(a) W = mg = ",sci(m,3)," {x} 9.81 = ",sci(w,3)," N"),cat("Uniform beam: centre of mass is at the middle, ",f((l/2),2)," m from each end"),cat("(b) Distance from P = ",f(xp,2)," {neg} ",f((l/2),2)," = ",f(dcm,2)," m (on the same side as T)"),cat("Moments about P: T {x} ",f(xp,2)," cos ",ang,"{deg} = W {x} ",f(dcm,2)," cos ",ang,"{deg} {mdash} the cos ",ang,"{deg} cancels"),cat("(c) T = ",sci(w,3)," {x} ",f(dcm,2)," {div} ",f(xp,2)," = ",sci(t,2)," N")));
 }
 
 function geneff(s) {
@@ -87762,7 +87762,7 @@ function genlens(s) {
     verdict = cat("(c) Needs {ge} ",dmin," cm and m {ge} ",mmin,": not both met, so NOT suitable");
   }
   sett(s,"QText",cat("In a VR headset a screen is ",f(uo,1)," cm from a converging lens of focal length ",f(fl,1)," cm; the eye is ",f(de,1)," cm behind the lens. The image must be at least ",dmin," cm from the eye with a magnification of at least ",mmin,".|","(a) Find the image position.   (b) Find the magnification.   (c) Is this lens suitable?"));
-  setsteps(s,array("Screen is inside f, so the image is VIRTUAL, upright and magnified (magnifying glass)",cat("1/u + 1/v = 1/f: 1/v = 1/",f(fl,1)," {neg} 1/",f(uo,1),", so v = ",f(v,1)," cm"),cat("(a) Negative v: virtual image ",f(abs(v),1)," cm from the lens, on the screen's side"),cat("(b) m = |v|/u = ",f(abs(v),1)," {div} ",f(uo,1)," = ",sig(mg,2)),cat("Distance from eye = ",f(abs(v),1)," + ",f(de,1)," = ",f(de2,1)," cm"),verdict));
+  setsteps(s,array("Screen is inside f, so the image is VIRTUAL, upright and magnified (magnifying glass)",cat("1/u + 1/v = 1/f: 1/v = 1/",f(fl,1)," {neg} 1/",f(uo,1),", so v = ",f(v,1)," cm"),cat("(a) Negative v: virtual image ",f(abs(v),1)," cm from the lens, on the screen's side"),cat("(b) m = v/u (size) = ",f(abs(v),1)," {div} ",f(uo,1)," = ",sig(mg,2)),cat("Distance from eye = ",f(abs(v),1)," + ",f(de,1)," = ",f(de2,1)," cm"),verdict));
 }
 
 function gendecay(s) {
@@ -88260,7 +88260,7 @@ function genalpha(s) {
   e = rs(2,8,0.1);
   ej = ((e*1000000)*1.6E-19);
   r = ((((8990000000*z)*2)*Math.pow((1.6E-19),2))/ej);
-  sett(s,"QText",cat("An alpha particle of energy ",f(e,1)," MeV travels head-on towards a ",nm," nucleus (proton number ",z,").|","(a) Convert the energy to joules.   (b) Find the distance of closest approach."));
+  sett(s,"QText",cat("An alpha particle of energy ",f(e,1)," MeV travels head-on towards ",(/^[aeiou]/i.test(nm)?"an ":"a "),nm," nucleus (proton number ",z,").|","(a) Convert the energy to joules.   (b) Find the distance of closest approach."));
   setsteps(s,array(cat("(a) E = ",f(e,1)," {x} 10{^6} {x} 1.6 {x} 10{^-19} = ",sci(ej,2)," J"),"At closest approach all the KE has become electric potential energy: E = kQ{sub1}Q{sub2}/r",cat("Q{sub1} = ",z,"e (nucleus), Q{sub2} = 2e (alpha)"),cat("r = 8.99 {x} 10{^9} {x} ",z," {x} 2 {x} (1.6 {x} 10{^-19}){^2} {div} ",sci(ej,2)),cat("(b) r = ",sci(r,2)," m  (an upper limit for the nuclear radius)")));
 }
 
@@ -89090,7 +89090,7 @@ function geneyep(s) {
   iv = ((1/fl)-(1/uo));
   vi = (1/iv);
   sett(s,"QText",cat("An eyepiece lens of focal length ",f(fl,1)," mm is used with an object ",f(uo,1)," mm in front of it.|","(a) Find the image distance.   (b) Is the image real or virtual?   (c) Find the magnification."));
-  setsteps(s,array(cat("(a) 1/v = 1/f {neg} 1/u = 1/",f(fl,1)," {neg} 1/",f(uo,1)," = ",sci(iv,3)," mm{^-1}"),cat("v = {neg}",sig((-vi),3)," mm"),"(b) v is negative: a VIRTUAL image, on the same side as the object (u < f)",cat("(c) Magnification = |v|/u = ",sig((-vi),3)," {div} ",f(uo,1)," = ",sig(((-vi)/uo),3))));
+  setsteps(s,array(cat("(a) 1/v = 1/f {neg} 1/u = 1/",f(fl,1)," {neg} 1/",f(uo,1)," = ",sci(iv,3)," mm{^-1}"),cat("v = {neg}",sig((-vi),3)," mm"),"(b) v is negative: a VIRTUAL image, on the same side as the object (u < f)",cat("(c) Magnification = v/u (size) = ",sig((-vi),3)," {div} ",f(uo,1)," = ",sig(((-vi)/uo),3))));
 }
 
 function gengrat(s) {
@@ -89625,7 +89625,7 @@ function genmix(s) {
   z = pick(0.01,0.02,0.03,(-0.01),(-0.02));
   rdg = rs(5,25,0.01);
   sett(s,"Q6",cat("A micrometer reads ",f(z,2)," mm when closed. A diameter reading is ",f(rdg,2)," mm. Find the corrected diameter. What type of error is this?"));
-  sett(s,"Ans6",cat(f(rdg,2)," {neg} (",f(z,2),") = ",f((rdg-z),2)," mm: a zero error is a SYSTEMATIC error"));
+  sett(s,"Ans6",cat(f(rdg,2),(z<0?" + ":" {neg} "),f(Math.abs(z),2)," = ",f((rdg-z),2)," mm: a zero error is a SYSTEMATIC error"));
 }
 
 function genexit(s) {
@@ -90716,7 +90716,7 @@ function genlatent(s) {
 }
 function genthom(s) {
   const V = RIj(15, 50) * 10, B = RSj(0.8, 2.5, 0.1) * 1e-3, em = RSj(1.68, 1.84, 0.01) * 1e11;
-  const v0 = Math.sqrt(2 * em * V), E = rd(v0 * B / 1e3, 1) * 1e3, v = E / B, em2 = v * v / (2 * V), pc = Math.abs(em2 - 1.76e11) / 1.76e11 * 100;
+  const v0 = Math.sqrt(2 * em * V), E = +(v0 * B).toPrecision(2), v = E / B, em2 = v * v / (2 * V), pc = Math.abs(em2 - 1.76e11) / 1.76e11 * 100;
   sett(s, "QText", "Electrons are accelerated through " + V + " V and pass undeflected through crossed fields: E = " + sci(E, 2) + " V m{^-1} and B = " + sci(B, 2) + " T.|(a) Find the speed of the electrons.   (b) Find the specific charge e/m.   (c) Compare with the accepted 1.76 {x} 10{^11} C kg{^-1}.");
   setsteps(s, ["(a) Undeflected: Bev = eE, so v = E/B = " + sci(E, 2) + " {div} " + sci(B, 2) + " = " + sci(v, 3) + " m s{^-1}",
     "eV = {half}mv{^2}, so e/m = v{^2}/2V",
@@ -90780,7 +90780,7 @@ function genmix(s) {
   const fq = RSj(2, 4.5, 0.05), d = rd(RIj(320, 360) / fq / 20, 1);
   sett(s, "Q5", "Sand heaps are " + f(d, 1) + " cm apart in a tube driven at " + f(fq, 2) + " kHz. Find the speed of sound.");
   sett(s, "Ans5", "{lam} = 2d = " + f(2 * d / 100, 3) + " m;  v = f{lam} = " + sig(fq * 1000 * 2 * d / 100, 3) + " m s{^-1}");
-  const d0 = RIj(55, 80), b = RSj(5, 12, 0.1) * 1e-4, tt = pick(300, 600, 900);
+  const d0 = RIj(55, 80), b = RSj(5, 12, 1) * 1e-4, tt = pick(300, 600, 900);
   sett(s, "Q6", "{D}{th} = {D}{th}{sub0}e^({neg}bt) with {D}{th}{sub0} = " + d0 + " {deg}C and b = " + sci(b, 2) + " s{^-1}. Find {D}{th} after " + tt + " s.");
   sett(s, "Ans6", "{D}{th} = " + d0 + " {x} e^({neg}" + sci(b, 2) + " {x} " + tt + ") = " + f(d0 * Math.exp(-b * tt), 1) + " {deg}C");
 }
@@ -91595,10 +91595,10 @@ function genbh(s) {
 function genpop(s) {
   let fc = 0, a = 0, v1 = 0, v2 = 0, tc = 0, t1 = 0, pc = 0, p2 = 0, t2 = 0, crms = 0;
   fc = rs(4,12,0.1);
-  a = (rs(5,15,0.1)*0.00001);
-  v1 = (rs(8,15,0.1)*0.000001);
+  a = (rs(5,9.9,0.1)*0.00001);
+  v1 = (rs(10,15,1)*0.000001);
   tc = rs(15,25,1);
-  v2 = (rd(((v1*rs(0.45,0.7,0.01))*10000000),1)*0.0000001);
+  v2 = +(v1*rs(0.45,0.7,0.01)).toPrecision(2);
   t1 = (tc+273);
   pc = (fc/a);
   p2 = (pc+100000);
@@ -91682,7 +91682,7 @@ function genexit(s) {
   t0 = rs(2,20,0.5);
   tf = rs(50,80,1);
   q = (((ms/1000)*2300000)+(((ms/1000)*4200)*((100-tf))));
-  sett(s,"Q3",cat(n(ms)," g of steam at 100 {deg}C condenses and cools to ",n(tf)," {deg}C. How much energy does it give out? (L = 2.3 {x} 10{^6} J kg{^-1})"));
+  sett(s,"Q3",cat(n(ms)," g of steam at 100 {deg}C condenses and cools to ",n(tf)," {deg}C. How much energy does it give out? (L = 2.3 {x} 10{^6} J kg{^-1}, c(water) = 4200 J kg{^-1} K{^-1})"));
   sett(s,"Ans3",cat("L{D}m + mc{D}{th} = ",n(rd(((ms/1000)*2300000),0))," + ",n(rd((((ms/1000)*4200)*((100-tf))),0))," = ",n(rd(q,0))," J"));
 }
 
@@ -95767,11 +95767,11 @@ function genexit(s) {
   sett(s,"Q1",cat("An astronaut on a ",f(mp,1)," kg platform oscillates at ",f(fr,2)," Hz on a spring with k = ",n(k)," N m{^-1}. Find the astronaut's mass."));
   sett(s,"Ans1",cat("m = kT{^2}/4{pi}{^2} = ",sig(mt,3)," kg; minus ",f(mp,1)," kg = ",sig((mt-mp),3)," kg"));
   tn = rs(0.05,0.5,0.001);
-  mu = (rs(2,15,0.1)*0.0001);
+  mu = (rs(2,9.9,0.1)*0.0001);
   lam = rs(0.1,0.8,0.005);
   v = sqr((tn/mu));
   sett(s,"Q2",cat("A string under tension ",sig(tn,3)," N has {mu} = ",sci(mu,2)," kg m{^-1}. Find the frequency for a ",sig(lam,3)," m wavelength."));
-  sett(s,"Ans2",cat("v = {sqrt}(T/{mu}) = ",sig(v,3)," m s{^-1};  f = v/{lam} = ",sig((v/lam),2)," Hz"));
+  sett(s,"Ans2",cat("v = {sqrt}(T/{mu}) = ",sig(v,3)," m s{^-1};  f = v/{lam} = ",sig((v/lam),3)," Hz"));
   l0 = rs(400,700,0.01);
   vk = rs(2,60,0.5);
   dl = (((l0*vk)*1000)/300000000);
@@ -96260,10 +96260,10 @@ function genexit(s) {
   w = sqr((ac/x));
   sett(s,"Q2",cat("An oscillator has a = ",n(ac)," cm s{^-2} at x = ",f(x,1)," cm and amplitude ",n(am)," cm. Find v(max)."));
   sett(s,"Ans2",cat("{w} = {sqrt}(",n(ac),"/",f(x,1),") = ",sig(w,3)," rad s{^-1};  v = {w}A = ",sig(((w*am)/100),2)," m s{^-1}"));
-  m = rs(5,30,0.1);
   d = rs(15,30,0.01);
   t = rs(1,3,0.01);
   v = (((3.14159265358979*Math.pow(((d/2)),2))*t)/1000);
+  m = rd(v*rs(7,19.3,0.1),1);
   sett(s,"Q3",cat("A coin has mass ",f(m,1)," g, diameter ",f(d,2)," mm and thickness ",f(t,2)," mm. Find its density in g cm{^-3}."));
   sett(s,"Ans3",cat("V = {pi}(d/2){^2}t = ",sig(v,3)," cm{^3};  {rho} = ",f(m,1)," {div} ",sig(v,3)," = ",sig((m/v),3)," g cm{^-3}"));
 }
@@ -96291,7 +96291,7 @@ return P})();
 function epq(o,kind,cue){
   const L=s=>String(s||'').split(/\r\n|\r|\n/).filter(x=>x.trim()!=='');
   if(kind==='mix'){const q=cue?[cue]:[],p=[];
-    for(let i=1;i<=8;i++){if(!o['Q'+i])continue;const t=o['Q'+i].trim();q.push(/^\d+\./.test(t)?t:i+'. '+t);p.push([String.fromCharCode(64+i),'Question '+i,L(o['Ans'+i])])}
+    for(let i=1;i<=8;i++){if(!o['Q'+i])continue;const t=o['Q'+i].trim();q.push(/^\d+\. /.test(t)?t:i+'. '+t);p.push([String.fromCharCode(64+i),'Question '+i,L(o['Ans'+i])])}
     return{q,p}}
   const q=L(o.QText).flatMap(x=>x.split(/\s{2,}(?=\([a-h]\)|\((?:i|ii|iii)\)\s)/)),steps=[];for(let i=1;i<=15;i++)if(o['Step'+i])steps.push(...L(o['Step'+i]));
   const qs=q.join(' '),heads={};let m;const re=/\(([a-h])\)\s*(.*?)(?=\s+\([a-h]\)\s|$)/g;while((m=re.exec(qs)))heads[m[1]]=m[2].trim();
@@ -97723,7 +97723,7 @@ function gendonow(s) {
   const v = pick([1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11], [3, 4, 12, 13], [2, 10, 11, 15], [6, 6, 7, 11]);
   const sgn = () => pick("", "{neg}"), ord = pick([0, 1, 2], [1, 0, 2], [2, 1, 0], [0, 2, 1]);
   const c = ord.map(i => v[i]);
-  const q2 = ["Find {bar}" + c[0] + "i " + (Math.random() < 0.5 ? "+ " : "{neg} ") + c[1] + "j " + (Math.random() < 0.5 ? "+ " : "{neg} ") + c[2] + "k{bar}.", "{sqrt}(" + c[0] * c[0] + " + " + c[1] * c[1] + " + " + c[2] * c[2] + ") = {sqrt}" + v[3] * v[3] + " = " + v[3]];
+  const c1 = x => x === 1 ? "" : x, q2 = ["Find {bar}" + c1(c[0]) + "i " + (Math.random() < 0.5 ? "+ " : "{neg} ") + c1(c[1]) + "j " + (Math.random() < 0.5 ? "+ " : "{neg} ") + c1(c[2]) + "k{bar}.", "{sqrt}(" + c[0] * c[0] + " + " + c[1] * c[1] + " + " + c[2] * c[2] + ") = {sqrt}" + v[3] * v[3] + " = " + v[3]];
   // 3. arithmetic sum
   const n = RIj(10, 60);
   const q3 = pick(["Find the sum of the integers from 1 to " + n + ".", "{half} {x} " + n + " {x} " + (n + 1) + " = " + n * (n + 1) / 2],
@@ -98566,7 +98566,7 @@ function gensoap(s) {
   let pr = 0, kc = 0, fc = 0, be = 0, n1 = 0, n2 = 0, p1 = 0, l2 = 0, least = 0;
   D1: do {
     pr = pick(1.5,2,2.5,3);
-    kc = rs(0.4,1.6,0.02);
+    kc = rs(0.4,1.6,0.02); if (kc == 1) kc = 1.02;
     fc = clng(rs(200,900,4));
   } while (!((kc<(pr-0.3))));
   be = (fc/((pr-kc)));
@@ -98673,7 +98673,7 @@ function genexit(s) {
   setq(s,"Q2",2,cat("Find {Sig} from r = ",st," to {inf} of ",a1," {x} (1/",mm,")^r."));
   sett(s,"Ans2",cat("a = ",fr(a1,Math.pow(mm,st)),", ratio 1/",mm,":  S{inf} = ",fr(a1,(Math.pow(mm,((st-1)))*((mm-1))))));
   pr = pick(1.5,2,2.5,3);
-  kc = rs(0.4,1.2,0.02);
+  kc = rs(0.4,1.2,0.02); if (kc == 1) kc = 1.02;
   fc = clng(rs(200,900,4));
   setq(s,"Q3",3,cat("Daily cost y = ",n(kc),"x + ",fc," for x items, each sold for ",mon(pr),". Find the least x that gives a profit."));
   sett(s,"Ans3",cat(n(pr),"x > ",n(kc),"x + ",fc,":  x > ",f((fc/((pr-kc))),2),",  so ",(int((fc/((pr-kc))))+1)));
@@ -99075,7 +99075,7 @@ function genh8(s) {
   const p = RIj(1, 4), q = RIj(-3, 5);
   const q1 = HQ("Why does g(x) = (x {neg} " + p + "){^2}" + terms(q, "", false) + ", x ∈ ℝ, have no inverse?", ["it is not continuous", "it is many-to-one", "its range is all real numbers", "it has no x-intercepts"], 1,
     "only one-to-one functions have inverses");
-  const kc = n(rs(0.3, 1.5, 0.01)), fc = RIj(150, 900);
+  const kc = n((x => x == 1 ? 1.01 : x)(rs(0.3, 1.5, 0.01))), fc = RIj(150, 900);
   const which = pick(0, 1);
   const q2 = which === 0
     ? HQ("Daily cost y = " + kc + "x + " + fc + " for x items. The " + fc + " is", ["the cost of each item", "the fixed daily cost", "the daily profit", "the selling price"], 1, "it is the cost when x = 0")

@@ -12,7 +12,7 @@
   const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
 
   const [nm,A,Z,mnuc]=Pick(['helium-4',4,2,4.001506],['carbon-12',12,6,11.996709],['oxygen-16',16,8,15.990526],['iron-56',56,26,55.920663],['uranium-235',235,92,234.993422]),mp=1.007276,mnn=1.008665,N=A-Z,tot=Z*mp+N*mnn,dm=tot-mnuc,BE=dm*931.5,be=BE/A;
-  return{q:[`The mass of a ${nm} nucleus is ${mnuc} u. (proton mass = 1.007276 u, neutron mass = 1.008665 u, 1 u = 931.5 MeV/c² = 1.66 × 10⁻²⁷ kg)`,
+  return{q:[`The mass of ${/^[aeiou]/.test(nm)?'an':'a'} ${nm} nucleus is ${mnuc} u. (proton mass = 1.007276 u, neutron mass = 1.008665 u, 1 u = 931.5 MeV/c² = 1.66 × 10⁻²⁷ kg)`,
    {t:'a) State the numbers of protons and neutrons in the nucleus.',m:1},
    {t:'b) Calculate the mass defect.',m:2},
    {t:'c) Calculate the binding energy in MeV and in joules.',m:2},

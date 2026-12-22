@@ -18,7 +18,7 @@
    {t:`b) Calculate the terminal velocity this predicts for the ${nm} raindrop. ($\\rho = 1.0\\times10^3$ kg m⁻³, $\\eta = 1.8\\times10^{-5}$ Pa s)`,m:2},
    {t:'c) Explain whether Stokes\' law is suitable for raindrops.',m:3}],
   p:[['A','Derivation',['At terminal velocity weight = drag: $\\tfrac43\\pi r^3\\rho g = 6\\pi\\eta rv$ (1)','So $v = \\dfrac{2\\rho gr^2}{9\\eta}$ (1)']],
-     ['B','Prediction',[`$r = ${L(rr,2)}$ m (1)`,`$v = ${Sig(vs,2)}$ m s⁻¹ (1)`]],
+     ['B','Prediction',[`$r = ${L(rr,3)}$ m (1)`,`$v = ${Sig(vs,2)}$ m s⁻¹ (1)`]],
      ['C','Suitable?',[`The prediction (${Sig(vs,2)} m s⁻¹) is ${vs>vm[k]*1.3?'much bigger than':'close to'} the measured ${F(vm[k],1)} m s⁻¹ (1)`,'Stokes\' law only applies to small spheres moving slowly with laminar (non-turbulent) flow (1)','Larger raindrops fall fast, the flow is turbulent and drops are not spherical, so Stokes\' law is only suitable for very small drops (1)']],
      ['X','Mistakes and misconceptions',['Using the diameter instead of the radius.','Applying Stokes\' law when the flow is turbulent.','Forgetting to convert mm to m.']]]};
 }}

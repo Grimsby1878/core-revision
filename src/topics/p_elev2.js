@@ -11,7 +11,7 @@
   const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
   const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
 
-  const h=6.63e-34,c=3e8,E1=-RS(10,15,0.1),E2=RDv(E1+RS(5,8,0.1),1),E3=RDv(E2+RS(1.5,3,0.1),1),E4=RDv(E3+RS(0.5,1.2,0.1),1),Es=[E1,E2,E3,E4],dmin=E4-E3,lmax=h*c/(dmin*QE),dmax=E4-E1,lmin=h*c/(dmax*QE);
+  const h=6.63e-34,c=3e8,E4=-RS(0.3,0.9,0.1),E3=RDv(E4-RS(0.5,1.2,0.1),1),E2=RDv(E3-RS(1.5,3,0.1),1),E1=RDv(E2-RS(5,8,0.1),1),Es=[E1,E2,E3,E4],dmin=E4-E3,lmax=h*c/(dmin*QE),dmax=E4-E1,lmin=h*c/(dmax*QE);
   return{q:[`An atom has four energy levels: ${Es.map(e=>F(e,1)).join(' eV, ')} eV. Electrons are excited to the highest level and then fall back.`,
    {t:'a) State the number of different photon energies that can be emitted.',m:1},
    {t:'b) Calculate the longest wavelength emitted.',m:2},

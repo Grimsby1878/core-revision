@@ -20,6 +20,6 @@
   p:[['A','Power',[`$P = \\dfrac1f = \\dfrac{1}{${f}} = ${Sig(1/f,3)}\\text{ D}$ (1)`]],
      ['B','Image distance',['$\\dfrac1u + \\dfrac1v = \\dfrac1f$ (1)',`$\\dfrac1v = \\dfrac{1}{${f}} - \\dfrac{1}{${F(u,3)}}$, so $v = ${L(v*100,3)}\\text{ cm}$ (1)`]],
      ['C','Magnification',[`$m = \\dfrac{v}{u} = ${L(m,3)}$ (1)`,`Image height $= ${L(m*h,3)}\\text{ cm}$ (1)`,`Real, inverted and ${m>1?'magnified':'diminished'} (1)`]],
-     ['D','Combined lenses',[`$P = ${Sig(1/f,3)} + (${P2}) = ${Sig(1/f+P2,3)}\\text{ D}$ (1)`,`$f = \\dfrac1P = ${L(100/(1/f+P2),3)}\\text{ cm}$ ${1/f+P2<0?'(diverging)':''} (1)`]],
+     ['D','Combined lenses',[`$P = ${Sig(1/f,3)} ${P2<0?'- '+(-P2):'+ '+P2} = ${Sig(1/f+P2,3)}\\text{ D}$ (1)`,`$f = \\dfrac1P = ${L(100/(1/f+P2),3)}\\text{ cm}$ ${1/f+P2<0?'(diverging)':''} (1)`]],
      ['X','Mistakes and misconceptions',['Using centimetres in P = 1/f. Power in dioptres needs f in metres.','Forgetting to take the reciprocal at the end of 1/u + 1/v = 1/f.','Thinking a real image is always magnified.']]]};
 }}

@@ -1,6 +1,6 @@
 {id:'p_energy7',subj:'phys',name:'Energy 7',sub:'Parcel on a conveyor belt',gen(){
   const a1=R(8)+10,a2=(R(12)+10)/10,a3=(R(20)+70)/100,a4=R(10)+30,a5=R(8)+15,a6=a2;
-  const b1=rd(0.5*a1*a2*a2,2),b2=rd(b1/a4,2),b4=rd(a6*Math.sin(a5*Math.PI/180),3),b5=rd(a1*9.8*b4,1);
+  const b1=rd(0.5*a1*a2*a2,2),b2=rd(b1/a4,2),b4=rd(a6*Math.sin(a5*Math.PI/180),3),b5=rd(a1*9.8*a6*Math.sin(a5*Math.PI/180),1);
   const t=a5*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
   const pic=svgWrap([0,0,320,150],`<g stroke="currentColor" stroke-width="2" fill="none"><circle cx="30" cy="70" r="10"/><circle cx="150" cy="70" r="10"/><line x1="30" y1="60" x2="150" y2="60"/><line x1="30" y1="80" x2="150" y2="80"/><rect x="45" y="38" width="28" height="22"/><line x1="20" y1="10" x2="58" y2="38"/></g>
   <g stroke="currentColor" stroke-width="1.6" fill="currentColor"><line x1="90" y1="46" x2="130" y2="46"/><path d="M125 42 L135 46 L125 50 Z"/></g><text x="14" y="28" font-size="11">chute</text><text x="96" y="40" font-size="11">${a2} m s⁻¹</text><text x="70" y="100" text-anchor="middle" font-size="11">belt</text>

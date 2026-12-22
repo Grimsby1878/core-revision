@@ -1,5 +1,5 @@
 {id:'p_var3',subj:'phys',name:'Variable Acceleration 3',sub:'Velocity vector with powers of t: speed, acceleration, position',gen(){
-  const a1=rd((R(10)+90)/10*3,1),a2=rd((R(40)+120)/10*1.5,1),a3=(R(3)+2)**2,a4=nf(a1*2),a5=nf(a2/2),a6=rd(a1/3,1),a7=rd(a2/1.5,1),a9=4;
+  const a1=rd((R(10)+90)/10*3,1),a2=rd((R(20)+60)/5*1.5,1),a3=(R(3)+2)**2,a4=nf(a1*2),a5=nf(a2/2),a6=rd(a1/3,1),a7=rd(a2/1.5,1),a9=4;
   let a10=R(5)+2,a11=R(5)+2;if(a10===a11)a10++;
   const b1=rd(a3*a3*a1,2),b2=rd(Math.sqrt(a3)*a2,2),b4=rd(Math.sqrt(b1*b1+b2*b2),2);
   const c1=nf(a6*64+a10),c2=nf(a7*8+a11),c3=nf(a6+a10),c4=nf(a7+a11);

@@ -1,6 +1,6 @@
 {id:'p_youngs5',subj:'phys',name:"Young's Modulus 5",sub:'Stress in a broken leg bone',gen(){
   const aa1=(R(4)+7)*10,aa2=(R(6)+19)/10,aa3=(R(10)+25)/100,aa4=R(5)+23,aa5=(R(3)+4)/10,aa6=nf(aa5/10*14),aa7=aa4/2000;
-  const b2=aa6/100,b3=Math.floor(8e7/b2+0.5),b4=Math.floor(b3/1e9+0.5),b5=nf(2*9.8*aa2),b6=rd(Math.sqrt(2*9.8*aa2),2),b7=rd(aa1*b6/aa3,1),b8=rd(2*Math.PI*aa7*aa7,7),b9=Math.floor(b7/b8+0.5),b10=rd(b9/1e6,2);
+  const b2=aa6/100,b3=Math.floor(8e7/b2+0.5),b4=Math.floor(b3/1e9+0.5),b5=nf(2*9.8*aa2),b6=rd(Math.sqrt(2*9.8*aa2),2),b7=rd(aa1*Math.sqrt(2*9.8*aa2)/aa3,1),b8=rd(2*Math.PI*aa7*aa7,7),b9=Math.floor(b7/b8+0.5),b10=rd(b9/1e6,2);
   const ox=50,oy=180,W=240,H=160,X=u=>ox+u/5*W,Y=s=>oy-s/160*H;
   let g='';for(let i=0;i<=50;i++){const x=ox+i*W/50;g+=`<line x1="${x}" y1="${oy-H}" x2="${x}" y2="${oy}" stroke="currentColor" stroke-opacity="${i%10?0.12:0.35}"/>`}
   for(let j=0;j<=32;j++){const y=oy-j*H/32;g+=`<line x1="${ox}" y1="${y}" x2="${ox+W}" y2="${y}" stroke="currentColor" stroke-opacity="${j%4?0.12:0.35}"/>`}

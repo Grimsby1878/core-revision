@@ -1,6 +1,6 @@
 {id:'p_connected1',subj:'phys',name:'Connected 1',sub:'Two particles pulled along a rough plane',gen(){
   let a1,a2,a3,a4,a5;do{a1=R(30)+50;a2=R(40)+20;a3=R(25)+30;a4=R(3)+5;a5=R(4)+2}while(!(a1>a2&&a4>a5));a1/=10;a2/=10;
-  const b1=a3-(a4+a5),b2=rd(a1+a2,1),b4=rd(b1/b2,2),b5=rd(a2*b4,3),b7=rd(b5+a5,2);
+  const b1=a3-(a4+a5),b2=rd(a1+a2,1),b4=rd(b1/b2,2),b5=rd(a2*b1/b2,3),b7=rd(a2*b1/b2+a5,2);
   const ar=(x1,x2,y)=>{const d=x2>x1?1:-1;return`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/><path d="M${x2-8*d} ${y-5} L${x2} ${y} L${x2-8*d} ${y+5} Z"/>`};
   const pic=svgWrap([0,0,320,130],`<line x1="10" y1="80" x2="310" y2="80" stroke="currentColor" stroke-width="2"/><rect x="40" y="50" width="60" height="30" fill="none" stroke="currentColor" stroke-width="2"/><rect x="170" y="50" width="60" height="30" fill="none" stroke="currentColor" stroke-width="2"/><line x1="100" y1="65" x2="170" y2="65" stroke="currentColor" stroke-width="1.6"/>
   <text x="70" y="70" text-anchor="middle" font-size="12">Q ${a2} kg</text><text x="200" y="70" text-anchor="middle" font-size="12">P ${a1} kg</text>

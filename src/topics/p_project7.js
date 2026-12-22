@@ -1,6 +1,6 @@
 {id:'p_project7',subj:'phys',name:'Projectiles 7',sub:'Golf ball landing on a raised surface',gen(){
   const aa1=(R(100)+250)/10,aa2=R(10)+58,aa3=(R(20)+30)/10,t=aa2*Math.PI/180,b4=aa1*Math.sin(t),b8=Math.sqrt(b4*b4-4*4.9*aa3);
-  const c3=rd((b4-b8)/9.8,2),c4=rd((b4+b8)/9.8,2),c6=rd(Math.cos(t)*aa1*c4,2),c8=rd(b4-9.8*c4,2),c9=rd(aa1*Math.cos(t),2),c12=rd(Math.sqrt(c8*c8+c9*c9),1);
+  const c3=rd((b4-b8)/9.8,2),c4=rd((b4+b8)/9.8,2),c6=rd(Math.cos(t)*aa1*(b4+b8)/9.8,2),c8=rd(b4-9.8*c4,2),c9=rd(aa1*Math.cos(t),2),c12=rd(Math.sqrt(c8*c8+c9*c9),1);
   const T=(b4+b8)/9.8,ux=aa1*Math.cos(t),H=b4*b4/19.6,sx=240/(ux*T),sy=110/H;let d='';for(let i=0;i<=40;i++){const tt=T*i/40;d+=(i?'L':'M')+(30+ux*tt*sx)+' '+(145-(b4*tt-4.9*tt*tt)*sy)}
   const lx=30+ux*((b4-b8)/9.8)*sx,ly=145-aa3*sy;
   const pic=svgWrap([0,0,320,160],`<path d="M10 145 L${lx+20} 145 L${lx+20} ${ly} L310 ${ly}" fill="none" stroke="currentColor" stroke-width="2"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="30" y1="145" x2="${30+40*Math.cos(t)}" y2="${145-40*Math.sin(t)}" stroke="currentColor" stroke-width="2"/>

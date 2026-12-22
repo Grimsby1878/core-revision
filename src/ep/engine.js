@@ -333,8 +333,8 @@ function genbeam(s) {
   w = (m*g);
   dcm = (xp-(l/2));
   t = ((w*dcm)/xp);
-  sett(s,"QText",cat("A uniform beam of mass ",sci(m,3)," kg and length ",f(l,1)," m rocks on a pivot P that is ",f(xp,1)," m from one end. At that end a vertical rod exerts a force T that holds the beam at rest at ",ang,"{deg} to the horizontal. Other forces can be neglected.|","(a) Find the weight of the beam.   (b) How far is the beam's centre of mass from P?   (c) Find T."));
-  setsteps(s,array(cat("(a) W = mg = ",sci(m,3)," {x} 9.81 = ",sci(w,3)," N"),cat("Uniform beam: centre of mass is at the middle, ",f((l/2),2)," m from each end"),cat("(b) Distance from P = ",f(xp,1)," {neg} ",f((l/2),2)," = ",f(dcm,2)," m (on the same side as T)"),cat("Moments about P: T {x} ",f(xp,1)," cos ",ang,"{deg} = W {x} ",f(dcm,2)," cos ",ang,"{deg} {mdash} the cos ",ang,"{deg} cancels"),cat("(c) T = ",sci(w,3)," {x} ",f(dcm,2)," {div} ",f(xp,1)," = ",sci(t,2)," N")));
+  sett(s,"QText",cat("A uniform beam of mass ",sci(m,3)," kg and length ",f(l,1)," m rocks on a pivot P that is ",f(xp,2)," m from one end. At that end a vertical rod exerts a force T that holds the beam at rest at ",ang,"{deg} to the horizontal. Other forces can be neglected.|","(a) Find the weight of the beam.   (b) How far is the beam's centre of mass from P?   (c) Find T."));
+  setsteps(s,array(cat("(a) W = mg = ",sci(m,3)," {x} 9.81 = ",sci(w,3)," N"),cat("Uniform beam: centre of mass is at the middle, ",f((l/2),2)," m from each end"),cat("(b) Distance from P = ",f(xp,2)," {neg} ",f((l/2),2)," = ",f(dcm,2)," m (on the same side as T)"),cat("Moments about P: T {x} ",f(xp,2)," cos ",ang,"{deg} = W {x} ",f(dcm,2)," cos ",ang,"{deg} {mdash} the cos ",ang,"{deg} cancels"),cat("(c) T = ",sci(w,3)," {x} ",f(dcm,2)," {div} ",f(xp,2)," = ",sci(t,2)," N")));
 }
 
 function geneff(s) {
@@ -901,7 +901,7 @@ function genlens(s) {
     verdict = cat("(c) Needs {ge} ",dmin," cm and m {ge} ",mmin,": not both met, so NOT suitable");
   }
   sett(s,"QText",cat("In a VR headset a screen is ",f(uo,1)," cm from a converging lens of focal length ",f(fl,1)," cm; the eye is ",f(de,1)," cm behind the lens. The image must be at least ",dmin," cm from the eye with a magnification of at least ",mmin,".|","(a) Find the image position.   (b) Find the magnification.   (c) Is this lens suitable?"));
-  setsteps(s,array("Screen is inside f, so the image is VIRTUAL, upright and magnified (magnifying glass)",cat("1/u + 1/v = 1/f: 1/v = 1/",f(fl,1)," {neg} 1/",f(uo,1),", so v = ",f(v,1)," cm"),cat("(a) Negative v: virtual image ",f(abs(v),1)," cm from the lens, on the screen's side"),cat("(b) m = |v|/u = ",f(abs(v),1)," {div} ",f(uo,1)," = ",sig(mg,2)),cat("Distance from eye = ",f(abs(v),1)," + ",f(de,1)," = ",f(de2,1)," cm"),verdict));
+  setsteps(s,array("Screen is inside f, so the image is VIRTUAL, upright and magnified (magnifying glass)",cat("1/u + 1/v = 1/f: 1/v = 1/",f(fl,1)," {neg} 1/",f(uo,1),", so v = ",f(v,1)," cm"),cat("(a) Negative v: virtual image ",f(abs(v),1)," cm from the lens, on the screen's side"),cat("(b) m = v/u (size) = ",f(abs(v),1)," {div} ",f(uo,1)," = ",sig(mg,2)),cat("Distance from eye = ",f(abs(v),1)," + ",f(de,1)," = ",f(de2,1)," cm"),verdict));
 }
 
 function gendecay(s) {
@@ -1399,7 +1399,7 @@ function genalpha(s) {
   e = rs(2,8,0.1);
   ej = ((e*1000000)*1.6E-19);
   r = ((((8990000000*z)*2)*Math.pow((1.6E-19),2))/ej);
-  sett(s,"QText",cat("An alpha particle of energy ",f(e,1)," MeV travels head-on towards a ",nm," nucleus (proton number ",z,").|","(a) Convert the energy to joules.   (b) Find the distance of closest approach."));
+  sett(s,"QText",cat("An alpha particle of energy ",f(e,1)," MeV travels head-on towards ",(/^[aeiou]/i.test(nm)?"an ":"a "),nm," nucleus (proton number ",z,").|","(a) Convert the energy to joules.   (b) Find the distance of closest approach."));
   setsteps(s,array(cat("(a) E = ",f(e,1)," {x} 10{^6} {x} 1.6 {x} 10{^-19} = ",sci(ej,2)," J"),"At closest approach all the KE has become electric potential energy: E = kQ{sub1}Q{sub2}/r",cat("Q{sub1} = ",z,"e (nucleus), Q{sub2} = 2e (alpha)"),cat("r = 8.99 {x} 10{^9} {x} ",z," {x} 2 {x} (1.6 {x} 10{^-19}){^2} {div} ",sci(ej,2)),cat("(b) r = ",sci(r,2)," m  (an upper limit for the nuclear radius)")));
 }
 
@@ -2229,7 +2229,7 @@ function geneyep(s) {
   iv = ((1/fl)-(1/uo));
   vi = (1/iv);
   sett(s,"QText",cat("An eyepiece lens of focal length ",f(fl,1)," mm is used with an object ",f(uo,1)," mm in front of it.|","(a) Find the image distance.   (b) Is the image real or virtual?   (c) Find the magnification."));
-  setsteps(s,array(cat("(a) 1/v = 1/f {neg} 1/u = 1/",f(fl,1)," {neg} 1/",f(uo,1)," = ",sci(iv,3)," mm{^-1}"),cat("v = {neg}",sig((-vi),3)," mm"),"(b) v is negative: a VIRTUAL image, on the same side as the object (u < f)",cat("(c) Magnification = |v|/u = ",sig((-vi),3)," {div} ",f(uo,1)," = ",sig(((-vi)/uo),3))));
+  setsteps(s,array(cat("(a) 1/v = 1/f {neg} 1/u = 1/",f(fl,1)," {neg} 1/",f(uo,1)," = ",sci(iv,3)," mm{^-1}"),cat("v = {neg}",sig((-vi),3)," mm"),"(b) v is negative: a VIRTUAL image, on the same side as the object (u < f)",cat("(c) Magnification = v/u (size) = ",sig((-vi),3)," {div} ",f(uo,1)," = ",sig(((-vi)/uo),3))));
 }
 
 function gengrat(s) {
@@ -2764,7 +2764,7 @@ function genmix(s) {
   z = pick(0.01,0.02,0.03,(-0.01),(-0.02));
   rdg = rs(5,25,0.01);
   sett(s,"Q6",cat("A micrometer reads ",f(z,2)," mm when closed. A diameter reading is ",f(rdg,2)," mm. Find the corrected diameter. What type of error is this?"));
-  sett(s,"Ans6",cat(f(rdg,2)," {neg} (",f(z,2),") = ",f((rdg-z),2)," mm: a zero error is a SYSTEMATIC error"));
+  sett(s,"Ans6",cat(f(rdg,2),(z<0?" + ":" {neg} "),f(Math.abs(z),2)," = ",f((rdg-z),2)," mm: a zero error is a SYSTEMATIC error"));
 }
 
 function genexit(s) {
@@ -3855,7 +3855,7 @@ function genlatent(s) {
 }
 function genthom(s) {
   const V = RIj(15, 50) * 10, B = RSj(0.8, 2.5, 0.1) * 1e-3, em = RSj(1.68, 1.84, 0.01) * 1e11;
-  const v0 = Math.sqrt(2 * em * V), E = rd(v0 * B / 1e3, 1) * 1e3, v = E / B, em2 = v * v / (2 * V), pc = Math.abs(em2 - 1.76e11) / 1.76e11 * 100;
+  const v0 = Math.sqrt(2 * em * V), E = +(v0 * B).toPrecision(2), v = E / B, em2 = v * v / (2 * V), pc = Math.abs(em2 - 1.76e11) / 1.76e11 * 100;
   sett(s, "QText", "Electrons are accelerated through " + V + " V and pass undeflected through crossed fields: E = " + sci(E, 2) + " V m{^-1} and B = " + sci(B, 2) + " T.|(a) Find the speed of the electrons.   (b) Find the specific charge e/m.   (c) Compare with the accepted 1.76 {x} 10{^11} C kg{^-1}.");
   setsteps(s, ["(a) Undeflected: Bev = eE, so v = E/B = " + sci(E, 2) + " {div} " + sci(B, 2) + " = " + sci(v, 3) + " m s{^-1}",
     "eV = {half}mv{^2}, so e/m = v{^2}/2V",
@@ -3919,7 +3919,7 @@ function genmix(s) {
   const fq = RSj(2, 4.5, 0.05), d = rd(RIj(320, 360) / fq / 20, 1);
   sett(s, "Q5", "Sand heaps are " + f(d, 1) + " cm apart in a tube driven at " + f(fq, 2) + " kHz. Find the speed of sound.");
   sett(s, "Ans5", "{lam} = 2d = " + f(2 * d / 100, 3) + " m;  v = f{lam} = " + sig(fq * 1000 * 2 * d / 100, 3) + " m s{^-1}");
-  const d0 = RIj(55, 80), b = RSj(5, 12, 0.1) * 1e-4, tt = pick(300, 600, 900);
+  const d0 = RIj(55, 80), b = RSj(5, 12, 1) * 1e-4, tt = pick(300, 600, 900);
   sett(s, "Q6", "{D}{th} = {D}{th}{sub0}e^({neg}bt) with {D}{th}{sub0} = " + d0 + " {deg}C and b = " + sci(b, 2) + " s{^-1}. Find {D}{th} after " + tt + " s.");
   sett(s, "Ans6", "{D}{th} = " + d0 + " {x} e^({neg}" + sci(b, 2) + " {x} " + tt + ") = " + f(d0 * Math.exp(-b * tt), 1) + " {deg}C");
 }
@@ -4734,10 +4734,10 @@ function genbh(s) {
 function genpop(s) {
   let fc = 0, a = 0, v1 = 0, v2 = 0, tc = 0, t1 = 0, pc = 0, p2 = 0, t2 = 0, crms = 0;
   fc = rs(4,12,0.1);
-  a = (rs(5,15,0.1)*0.00001);
-  v1 = (rs(8,15,0.1)*0.000001);
+  a = (rs(5,9.9,0.1)*0.00001);
+  v1 = (rs(10,15,1)*0.000001);
   tc = rs(15,25,1);
-  v2 = (rd(((v1*rs(0.45,0.7,0.01))*10000000),1)*0.0000001);
+  v2 = +(v1*rs(0.45,0.7,0.01)).toPrecision(2);
   t1 = (tc+273);
   pc = (fc/a);
   p2 = (pc+100000);
@@ -4821,7 +4821,7 @@ function genexit(s) {
   t0 = rs(2,20,0.5);
   tf = rs(50,80,1);
   q = (((ms/1000)*2300000)+(((ms/1000)*4200)*((100-tf))));
-  sett(s,"Q3",cat(n(ms)," g of steam at 100 {deg}C condenses and cools to ",n(tf)," {deg}C. How much energy does it give out? (L = 2.3 {x} 10{^6} J kg{^-1})"));
+  sett(s,"Q3",cat(n(ms)," g of steam at 100 {deg}C condenses and cools to ",n(tf)," {deg}C. How much energy does it give out? (L = 2.3 {x} 10{^6} J kg{^-1}, c(water) = 4200 J kg{^-1} K{^-1})"));
   sett(s,"Ans3",cat("L{D}m + mc{D}{th} = ",n(rd(((ms/1000)*2300000),0))," + ",n(rd((((ms/1000)*4200)*((100-tf))),0))," = ",n(rd(q,0))," J"));
 }
 
@@ -8906,11 +8906,11 @@ function genexit(s) {
   sett(s,"Q1",cat("An astronaut on a ",f(mp,1)," kg platform oscillates at ",f(fr,2)," Hz on a spring with k = ",n(k)," N m{^-1}. Find the astronaut's mass."));
   sett(s,"Ans1",cat("m = kT{^2}/4{pi}{^2} = ",sig(mt,3)," kg; minus ",f(mp,1)," kg = ",sig((mt-mp),3)," kg"));
   tn = rs(0.05,0.5,0.001);
-  mu = (rs(2,15,0.1)*0.0001);
+  mu = (rs(2,9.9,0.1)*0.0001);
   lam = rs(0.1,0.8,0.005);
   v = sqr((tn/mu));
   sett(s,"Q2",cat("A string under tension ",sig(tn,3)," N has {mu} = ",sci(mu,2)," kg m{^-1}. Find the frequency for a ",sig(lam,3)," m wavelength."));
-  sett(s,"Ans2",cat("v = {sqrt}(T/{mu}) = ",sig(v,3)," m s{^-1};  f = v/{lam} = ",sig((v/lam),2)," Hz"));
+  sett(s,"Ans2",cat("v = {sqrt}(T/{mu}) = ",sig(v,3)," m s{^-1};  f = v/{lam} = ",sig((v/lam),3)," Hz"));
   l0 = rs(400,700,0.01);
   vk = rs(2,60,0.5);
   dl = (((l0*vk)*1000)/300000000);
@@ -9399,10 +9399,10 @@ function genexit(s) {
   w = sqr((ac/x));
   sett(s,"Q2",cat("An oscillator has a = ",n(ac)," cm s{^-2} at x = ",f(x,1)," cm and amplitude ",n(am)," cm. Find v(max)."));
   sett(s,"Ans2",cat("{w} = {sqrt}(",n(ac),"/",f(x,1),") = ",sig(w,3)," rad s{^-1};  v = {w}A = ",sig(((w*am)/100),2)," m s{^-1}"));
-  m = rs(5,30,0.1);
   d = rs(15,30,0.01);
   t = rs(1,3,0.01);
   v = (((3.14159265358979*Math.pow(((d/2)),2))*t)/1000);
+  m = rd(v*rs(7,19.3,0.1),1);
   sett(s,"Q3",cat("A coin has mass ",f(m,1)," g, diameter ",f(d,2)," mm and thickness ",f(t,2)," mm. Find its density in g cm{^-3}."));
   sett(s,"Ans3",cat("V = {pi}(d/2){^2}t = ",sig(v,3)," cm{^3};  {rho} = ",f(m,1)," {div} ",sig(v,3)," = ",sig((m/v),3)," g cm{^-3}"));
 }
@@ -9430,7 +9430,7 @@ return P})();
 function epq(o,kind,cue){
   const L=s=>String(s||'').split(/\r\n|\r|\n/).filter(x=>x.trim()!=='');
   if(kind==='mix'){const q=cue?[cue]:[],p=[];
-    for(let i=1;i<=8;i++){if(!o['Q'+i])continue;const t=o['Q'+i].trim();q.push(/^\d+\./.test(t)?t:i+'. '+t);p.push([String.fromCharCode(64+i),'Question '+i,L(o['Ans'+i])])}
+    for(let i=1;i<=8;i++){if(!o['Q'+i])continue;const t=o['Q'+i].trim();q.push(/^\d+\. /.test(t)?t:i+'. '+t);p.push([String.fromCharCode(64+i),'Question '+i,L(o['Ans'+i])])}
     return{q,p}}
   const q=L(o.QText).flatMap(x=>x.split(/\s{2,}(?=\([a-h]\)|\((?:i|ii|iii)\)\s)/)),steps=[];for(let i=1;i<=15;i++)if(o['Step'+i])steps.push(...L(o['Step'+i]));
   const qs=q.join(' '),heads={};let m;const re=/\(([a-h])\)\s*(.*?)(?=\s+\([a-h]\)\s|$)/g;while((m=re.exec(qs)))heads[m[1]]=m[2].trim();

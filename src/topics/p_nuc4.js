@@ -11,7 +11,7 @@
   const KC=8.99e9,QE=1.60e-19,ME=9.11e-31,MP=1.67e-27,GG=6.67e-11,g=9.81;
   const TB=(head,rows)=>({html:'<table style="border-collapse:collapse;margin:6px 0;font-size:15px">'+'<tr>'+head.map(h=>'<th style="border:1px solid currentColor;padding:4px 10px">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td style="border:1px solid currentColor;padding:4px 10px;text-align:center">'+c+'</td>').join('')+'</tr>').join('')+'</table>'});
 
-  const k=Pick(1,1,2,5,0.5,10),Lum=3.83e26*k,c=3.00e8,dm=Lum/(c*c),Q=26.7*1.6e-13,n=Lum/Q,Msun=1.99e30*Math.pow(k,0.28),yrs=1e10;
+  const k=Pick(1,1,2,5,0.5,10),Lum=P(3.83e26*k,3),c=3.00e8,dm=Lum/(c*c),Q=26.7*1.6e-13,n=Lum/Q,Msun=P(1.99e30*Math.pow(k,0.28),3),yrs=1e10;
   return{q:[`A star has a luminosity (power output) of ${Sci(Lum,3)} W. Its energy comes from fusing hydrogen into helium; each complete reaction releases 26.7 MeV. (c = 3.00 × 10⁸ m s⁻¹, 1 MeV = 1.60 × 10⁻¹³ J)`,
    {t:'a) Calculate the mass converted into energy each second.',m:2},
    {t:'b) Calculate the number of fusion reactions each second.',m:2},

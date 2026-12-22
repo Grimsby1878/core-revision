@@ -1,6 +1,6 @@
 {id:'p_energy9',subj:'phys',name:'Energy 9',sub:'Ball thrown down that rebounds',gen(){
   const a1=(R(10)+80)/10,a2=(R(20)+40)/10,a3=(R(4)+3)/100,a4=(R(10)+40)/10;
-  const b1r=a1*a1+2*9.81*a2,b2=rd(Math.sqrt(b1r),1),b1=rd(b1r,2),b3=rd((b2-a1)/9.81,2),b4=rd(0.5*a3*a1*a1,2),b5=rd(a4*a4/19.6,2),b6=rd(a3*9.81*(a2-b5),2),b7=rd(b4+b6,2);
+  const b1r=a1*a1+2*9.81*a2,b2=rd(Math.sqrt(b1r),1),b1=rd(b1r,2),b3=rd((b2-a1)/9.81,2),b4=rd(0.5*a3*a1*a1,2),b5=rd(a4*a4/19.62,2),b6=rd(a3*9.81*(a2-b5),2),b7=rd(b4+b6,2);
   const pic=svgWrap([0,0,320,150],`<line x1="20" y1="135" x2="130" y2="135" stroke="currentColor" stroke-width="2"/><line x1="190" y1="135" x2="300" y2="135" stroke="currentColor" stroke-width="2"/><circle cx="70" cy="25" r="8" fill="none" stroke="currentColor" stroke-width="2"/><line x1="40" y1="33" x2="110" y2="33" stroke="currentColor" stroke-dasharray="4 3"/><text x="114" y="37">A</text>
   <g stroke="currentColor" stroke-width="1.6" fill="currentColor"><line x1="70" y1="36" x2="70" y2="60"/><path d="M66 55 L70 64 L74 55 Z"/></g><line x1="45" y1="33" x2="45" y2="135" stroke="currentColor"/><text x="40" y="90" text-anchor="end" font-size="12">${a2} m</text><text x="78" y="56" font-size="12">${a1} m s⁻¹</text>
   <circle cx="245" cy="97" r="8" fill="none" stroke="currentColor" stroke-width="2"/><line x1="215" y1="105" x2="280" y2="105" stroke="currentColor" stroke-dasharray="4 3"/><text x="284" y="109">B</text><line x1="220" y1="105" x2="220" y2="135" stroke="currentColor"/><text x="214" y="124" text-anchor="end" font-style="italic">h</text><text x="245" y="80" text-anchor="middle" font-size="11">highest point after rebound</text>`);
@@ -8,6 +8,6 @@
   p:[['A','Speed at the ground',[suv(a2,a1,'?',9.81,'-'),'$$v^2 = u^2 + 2as$$',`$$v^2 = ${a1}^2 + 2\\times 9.81\\times${a2} = ${b1}$$`,`$$v = ${b2}\\text{ m s}^{-1}$$`]],
      ['B','Time',['$$v = u + at \\;\\Rightarrow\\; t = \\frac{v-u}{a}$$',`$$t = \\frac{${b2} - ${a1}}{9.81} = ${b3}\\text{ s}$$`]],
      ['C','Change in KE',['The KE at B is zero (highest point).',`$$\\Delta\\text{KE} = \\tfrac12\\times${a3}\\times${a1}^2 - 0 = ${b4}\\text{ J (decrease)}$$`]],
-     ['D','Change in GPE',['Find the height of B from the rebound speed:',`$$h = \\frac{${a4}^2}{2\\times 9.8} = ${b5}\\text{ m}$$`,`$$\\Delta\\text{GPE} = ${a3}\\times 9.81\\times(${a2} - ${b5}) = ${b6}\\text{ J (decrease)}$$`]],
+     ['D','Change in GPE',['Find the height of B from the rebound speed:',`$$h = \\frac{${a4}^2}{2\\times 9.81} = ${b5}\\text{ m}$$`,`$$\\Delta\\text{GPE} = ${a3}\\times 9.81\\times(${a2} - ${b5}) = ${b6}\\text{ J (decrease)}$$`]],
      ['E','Total change',[`$$\\text{Total energy lost} = ${b4} + ${b6} = ${b7}\\text{ J}$$`,'This energy is lost in the impact with the ground, transferred to sound and thermal energy.']]]};
 }}

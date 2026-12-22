@@ -1,9 +1,9 @@
 {id:'p_pp12q1moments',subj:'phys',name:'Moments 12',sub:'Past paper: boy standing on a beam on two supports',gen(){
   let a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11;
   do{a1=R(10)+15;a2=(R(20)+40)/10;a3=(R(10)+10)/10;a4=(R(5)+2)/10;a5=R(10)+55;a6=(R(10)+25)/10;
-    a7=rd(a2-a4-a3,1);a8=rd(a2-a6-a4,1);a9=rd(a2/2-a4,1);a10=rd(a2/2-a3,1);a11=rd(a6-a3,1);
+    a7=rd(a2-a4-a3,2);a8=rd(a2-a6-a4,2);a9=rd(a2/2-a4,2);a10=rd(a2/2-a3,2);a11=rd(a6-a3,2);
   }while(a8<=0); // P must lie between C and D
-  const b1=rd((a8*a5+a9*a1)/a7,1),b2=+nf(a1+a5-b1),b3=+nf(a10*a1),b4=rd(b3/a5,2),b5=rd(a11+b4,2);
+  const b1=rd((a8*a5+a9*a1)/a7,2),b2=+nf(a1+a5-b1),b3=+nf(a10*a1),b4=rd(b3/a5,2),b5=rd(a11+b4,2);
   const S=280/a2,x0=20,y=80,X=d=>x0+d*S,C=X(a3),D=X(a2-a4),P=X(a6);
   const pic=svgWrap([0,0,320,165],`<line x1="${x0}" y1="${y}" x2="${X(a2)}" y2="${y}" stroke="currentColor" stroke-width="4"/><line x1="${C}" y1="${y}" x2="${C}" y2="${y+40}" stroke="currentColor" stroke-width="2"/><line x1="${D}" y1="${y}" x2="${D}" y2="${y+40}" stroke="currentColor" stroke-width="2"/><line x1="10" y1="${y+40}" x2="310" y2="${y+40}" stroke="currentColor" stroke-width="1.5"/>
   <circle cx="${P}" cy="${y-36}" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M${P} ${y-31} L${P} ${y-15} M${P-7} ${y-25} L${P+7} ${y-25} M${P} ${y-15} L${P-6} ${y-2} M${P} ${y-15} L${P+6} ${y-2}" stroke="currentColor" stroke-width="1.6" fill="none"/>

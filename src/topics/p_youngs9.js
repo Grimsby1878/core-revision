@@ -1,6 +1,6 @@
 {id:'p_youngs9',subj:'phys',name:"Young's Modulus 9",sub:'Young modulus from a force–extension graph',gen(){
-  const a1=(R(4)+2)*5;let a2=R(4)+2;if(a2===3)a2=10;a2/=10;const a3=(R(20)+40)*10,a5=(R(10)+20)/10,a6=(R(10)+50)/10,a7=nf(a1*3.7),a8=nf(a2*4),a9=rd(a6/2,1);
-  const b1=Math.floor(a7/(a8/1000)+0.5),b2=rd(a9*a9,2),b3=Math.floor(b1*a5/(b2/1e8*Math.PI)+0.5),b4=rd(b3/1e11,2),b5r=a3/(b2/1e8*Math.PI),a4=Math.floor(b5r/1e8+0.5)*100,b5=Math.floor(b5r/1e6+0.5),safe=b5<a4;
+  const a1=(R(4)+2)*5;let a2=R(4)+2;if(a2===3)a2=10;a2/=10;const a3=(R(20)+40)*10,a5=(R(10)+20)/10,a6=(R(10)+50)/10,a7=nf(a1*3.7),a8=nf(a2*4),a9=nf(a6/2);
+  const b1=Math.floor(a7/(a8/1000)+0.5),b2=rd(a9*a9,4),b3=Math.floor(b1*a5/(b2/1e8*Math.PI)+0.5),b4=rd(b3/1e11,2),b5r=a3/(b2/1e8*Math.PI),a4=Math.floor(b5r/1e8+0.5)*100,b5=Math.floor(b5r/1e6+0.5),safe=b5<a4;
   const ox=50,oy=170,W=240,H=150,X=u=>ox+u/5*W,Y=v=>oy-v/4*H;
   let g='';for(let i=0;i<=25;i++){const x=ox+i*W/25;g+=`<line x1="${x}" y1="${oy-H}" x2="${x}" y2="${oy}" stroke="currentColor" stroke-opacity="${i%5?0.12:0.35}"/>`}
   for(let j=0;j<=20;j++){const y=oy-j*H/20;g+=`<line x1="${ox}" y1="${y}" x2="${ox+W}" y2="${y}" stroke="currentColor" stroke-opacity="${j%5?0.12:0.35}"/>`}
@@ -9,6 +9,6 @@
   return{q:['A student carried out an experiment to find the Young modulus of a material in the form of a wire, adding weights and measuring the extensions.',`The wire had an unstretched length of ${a5} m and a diameter of ${a6} × 10⁻⁴ m. The student's graph of weight against extension is shown; the limit of proportionality was not exceeded.`,{html:pic},'a) State what is meant by the limit of proportionality. (1 mark)','b) Determine the gradient of the graph. (2 marks)','c) Use your gradient to find the Young modulus of the material. (3 marks)',`d) The breaking stress of this material is ${a4} MPa. Deduce whether it is safe for the student to increase the weight to ${a3} N. (3 marks)`],
   p:[['A','Limit of proportionality',["The point up to which Hooke's law is obeyed, so the extension is proportional to the force."]],
      ['B','Gradient',[`Point on the line: (${a8} × 10⁻³ m, ${a7} N)`,`$$\\text{gradient} = \\frac{${a7} - 0}{${a8}\\times 10^{-3} - 0} = ${b1}\\text{ N m}^{-1}$$`]],
-     ['C','Young modulus',['$$E = \\frac{F/A}{\\Delta x/x} = \\frac{F}{\\Delta x}\\times\\frac{x}{A}$$',`$$A = \\pi(${a9}\\times 10^{-4})^2 = ${b2}\\times 10^{-8}\\pi\\text{ m}^2$$`,`$$E = \\frac{${b1}\\times${a5}}{${b2}\\times 10^{-8}\\pi} = ${b3}\\text{ Pa} \\approx ${b4}\\times 10^{11}\\text{ Pa}$$`]],
+     ['C','Young modulus',['$$E = \\frac{F/A}{\\Delta x/x} = \\frac{F}{\\Delta x}\\times\\frac{x}{A}$$',`$$A = \\pi(${a9}\\times 10^{-4})^2 = ${b2}\\times 10^{-8}\\pi\\text{ m}^2$$`,`$$E = \\frac{${b1}\\times${a5}}{${b2}\\times 10^{-8}\\pi} = ${b3}\\text{ Pa} \\approx ${rd(b3/10**Math.floor(Math.log10(b3)),2)}\\times 10^{${Math.floor(Math.log10(b3))}}\\text{ Pa}$$`]],
      ['D','Is it safe?',[`$$\\text{stress} = \\frac{F}{A} = \\frac{${a3}}{${b2}\\times 10^{-8}\\pi} = ${b5}\\text{ MPa}$$`,safe?`Yes, it is safe to increase the weight to ${a3} N, because ${b5} MPa is less than the breaking stress of ${a4} MPa.`:`No, it is not safe to increase the weight to ${a3} N, because ${b5} MPa is more than the breaking stress of ${a4} MPa.`]]]};
 }}

@@ -1,5 +1,5 @@
 {id:'p_pp12q2suvat',subj:'phys',name:'SUVAT 20',sub:'Past paper 12 Q2: motorcyclist overtakes a cyclist',gen(){
-  const a1=(R(10)+15)/10,a2=(R(20)+30)/10,a3=(R(10)+40)/10,a4=nf(a1*a2),a5=rd(0.5*a4*a2,3),a6=rd(a3/2,1);
+  const a1=(R(10)+15)/10,a2=(R(20)+30)/10,a3=(R(10)+40)/10,a4=nf(a1*a2),a5=rd(0.5*a4*a2,3),a6=nf(a3/2);
   const b2=Math.sqrt(a4*a4+4*a6*a5),b3=rd((+a4+b2)/(2*a6),1),b4=rd((+a4-b2)/(2*a6),1);
   const tE=a2+b3,vM=a3*b3,vmax=Math.max(vM,a4),X=t=>40+t*250/tE,Y=v=>170-v*140/vmax;
   const g=svgWrap([0,0,380,200],`<g stroke="currentColor" fill="none" stroke-width="1.8"><line x1="40" y1="170" x2="350" y2="170"/><line x1="40" y1="178" x2="40" y2="12"/><path d="M346 166 L354 170 L346 174 M36 16 L40 8 L44 16"/><polyline points="40,170 ${X(a2)},${Y(a4)} 320,${Y(a4)}" stroke-width="2.4"/><line x1="${X(a2)}" y1="170" x2="${X(tE)}" y2="${Y(vM)}" stroke-width="2.4"/></g><g stroke="currentColor" stroke-dasharray="5 4"><line x1="40" y1="${Y(a4)}" x2="${X(a2)}" y2="${Y(a4)}"/><line x1="${X(a2)}" y1="${Y(a4)}" x2="${X(a2)}" y2="170"/><line x1="${X(tE)}" y1="${Y(vM)}" x2="${X(tE)}" y2="170"/></g>

@@ -8,7 +8,7 @@
       X0=Math.min(X0,lx-40);X1=Math.max(X1,lx+40);Y0=Math.min(Y0,ly-14);Y1=Math.max(Y1,ly+6);}
     return svgWrap([f(X0),f(Y0),f(X1-X0),f(Y1-Y0)],b)};
   let a1,a2,a3,a5,t,b1,b2,b3;
-  do{a1=(R(15)+10)/10;a2=R(15)+15;a3=(R(10)+15)/100;a5=(R(300)+100)/1000;t=a2*Math.PI/180;
+  do{a1=(R(15)+11)/10;a2=R(15)+15;a3=(R(10)+15)/100;a5=(R(300)+100)/1000;t=a2*Math.PI/180;
     b2=rd(a1*9.8*Math.cos(t),1);b3=rd(a5*b2,2);b1=rd(a1*9.8*Math.sin(t)-a1*a3-b3,2);}while(b1<0.5);
   const pic=slope(a2,[[270,50,`${a1}g`],[90+a2,45,'R'],[a2,50,'P'],[a2+150,0,''],[180+a2,40,`a = ${a3}`]].filter(x=>x[1]));
   return{q:[{html:pic},`A particle of mass ${a1} kg is sliding down a rough slope that is inclined at ${a2}° to the horizontal.`,'A force of magnitude P N acts parallel to the slope, pulling the particle up the slope.',`The acceleration of the particle is ${a3} m s⁻² down the slope, and the coefficient of friction between the particle and the slope is ${a5}.`,'Find the value of P. (4 marks)'],

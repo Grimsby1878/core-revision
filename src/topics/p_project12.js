@@ -1,5 +1,5 @@
 {id:'p_project12',subj:'phys',name:'Projectiles 12',sub:'Dropping a crate from an aircraft',gen(){
-  const a1=R(20)+85,a2=R(10)+30,a3=(R(15)+55)/10,b1=rd(a2*a2/19.6,1),b2=rd(a2/9.8,1),b3=rd(a1*b2,1);
+  const a1=R(20)+85,a2=R(10)+30,a3=(R(15)+55)/10,b1=rd(a2*a2/19.6,1),b2=rd(a2/9.8,2),b3=rd(a1*a2/9.8,1);
   const pic=svgWrap([0,0,320,150],`<line x1="10" y1="135" x2="310" y2="135" stroke="currentColor" stroke-width="2"/><path d="M30 25 L90 25 L100 18 L104 25 L110 28 L90 32 L35 32 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="2" fill="currentColor"><line x1="115" y1="28" x2="150" y2="28"/><path d="M145 24 L155 28 L145 32 Z"/></g><text x="160" y="32" font-size="12">${a1} m s⁻¹</text><text x="60" y="48">P</text><circle cx="65" cy="36" r="3" fill="currentColor"/><text x="66" y="150">R</text><text x="250" y="150">Q</text><line x1="65" y1="40" x2="65" y2="135" stroke="currentColor" stroke-dasharray="3 3"/>`);
   let d='';for(let i=0;i<=30;i++){const x=i/30;d+=(i?'L':'M')+(40+x*220)+' '+(20+x*x*100)}
   const path=svgWrap([0,0,300,140],`<line x1="10" y1="122" x2="290" y2="122" stroke="currentColor" stroke-width="2"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/><text x="34" y="16">P</text><text x="258" y="138">Q</text>`);

@@ -1,5 +1,5 @@
 {id:'p_youngs6',subj:'phys',name:"Young's Modulus 6",sub:'Is the picture wire safe?',gen(){
-  const a1=R(10)+65,a2=(R(7)+33)/10,a3=(R(10)+65)/100,a4=(R(20)+103)/10,b1=nf(a4/2),b4=rd(a4/2/Math.cos(a1*Math.PI/180),1),b5=rd(b4/a2,1),c4=rd(b5*1e7*a3/1.3e11,6),c5=nf(rd(c4*1000,6)),safe=c4*1000<1;
+  const a1=R(10)+65,a2=(R(7)+33)/10,a3=(R(10)+65)/100,a4=(R(20)+103)/10,b1=nf(a4/2),b4=rd(a4/2/Math.cos(a1*Math.PI/180),1),b5=rd(a4/2/Math.cos(a1*Math.PI/180)/a2,1),c4=rd(b5*1e7*a3/1.3e11,6),c5=nf(rd(c4*1000,6)),safe=c4*1000<1;
   const t=a1*Math.PI/180,nx=160,ny=40,L=130,ex=nx+L*Math.sin(t),ey=ny+L*Math.cos(t);
   const pic=svgWrap([0,0,320,150],`<rect x="${320-ex}" y="20" width="${2*ex-320}" height="120" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M${320-ex} ${ey} L${nx} ${ny} L${ex} ${ey}" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="${nx}" cy="${ny}" r="4" fill="currentColor"/><text x="${nx}" y="${ny+20}" text-anchor="middle" font-size="12">nail</text>
   <line x1="${ex}" y1="20" x2="${ex}" y2="${ey}" stroke="currentColor" stroke-dasharray="3 3"/><text x="${ex-34}" y="${ey-20}" font-size="12">${a1}°</text><text x="${nx}" y="120" text-anchor="middle" font-size="12">back of picture</text>`);
